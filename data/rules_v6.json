@@ -1,0 +1,485 @@
+{
+  "edition": "Warhammer Fantasy Battles — 6e édition (2000–2006)",
+  "edition_short": "Warhammer Battle V6",
+  "force_org": {
+    "under_2000": {
+      "label": "Moins de 2 000 pts",
+      "min_points": 501,
+      "max_points": 1999,
+      "max_characters": 3,
+      "max_lords": 0,
+      "max_heroes": 3,
+      "min_core": 2,
+      "max_special": 3,
+      "max_rare": 1
+    },
+    "2000_to_2999": {
+      "label": "2 000 à 2 999 pts (Format standard)",
+      "min_points": 2000,
+      "max_points": 2999,
+      "max_characters": 4,
+      "max_lords": 1,
+      "max_heroes": 4,
+      "min_core": 3,
+      "max_special": 4,
+      "max_rare": 2
+    },
+    "3000_to_3999": {
+      "label": "3 000 à 3 999 pts",
+      "min_points": 3000,
+      "max_points": 3999,
+      "max_characters": 6,
+      "max_lords": 2,
+      "max_heroes": 6,
+      "min_core": 4,
+      "max_special": 5,
+      "max_rare": 3
+    },
+    "4000_plus_increment": {
+      "characters_per_1000": 2,
+      "lords_per_1000": 1,
+      "core_per_1000": 1,
+      "special_per_1000": 1,
+      "rare_per_1000": 1
+    }
+  },
+  "border_patrol_500": {
+    "label": "Patrouille Frontalière (500 pts — Recueil 2003/2004)",
+    "max_points": 500,
+    "exact_heroes": 1,
+    "max_lords": 0,
+    "min_units": 2,
+    "max_units": 4,
+    "min_core": 1,
+    "max_special_plus_rare": 1,
+    "min_infantry_10_plus": 1,
+    "max_models_per_unit": 25,
+    "max_single_model_cost": 125,
+    "max_chariots_or_war_machines": 1,
+    "allow_magic_banners": false,
+    "allow_bsb": false,
+    "allow_special_characters": false
+  },
+  "common_magic_items": [
+    {
+      "id": "common_sword_of_striking",
+      "name": "Épée de Frappe",
+      "name_en": "Sword of Striking",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 30,
+      "common": true,
+      "multiple_allowed": false,
+      "description": "Confère +1 à tous les jets pour toucher au corps à corps."
+    },
+    {
+      "id": "common_sword_of_battle",
+      "name": "Épée de Bataille",
+      "name_en": "Sword of Battle",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 25,
+      "common": true,
+      "multiple_allowed": false,
+      "description": "Confère +1 Attaque au corps à corps."
+    },
+    {
+      "id": "common_sword_of_might",
+      "name": "Épée de Puissance",
+      "name_en": "Sword of Might",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 20,
+      "common": true,
+      "multiple_allowed": false,
+      "description": "Confère +1 en Force au corps à corps."
+    },
+    {
+      "id": "common_biting_blade",
+      "name": "Lame de Morsure",
+      "name_en": "Biting Blade",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 10,
+      "common": true,
+      "multiple_allowed": false,
+      "description": "Inflige un malus supplémentaire de -1 à la sauvegarde d'armure de l'ennemi."
+    },
+    {
+      "id": "common_enchanted_shield",
+      "name": "Bouclier Enchanté",
+      "name_en": "Enchanted Shield",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 10,
+      "common": true,
+      "multiple_allowed": false,
+      "description": "Confère une sauvegarde d'armure de 5+ (cumulable normalement avec une armure et une monture caparaçonnée). Interdit aux sorciers."
+    },
+    {
+      "id": "common_talisman_of_protection",
+      "name": "Talisman de Protection",
+      "name_en": "Talisman of Protection",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 15,
+      "common": true,
+      "multiple_allowed": false,
+      "description": "Confère une sauvegarde invulnérable de 6+."
+    },
+    {
+      "id": "common_dispel_scroll_one_use_only",
+      "name": "Parchemin de Dissipation",
+      "name_en": "Dispel Scroll (one use only)",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 25,
+      "common": true,
+      "multiple_allowed": true,
+      "description": "Usage unique. Dissipe automatiquement un sort ennemi sans jeter de dés (sauf Pouvoir Irrésistible). Un sorcier peut en porter plusieurs."
+    },
+    {
+      "id": "common_power_stone_only_one_use",
+      "name": "Pierre de Pouvoir",
+      "name_en": "Power Stone (only one use)",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 25,
+      "common": true,
+      "multiple_allowed": true,
+      "description": "Usage unique. Ajoute +2 Dés de Pouvoir gratuits pour lancer un sort (déclaré avant le jet). Un sorcier peut en porter plusieurs."
+    },
+    {
+      "id": "common_staff_of_sorcery",
+      "name": "Bâton de Sorcellerie",
+      "name_en": "Staff of Sorcery",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 50,
+      "common": true,
+      "multiple_allowed": false,
+      "description": "Confère +1 à tous les jets de dissipation effectués par le porteur."
+    },
+    {
+      "id": "common_war_banner",
+      "name": "Bannière de Guerre",
+      "name_en": "War Banner",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 25,
+      "common": true,
+      "multiple_allowed": false,
+      "description": "Ajoute +1 au résultat de combat de l'unité portant cet étendard."
+    }
+  ],
+  "lores_of_magic": [
+    {
+      "id": "fire",
+      "name": "Domaine du Feu",
+      "name_en": "Lore of Fire",
+      "core": true,
+      "spells": [
+        {"name": "1. Boule de Feu (5+)", "description": "Projectile magique, portée 24 ps. Inflige 1D6 touches enflammées de Force 4."},
+        {"name": "2. Épée Ardente de Rhuin (6+)", "description": "Personnel, reste en jeu (lançable au CàC). Crée une épée enflammée conférant +1 Attaque, touche sur 2+ et +3 en Force."},
+        {"name": "3. Explosion Flamboyante (8+)", "description": "Projectile magique, portée 24 ps. Inflige 2D6 touches enflammées de Force 4."},
+        {"name": "4. Tête Enflammée (9+)", "description": "Ligne droite de 18 ps depuis le sorcier. Chaque figurine traversée subit 1 touche enflammée de Force 4 (test de Panique si blessure)."},
+        {"name": "5. Conflagration Fatale (11+)", "description": "Portée illimitée sur une unité ennemie. Inflige 1D6 touches F4, puis continue d'infliger 1D6 touches par tour tant que le lanceur bat son adversaire sur 1D6."},
+        {"name": "6. Mur de Feu (12+)", "description": "Portée 24 ps, reste en jeu. Chaque figurine du premier rang subit 1 touche enflammée F4 immédiatement et à chaque mouvement de l'unité."}
+      ]
+    },
+    {
+      "id": "metal",
+      "name": "Domaine du Métal",
+      "name_en": "Lore of Metal",
+      "core": true,
+      "spells": [
+        {"name": "1. Loi du Fer Ardent (3+)", "description": "Portée 24 ps. Une figurine ennemie subit 1 touche sans sauvegarde d'armure dont la Force augmente selon son armure (F2 sans armure jusqu'à F6 sur Svg 1+/2+)."},
+        {"name": "2. Commandement d'Airain (6+)", "description": "Portée 24 ps. Une machine de guerre ou un char ennemi ne peut ni bouger ni tirer jusqu'à la fin de son prochain tour."},
+        {"name": "3. Transmutation du Plomb (8+)", "description": "Portée 24 ps (unité au CàC). L'unité ennemie visée subit -1 pour toucher au corps à corps et -1 à sa sauvegarde d'armure."},
+        {"name": "4. Distillation d'Argent en Fusion (8+)", "description": "Portée 24 ps. Projectile magique infligeant 2D6 touches de Force 2 (Force 4 contre cibles avec Svg 4+ ou mieux) sans sauvegarde d'armure."},
+        {"name": "5. Loi de l'Or (9+)", "description": "Portée 24 ps. Révèle les objets magiques d'une unité ennemie et annule l'un d'eux sur un jet de dé."},
+        {"name": "6. Esprit de la Forge (12+)", "description": "Portée 24 ps. Affecte 2D6 figurines d'une unité ennemie avec les effets de la Loi du Fer Ardent (Force selon l'armure, sans sauvegarde d'armure)."}
+      ]
+    },
+    {
+      "id": "shadow",
+      "name": "Domaine de l'Ombre",
+      "name_en": "Lore of Shadow",
+      "core": true,
+      "spells": [
+        {"name": "1. Destrier d'Ombres (4+)", "description": "Portée 12 ps. Permet au sorcier ou à un personnage ami à pied (PU 1) d'effectuer un mouvement de vol jusqu'à 20 ps."},
+        {"name": "2. Mort Rampante (6+)", "description": "Projectile magique, portée 24 ps. Inflige 1D6 touches de Force 3 sans sauvegarde d'armure."},
+        {"name": "3. Linceul de Minuit (7+)", "description": "Portée 24 ps, reste en jeu. L'unité amie ciblée ne peut être touchée au tir que sur 6+ et les armes à dispersion dévient automatiquement."},
+        {"name": "4. Ombres de la Mort (8+)", "description": "Portée 6 ps, reste en jeu. L'unité amie non engagée visée provoque la Peur."},
+        {"name": "5. Rôdeur Invisible (10+)", "description": "Portée 24 ps. Une unité amie non engagée effectue immédiatement un mouvement normal ou une charge jusqu'à 8 ps (l'ennemi ne peut que maintenir sa position)."},
+        {"name": "6. Abîme de Noirceur (11+)", "description": "Portée illimitée (unité non engagée). Placez le petit gabarit (3 ps) : chaque figurine recouverte doit réussir un test d'Initiative ou être retirée sans sauvegarde."}
+      ]
+    },
+    {
+      "id": "beasts",
+      "name": "Domaine des Bêtes",
+      "name_en": "Lore of Beasts",
+      "core": true,
+      "spells": [
+        {"name": "1. La Résistance du Bœuf (5+)", "description": "Portée illimitée. Une unité amie en fuite se rallie immédiatement."},
+        {"name": "2. La Fureur de l'Ours (6+)", "description": "Personnel ou personnage à pied au CàC, reste en jeu. Confère +3 Attaques, +2 Force et +1 Endurance (sans utiliser d'arme ni lancer de sorts)."},
+        {"name": "3. Le Festin des Corbeaux (7+)", "description": "Projectile magique, portée 24 ps. Inflige 2D6 touches de Force 3 sur une unité ennemie."},
+        {"name": "4. L'Effroi de la Bête (8+)", "description": "Unité ennemie de cavalerie, chars, monstres ou nuées au CàC. Les créatures ne touchent que sur 6+ (ou ne peuvent attaquer)."},
+        {"name": "5. La Lance du Chasseur (8+)", "description": "Projectile magique, portée 24 ps. Résolu comme un trait de baliste de Force 6 traversant les rangs sans sauvegarde d'armure."},
+        {"name": "6. La Chasse du Loup (9+)", "description": "Portée 24 ps (cavalerie, chars, monstres ou nuées amis non engagés). Effectue immédiatement un mouvement ou une charge de 2D6 ps vers l'ennemi le plus proche."}
+      ]
+    },
+    {
+      "id": "heavens",
+      "name": "Domaine des Cieux",
+      "name_en": "Lore of Heavens",
+      "core": true,
+      "spells": [
+        {"name": "1. Second Signe d'Amul (6+)", "description": "Révisé Recueil 2004 (5+ en 2000). Permet de relancer 1D3 dés (touche, blessure, sauvegarde, artillerie ou test) durant le tour."},
+        {"name": "2. Présage de Far (6+)", "description": "Portée 12 ps. Une unité amie peut relancer tous ses jets de 1 pour toucher, pour blesser et en sauvegarde d'armure."},
+        {"name": "3. Éclair Fourchu (7+)", "description": "Portée 24 ps. Inflige 1D6 touches de Force 4 sans sauvegarde d'armure."},
+        {"name": "4. Foudre d'Uranon (9+)", "description": "Révisé Recueil 2004. Portée 24 ps (même hors ligne de vue) : inflige 1D6 touches de Force 4 sans sauvegarde d'armure."},
+        {"name": "5. Tempête de Cronos (9+)", "description": "Rayon 12 ps autour du sorcier. Chaque unité ennemie dans le rayon subit 1D6 touches de Force 4."},
+        {"name": "6. Comète de Casandora (11+)", "description": "Portée illimitée. Placez un marqueur : sur 4+ au début de chaque phase de magie, s'écrase et inflige 2D6 touches F4+ à toutes les unités dans 2D6 ps."}
+      ]
+    },
+    {
+      "id": "light",
+      "name": "Domaine de la Lumière",
+      "name_en": "Lore of Light",
+      "core": true,
+      "spells": [
+        {"name": "1. Illumination de Pha (5+)", "description": "Personnel, reste en jeu. Le sorcier gagne CC 6, F 5, I 6, +1 Attaque et inflige des blessures doublées contre Morts-Vivants et Démons."},
+        {"name": "2. Regard Brûlant (5+)", "description": "Projectile magique, portée 24 ps. Inflige 1D6 touches de Force 4 (2D6 touches contre Morts-Vivants et Démons)."},
+        {"name": "3. Éclat Aveuglant (6+)", "description": "Portée 24 ps. L'unité ennemie ciblée subit -1 pour toucher au tir et au corps à corps jusqu'au tour suivant."},
+        {"name": "4. Main Guérisseuse (7+)", "description": "Portée 12 ps. Restaure tous les Points de Vie perdus d'un personnage ami."},
+        {"name": "5. Lumière Gardienne (8+)", "description": "Rayon 12 ps autour du sorcier. Les unités amies se rallient automatiquement et deviennent Immunisées à la Psychologie."},
+        {"name": "6. Lumière Aveuglante (9+)", "description": "Portée 24 ps. L'unité ennemie ciblée subit 2D6 touches de Force 4 (Force 6 contre Morts-Vivants/Démons) et perd sa phase de tir."}
+      ]
+    },
+    {
+      "id": "life",
+      "name": "Domaine de la Vie",
+      "name_en": "Lore of Life",
+      "core": true,
+      "spells": [
+        {"name": "1. Maîtresse des Marais (6+)", "description": "Portée 12 ps d'un point d'eau (ou du sorcier). Divise par 2 le Mouvement et la fuite d'une unité ennemie."},
+        {"name": "2. Père des Épines (7+)", "description": "Portée 24 ps (unité non engagée). Inflige 2D6 touches de Force 3 sur une unité ennemie."},
+        {"name": "3. Le Vent Hurlant (7+)", "description": "Personnel, reste en jeu. Empêche tous les tirs de Force 4 ou moins visant des unités dans 12 ps et divise par 2 le mouvement ennemi dans ce rayon."},
+        {"name": "4. Maître des Bois (7+)", "description": "Portée 12 ps d'un bois (ou du sorcier). Inflige 1D6 touches de Force 5 (2D6 si la cible est dans le bois)."},
+        {"name": "5. Maître des Roches (8+)", "description": "Portée 12 ps d'une colline, ruine ou rocher (ou du sorcier). Inflige 1D6 touches de Force 4 (2D6 si la cible est sur/dans le décor)."},
+        {"name": "6. Le Seigneur de la Pluie (9+)", "description": "Portée 24 ps (10+ révisé). Trempe une unité ennemie pour la bataille : ses armes à poudre noire s'enrayent sauf sur un 6."}
+      ]
+    },
+    {
+      "id": "death",
+      "name": "Domaine de la Mort",
+      "name_en": "Lore of Death",
+      "core": true,
+      "spells": [
+        {"name": "1. Main Noire de la Mort (5+)", "description": "Projectile magique, portée 24 ps. Inflige 1D6 touches de Force 4."},
+        {"name": "2. Semeur de Mort (5+)", "description": "Portée 20 ps (unité amie au CàC). Chaque figurine amie tuée au corps à corps effectue immédiatement 1 attaque supplémentaire avant d'être retirée."},
+        {"name": "3. Vol d'Âme (8+)", "description": "Portée 12 ps. Une figurine vivante ennemie perd 1 PV sans sauvegarde d'armure ; le sorcier gagne +1 PV (peut dépasser son maximum) pour la bataille."},
+        {"name": "4. Vent de Mort (8+)", "description": "Projectile magique, portée 24 ps. Inflige 2D6 touches de Force 4 sur une unité ennemie."},
+        {"name": "5. Drain de Vie (10+)", "description": "Rayon 12 ps. Chaque unité vivante ennemie à portée subit 1D6 touches de Force 3 sans sauvegarde d'armure."},
+        {"name": "6. Malédiction et Ténèbres ! (12+)", "description": "Portée 24 ps. L'unité ennemie subit -3 en Commandement pour tous ses tests (doit réussir un test à -3 au tour suivant pour s'en libérer)."}
+      ]
+    },
+    {
+      "id": "little_waaagh",
+      "name": "Magie de la Petite Waaagh!",
+      "name_en": "Lore of the Little Waaagh",
+      "core": false,
+      "army_ids": ["orcs_and_goblins"],
+      "spells": [
+        {"name": "1. Regard de Mork (5+)", "description": "Projectile magique, portée 24 ps. Inflige 1D6 touches de Force 4."},
+        {"name": "2. Poings de Gork (7+)", "description": "Portée 8 ps (même au CàC). Chaque figurine ennemie de l'unité ciblée subit une attaque d'Orque en charge (CC3, F4, sans Attention Messire !)."},
+        {"name": "3. Coup de Boule ('Eadbutt, 7+)", "description": "Portée 24 ps. Un personnage ennemi subit 1 touche de Force 4 sans sauvegarde d'armure (1D3 PV)."},
+        {"name": "4. Cerveau qui Fume (8+)", "description": "Projectile magique, portée 24 ps. Inflige 2D6 touches de Force 4."},
+        {"name": "5. On y Va ! ('Ere We Go!, 9+)", "description": "Portée 12 ps autour du Chaman. Toutes les unités Peaux-Vertes amies au corps à corps frappent en premier et relancent leurs jets pour toucher ratés."},
+        {"name": "6. Main de Gork (9+)", "description": "Portée 24 ps. Une unité amie d'Orques ou Gobelins effectue immédiatement un mouvement ou une charge de 2D6 ps vers l'ennemi le plus proche."}
+      ]
+    },
+    {
+      "id": "big_waaagh",
+      "name": "Magie de la Grande Waaagh!",
+      "name_en": "Lore of the Big Waaagh",
+      "core": false,
+      "army_ids": ["orcs_and_goblins"],
+      "spells": [
+        {"name": "1. Mork nous Sauve ! (5+)", "description": "Confère au joueur Peaux-Vertes 1D3 relances de dé (1D6) utilisables jusqu'à la fin de son tour."},
+        {"name": "2. Gork va Réparer Ça (6+)", "description": "Portée 24 ps (unité amie au CàC). L'unité relance ses sauvegardes d'armure ratées ce round (ou gagne une invulnérable de 6+)."},
+        {"name": "3. Tape dessus les Gars ! (7+)", "description": "Portée 18 ps (unité amie au CàC). L'unité frappe en premier au prochain round de combat et relance ses jets pour toucher ratés."},
+        {"name": "4. Pied de Gork (9+)", "description": "Portée illimitée sur une unité ennemie. Le pied gigantesque de Gork s'abat et inflige 1D6 touches de Force 6."},
+        {"name": "5. Chemin de Guerre de Gork (10+)", "description": "Portée illimitée. Inflige 1D6 touches de Force 6 comme Pied de Gork, puis sur 4+ piétine une autre unité ennemie (sur 1, piétine une de vos unités)."},
+        {"name": "6. Waaagh ! (12+)", "description": "Toute la table. Toutes les unités d'Orques, Gobelins et Snotlings éligibles déclarent immédiatement une charge de 2D6 ps vers l'ennemi le plus proche."}
+      ]
+    },
+    {
+      "id": "necromancy",
+      "name": "Nécromancie",
+      "name_en": "Lore of Necromancy",
+      "core": false,
+      "army_ids": ["vampire_counts"],
+      "spells": [
+        {"name": "1. Invocation de Nehek (3+/7+/11+)", "description": "Portée 18 ps (connu de base). Crée une unité ou relève 1D6/2D6/3D6 Squelettes (ou +1/+2/+3 Zombies) ou restaure 1/2/3 PV dans une unité Mort-Vivante."},
+        {"name": "2. Main de Poussière (7+)", "description": "Reste en jeu (au CàC). Le sorcier effectue 1 attaque : si elle touche, la cible est tuée automatiquement sans sauvegarde d'armure."},
+        {"name": "3. Vigueur Infernale (7+)", "description": "Portée 18 ps. Une unité Mort-Vivante amie frappe en premier au corps à corps et relance ses jets pour toucher ratés."},
+        {"name": "4. Regard de Nagash (8+)", "description": "Projectile magique, portée 24 ps. Inflige 2D6 touches de Force 4."},
+        {"name": "5. Danse Macabre de Vanhel (9+)", "description": "Portée 18 ps. Une unité Mort-Vivante amie non engagée effectue immédiatement un mouvement ou une charge jusqu'à 8 ps."},
+        {"name": "6. Malédiction des Années (10+)", "description": "Portée 24 ps, reste en jeu. Chaque figurine de l'unité ennemie subit 1 blessure sans sauvegarde d'armure sur 6+ (puis 5+, 4+ aux phases suivantes)."}
+      ]
+    },
+    {
+      "id": "dark_magic",
+      "name": "Magie Noire",
+      "name_en": "Lore of Dark Magic",
+      "core": false,
+      "army_ids": ["dark_elves"],
+      "spells": [
+        {"name": "0. Pouvoir des Ténèbres (gratuit)", "description": "Connu de toute Sorcière : génère 1D3 Dés de Pouvoir bonus (sur 1, la Sorcière subit 1 touche F3)."},
+        {"name": "1. Vent Glacial (5+)", "description": "Projectile magique, portée 24 ps. Inflige 1D6 touches de Force 3 ; si l'unité subit au moins 1 perte, elle ne peut pas tirer au tour suivant."},
+        {"name": "2. Éclair Noir (6+)", "description": "Projectile magique, portée 18 ps. Inflige 1D6 touches de Force 5."},
+        {"name": "3. Mot de Douleur (8+)", "description": "Portée 24 ps, reste en jeu (lançable au CàC). Réduit la CC et la CT de toutes les figurines de l'unité ennemie à 1."},
+        {"name": "4. Voleur d'Âmes (9+)", "description": "Portée 6 ps (même au CàC). Chaque figurine ennemie subit 1 touche F3 ; chaque blessure non sauvegardée soigne 1 PV à la Sorcière (jusqu'au double de ses PV)."},
+        {"name": "5. Domination (10+)", "description": "Portée 12 ps. Interdit à l'unité ennemie ciblée soit le mouvement, soit le tir, soit le lancement de sorts durant son prochain tour."},
+        {"name": "6. Horreur Noire (12+)", "description": "Portée 18 ps. Placez le grand gabarit (5 ps) : toute figurine recouverte doit réussir un test de Force ou subir 1 blessure sans sauvegarde d'armure."}
+      ]
+    },
+    {
+      "id": "high_magic",
+      "name": "Haute Magie",
+      "name_en": "Lore of High Magic",
+      "core": false,
+      "army_ids": ["high_elves"],
+      "spells": [
+        {"name": "0. Drain de Magie (5+/7+/9+, gratuit)", "description": "Connu de tout Mage (portée 24 ps). Cible un sorcier ennemi : l'oblige à défausser ses résultats de 6 (5+), 5–6 (7+) ou 4–6 (9+) lors de ses lancements jusqu'au tour suivant."},
+        {"name": "1. Marche entre les Mondes (4+)", "description": "Personnel (à pied). Rend le Mage Éthéré jusqu'à la prochaine phase de magie (ne peut être touché que par armes magiques, traverse les décors)."},
+        {"name": "2. Malédiction d'Attraction des Flèches (6+)", "description": "Portée 24 ps. Tous les tirs visant l'unité ennemie ciblée à la phase de Tir suivante relancent leurs jets pour toucher ratés."},
+        {"name": "3. La Fortune est Inconstante (7+)", "description": "Portée 24 ps, reste en jeu (même au CàC). Tout double obtenu par le sorcier ennemi au lancement compte comme un Fiasco ; tout double adverse en dissipation échoue."},
+        {"name": "4. Fureur de Khaine (8+)", "description": "Projectile magique, portée 24 ps. Inflige 2D6 touches de Force 4."},
+        {"name": "5. Flammes du Phénix (11+)", "description": "Portée 24 ps, reste en jeu. Chaque figurine de l'unité cible subit 1 touche de Force 3 immédiatement (puis F4, F5 aux tours suivants)."},
+        {"name": "6. Anathème de Vaul (12+)", "description": "Portée 24 ps (même au CàC). Révèle tous les objets magiques d'une unité ennemie et en détruit définitivement un (ou toutes les runes d'un objet runique)."}
+      ]
+    },
+    {
+      "id": "skaven_magic",
+      "name": "Magie Skaven",
+      "name_en": "Lore of Skaven Magic",
+      "core": false,
+      "army_ids": ["skaven"],
+      "spells": [
+        {"name": "1. Évasion (4+)", "description": "Portée 12 ps (même au CàC, hors Cloche Hurlante). Téléporte un personnage Skaven à pied n'importe où sur la table (à plus de 1 ps d'un ennemi)."},
+        {"name": "2. Malefoudre (5+/9+)", "description": "Projectile magique, portée 24 ps. Inflige 1D6 touches F5 (5+) ou 2D6 touches F5 (9+) ; chaque 1 obtenu sur le nombre de touches frappe le lanceur."},
+        {"name": "3. Marée de Vermine (7+)", "description": "Grand gabarit avancé de 4D6 ps en ligne droite depuis le Prophète Gris : chaque unité traversée subit 3D6 touches de Force 2."},
+        {"name": "4. Souffle Pestilentiel (8+)", "description": "Gabarit de souffle (ou 1D6 touches par unité au CàC). Touches de Force 3 sans sauvegarde d'armure."},
+        {"name": "5. Frénésie Mortelle (9+)", "description": "Portée 18 ps (même au CàC). Une unité amie gagne la Frénésie (+2A si déjà frénétique) et subit 1D3 blessures sans sauvegarde à la fin de chaque tour skaven."},
+        {"name": "6. Peste (13+)", "description": "Portée 18 ps (même au CàC). Chaque figurine effectue un test d'Endurance ou subit 1 blessure sans sauvegarde d'armure ; peut se propager sur 5–6."}
+      ]
+    },
+    {
+      "id": "tzeentch",
+      "name": "Domaine de Tzeentch",
+      "name_en": "Lore of Tzeentch",
+      "core": false,
+      "army_ids": ["forces_of_chaos"],
+      "spells": [
+        {"name": "0. Feu Rouge de Tzeentch (5+)", "description": "Sort de base (portée 18 ps). Projectile magique infligeant 1D6 touches de Force 3 ; les pertes peuvent invoquer des Horreurs."},
+        {"name": "1. Feu Orange de Tzeentch (6+)", "description": "Personnel, reste en jeu. Confère au sorcier une aura protectrice et une sauvegarde invulnérable améliorée."},
+        {"name": "2. Feu Jaune de Tzeentch (6+)", "description": "Portée 18 ps, reste en jeu. Enveloppe une unité ennemie de flammes mutagènes réduisant son efficacité."},
+        {"name": "3. Feu Vert de Tzeentch (9+)", "description": "Portée 24 ps. Enflamme l'unité cible de flammes mutantes infligeant des touches de Force 4."},
+        {"name": "4. Feu Bleu de Tzeentch (9+)", "description": "Projectile magique, portée 24 ps. Inflige 2D6 touches de Force 4."},
+        {"name": "5. Feu Indigo de Tzeentch (11+)", "description": "Portée 24 ps. Inflige 1D6 touches de Force 6 ; les pertes ennemies peuvent engendrer un Enfant du Chaos."},
+        {"name": "6. Feu Violet de Tzeentch (12+)", "description": "Portée 24 ps. Déchaîne une tempête arcanique de haute puissance contre une unité ou un personnage ennemi."}
+      ]
+    },
+    {
+      "id": "nurgle",
+      "name": "Domaine de Nurgle",
+      "name_en": "Lore of Nurgle",
+      "core": false,
+      "army_ids": ["forces_of_chaos"],
+      "spells": [
+        {"name": "1. Furoncles Magnifiques (6+)", "description": "Portée 18 ps (ligne de vue). Une figurine ennemie (personnage, servant ou monstre) doit réussir un test d'Endurance ou perdre 1 PV sans sauvegarde d'armure."},
+        {"name": "2. Véroles Préférées (7+)", "description": "Portée 18 ps, reste en jeu. L'unité ennemie ciblée subit des malus de CC, CT, Force et Commandement."},
+        {"name": "3. Pustules Éclatantes (8+)", "description": "Portée 18 ps. Inflige 1D6 touches de Force 4 sans sauvegarde d'armure sur une unité ennemie."},
+        {"name": "4. Croûtes Luisantes (9+)", "description": "Portée 18 ps. Réduit durablement l'Endurance d'un personnage ennemi ciblé."},
+        {"name": "5. Afflictions Glorieuses (10+)", "description": "Portée 18 ps, reste en jeu. Infecte une unité ennemie d'un mal débilitant réduisant mouvement et capacités martiales."},
+        {"name": "6. Pestilence Somptueuse (11+)", "description": "Portée 24 ps. Maladie persistante infligeant 1D6 touches de Force 3 sans sauvegarde d'armure au début de chaque phase de magie (alliée et ennemie)."}
+      ]
+    },
+    {
+      "id": "slaanesh",
+      "name": "Domaine de Slaanesh",
+      "name_en": "Lore of Slaanesh",
+      "core": false,
+      "army_ids": ["forces_of_chaos"],
+      "spells": [
+        {"name": "1. Transes Délicieuses (6+)", "description": "Projectile magique, portée 12 ps. Fouet d'énergie du Chaos infligeant 1D6 touches de Force 6."},
+        {"name": "2. Tourment Luxueux (7+)", "description": "Portée 24 ps (même au CàC). Rend une unité Frénétique (même si Immunisée à la Psychologie) et lui inflige 1D6 touches F3 au début de chaque tour."},
+        {"name": "3. Illusions Titillantes (8+)", "description": "Portée 24 ps, reste en jeu. Force une unité ennemie non engagée à avancer vers un marqueur choisi, chargeant tout ennemi sur son chemin."},
+        {"name": "4. Torture Délectable (9+)", "description": "Portée 24 ps. Force un personnage ennemi non engagé à attaquer immédiatement sa propre unité (ou tirer sur une unité alliée)."},
+        {"name": "5. Spasmes Extatiques (10+)", "description": "Portée 18 ps (même au CàC). La cible ne peut bouger, tirer, attaquer ni lancer de sorts, et est touchée automatiquement au corps à corps."},
+        {"name": "6. Supplice Délicieux (11+)", "description": "Portée 24 ps, reste en jeu (même au CàC). Rend une unité amie ou ennemie Indémoralisable (et rallie une unité en fuite)."}
+      ]
+    },
+    {
+      "id": "nehekhara",
+      "name": "Incantations de Nehekhara",
+      "name_en": "Incantations of Nehekhara",
+      "core": false,
+      "army_ids": ["tomb_kings"],
+      "spells": [
+        {"name": "1. Incantation de Juste Châtiment d'Horekhah (Auto)", "description": "Portée 12 ps (Objet de Sort 1D6/2D6/3D6). Une unité amie effectue immédiatement une phase de tir ou 1 attaque de CàC par figurine au contact."},
+        {"name": "2. Incantation de l'Urgence de Mankara (Auto)", "description": "Portée 12 ps. Une unité Mort-Vivante amie effectue immédiatement une phase de Mouvement supplémentaire (y compris une charge)."},
+        {"name": "3. Incantation d'Invocation de Djedra (Auto)", "description": "Portée 12 ps (même au CàC). Relève 1D3 à 1D6 PV/figurines (selon le type d'unité) jusqu'à l'effectif initial de l'unité."},
+        {"name": "4. Incantation de Vengeance de Sekhubi (Auto)", "description": "Projectile magique, portée 18 ps. Inflige 1D6 touches de Force 4 sur une unité ennemie."}
+      ]
+    },
+    {
+      "id": "gut_magic",
+      "name": "Gastromancie",
+      "name_en": "Lore of Gut Magic",
+      "core": false,
+      "army_ids": ["ogre_kingdoms"],
+      "spells": [
+        {"name": "1. Brouet de Sang (3+)", "description": "Connu de tous les Bouchers/Désosseurs (valeur +1 par relance). Sur 2+, le lanceur récupère 1 PV (sur 1, subit 1 touche F6)."},
+        {"name": "2. Goinfre-Buffle (3+)", "description": "Portée 12 ps, reste en jeu. L'unité d'Ogres amie ciblée gagne +1 en Force."},
+        {"name": "3. Casse-Dents (3+)", "description": "Portée 12 ps, reste en jeu. L'unité d'Ogres amie ciblée gagne +1 en Endurance et devient Tenace."},
+        {"name": "4. Gobe-Cervelle (3+)", "description": "Portée 18 ps. L'unité ennemie ciblée doit effectuer immédiatement un test de Panique."},
+        {"name": "5. Broyeur d'Os (3+)", "description": "Portée 12 ps. Inflige 2D6 touches de Force 2 sans sauvegarde d'armure sur une unité ennemie."},
+        {"name": "6. Tripes de Troll (3+)", "description": "Portée 12 ps, reste en jeu. L'unité d'Ogres amie ciblée gagne la règle spéciale Régénération."}
+      ]
+    },
+    {
+      "id": "athel_loren",
+      "name": "Magie d'Athel Loren",
+      "name_en": "Lore of Athel Loren",
+      "core": false,
+      "army_ids": ["wood_elves"],
+      "spells": [
+        {"name": "1. Chant d'Athel Loren (4+)", "description": "Sort signature (portée 18 ps, lançable plusieurs fois). Déplace une forêt de 1D3+1 ps ou inflige 1D6 touches F5 aux ennemis dedans."},
+        {"name": "2. Fureur de la Forêt (6+)", "description": "Portée 18 ps (unité non engagée). Inflige 1D6 touches de Force 4 (Force 5 si la cible est près d'une forêt)."},
+        {"name": "3. Sentiers Cachés (7+)", "description": "Portée 18 ps. Une unité amie non engagée ignore les tirs non magiques et traite tous les terrains comme du terrain découvert."},
+        {"name": "4. L'Ost du Crépuscule (8+)", "description": "Portée 18 ps. L'unité amie ciblée provoque la Peur (ou la Terreur si elle provoquait déjà la Peur) jusqu'à la prochaine phase de magie."},
+        {"name": "5. Bénédiction d'Ariel (9+)", "description": "Portée 18 ps (même au CàC). Confère la règle spéciale Régénération à une unité amie jusqu'au prochain tour."},
+        {"name": "6. Appel de la Chasse (11+)", "description": "Portée 18 ps. Confère +1 Attaque au corps à corps ou propulse une unité amie de 2D6 ps vers l'ennemi le plus proche."}
+      ]
+    },
+    {
+      "id": "ice_magic",
+      "name": "Magie de Glace (Kislev)",
+      "name_en": "Lore of Ice",
+      "core": false,
+      "army_ids": ["kislev"],
+      "spells": [
+        {"name": "1. Pluie d'Éclats (6+)", "description": "Projectile magique, portée 24 ps. Inflige 2D6 touches de Force 3."},
+        {"name": "2. Souffle Glacial (8+)", "description": "Gèle un décor aquatique (1 touche F2 sans Svg aux figurines dedans) ou force une unité ennemie non engagée à se déplacer en terrain difficile."},
+        {"name": "3. Forme du Démon des Glaces (8+)", "description": "Personnel, reste en jeu. Transforme la Sorcière en créature volante avec Force 5 et 4 Attaques."},
+        {"name": "4. Invocation de la Tempête de Glace (9+)", "description": "Blizzard (rayon dé d'artillerie × 2 ps, ou toute la table sur Incident). Les unités affectées doivent réussir un test de Cd à -2 pour tirer."},
+        {"name": "5. Baiser du Solstice d'Hiver (10+)", "description": "Gabarit de souffle glacial dévastateur projeté sur les rangs ennemis."},
+        {"name": "6. Barrière de Glace (12+)", "description": "Reste en jeu. Crée un mur de glace infranchissable de 5 × 1 ps bloquant les lignes de vue."}
+      ]
+    }
+  ]
+}

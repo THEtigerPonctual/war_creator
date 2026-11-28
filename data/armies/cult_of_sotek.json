@@ -1,0 +1,2125 @@
+{
+    "id": "cult_of_sotek",
+    "name": "Culte de Sotek (Ost Rouge de Tehenhauin)",
+    "name_en": "Red Host of Tehenhauin",
+    "book": "Campagne Lustrie (V6 — 2005) : Ost Rouge de Tehenhauin",
+    "year": 2005,
+    "era_2003": false,
+    "is_special_army": true,
+    "allows_mercenaries": true,
+    "accent": "#b83227",
+    "emblem": "🐍",
+    "description": "Armée fanatique de la Croisade de Sotek contre le Clan Pestilens : Skinks à Crête Rouge, marées de Nuées de Serpents en Base, Tehenhauin et la Machine des Dieux sur Arcanodon.",
+    "lore_access": [
+        "beasts",
+        "heavens"
+    ],
+    "army_rules": [
+        "Aucun Prêtre-Mage Slann autorisé : l'ost est mené par Tehenhauin ou des Chefs/Prêtres Skinks.",
+        "Les Skinks à Crête Rouge et les Nuées de la Jungle / Serpents de Sotek comptent dans le minimum de Base.",
+        "Tous les Skinks du Culte haïssent les Skavens et sont immunisés au poison."
+    ],
+    "magic_items": [
+        {
+            "id": "lizardmen_arcane_rod_of_the_storm",
+            "name": "Baguette des Tempêtes",
+            "name_en": "Rod of the Storm",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Objet de Sort (Niveau de Puissance 5). Usage unique. Peut être lancée durant la phase de Magie comme un projectile magique d'une portée de 18 ps infligeant 2D6 touches automatiques de Force 3 (Force 4 si la cible possède une sauvegarde d'armure de 4+ ou mieux) à une unité ennemie. Toute unité subissant des blessures doit immédiatement effectuer un test de Panique."
+        },
+        {
+            "id": "lizardmen_arcane_diadem_of_power",
+            "name": "Diadème de Puissance",
+            "name_en": "Diadem of Power",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "À la fin de chaque phase de Magie des Hommes-Lézards, le porteur peut conserver jusqu'à deux dés de Pouvoir inutilisés de sa réserve et les transférer dans sa réserve de dés de Dissipation pour la phase de Magie adverse suivante. Inversement, à la fin de la phase de Magie ennemie, il peut conserver jusqu'à deux dés de Dissipation inutilisés pour les ajouter à sa réserve de dés de Pouvoir lors de sa phase de Magie suivante."
+        },
+        {
+            "id": "lizardmen_arcane_cube_of_darkness",
+            "name": "Cube des Ténèbres",
+            "name_en": "Cube of Darkness",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique. S'utilise exactement comme un Parchemin de Dissipation pour dissiper automatiquement un sort ennemi. De plus, tous les sorts « Reste en jeu » sont automatiquement retirés du jeu. Enfin, lancez 1D6 : sur 4+, la phase de Magie prend fin immédiatement."
+        },
+        {
+            "id": "lizardmen_armour_maiming_shield",
+            "name": "Bouclier Mutilateur",
+            "name_en": "Maiming Shield",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Modificateur de sauvegarde d'armure : +1 (compte comme un bouclier). Confère +1 Attaque au porteur ; cette attaque supplémentaire est résolue avec la Force de base du porteur et compte comme une attaque magique."
+        },
+        {
+            "id": "lizardmen_armour_shield_of_the_mirrored_pool",
+            "name": "Bouclier du Bassin Miroitant",
+            "name_en": "Shield of the Mirrored Pool",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Modificateur de sauvegarde d'armure : +1 (compte comme un bouclier). Tout projectile magique touchant le porteur ou l'unité qu'il accompagne est renvoyé sur un résultat de 4+ sur 1D6. Le projectile magique est alors résolu contre le lanceur ou son unité (selon les règles normales de ciblage) et ne peut pas être dissipé."
+        },
+        {
+            "id": "lizardmen_armour_sacred_stegadon_helm",
+            "name": "Heaume Sacré du Stégadon",
+            "name_en": "Sacred Stegadon Helm",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Modificateur de sauvegarde d'armure : +1 (peut être combiné avec d'autres armures). Ce heaume confère un bonus de +1 au Commandement du porteur."
+        },
+        {
+            "id": "lizardmen_banners_jaguar_standard",
+            "name": "Étendard du Jaguar",
+            "name_en": "Jaguar Standard",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "L'unité ajoute +1D6 ps à sa distance de poursuite."
+        },
+        {
+            "id": "lizardmen_banners_huanchi_s_blessed_totem",
+            "name": "Totem Béni de Huanchi",
+            "name_en": "Huanchi's Blessed Totem",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique. Peut être activé une fois par partie au début de n'importe quelle phase de Magie des Hommes-Lézards. L'unité avance droit devant elle jusqu'à 1D6 ps. Si elle entre au contact d'une unité ennemie, elle compte comme ayant chargé pour la phase de Corps à Corps suivante et l'ennemi ne peut déclarer aucune réaction à la charge."
+        },
+        {
+            "id": "lizardmen_banners_sun_standard_of_chotec",
+            "name": "Étendard Solaire de Chotec",
+            "name_en": "Sun Standard of Chotec",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Tous les tirs dirigés contre l'unité subissent un malus de -1 pour toucher."
+        },
+        {
+            "id": "lizardmen_banners_totem_of_prophecy",
+            "name": "Totem de Prophétie",
+            "name_en": "Totem of Prophecy",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 75,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "L'unité cause la Peur."
+        },
+        {
+            "id": "lizardmen_enchanted_dragonfly_of_quicksilver",
+            "name": "Libellule de Vif-Argent",
+            "name_en": "Dragonfly of Quicksilver",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Si le joueur Hommes-Lézards et son adversaire possèdent tous deux des figurines dotées de la règle Éclaireur, le joueur Hommes-Lézards ajoute +1 à son jet de dé pour déterminer qui déploie ses Éclaireurs en premier."
+        },
+        {
+            "id": "lizardmen_enchanted_bane_head",
+            "name": "Tête Funeste",
+            "name_en": "Bane Head",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Désignez un personnage ennemi au début de la bataille. Toutes les blessures non sauvegardées infligées par le porteur à la cible désignée sont doublées."
+        },
+        {
+            "id": "lizardmen_enchanted_venom_of_the_firefly_frog",
+            "name": "Venin de Grenouille Luciole",
+            "name_en": "Venom of the Firefly Frog",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Toutes les armes ordinaires utilisées par le porteur (au corps à corps comme au tir) sont enduites de ce venin. Toutes les attaques effectuées avec ces armes comptent comme des Attaques Empoisonnées et des attaques magiques."
+        },
+        {
+            "id": "lizardmen_enchanted_charm_of_the_jaguar_warrior",
+            "name": "Amulette du Guerrier Jaguar",
+            "name_en": "Charm of the Jaguar Warrior",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Figurine à pied uniquement. La caractéristique de Mouvement du porteur passe à 9 ps."
+        },
+        {
+            "id": "lizardmen_enchanted_curse_charm_of_tepok_the_inscrutable",
+            "name": "Charme Maudit de Tepok l'Impénétrable",
+            "name_en": "Curse-Charm of Tepok, the Inscrutable",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique. Après que l'adversaire a effectué son premier jet sur le Tableau des Fiascos de la partie, le porteur peut le forcer à relancer ce résultat. Le second résultat doit être conservé."
+        },
+        {
+            "id": "lizardmen_enchanted_cloak_of_feathers",
+            "name": "Cape de Plumes",
+            "name_en": "Cloak of Feathers",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Skink à pied uniquement. Le porteur de cette cape peut voler."
+        },
+        {
+            "id": "lizardmen_enchanted_blood_statuette_of_spite",
+            "name": "Statuette de Sang Maléfique",
+            "name_en": "Blood Statuette of Spite",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Objet de Sort (Niveau de Puissance 5). Usage unique. Peut être lancé une fois par partie sans utiliser de dés de Pouvoir sur n'importe quel personnage ennemi. Celui-ci doit immédiatement réussir un test d'Endurance (un 6 est toujours un échec) ou perdre 1 Point de Vie sans aucune sauvegarde autorisée. S'il perd un Point de Vie, il doit immédiatement effectuer un nouveau test d'Endurance, et ainsi de suite jusqu'à réussir un test ou être tué."
+        },
+        {
+            "id": "lizardmen_enchanted_gleaming_pendant_of_chotec",
+            "name": "Pendentif Étincelant de Chotec",
+            "name_en": "Gleaming Pendant of Chotec",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique. Peut être utilisé au début de n'importe quelle phase de Corps à Corps du joueur Hommes-Lézards. Pour ce tour uniquement, toute unité ennemie au contact du porteur frappe en dernier au corps à corps, même après les armes lourdes et les Zombies. Si un ennemi possède la règle Frappe toujours en premier, il lance 1D6 : sur 4+, il frappe en premier ; sur 1-3, il frappe en dernier."
+        },
+        {
+            "id": "lizardmen_plaques_plaque_of_tepok",
+            "name": "Plaque de Tepok",
+            "name_en": "Plaque of Tepok",
+            "category": "plaques",
+            "category_fr": "Plaques Sacrées (Slann)",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Exclusif au Prêtre-Mage Slann. Le Slann connaît un sort supplémentaire (n'est pas affectée par les sorts détruisant les objets magiques)."
+        },
+        {
+            "id": "lizardmen_plaques_cupped_hands_of_the_old_ones",
+            "name": "Mains Jointes des Anciens",
+            "name_en": "Cupped Hands of the Old Ones",
+            "category": "plaques",
+            "category_fr": "Plaques Sacrées (Slann)",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Exclusif au Prêtre-Mage Slann. Confère une sauvegarde invulnérable de 5+ à toute l'unité accompagnant le Slann contre les tirs et la magie."
+        },
+        {
+            "id": "lizardmen_plaques_the_divine_plaque_of_protection",
+            "name": "Plaque Divine de Protection",
+            "name_en": "The Divine Plaque of Protection",
+            "category": "plaques",
+            "category_fr": "Plaques Sacrées (Slann)",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Exclusif au Prêtre-Mage Slann. La sauvegarde invulnérable du Slann passe de 4+ à 2+ contre les tirs et la magie (4+ au corps à corps)."
+        },
+        {
+            "id": "lizardmen_plaques_plaque_of_dominion",
+            "name": "Plaque de Domination",
+            "name_en": "Plaque of Dominion",
+            "category": "plaques",
+            "category_fr": "Plaques Sacrées (Slann)",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Exclusif au Prêtre-Mage Slann. Ajoute +1 Dé de Pouvoir et +1 Dé de Dissipation à votre réserve à chaque phase de magie."
+        },
+        {
+            "id": "lizardmen_talismans_aura_of_quetzl_the_protector_god",
+            "name": "Aura de Quetzl, le Dieu Protecteur",
+            "name_en": "Aura of Quetzl, the Protector God",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère au porteur une sauvegarde invulnérable de 4+ contre les attaques de Force 5 ou plus."
+        },
+        {
+            "id": "lizardmen_talismans_glyph_necklace",
+            "name": "Collier de Glyphes",
+            "name_en": "Glyph Necklace",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère au personnage une sauvegarde invulnérable de 5+."
+        },
+        {
+            "id": "lizardmen_talismans_amulet_of_itzl_the_rider_god",
+            "name": "Amulette d'Itzl, le Dieu Cavalier",
+            "name_en": "Amulet of Itzl, the Rider God",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique. Le personnage portant cette amulette bénéficie d'une sauvegarde invulnérable de 2+ contre la première blessure subie."
+        },
+        {
+            "id": "lizardmen_weapons_dagger_of_sotek_the_serpent_god",
+            "name": "Dague de Sotek, le Dieu Serpent",
+            "name_en": "Dagger of Sotek, the Serpent God",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère la règle spéciale Coup Fatal : un jet pour blesser de 6 tue instantanément tout adversaire de taille humaine sans sauvegarde d'armure, quel que soit son nombre de Points de Vie. Les sauvegardes invulnérables s'appliquent normalement."
+        },
+        {
+            "id": "lizardmen_weapons_burning_blade_of_chotec_the_solar_god",
+            "name": "Lame Ardente de Chotec, le Dieu Solaire",
+            "name_en": "Burning Blade of Chotec, the Solar God",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Portée : Corps à corps | Force : Celle du porteur. Les cibles touchées subissent un malus supplémentaire de -2 à leur sauvegarde d'armure en plus du modificateur dû à la Force du porteur. Toutes les attaques portées avec cette arme sont des attaques enflammées."
+        },
+        {
+            "id": "lizardmen_weapons_sword_of_the_hornet",
+            "name": "Épée du Frelon",
+            "name_en": "Sword of the Hornet",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Portée : Corps à corps | Force : Celle du porteur. Le porteur bénéficie de la règle Frappe toujours en premier. Si un adversaire possède également cette capacité, les attaques sont résolues par ordre d'Initiative."
+        },
+        {
+            "id": "lizardmen_weapons_staff_of_the_lost_sun",
+            "name": "Bâton du Soleil Perdu",
+            "name_en": "Staff of the Lost Sun",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Arme de tir magique. Portée : 16 ps | Force : 5 | Règle spéciale : Tirs Multiples (×3)."
+        },
+        {
+            "id": "lizardmen_weapons_piranha_blade",
+            "name": "Lame Piranha",
+            "name_en": "Piranha Blade",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Portée : Corps à corps | Force : Celle du porteur. Chaque blessure non sauvegardée infligée par la Lame Piranha est multipliée en 2 Points de Vie perdus (après sauvegardes d'armure, etc.)."
+        },
+        {
+            "id": "lizardmen_weapons_the_blade_of_realities",
+            "name": "Lame des Réalités",
+            "name_en": "The Blade of Realities",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Portée : Corps à corps | Force : Celle du porteur. Aucune sauvegarde invulnérable n'est autorisée contre cette arme (les sauvegardes d'armure et la Régénération s'appliquent normalement). De plus, toute blessure non sauvegardée infligée à un Démon est multipliée en 2 Points de Vie perdus."
+        },
+        {
+            "id": "lizardmen_weapons_scimitar_of_the_sun_resplendent",
+            "name": "Cimeterre du Soleil Resplendissant",
+            "name_en": "Scimitar of the Sun Resplendent",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Portée : Corps à corps | Force : Celle du porteur. Confère un bonus de +2 Attaques au porteur."
+        },
+        {
+            "id": "lizardmen_weapons_blade_of_revered_tzunki_the_water_god",
+            "name": "Lame du Vénéré Tzunki, le Dieu de l'Eau",
+            "name_en": "Blade of Revered Tzunki, the Water God",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 65,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Portée : Corps à corps | Force : +1. Aucune sauvegarde d'armure n'est autorisée contre les attaques portées avec cette arme."
+        }
+    ],
+    "units": [
+        {
+            "id": "cult_of_sotek_high_skink_priest",
+            "name": "Grand Prêtre Skink de Sotek",
+            "name_en": "High Skink Priest of Sotek",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 165,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Grand Prêtre de Sotek",
+                    "M": "6",
+                    "CC": "3",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "3",
+                    "I": "5",
+                    "A": "2",
+                    "Cd": "7",
+                    "Svg": "6+",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Prédicateur de Sotek",
+                    "description": "Flegme, Aquatique, Haine des Skavens, Immunisé au Poison. Accès aux Domaines des Bêtes et des Cieux."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Peau Écailleuse (6+)",
+                "Marque Sacrée de Sotek"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "weapons",
+                "armour",
+                "talismans",
+                "enchanted",
+                "arcane"
+            ],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 2,
+                "max_level": 3,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 2,
+                "base_dispel_dice": 1
+            }
+        },
+        {
+            "id": "cult_of_sotek_tehenhauin",
+            "name": "Tehenhauin, Prophète de Sotek",
+            "name_en": "Tehenhauin, Prophet of Sotek",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 230,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Tehenhauin",
+                    "M": "6",
+                    "CC": "6",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "3",
+                    "PV": "3",
+                    "I": "6",
+                    "A": "3",
+                    "Cd": "8",
+                    "Svg": "4+",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Prophète de Sotek",
+                    "description": "Sorcier de Niveau 3 (Domaine des Bêtes). Indémoralisable, Attaques Empoisonnées, Immunisé au Poison, Flegme, Aquatique. Tous les Skinks de l'armée haïssent les Skavens."
+                },
+                {
+                    "name": "Lame Langue de Serpent",
+                    "description": "Arme magique : +1 en Force lors du tour de charge et Attaques Empoisonnées."
+                },
+                {
+                    "name": "Marée de Serpents",
+                    "description": "Peut rejoindre et combattre au sein d'une unité de Nuées de la Jungle."
+                }
+            ],
+            "default_equipment": [
+                "Lame Langue de Serpent",
+                "Totem de Sotek",
+                "Bouclier de Sotek",
+                "Peau Écailleuse (5+)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "ancient_stegadon_engine",
+                    "name": "Stégadon Vénérable (Machine des Dieux)",
+                    "name_en": "Ancient Stegadon with Engine of the Gods",
+                    "cost": 280,
+                    "profiles": [
+                        {
+                            "name": "Stégadon Vénérable",
+                            "M": "6",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "6",
+                            "E": "6",
+                            "PV": "5",
+                            "I": "1",
+                            "A": "4",
+                            "Cd": "6",
+                            "Svg": "3+",
+                            "Inv": "",
+                            "PU": "5",
+                            "Socle": "50x100"
+                        }
+                    ]
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 3,
+                "max_level": 3,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 3,
+                "base_dispel_dice": 2
+            }
+        },
+        {
+            "id": "cult_of_sotek_skink_priest",
+            "name": "Prêtre Skink",
+            "name_en": "Skink Priest",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 65,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Prêtre Skink",
+                    "M": "6",
+                    "CC": "2",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "2",
+                    "PV": "2",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Flegme",
+                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                },
+                {
+                    "name": "Aquatique",
+                    "description": "Les Skinks traversent les marais, rivières, lacs et autres étendues d'eau sans pénalité de Mouvement et bénéficient d'un couvert léger tant qu'ils s'y trouvent."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "scout",
+                            "name": "Éclaireur",
+                            "name_en": "Scout",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Marques Sacrées (Skink)",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "blessed_spawning_of_sotek",
+                            "name": "Marque Sacrée de Sotek",
+                            "name_en": "Blessed Spawning of Sotek",
+                            "cost": 20,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "blessed_mark_of_the_old_ones",
+                            "name": "Marque Sacrée des Anciens (0-1 armée)",
+                            "name_en": "Blessed Mark of the Old Ones",
+                            "cost": 35,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "stegadon",
+                    "name": "Stégadon",
+                    "name_en": "Stegadon",
+                    "cost": 235,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Stégadon",
+                            "M": "6",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "5",
+                            "E": "6",
+                            "PV": "5",
+                            "I": "2",
+                            "A": "4",
+                            "Cd": "5",
+                            "Svg": "4",
+                            "Inv": "",
+                            "PU": "8",
+                            "Socle": "50x100"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "arcane",
+                "enchanted",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 1,
+                "max_level": 2,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 1,
+                "base_dispel_dice": 1
+            }
+        },
+        {
+            "id": "cult_of_sotek_skink_chief",
+            "name": "Chef Skink",
+            "name_en": "Skink Chief",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 55,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Chef Skink",
+                    "M": "6",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "3",
+                    "PV": "2",
+                    "I": "5",
+                    "A": "3",
+                    "Cd": "6",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Aquatique",
+                    "description": "Les Skinks traversent les marais, rivières, lacs et autres étendues d'eau sans pénalité de Mouvement et bénéficient d'un couvert léger tant qu'ils s'y trouvent."
+                },
+                {
+                    "name": "Flegme",
+                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                },
+                {
+                    "name": "Attaques Empoisonnées",
+                    "description": "Tout jet pour toucher naturel de 6 blesse automatiquement la cible (les sauvegardes s'appliquent normalement)."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "scout",
+                            "name": "Éclaireur",
+                            "name_en": "Scout",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armures",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "light_armour",
+                            "name": "Armure légère",
+                            "name_en": "Light Armour",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Bouclier & Protection",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes de corps à corps",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "additional_hand_weapon",
+                            "name": "Arme de base additionnelle",
+                            "name_en": "Additional Hand Weapon",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "spear",
+                            "name": "Lance",
+                            "name_en": "Spear",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes de tir",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "javelin",
+                            "name": "Javelot",
+                            "name_en": "Javelin",
+                            "cost": 8,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "blowpipe",
+                            "name": "Sarbacane",
+                            "name_en": "Blowpipe",
+                            "cost": 8,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Marques Sacrées (Skink)",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "blessed_spawning_of_sotek",
+                            "name": "Marque Sacrée de Sotek",
+                            "name_en": "Blessed Spawning of Sotek",
+                            "cost": 20,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "blessed_mark_of_the_old_ones",
+                            "name": "Marque Sacrée des Anciens (0-1 armée)",
+                            "name_en": "Blessed Mark of the Old Ones",
+                            "cost": 35,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "stegadon",
+                    "name": "Stégadon",
+                    "name_en": "Stegadon",
+                    "cost": 235,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Stégadon",
+                            "M": "6",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "5",
+                            "E": "6",
+                            "PV": "5",
+                            "I": "2",
+                            "A": "4",
+                            "Cd": "5",
+                            "Svg": "4",
+                            "Inv": "",
+                            "PU": "8",
+                            "Socle": "50x100"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "armour",
+                "enchanted",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_sotek_red_crested_skinks",
+            "name": "Skinks à Crête Rouge de Sotek",
+            "name_en": "Red Crested Skinks",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 7,
+            "min_size": 10,
+            "max_size": 40,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Skink à Crête Rouge",
+                    "M": "6",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "2",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "6",
+                    "Svg": "5+",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Marque de Sotek & Culte Rouge",
+                    "description": "+1 Attaque lors du tour de charge, Haine des Skavens, Immunisés au Poison, Flegme, Aquatique."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Bouclier",
+                "Peau Écailleuse (6+)",
+                "Marque Sacrée de Sotek"
+            ],
+            "option_groups": [],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 5,
+                    "profiles": []
+                },
+                {
+                    "id": "standard",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 10,
+                    "profiles": []
+                },
+                {
+                    "id": "champion",
+                    "name": "Brave à Crête Rouge",
+                    "name_en": "Red Crested Brave",
+                    "cost": 10,
+                    "profiles": [
+                        {
+                            "name": "Brave à Crête Rouge",
+                            "M": "6",
+                            "CC": "3",
+                            "CT": "3",
+                            "F": "3",
+                            "E": "2",
+                            "PV": "1",
+                            "I": "4",
+                            "A": "2",
+                            "Cd": "6",
+                            "Svg": "5+",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "20x20"
+                        }
+                    ]
+                }
+            ],
+            "unit_banner_allowance": 50,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_sotek_skink_skirmishers",
+            "name": "Tirailleurs Skinks",
+            "name_en": "Skink Skirmishers",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 6,
+            "min_size": 10,
+            "max_size": 25,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Tirailleur Skink",
+                    "M": "6",
+                    "CC": "2",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "2",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Aquatique",
+                    "description": "Les Skinks traversent les marais, rivières, lacs et autres étendues d'eau sans pénalité de Mouvement et bénéficient d'un couvert léger tant qu'ils s'y trouvent."
+                },
+                {
+                    "name": "Flegme",
+                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                },
+                {
+                    "name": "Écran de Tirailleurs",
+                    "description": "Les Kroxigors peuvent voir et charger à travers les unités de Skinks amies (y compris les Skinks Caméléons) non en fuite. Une unité de Skinks traversée par une charge de Kroxigors doit réussir un test de Commandement ou ne pourra pas se déplacer volontairement ce tour-ci. Les ennemis ne peuvent ni voir ni charger les Kroxigors à travers l'écran de Skinks."
+                },
+                {
+                    "name": "Tirailleurs",
+                    "description": "L'unité combat en formation dispersée selon les règles de Tirailleurs (ligne de vue à 360°, reformations libres, malus de -1 pour être touchée au tir, aucun bonus de rang)."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Sarbacane",
+                "Javelot et Bouclier"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "skink_brave",
+                            "name": "Brave Skink",
+                            "name_en": "Skink Brave",
+                            "cost": 5,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [
+                                {
+                                    "name": "Skink Skirmisher Brave",
+                                    "M": "6",
+                                    "CC": "2",
+                                    "CT": "4",
+                                    "F": "3",
+                                    "E": "2",
+                                    "PV": "1",
+                                    "I": "4",
+                                    "A": "1",
+                                    "Cd": "5",
+                                    "Svg": "",
+                                    "Inv": "",
+                                    "PU": "1",
+                                    "Socle": "20x20"
+                                }
+                            ],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "scouts",
+                            "name": "Éclaireurs",
+                            "name_en": "Scouts",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_sotek_serpent_swarms",
+            "name": "Nuées de Serpents de Sotek",
+            "name_en": "Serpent Swarms of Sotek",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 60,
+            "min_size": 1,
+            "max_size": 6,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Nuées de la Jungle",
+                    "M": "5",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "2",
+                    "E": "2",
+                    "PV": "5",
+                    "I": "1",
+                    "A": "5",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "3",
+                    "Socle": "40x40"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Nuée",
+                    "description": "Regroupées sur des socles de 40 x 40 mm, chaque socle est traité comme une figurine unique dotée de plusieurs Points de Vie et Attaques, combattant à plein potentiel jusqu'à sa destruction. Les Nuées sont Indémoralisables et ne peuvent être rejointes par aucun personnage."
+                },
+                {
+                    "name": "Petite Taille",
+                    "description": "Les socles de nuées ne bloquent pas les lignes de vue des autres unités (ce qui n'autorise toutefois pas les tirailleurs à les traverser)."
+                },
+                {
+                    "name": "Attaques Empoisonnées",
+                    "description": "Tout jet pour toucher naturel de 6 blesse automatiquement la cible (les sauvegardes s'appliquent normalement)."
+                },
+                {
+                    "name": "Indémoralisable",
+                    "description": "Ces troupes ne rompent jamais au corps à corps (elles ne font jamais de test de moral) et sont Immunisées à la Psychologie (Panique, Peur, Terreur, etc.)."
+                }
+            ],
+            "default_equipment": [],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_sotek_saurus_sotek",
+            "name": "Guerriers Saurus de Sotek",
+            "name_en": "Saurus Warriors",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 12,
+            "min_size": 10,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Guerrier Saurus",
+                    "M": "4",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "1",
+                    "A": "2",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "25x25"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Flegme",
+                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                },
+                {
+                    "name": "Prédateurs",
+                    "description": "Les Guerriers Saurus combattent avec une férocité instinctive à l'aide de leurs armes, crocs, griffes et boucliers. Ce style de combat ne pouvant s'exprimer pleinement à distance, les Saurus armés de lances ne peuvent effectuer qu'une seule attaque chacun depuis le second rang (au lieu de deux)."
+                }
+            ],
+            "default_equipment": [
+                "Peau Écailleuse (6+)",
+                "Arme de base",
+                "Bouclier"
+            ],
+            "option_groups": [
+                {
+                    "name": "Marque Sacrée (Guerriers Saurus)",
+                    "max": 2,
+                    "options": [
+                        {
+                            "id": "blessed_spawning_of_tzunki_the_water_god",
+                            "name": "Marque Sacrée de Tzunki, le Dieu des Eaux",
+                            "name_en": "Blessed Spawning of Tzunki, the Water God",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "blessed_spawning_of_sotek_the_serpent_god",
+                            "name": "Marque Sacrée de Sotek, le Dieu Serpent",
+                            "name_en": "Blessed Spawning of Sotek, the Serpent God",
+                            "cost": 30,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "blessed_spawning_of_quetzl_the_protector_god",
+                            "name": "Marque Sacrée de Quetzl, le Dieu Protecteur",
+                            "name_en": "Blessed Spawning of Quetzl, the Protector God",
+                            "cost": 30,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "blessed_spawning_of_tlazcotl_the_impassive",
+                            "name": "Marque Sacrée de Tlazcotl, l'Impassible",
+                            "name_en": "Blessed Spawning of Tlazcotl, the Impassive",
+                            "cost": 20,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "blessed_spawning_of_chotec_the_solar_god",
+                            "name": "Marque Sacrée de Chotec, le Dieu Solaire",
+                            "name_en": "Blessed Spawning of Chotec, the Solar God",
+                            "cost": 20,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "blessed_spawning_of_huanchi_the_jaguar_god",
+                            "name": "Marque Sacrée de Huanchi, le Dieu Jaguar",
+                            "name_en": "Blessed Spawning of Huanchi, the Jaguar God",
+                            "cost": 25,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "blessed_spawning_of_tepok_the_inscrutable",
+                            "name": "Marque Sacrée de Tepok, l'Insondable",
+                            "name_en": "Blessed Spawning of Tepok, the Inscrutable",
+                            "cost": 30,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes et Armures",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "spear_infantry",
+                            "name": "Lance",
+                            "name_en": "Spear Infantry",
+                            "cost": 0,
+                            "cost_per_model": 2,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "spawning_champion",
+                    "name": "Champion de la Couvée",
+                    "name_en": "Spawning Champion",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Saurus Warrior Champion",
+                            "M": "4",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "1",
+                            "A": "3",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "25x25"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 6,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_sotek_kroxigors",
+            "name": "Kroxigors",
+            "name_en": "Kroxigor",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 58,
+            "min_size": 3,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Kroxigor",
+                    "M": "6",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "5",
+                    "E": "4",
+                    "PV": "3",
+                    "I": "1",
+                    "A": "3",
+                    "Cd": "7",
+                    "Svg": "4",
+                    "Inv": "",
+                    "PU": "30",
+                    "Socle": "40x40"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Aquatique",
+                    "description": "Les Skinks traversent les marais, rivières, lacs et autres étendues d'eau sans pénalité de Mouvement et bénéficient d'un couvert léger tant qu'ils s'y trouvent."
+                },
+                {
+                    "name": "Flegme",
+                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                },
+                {
+                    "name": "Peur",
+                    "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+                },
+                {
+                    "name": "Écran de Tirailleurs",
+                    "description": "Les Kroxigors peuvent voir et charger à travers les unités de Skinks amies (y compris les Skinks Caméléons) non en fuite. Une unité de Skinks traversée par une charge de Kroxigors doit réussir un test de Commandement ou ne pourra pas se déplacer volontairement ce tour-ci. Les ennemis ne peuvent ni voir ni charger les Kroxigors à travers l'écran de Skinks."
+                }
+            ],
+            "default_equipment": [
+                "Peau Écailleuse (4+)",
+                "Arme lourde"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "champion",
+                            "name": "Champion",
+                            "name_en": "Champion",
+                            "cost": 20,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [
+                                {
+                                    "name": "Kroxigor Ancient",
+                                    "M": "6",
+                                    "CC": "3",
+                                    "CT": "0",
+                                    "F": "5",
+                                    "E": "4",
+                                    "PV": "3",
+                                    "I": "1",
+                                    "A": "4",
+                                    "Cd": "7",
+                                    "Svg": "",
+                                    "Inv": "",
+                                    "PU": "3",
+                                    "Socle": "40x40"
+                                }
+                            ],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_sotek_terradons",
+            "name": "Téradons",
+            "name_en": "Terradons",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 35,
+            "min_size": 3,
+            "max_size": 10,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Téradon et Cavalier",
+                    "M": "2",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "3",
+                    "PV": "2",
+                    "I": "4",
+                    "A": "3",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "40x40"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Flegme",
+                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                },
+                {
+                    "name": "Montés",
+                    "description": "Les Skinks montés sur Téradons bénéficient d'une sauvegarde d'armure de 6+."
+                },
+                {
+                    "name": "Unités Volantes",
+                    "description": "Les Téradons suivent les règles des unités de créatures volantes (mouvement de vol de 20 ps, Tirailleurs)."
+                },
+                {
+                    "name": "Attaque Éclair",
+                    "description": "Lors de tout tour où les Téradons chargent, s'ils perdent le combat ou font égalité, ils ne font pas de test de moral mais se replient automatiquement (compte comme une fuite sans causer de Panique aux alliés, avec ralliement automatique à la fin du mouvement et sans poursuite ennemie). S'ils gagnent le combat, ils peuvent choisir de se replier de la même manière."
+                },
+                {
+                    "name": "Attaques Empoisonnées",
+                    "description": "Tout jet pour toucher naturel de 6 blesse automatiquement la cible (les sauvegardes s'appliquent normalement)."
+                }
+            ],
+            "default_equipment": [],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "terradon_brave",
+                            "name": "Téradon et Brave",
+                            "name_en": "Terradon & Brave",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [
+                                {
+                                    "name": "Téradon et Brave",
+                                    "M": "2",
+                                    "CC": "3",
+                                    "CT": "3",
+                                    "F": "4",
+                                    "E": "3",
+                                    "PV": "2",
+                                    "I": "4",
+                                    "A": "4",
+                                    "Cd": "5",
+                                    "Svg": "",
+                                    "Inv": "",
+                                    "PU": "1",
+                                    "Socle": "40x40"
+                                }
+                            ],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_sotek_chameleons",
+            "name": "Skinks Caméléons",
+            "name_en": "Chameleon Skink",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 15,
+            "min_size": 5,
+            "max_size": 10,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Skink Caméléon",
+                    "M": "6",
+                    "CC": "2",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "2",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "6",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base",
+                "Sarbacane"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "champion",
+                            "name": "Champion",
+                            "name_en": "Champion",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [
+                                {
+                                    "name": "Chameleon Skink Stalker",
+                                    "M": "6",
+                                    "CC": "2",
+                                    "CT": "5",
+                                    "F": "3",
+                                    "E": "2",
+                                    "PV": "1",
+                                    "I": "4",
+                                    "A": "1",
+                                    "Cd": "6",
+                                    "Svg": "",
+                                    "Inv": "",
+                                    "PU": "1",
+                                    "Socle": "20x20"
+                                }
+                            ],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_sotek_engine_of_the_gods",
+            "name": "Machine des Dieux sur Arcanodon",
+            "name_en": "Engine of the Gods on Arcanodon",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 215,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Arcanodon",
+                    "M": "6",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "5",
+                    "E": "6",
+                    "PV": "5",
+                    "I": "2",
+                    "A": "4",
+                    "Cd": "6",
+                    "Svg": "3+",
+                    "Inv": "",
+                    "PU": "5",
+                    "Socle": "50x100"
+                },
+                {
+                    "name": "Équipage Skink (×4)",
+                    "M": "6",
+                    "CC": "2",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "2",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "6",
+                    "Svg": "6+",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Machine des Dieux (Lustrie 2005)",
+                    "description": "Terreur, Grande Cible, Flegme. Canalise l'énergie des Anciens (rayons ardents / protection magique à 360°)."
+                }
+            ],
+            "default_equipment": [
+                "Machine des Dieux (artefact des Anciens)",
+                "Équipage Skink (×4)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_sotek_stegadon",
+            "name": "Stégadon",
+            "name_en": "Stegadon",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": true,
+            "base_cost": 235,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Stégadon",
+                    "M": "6",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "5",
+                    "E": "6",
+                    "PV": "5",
+                    "I": "2",
+                    "A": "4",
+                    "Cd": "5",
+                    "Svg": "4",
+                    "Inv": "",
+                    "PU": "8",
+                    "Socle": "50x100"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Peau Écailleuse (4+)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_sotek_salamanders",
+            "name": "Meutes de Salamandres",
+            "name_en": "Salamander Hunting Packs",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 65,
+            "min_size": 1,
+            "max_size": 3,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Salamandre",
+                    "M": "6",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "5",
+                    "E": "4",
+                    "PV": "3",
+                    "I": "4",
+                    "A": "2",
+                    "Cd": "5",
+                    "Svg": "5",
+                    "Inv": "",
+                    "PU": "3",
+                    "Socle": "40x40"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Flegme",
+                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                },
+                {
+                    "name": "Peau Écailleuse (5+)",
+                    "description": "Confère une sauvegarde d'armure de 5+."
+                },
+                {
+                    "name": "Créatures Contrôlées",
+                    "description": "Les tirs visant une Meute de Salamandres touchent les Salamandres sur 1-4 et les Coureurs Skinks sur 5-6. Si tous les Coureurs Skinks sont tués, les Salamandres doivent réussir un test de Commandement sous peine de lancer sur le tableau de Réaction des Monstres."
+                },
+                {
+                    "name": "Jet de Flammes",
+                    "description": "Portée de 15 ps. Lancez un dé d'artillerie par Salamandre pour déterminer le nombre de touches infligées à la cible (Force 3, modificateur de -1 à la sauvegarde d'armure, attaques enflammées). Ne peuvent pas « Maintenir sa position et tirer », mais peuvent bouger et tirer normalement. Sur un incident de tir, 1D3 Coureurs Skinks sont retirés comme pertes."
+                },
+                {
+                    "name": "Peur",
+                    "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+                },
+                {
+                    "name": "Aquatique",
+                    "description": "Les Skinks traversent les marais, rivières, lacs et autres étendues d'eau sans pénalité de Mouvement et bénéficient d'un couvert léger tant qu'ils s'y trouvent."
+                },
+                {
+                    "name": "Tirailleurs",
+                    "description": "L'unité combat en formation dispersée selon les règles de Tirailleurs (ligne de vue à 360°, reformations libres, malus de -1 pour être touchée au tir, aucun bonus de rang)."
+                }
+            ],
+            "default_equipment": [
+                "Peau Écailleuse (5+)",
+                "Goad or Prod (Hand Weapon)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_sotek_oxyotl",
+            "name": "Oxyotl, l'Invisible",
+            "name_en": "Oxyotl, the Unseen",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 140,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Oxyotl",
+                    "M": "6",
+                    "CC": "4",
+                    "CT": "6",
+                    "F": "3",
+                    "E": "2",
+                    "PV": "2",
+                    "I": "6",
+                    "A": "2",
+                    "Cd": "7",
+                    "Svg": "6+",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Caméléon & Éclaireur",
+                    "description": "Tirailleur, Éclaireur, Aquatique, Flegme. Inflige un malus supplémentaire de -1 pour être touché au tir."
+                },
+                {
+                    "name": "Chasseur de Démons (Sniper)",
+                    "description": "Tirs Empoisonnés (Tirs Multiples ×3). Peut cibler individuellement un personnage ou champion au sein d'une unité."
+                }
+            ],
+            "default_equipment": [
+                "Sarbacane dorée de P'toohee (Empoisonnée)",
+                "Arme de base"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        }
+    ]
+}

@@ -1,0 +1,2001 @@
+{
+    "id": "clan_pestilens",
+    "name": "Clan Pestilens (Cour Bubonique de Nurglitch)",
+    "name_en": "Bubonic Court of Nurglitch",
+    "book": "Campagne Lustrie (V6 — 2005) : Cour Bubonique de Nurglitch",
+    "year": 2005,
+    "era_2003": false,
+    "is_special_army": true,
+    "allows_mercenaries": true,
+    "accent": "#5c7d24",
+    "emblem": "☣️",
+    "description": "Horde purulente du Clan Pestilens en Lustrie : 1+ Moines de la Peste en Base, Encenseurs sans restriction, Chaudron des Mille Pestes et Archiseigneur Nurglitch.",
+    "lore_access": [
+        "skaven"
+    ],
+    "army_rules": [
+        "Au moins 1 unité de Moines de la Peste (1+) est OBLIGATOIRE en choix de Base.",
+        "Les Encenseurs à Peste en choix Spécial ne sont plus limités par la règle Disciples.",
+        "Aucune arme Skryre (Jezzails, Ratling, Canon à Malefoudre) ni Prophète Gris autorisé."
+    ],
+    "magic_items": [
+        {
+            "id": "skaven_arcane_warpstone_token",
+            "name": "Fragment de Malepierre",
+            "name_en": "Warpstone Token",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 10,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Chaque Sorcier skaven reçoit gratuitement un nombre de Fragments de Malepierre égal à son niveau de magie (sauf un sorcier ne l'étant que grâce au Liber Bubonicus, qui commence sans aucun fragment). Tout comme les parchemins, les sorciers skavens peuvent acheter autant de fragments supplémentaires qu'ils le souhaitent (10 pts pièce) dans leur limite d'objets magiques ; l'achat de fragments ne compte pas comme un objet cabalistique."
+        },
+        {
+            "id": "skaven_arcane_storm_daemon",
+            "name": "Démon des Tempêtes",
+            "name_en": "Storm Daemon",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Objet de Sort (Niveau de Puissance 4). Ingénieurs Technomages uniquement. Une fois par phase de Magie amie, le porteur peut lancer la version la plus faible du sort Malefoudre sans utiliser de dés de Pouvoir. Lancez 1D6 après chaque utilisation : sur un 1, le Démon des Tempêtes est épuisé et ne peut plus être utilisé pour le reste de la bataille."
+        },
+        {
+            "id": "skaven_arcane_eye_of_the_horned_rat",
+            "name": "Œil du Rat Cornu",
+            "name_en": "Eye of the Horned Rat",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le Sorcier peut décider d'activer l'Œil au début de chacune de ses phases de Magie. Lancez 1D6 : sur 2-6, ajoutez 1 dé de Pouvoir à votre réserve ; sur 1, aucun dé n'est ajouté et vous devez au contraire retirer 1 dé de votre réserve de Pouvoir."
+        },
+        {
+            "id": "skaven_arcane_warp_scroll",
+            "name": "Parchemin Warp",
+            "name_en": "Warp Scroll",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Parchemin (Usage unique). Le sort contenu dans ce parchemin a une portée de 24 ps et peut cibler n'importe quelle unité visible par le porteur. Il inflige une touche de Force 3 à chaque figurine de l'unité cible. Si l'unité subit au moins une perte, elle doit effectuer un test de Panique."
+        },
+        {
+            "id": "skaven_arcane_warpstone_scroll",
+            "name": "Parchemin de Malepierre",
+            "name_en": "Warpstone Scroll",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Parchemin, Objet de Sort (Niveau de Puissance 5). Usage unique. Toutes les unités de créatures volantes situées dans un rayon de 24 ps autour du lanceur subissent 1D6 touches de Force 6. Les monstres volants et leurs cavaliers à portée subissent également 1D6 touches de Force 6, réparties comme des tirs."
+        },
+        {
+            "id": "skaven_armour_cautious_shield",
+            "name": "Bouclier de Prudence",
+            "name_en": "Cautious Shield",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère une sauvegarde d'armure de 6+ pouvant être combinée normalement avec d'autres armures. Au début de chaque phase de Corps à Corps, le porteur peut retirer 1 Attaque à une figurine ennemie au contact socle à socle (il choisit quelle attaque contre un ennemi ayant plusieurs types d'attaques). Il peut également choisir de ne pas attaquer du tout pour manier son bouclier à deux mains : l'ennemi choisi perd alors 2 Attaques."
+        },
+        {
+            "id": "skaven_armour_warpstone_armour",
+            "name": "Armure de Malepierre",
+            "name_en": "Warpstone Armour",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère une sauvegarde d'armure de 4+ pouvant être combinée normalement avec d'autres armures. Pour chaque jet de sauvegarde d'armure réussi au corps à corps, l'armure inflige immédiatement une touche de Force 4 à l'ennemi qui a porté le coup."
+        },
+        {
+            "id": "skaven_armour_rust_armour",
+            "name": "Armure de Rouille",
+            "name_en": "Rust Armour",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère une sauvegarde d'armure de 5+ pouvant être combinée normalement avec d'autres armures. De plus, si le porteur est blessé par une attaque dont la Force annule totalement sa sauvegarde d'armure (ou qui n'autorise aucune sauvegarde d'armure, comme un boulet de canon), la blessure est ignorée mais l'armure tombe en poussière et est détruite."
+        },
+        {
+            "id": "skaven_banners_banner_of_the_swarm",
+            "name": "Bannière de la Nuée",
+            "name_en": "Banner of the Swarm",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Si l'unité portant cette bannière combat dans un corps à corps où son camp dispose de la supériorité numérique, son bonus de supériorité numérique au résultat de combat est de +2 au lieu de +1."
+        },
+        {
+            "id": "skaven_banners_banner_of_burning_hatred",
+            "name": "Bannière de Haine Ardente",
+            "name_en": "Banner of Burning Hatred",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "L'unité est sujette à la Haine envers tous ses ennemis (même si elle est normalement Immunisée à la Psychologie à cause de la Frénésie). Au début de chacune de ses phases de Mouvement où elle ne déclare pas de charge, lancez 1D6 : sur 1-3, l'unité doit avancer aussi vite que possible vers l'ennemi le plus proche qu'elle peut voir."
+        },
+        {
+            "id": "skaven_banners_banner_of_the_four_black_winds",
+            "name": "Bannière des Quatre Vents Noirs",
+            "name_en": "Banner of the Four Black Winds",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Les figurines volantes souhaitant charger l'unité portant cette bannière doivent utiliser leur caractéristique de Mouvement au sol et ne peuvent pas utiliser leur mouvement de vol pour charger."
+        },
+        {
+            "id": "skaven_banners_umbranner",
+            "name": "Bannière d'Ombre",
+            "name_en": "Umbranner",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Toutes les figurines de l'unité portant cette bannière bénéficient d'une sauvegarde invulnérable de 4+ contre les tirs ordinaires et les projectiles magiques de Force 4 ou moins."
+        },
+        {
+            "id": "skaven_banners_storm_banner",
+            "name": "Bannière d'Orage",
+            "name_en": "Storm Banner",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 75,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique. Peut être activée au début du tour de n'importe quel joueur. Aucun mouvement de vol n'est autorisé sur l'ensemble du champ de bataille et tous les tirs subissent un malus de -2 pour toucher. Toutes les attaques de tir non magiques n'utilisant pas la Capacité de Tir doivent obtenir 4+ sur 1D6 pour pouvoir tirer. Lancez 1D6 au début de chacun des tours de joueur suivants : l'effet de la bannière prend fin sur un résultat de 1 ou 2."
+        },
+        {
+            "id": "skaven_banners_sacred_standard_of_the_horned_rat",
+            "name": "Étendard Sacré du Rat Cornu",
+            "name_en": "Sacred Standard of the Horned Rat",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 75,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Toutes les figurines de l'unité causent la Peur."
+        },
+        {
+            "id": "skaven_enchanted_bands_of_power",
+            "name": "Bracelets de Puissance",
+            "name_en": "Bands of Power",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Objet de Sort (Niveau de Puissance 4). Peut lancer son sort lié une fois par phase de Magie sans utiliser de dés de Pouvoir. Le sort double la caractéristique de Force de base du porteur jusqu'au début de la phase de Magie amie suivante."
+        },
+        {
+            "id": "skaven_enchanted_warpstone_charm",
+            "name": "Charme de Malepierre",
+            "name_en": "Warpstone Charm",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique. Permet au porteur de relancer n'importe quel jet d'un seul dé une fois durant la partie. Peut même être utilisé pour annuler un Fiasco ou provoquer un Pouvoir Irrésistible."
+        },
+        {
+            "id": "skaven_enchanted_liber_bubonicus",
+            "name": "Liber Bubonicus",
+            "name_en": "Liber Bubonicus",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Clan Pestilens uniquement. Le porteur devient un Sorcier de Niveau 1 (mais ne reçoit aucun Fragment de Malepierre gratuit) et connaît le sort Souffle Pestilentiel."
+        },
+        {
+            "id": "skaven_enchanted_skavenbrew",
+            "name": "Breuvage Skaven",
+            "name_en": "Skavenbrew",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Un personnage peut faire boire le Breuvage Skaven à l'unité qu'il accompagne au début de la bataille (sans effet sur les autres personnages de l'unité). Lancez 1D6 : sur 1, aucun effet ; sur 2-3, l'unité et le personnage sont sujets à la Frénésie ; sur 4-5, l'unité et le personnage sont sujets à la Haine envers tous les ennemis ; sur 6, l'unité et le personnage sont sujets à la fois à la Frénésie et à la Haine (malgré l'Immunité à la Psychologie conférée par la Frénésie), mais l'unité subit 1D3 blessures d'épuisement à la fin de chaque tour skaven (réparties comme des tirs, sans sauvegarde d'armure)."
+        },
+        {
+            "id": "skaven_enchanted_cloak_of_shadows",
+            "name": "Cape d'Ombres",
+            "name_en": "Cloak of Shadows",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Clan Eshin uniquement. Pour tirer ou lancer un sort contre le porteur, l'ennemi doit d'abord obtenir 5+ sur 1D6 (en cas d'échec, il peut choisir une autre cible ou un autre sort). Sans effet si le porteur est dans une unité ou engagé au corps à corps."
+        },
+        {
+            "id": "skaven_enchanted_brass_orb",
+            "name": "Orbe d'Airain",
+            "name_en": "Brass Orb",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique. Une fois par bataille, le porteur peut lancer l'orbe exactement comme un Globe Mortel. Les figurines touchées doivent réussir un test d'Initiative ou être détruites sans aucune sauvegarde d'aucune sorte (un 6 est toujours un échec ; les personnages bénéficient normalement de la règle « Attention, Messire ! »). Un Tank à Vapeur de l'Empire touché subit 3D6 points de dégâts."
+        },
+        {
+            "id": "skaven_enchanted_skalm",
+            "name": "Skalm",
+            "name_en": "Skalm",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique. Peut être utilisé au début de n'importe quelle phase (amie ou ennemie) pour guérir immédiatement toutes les blessures subies jusqu'alors par le porteur."
+        },
+        {
+            "id": "skaven_talismans_warpstone_amulet",
+            "name": "Amulette de Malepierre",
+            "name_en": "Warpstone Amulet",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère au porteur une sauvegarde invulnérable de 4+. À la fin de la partie, lancez 1D6 (aucune relance autorisée) : sur un résultat de 1, le personnage succombe aux mutations de la malepierre, compte comme une perte pour le calcul des Points de Victoire et ne peut pas contester de quart de table."
+        },
+        {
+            "id": "skaven_talismans_ring_of_darkness",
+            "name": "Anneau des Ténèbres",
+            "name_en": "Ring of Darkness",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère la règle Résistance à la Magie (1) au porteur et à l'unité qu'il accompagne. De plus, lorsqu'un sort ou un objet magique oblige le joueur Skaven à révéler les objets magiques ou figurines cachées dans cette unité, il n'est tenu de révéler que cet anneau ; tout le reste demeure caché."
+        },
+        {
+            "id": "skaven_talismans_tenebrous_cloak",
+            "name": "Cape Ténébreuse",
+            "name_en": "Tenebrous Cloak",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère au porteur une sauvegarde invulnérable de 3+ contre les tirs ordinaires et les projectiles magiques."
+        },
+        {
+            "id": "skaven_talismans_the_foul_pendant",
+            "name": "Pendentif Immonde",
+            "name_en": "The Foul Pendant",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère au porteur une sauvegarde invulnérable de 5+."
+        },
+        {
+            "id": "skaven_talismans_twisted_crown_of_the_horned_rat",
+            "name": "Couronne Tordue du Rat Cornu",
+            "name_en": "Twisted Crown of the Horned Rat",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère au porteur la règle spéciale Régénération."
+        },
+        {
+            "id": "skaven_weapons_things_catcher",
+            "name": "Attrape-Choses",
+            "name_en": "Things-Catcher",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Clan Moulder uniquement. Arme nécessitant les deux mains et conférant la règle spéciale Coup Fatal."
+        },
+        {
+            "id": "skaven_weapons_death_globes",
+            "name": "Globes Mortels",
+            "name_en": "Death Globes",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Clan Skryre uniquement. Le personnage peut lancer un Globe par phase de Tir : placez le centre du petit gabarit rond jusqu'à 8 ps du porteur, faites-le dévier et résolvez les touches comme pour une Catapulte. Toutes les figurines touchées subissent une blessure sur 4+, sans sauvegarde d'armure autorisée. En cas d'Incident de Tir, centrez le gabarit sur le lanceur."
+        },
+        {
+            "id": "skaven_weapons_blade_of_nurglitch",
+            "name": "Lame de Nurglitch",
+            "name_en": "Blade of Nurglitch",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Chaque blessure non sauvegardée infligée par cette arme réduit définitivement de 1 point la caractéristique d'Endurance de la figurine ennemie (jusqu'à un minimum de 1)."
+        },
+        {
+            "id": "skaven_weapons_languishers_sword",
+            "name": "Épée de Langueur",
+            "name_en": "Languishers Sword",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le porteur bénéficie de la règle Frappe toujours en premier au corps à corps, même contre des ennemis ayant chargé. Si l'adversaire possède également cette règle, résolvez les attaques par ordre d'Initiative (ou sur un jet de dé en cas d'égalité)."
+        },
+        {
+            "id": "skaven_weapons_blade_of_corruption",
+            "name": "Lame de Corruption",
+            "name_en": "Blade of Corruption",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Clan Pestilens uniquement. Toute figurine ennemie ayant subi au moins une blessure non sauvegardée de cette arme doit lancer 1D6 au début de chacun de ses tours : sur 1-3, elle subit 1 blessure supplémentaire sans sauvegarde d'armure."
+        },
+        {
+            "id": "skaven_weapons_dwarf_slayer",
+            "name": "Tueuse de Nains",
+            "name_en": "Dwarf-Slayer",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Contre les Nains, le porteur blesse toujours sur 2+ et impose un malus de -3 aux sauvegardes d'armure, quelle que soit sa Force."
+        },
+        {
+            "id": "skaven_weapons_headsplitter",
+            "name": "Brise-Tête",
+            "name_en": "Headsplitter",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Traitée comme une fronde normale, mais contre les figurines ayant une Endurance de 5 ou plus, elle blesse toujours sur 2+ sans aucune sauvegarde d'armure autorisée."
+        },
+        {
+            "id": "skaven_weapons_desolate_blade",
+            "name": "Lame Désolée",
+            "name_en": "Desolate Blade",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère un bonus de +2 en Force à toutes les attaques de corps à corps effectuées par le porteur."
+        },
+        {
+            "id": "skaven_weapons_cursed_blade_of_delirium",
+            "name": "Lame Maudite du Délire",
+            "name_en": "Cursed Blade of Delirium",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "La caractéristique de Capacité de Combat du porteur passe à 10."
+        },
+        {
+            "id": "skaven_weapons_weeping_blade",
+            "name": "Lame Suintante",
+            "name_en": "Weeping Blade",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère +1 en Force au porteur. Chaque blessure non sauvegardée est multipliée en 1D3 blessures."
+        },
+        {
+            "id": "skaven_weapons_blade_of_black_fury",
+            "name": "Lame de Fureur Noire",
+            "name_en": "Blade of Black Fury",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère un bonus de +2 Attaques au porteur."
+        },
+        {
+            "id": "skaven_weapons_warpstone_stars",
+            "name": "Étoiles de Malepierre",
+            "name_en": "Warpstone Stars",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Clan Eshin uniquement. Le porteur peut lancer autant d'Étoiles de Malepierre par phase de Tir que sa caractéristique d'Attaques (toutes contre la même cible). Traitées comme des étoiles de jet avec une portée de 10 ps et une Force de 5. Chaque blessure non sauvegardée est multipliée en 1D3 blessures."
+        },
+        {
+            "id": "skaven_weapons_gouger",
+            "name": "Éventreuse",
+            "name_en": "Gouger",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Aucune sauvegarde d'armure n'est autorisée contre les blessures causées par l'Éventreuse."
+        },
+        {
+            "id": "skaven_weapons_fellblade",
+            "name": "Lame Fatale",
+            "name_en": "Fellblade",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 85,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "La caractéristique de Force du porteur passe à 10 et chaque blessure non sauvegardée est multipliée en 1D6 blessures. À la fin de chacun de ses tours, le porteur lance 1D6 : sur 3+, rien ne se passe ; sur 1-2, il subit 1 blessure sans sauvegarde d'armure."
+        }
+    ],
+    "units": [
+        {
+            "id": "clan_pestilens_plague_lord",
+            "name": "Seigneur de la Peste",
+            "name_en": "Plague Lord",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 130,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Seigneur de la Peste",
+                    "M": "5",
+                    "CC": "6",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "6",
+                    "A": "4",
+                    "Cd": "7",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Frénésie & Résistance Pestilentielle",
+                    "description": "Sujet à la Frénésie (Endurance 5)."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes",
+                    "max_select": 1,
+                    "options": [
+                        {
+                            "id": "plague_censer",
+                            "name": "Encensoir à Peste",
+                            "name_en": "Plague Censer",
+                            "cost": 24,
+                            "cost_per_model": 0
+                        },
+                        {
+                            "id": "flail",
+                            "name": "Fléau",
+                            "name_en": "Flail",
+                            "cost": 6,
+                            "cost_per_model": 0
+                        },
+                        {
+                            "id": "add_hw",
+                            "name": "Arme de base additionnelle",
+                            "name_en": "Additional Hand Weapon",
+                            "cost": 6,
+                            "cost_per_model": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "weapons",
+                "armour",
+                "talismans",
+                "enchanted"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "clan_pestilens_plague_pontifex",
+            "name": "Pontife de la Peste",
+            "name_en": "Plague Pontifex",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 145,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Pontife de la Peste",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "4",
+                    "A": "2",
+                    "Cd": "6",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Prédicateur de Peste",
+                    "description": "Connaît toujours Souffle Pestilentiel et Peste. Peut monter le Chaudron des Mille Pestes (poussé par des Moines)."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "2 Fragments de Malepierre"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "cauldron_of_a_thousand_poxes",
+                    "name": "Chaudron des Mille Pestes",
+                    "name_en": "Cauldron of a Thousand Poxes",
+                    "cost": 200,
+                    "profiles": [
+                        {
+                            "name": "Chaudron des Mille Pestes",
+                            "M": "-",
+                            "CC": "-",
+                            "CT": "-",
+                            "F": "-",
+                            "E": "6",
+                            "PV": "6",
+                            "I": "-",
+                            "A": "-",
+                            "Cd": "-",
+                            "Svg": "4+",
+                            "Inv": "4+",
+                            "PU": "4",
+                            "Socle": "60x100"
+                        }
+                    ]
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "weapons",
+                "talismans",
+                "enchanted",
+                "arcane"
+            ],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 2,
+                "max_level": 3,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 2,
+                "base_dispel_dice": 1
+            }
+        },
+        {
+            "id": "clan_pestilens_plague_priest",
+            "name": "Prêtre de la Peste",
+            "name_en": "Plague Priest",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 70,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Prêtre de la Peste",
+                    "M": "5",
+                    "CC": "5",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "2",
+                    "I": "5",
+                    "A": "3",
+                    "Cd": "6",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Frénésie",
+                    "description": "Soumis à la Frénésie (+1 Attaque, Immunisé à la Psychologie, doit charger si un ennemi est à portée et poursuivre les unités en déroute ; perd la Frénésie en cas de défaite au corps à corps)."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "flail",
+                            "name": "Fléau",
+                            "name_en": "Flail",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "plague_censer",
+                            "name": "Encensoir à Peste",
+                            "name_en": "Plague Censer",
+                            "cost": 16,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "two_hand_weapons",
+                            "name": "Deux armes de base",
+                            "name_en": "Two Hand Weapons",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "enchanted",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "clan_pestilens_stinking_thing",
+            "name": "Chef Pestilentiel",
+            "name_en": "Stinking Thing",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 45,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Chef Skaven",
+                    "M": "5",
+                    "CC": "5",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "6",
+                    "A": "3",
+                    "Cd": "6",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "halberds",
+                            "name": "Hallebardes",
+                            "name_en": "Halberds",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "two_hand_weapons",
+                            "name": "Deux armes de base",
+                            "name_en": "Two Hand Weapons",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armures",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "light_armour",
+                            "name": "Armure légère",
+                            "name_en": "Light Armour",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "heavy_armour",
+                            "name": "Armure lourde",
+                            "name_en": "Heavy Armour",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Bouclier & Protection",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": true,
+            "bsb_cost": 25,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "armour",
+                "enchanted",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "clan_pestilens_plague_monks",
+            "name": "Moines de la Peste (1+)",
+            "name_en": "Plague Monks",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 6,
+            "min_size": 10,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Moine de la Peste",
+                    "M": "5",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "3",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Frénésie",
+                    "description": "Soumis à la Frénésie (+1 Attaque, Immunisé à la Psychologie, doit charger si un ennemi est à portée et poursuivre les unités en déroute ; perd la Frénésie en cas de défaite au corps à corps)."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes et Armures",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "two_hand_weapons",
+                            "name": "Deux armes de base",
+                            "name_en": "Two Hand Weapons",
+                            "cost": 0,
+                            "cost_per_model": 2,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 50
+                },
+                {
+                    "id": "plague_deacon",
+                    "name": "Diacre de la Peste",
+                    "name_en": "Plague Deacon",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Diacre de la Peste",
+                            "M": "5",
+                            "CC": "3",
+                            "CT": "3",
+                            "F": "3",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "3",
+                            "A": "2",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "20x20"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 5,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 50,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "clan_pestilens_rotten_rodents",
+            "name": "Rongeurs Putréfiés (Guerriers des Clans)",
+            "name_en": "Clanrats",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 5,
+            "min_size": 20,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Guerrier des Clans",
+                    "M": "5",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Unité de Base Principale",
+                    "description": "Le nombre d'unités de Guerriers des Clans détermine le nombre maximal d'exemplaires de chacune des autres unités de l'armée (avec une unité de Guerriers des Clans, au plus une unité de Globadiers, une de Vermines de Choc, une de Coureurs d'Égouts, etc. ; avec deux unités, jusqu'à deux de chaque)."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Armure légère",
+                "Bouclier"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipes d'Armes",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "ratling_guns",
+                            "name": "Mitrailleuses Ratling",
+                            "name_en": "Ratling Guns",
+                            "cost": 60,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "warpfire_thrower",
+                            "name": "Lance-Feu",
+                            "name_en": "Warpfire Thrower",
+                            "cost": 75,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes et Armures",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "spear_infantry",
+                            "name": "Lance",
+                            "name_en": "Spear Infantry",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 5,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "clawleader",
+                    "name": "Chef de Griffe",
+                    "name_en": "Clawleader",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Chef de Griffe",
+                            "M": "5",
+                            "CC": "3",
+                            "CT": "3",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "4",
+                            "A": "2",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "20x20"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "clan_pestilens_pusbags",
+            "name": "Esclaves Purulents",
+            "name_en": "Clanrat Slaves",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 2,
+            "min_size": 20,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Esclave Skaven",
+                    "M": "5",
+                    "CC": "2",
+                    "CT": "2",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "2",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Sacrifiables",
+                    "description": "Toutes les unités skavens (à l'exception des autres unités d'Esclaves Skavens) réussissent automatiquement les tests de Panique causés par des Esclaves Skavens. Toutes les unités skavens réussissent automatiquement les tests de Panique causés par des Nuées de Rats."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes et Armures",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "spear_infantry",
+                            "name": "Lance",
+                            "name_en": "Spear Infantry",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "sling",
+                            "name": "Fronde",
+                            "name_en": "Sling",
+                            "cost": 0,
+                            "cost_per_model": 2,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Bouclier & Protection",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "pawleader",
+                    "name": "Chef de Patte",
+                    "name_en": "Pawleader",
+                    "cost": 8,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Chef de Patte",
+                            "M": "5",
+                            "CC": "2",
+                            "CT": "2",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "4",
+                            "A": "2",
+                            "Cd": "2",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "20x20"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 4,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "clan_pestilens_plague_swarm",
+            "name": "Nuées de Rats de la Peste (0–1)",
+            "name_en": "0-1 Rat Swarm Unit",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 45,
+            "min_size": 1,
+            "max_size": 5,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Nuées de Rats",
+                    "M": "6",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "2",
+                    "E": "2",
+                    "PV": "5",
+                    "I": "1",
+                    "A": "5",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "3",
+                    "Socle": "40x40"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Nuée",
+                    "description": "Regroupées sur des socles de 40 x 40 mm, chaque socle est traité comme une figurine unique dotée de plusieurs Points de Vie et Attaques, combattant à plein potentiel jusqu'à sa destruction. Les Nuées sont Indémoralisables et ne peuvent être rejointes par aucun personnage."
+                },
+                {
+                    "name": "Sacrifiables",
+                    "description": "Toutes les unités skavens (à l'exception des autres unités d'Esclaves Skavens) réussissent automatiquement les tests de Panique causés par des Esclaves Skavens. Toutes les unités skavens réussissent automatiquement les tests de Panique causés par des Nuées de Rats."
+                },
+                {
+                    "name": "Tirailleurs",
+                    "description": "L'unité combat en formation dispersée selon les règles de Tirailleurs (ligne de vue à 360°, reformations libres, malus de -1 pour être touchée au tir, aucun bonus de rang)."
+                },
+                {
+                    "name": "Petite Taille",
+                    "description": "Les socles de nuées ne bloquent pas les lignes de vue des autres unités (ce qui n'autorise toutefois pas les tirailleurs à les traverser)."
+                }
+            ],
+            "default_equipment": [],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "plague_rat_upgrade",
+                            "name": "Amélioration Rats de la Peste",
+                            "name_en": "Plague Rat Upgrade",
+                            "cost": 0,
+                            "cost_per_model": 20,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [
+                                {
+                                    "name": "Plague Rats",
+                                    "M": "6",
+                                    "CC": "3",
+                                    "CT": "0",
+                                    "F": "2",
+                                    "E": "2",
+                                    "PV": "5",
+                                    "I": "1",
+                                    "A": "5",
+                                    "Cd": "10",
+                                    "Svg": "",
+                                    "Inv": "",
+                                    "PU": "3",
+                                    "Socle": "20x20"
+                                }
+                            ],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "yellow_death_upgrade",
+                            "name": "Amélioration Mort Jaune",
+                            "name_en": "Yellow Death Upgrade",
+                            "cost": 0,
+                            "cost_per_model": 35,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [
+                                {
+                                    "name": "Plague Rats",
+                                    "M": "6",
+                                    "CC": "3",
+                                    "CT": "0",
+                                    "F": "2",
+                                    "E": "2",
+                                    "PV": "5",
+                                    "I": "1",
+                                    "A": "5",
+                                    "Cd": "10",
+                                    "Svg": "",
+                                    "Inv": "",
+                                    "PU": "3",
+                                    "Socle": "20x20"
+                                }
+                            ],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "clan_pestilens_censer_bearers",
+            "name": "Encenseurs à Peste",
+            "name_en": "Plague Censer Bearers",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 17,
+            "min_size": 5,
+            "max_size": 10,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Encenseur à Peste",
+                    "M": "5",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "3",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Tirailleurs",
+                    "description": "L'unité combat en formation dispersée selon les règles de Tirailleurs (ligne de vue à 360°, reformations libres, malus de -1 pour être touchée au tir, aucun bonus de rang)."
+                },
+                {
+                    "name": "Frénésie",
+                    "description": "Soumis à la Frénésie (+1 Attaque, Immunisé à la Psychologie, doit charger si un ennemi est à portée et poursuivre les unités en déroute ; perd la Frénésie en cas de défaite au corps à corps)."
+                },
+                {
+                    "name": "Haine",
+                    "description": "Au premier tour de chaque corps à corps contre un ennemi haï, les figurines peuvent relancer tous leurs jets pour toucher ratés. Ce bonus ne s'applique qu'au premier tour de combat. Les troupes qui haïssent leur ennemi doivent toujours le poursuivre s'il fuit."
+                },
+                {
+                    "name": "Disciples",
+                    "description": "Chaque unité d'Encenseurs à Peste doit être déployée dans un rayon de 3 ps de l'unité de Moines de la Peste avec laquelle elle a été achetée, et doit tenter de rester à moins de 3 ps de son unité mère jusqu'à sa première charge, après quoi elle agit librement."
+                }
+            ],
+            "default_equipment": [
+                "Encensoir à Peste"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "clan_pestilens_frothing_rats",
+            "name": "Rats Géants Écumants",
+            "name_en": "Giant Rats",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 30,
+            "min_size": 1,
+            "max_size": 12,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Rat Géant",
+                    "M": "6",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "3",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                },
+                {
+                    "name": "Maître de Meute",
+                    "M": "6",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Unités Mixtes",
+                    "description": "Les Rats Géants et les Maîtres de Meute combattent en unités mixtes. Les Maîtres de Meute et personnages peuvent être placés n'importe où dans l'unité (généralement à l'arrière). Les touches de tir et touches d'impact sont réparties sur 1-5 pour les Rats Géants et sur 6 pour les Maîtres de Meute. L'unité utilise le Commandement des Maîtres de Meute."
+                },
+                {
+                    "name": "Perte des Maîtres de Meute (Rats Géants)",
+                    "description": "Si tous les Maîtres de Meute sont tués et qu'aucun personnage n'est présent dans l'unité, les Rats Géants doivent charger l'ennemi le plus proche, ou avancer vers lui durant la phase de Mouvements Obligatoires s'il n'est pas à portée de charge."
+                }
+            ],
+            "default_equipment": [
+                "6 Giant Rats each pack",
+                "Packmaster each pack"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "clan_pestilens_mad_rat_ogres",
+            "name": "Rats-Ogres Enragés",
+            "name_en": "Rat Ogres",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 50,
+            "min_size": 1,
+            "max_size": 12,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Rat-Ogre (1 par meute)",
+                    "M": "6",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "5",
+                    "E": "4",
+                    "PV": "3",
+                    "I": "4",
+                    "A": "3",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "3",
+                    "Socle": "40x40mm"
+                },
+                {
+                    "name": "Maître de Meute (1 par meute)",
+                    "M": "5",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20mm"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Unités Mixtes",
+                    "description": "Les Rats Géants et les Maîtres de Meute combattent en unités mixtes. Les Maîtres de Meute et personnages peuvent être placés n'importe où dans l'unité (généralement à l'arrière). Les touches de tir et touches d'impact sont réparties sur 1-5 pour les Rats Géants et sur 6 pour les Maîtres de Meute. L'unité utilise le Commandement des Maîtres de Meute."
+                },
+                {
+                    "name": "Perte des Maîtres de Meute (Rats-Ogres)",
+                    "description": "Si tous les Maîtres de Meute sont tués et qu'aucun personnage ne se trouve dans l'unité, les Rats-Ogres deviennent sujets à la Stupidité."
+                },
+                {
+                    "name": "Peur",
+                    "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+                }
+            ],
+            "default_equipment": [
+                "Packmaster each pack",
+                "Rat Ogre"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "clan_pestilens_rat_spawn",
+            "name": "Enfant de la Peste (Rat Spawn)",
+            "name_en": "Rat Spawn",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 60,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Enfant de la Peste",
+                    "M": "2D6",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "3",
+                    "A": "D6+1",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "3",
+                    "Socle": "40x40"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Indémoralisable & Peur",
+                    "description": "Mouvement aléatoire 2D6 ps, attaques empoisonnées, cause la Peur."
+                }
+            ],
+            "default_equipment": [],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "clan_pestilens_nurglitch",
+            "name": "Archiseigneur de la Peste Nurglitch (et sa Suite)",
+            "name_en": "Arch Plague Lord Nurglitch and Retinue",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1,
+                "hero": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 575,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Nurglitch, Bilos & Pox",
+                    "M": "5",
+                    "CC": "6",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "5",
+                    "I": "4",
+                    "A": "6",
+                    "Cd": "7",
+                    "Svg": "",
+                    "Inv": "5+",
+                    "PU": "3",
+                    "Socle": "40x40"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Archiseigneur de Pestilens (1 Seign. + 1 Héros)",
+                    "description": "Sorcier Niv. 3 (Souffle Pestilentiel, Frénésie Mortelle, Peste) avec 3 fragments de malepierre. Terreur, Inv 5+."
+                },
+                {
+                    "name": "La Peste Sombre & Lame de Nurglitch",
+                    "description": "-1 en CC aux ennemis à 6 ps ; chaque blessure non sauvegardée réduit définitivement l'Endurance de la cible de -1."
+                },
+                {
+                    "name": "Sceptre Bubonique",
+                    "description": "Objet de Sort (niv. 5) : 18 ps, chaque figurine de l'unité cible subit 1 blessure sans sauvegarde d'armure sur 6."
+                }
+            ],
+            "default_equipment": [
+                "Lame de Nurglitch",
+                "Sceptre Bubonique",
+                "Encensoir de Bilos",
+                "Pox (Rat Mutant Géant)",
+                "3 Fragments de Malepierre"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 3,
+                "max_level": 3,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 3,
+                "base_dispel_dice": 2
+            }
+        },
+        {
+            "id": "clan_pestilens_skrolk",
+            "name": "Seigneur Skrolk",
+            "name_en": "Lord Skrolk",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1,
+                "hero": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 400,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Seigneur Skrolk",
+                    "M": "5",
+                    "CC": "6",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "4",
+                    "I": "6",
+                    "A": "5",
+                    "Cd": "7",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Frénésie",
+                    "description": "Soumis à la Frénésie (+1 Attaque, Immunisé à la Psychologie, doit charger si un ennemi est à portée et poursuivre les unités en déroute ; perd la Frénésie en cas de défaite au corps à corps)."
+                },
+                {
+                    "name": "Terreur",
+                    "description": "Cette unité provoque la Terreur (et la Peur). Toute unité ennemie dans un rayon de 6 ps au début de son tour, chargée par la créature ou voulant la charger doit réussir un test de Commandement (une seule fois par bataille si le test est réussi) sous peine de fuir."
+                },
+                {
+                    "name": "Nuage de Mouches",
+                    "description": "Toute figurine au contact socle à socle avec cette unité subit un malus de -1 à ses jets pour toucher au corps à corps."
+                },
+                {
+                    "name": "Affinité Putride (Seigneur Skrolk)",
+                    "description": "Le Seigneur Skrolk est totalement immunisé aux effets du Domaine de Nurgle."
+                }
+            ],
+            "default_equipment": [
+                "Sceptre de Corruption"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 2,
+                "max_level": 2,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 2,
+                "base_dispel_dice": 1
+            }
+        }
+    ]
+}

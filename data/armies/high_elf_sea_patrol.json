@@ -1,0 +1,1995 @@
+{
+    "id": "high_elf_sea_patrol",
+    "name": "Patrouille Maritime des Hauts Elfes",
+    "name_en": "High Elf Sea Patrol",
+    "book": "Tempête du Chaos (V6 — 2004) : Patrouille Maritime de Lothern",
+    "year": 2004,
+    "era_2003": false,
+    "is_special_army": true,
+    "allows_mercenaries": true,
+    "accent": "#1e88b8",
+    "emblem": "⚓",
+    "description": "Flotte de débarquement d'Ulthuan menée par le Seigneur des Mers Aislinn : Garde Maritime de Lothern, Compagnie de Bord, Rangers Maritimes (2+ obligatoires), Balistes et montures volantes uniquement.",
+    "lore_access": [
+        "high_magic",
+        "fire",
+        "metal",
+        "shadow",
+        "beasts",
+        "heavens",
+        "light",
+        "life",
+        "death"
+    ],
+    "army_rules": [
+        "Bénéficie du bonus Hauts Elfes : +1 choix Spécial et +1 choix Rare.",
+        "Aucune cavalerie ni Coursier Elfique autorisé (seules les montures volantes sont permises pour les personnages).",
+        "Au moins 2 unités de Rangers Maritimes de Lothern (2+) sont OBLIGATOIRES en Spécial.",
+        "La Compagnie de Bord ne compte pas dans le minimum d'unités de Base."
+    ],
+    "magic_items": [
+        {
+            "id": "high_elves_arcane_silver_wand",
+            "name": "Baguette d'Argent",
+            "name_en": "Silver Wand",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 10,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Cette fine baguette est couverte de lignes sinueuses de runes de l'écriture ancienne. Le porteur connaît un sort de plus que la normale pour son niveau de magie."
+        },
+        {
+            "id": "high_elves_arcane_jewel_of_the_dusk",
+            "name": "Joyau du Crépuscule",
+            "name_en": "Jewel of the Dusk",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Ce magnifique rubis brille d'une énergie sorcière rouge sang visible même par les moins sensibles à la magie. Le joyau confère au Mage +1 dé de Pouvoir lors de chacune de ses propres phases de Magie. Seul le porteur peut utiliser ce dé."
+        },
+        {
+            "id": "high_elves_arcane_staff_of_solidity",
+            "name": "Bâton de Solidité",
+            "name_en": "Staff of Solidity",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Ce bâton absorbe les énergies maléfiques du Royaume Invisible, dissipant les dangers de la magie instable avant qu'ils n'atteignent le mage. Il immunise le Mage aux effets de son premier Fiasco. Notez qu'un sort provoquant un Fiasco échoue tout de même, quel que soit le total obtenu aux dés."
+        },
+        {
+            "id": "high_elves_arcane_starwood_staff",
+            "name": "Bâton de Bois d'Étoile",
+            "name_en": "Starwood Staff",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Ce bâton noueux et tordu semble déplacé parmi les possessions raffinées des Elfes, mais il compte parmi les artefacts les plus prisés des sorciers. Confère un bonus de +1 à toutes les tentatives de lancement de sorts effectuées par le sorcier qui le porte."
+        },
+        {
+            "id": "high_elves_arcane_annulian_crystal",
+            "name": "Cristal d'Annulii",
+            "name_en": "Annulian Crystal",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Extrait des profondeurs des montagnes d'Annulii, ce cristal a été façonné par le vortex magique afin d'attirer l'énergie magique vers lui. Durant la phase de Magie ennemie, le Cristal permet au joueur Haut Elfe de retirer un dé de la réserve de dés de Pouvoir de son adversaire et de l'ajouter à sa propre réserve de dés de Dissipation."
+        },
+        {
+            "id": "high_elves_arcane_sigil_of_asuryan",
+            "name": "Sceau d'Asuryan",
+            "name_en": "Sigil of Asuryan",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique. Ce sceau est tatoué sur la main du mage avec des encres préparées dans la flamme sacrée d'Asuryan. Dissipe automatiquement un sort ennemi. De plus, lancez 1D6 : sur 4+, le sort est détruit et le sorcier qui l'a lancé ne peut plus l'utiliser pour le reste de la bataille."
+        },
+        {
+            "id": "high_elves_arcane_book_of_hoeth",
+            "name": "Livre de Hoeth",
+            "name_en": "Book of Hoeth",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 100,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Tout sort lancé par le mage portant ce livre est lancé avec un Pouvoir Irrésistible dès que le jet de lancement réussi comporte un double, à l'exception d'un Fiasco (double 1)."
+        },
+        {
+            "id": "high_elves_armour_dragonscale_shield",
+            "name": "Bouclier d'Écailles de Dragon",
+            "name_en": "Dragonscale Shield",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Bien que cabossé et balafré, ce bouclier est un héritage précieux de l'époque où les Dragons sillonnaient les cieux. Ce bouclier confère une sauvegarde d'armure de 5+ pouvant être combinée normalement avec d'autres équipements, ainsi qu'une sauvegarde invulnérable de 6+."
+        },
+        {
+            "id": "high_elves_armour_armour_of_heroes",
+            "name": "Armure des Héros",
+            "name_en": "Armour of Heroes",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Cette armure finement ouvragée d'un style antérieur à la Déchirure irradie d'une lumière intérieure. Compte comme une armure lourde (sauvegarde d'armure de 5+) pouvant être combinée normalement avec d'autres équipements. Pour allouer des attaques de corps à corps contre le porteur, un adversaire doit d'abord réussir un test de Commandement au début de chaque phase de Corps à Corps. En cas d'échec, l'ennemi peut attaquer une autre figurine au contact socle à socle à la place. Les figurines Immunisées à la Psychologie sont également immunisées à cet effet."
+        },
+        {
+            "id": "high_elves_armour_shadow_armour",
+            "name": "Armure des Ombres",
+            "name_en": "Shadow Armour",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Forgée par les Guerriers Fantômes dans leurs camps cachés, cette armure chatoyante ne pèse presque rien. Compte comme une armure lourde (sauvegarde d'armure de 5+) pouvant être combinée normalement avec d'autres équipements. De plus, si le porteur est un personnage indépendant à pied, il bénéficie de la règle spéciale Éclaireur et peut choisir de se déployer soit avec les autres personnages, soit comme Éclaireur (y compris au sein d'une unité de Guerriers Fantômes)."
+        },
+        {
+            "id": "high_elves_armour_helm_of_fortune",
+            "name": "Heaume de Bonne Fortune",
+            "name_en": "Helm of Fortune",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Un heaume d'ithilmar et d'or des mers gravé de fines runes invoquant la protection d'Asuryan. Ce heaume confère une sauvegarde d'armure de 6+ pouvant être combinée normalement avec d'autres équipements. Le porteur peut relancer ses jets de sauvegarde d'armure ratés."
+        },
+        {
+            "id": "high_elves_armour_armour_of_stars",
+            "name": "Armure des Étoiles",
+            "name_en": "Armour of Stars",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Figurine à pied uniquement. Compte comme une armure légère (sauvegarde d'armure de 6+) pouvant être combinée normalement avec d'autres équipements. Si le porteur subit une blessure non sauvegardée, l'une des gemmes éclate en une vive lumière blanche et le téléporte instantanément de 3D6 ps dans une direction aléatoire. Il ne peut donc subir qu'une seule blessure non sauvegardée lors d'un round de corps à corps, mais subit normalement la mort instantanée d'un Coup Fatal ou les blessures multiples d'une même touche (comme un boulet de canon) avant d'être téléporté. S'il atterrit sur une autre figurine ou un terrain infranchissable, poursuivez son déplacement dans la même direction jusqu'à 1 ps au-delà. S'il sort de la table, traitez-le comme une figurine ayant poursuivi hors de la table."
+        },
+        {
+            "id": "high_elves_armour_armour_of_the_gods",
+            "name": "Armure des Dieux",
+            "name_en": "Armour of the Gods",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Personnage à pied uniquement. Ne peut pas être combinée avec d'autres pièces d'armure. Confère une sauvegarde d'armure de 3+ et un bonus de +1 à la caractéristique de Force du porteur."
+        },
+        {
+            "id": "high_elves_armour_golden_shield",
+            "name": "Bouclier d'Or",
+            "name_en": "Golden Shield",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Un bouclier hautement poli incrusté de motifs tourbillonnants de différents ors. Confère une sauvegarde d'armure de 6+ pouvant être combinée normalement avec d'autres équipements. De plus, toutes les attaques visant à toucher le porteur au corps à corps subissent un malus de -1."
+        },
+        {
+            "id": "high_elves_armour_armour_of_protection",
+            "name": "Armure de Protection",
+            "name_en": "Armour of Protection",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Cette armure sobre porte une unique rune de Sarathai sur son plastron. Compte comme une armure légère (sauvegarde d'armure de 6+) pouvant être combinée normalement avec d'autres équipements. Si le porteur rate sa sauvegarde d'armure, il bénéficie d'une sauvegarde invulnérable de 4+."
+        },
+        {
+            "id": "high_elves_banners_banner_of_ellryion",
+            "name": "Bannière d'Ellyrion",
+            "name_en": "Banner of Ellryion",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Ce petit fanion représente Korhandir, le père de tous les chevaux, et insuffle au régiment une énergie inépuisable. L'unité traite les terrains difficiles comme du terrain découvert pour ses déplacements."
+        },
+        {
+            "id": "high_elves_banners_lion_standard",
+            "name": "Étendard du Lion",
+            "name_en": "Lion Standard",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Une aura de courage emplit le cœur de ceux qui combattent sous cette bannière, les rendant aussi féroces que des lions. L'unité est immunisée à la Peur et à la Terreur."
+        },
+        {
+            "id": "high_elves_banners_banner_of_arcane_protection",
+            "name": "Bannière de Protection Mystique",
+            "name_en": "Banner of Arcane Protection",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le tissu de cette bannière est imprégné d'énergies magiques et entrelacé de puissants charmes protecteurs. L'unité gagne la règle Résistance à la Magie (2). De plus, toute figurine Mort-Vivante ou Démoniaque au contact de l'unité subit 1 blessure (sauvegardes normales autorisées) au début de chaque phase de Magie du porteur (ne compte pas comme une attaque de corps à corps)."
+        },
+        {
+            "id": "high_elves_banners_standard_of_balance",
+            "name": "Étendard d'Équilibre",
+            "name_en": "Standard of Balance",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Des ombres troublantes et des éclats de lumière vacillent sur cet étendard. L'unité portant l'Étendard d'Équilibre, ainsi que toute unité ennemie au contact socle à socle avec elle, est totalement Immunisée à la Psychologie. Notez que les troupes sujettes à la Frénésie la perdent, exactement comme si elles avaient perdu un round de corps à corps."
+        },
+        {
+            "id": "high_elves_banners_banner_of_sorcery",
+            "name": "Bannière de Sorcellerie",
+            "name_en": "Banner of Sorcery",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Les Maîtres du Savoir de Saphery offrirent cette bannière au Roi Phénix Finubar le Voyageur. La bannière ajoute +1D3 dés de Pouvoir à votre réserve lors de chacune de vos propres phases de Magie."
+        },
+        {
+            "id": "high_elves_banners_banner_of_the_world_dragon",
+            "name": "Bannière du Dragon-Monde",
+            "name_en": "Banner of the World Dragon",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 60,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Ce magnifique étendard brodé de l'image du Dragon-Monde immunise complètement l'unité aux effets de tous les sorts, quelle qu'en soit la source (y compris les sorts amis, les objets de sort et les sorts à zone d'effet lancés à proximité). Les sorts lancés sur une autre unité, tels que l'Épée Ardente de Rhuin, fonctionnent normalement, tout comme les armes magiques utilisées contre l'unité."
+        },
+        {
+            "id": "high_elves_banners_battle_banner",
+            "name": "Bannière de Bataille",
+            "name_en": "Battle Banner",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 80,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Cette bannière richement brodée de scènes de victoires des Hauts Elfes scintille de mille gemmes. L'unité ajoute +1D6 à son résultat de combat lors de tout corps à corps dans lequel elle est engagée."
+        },
+        {
+            "id": "high_elves_enchanted_amulet_of_the_purifying_flame",
+            "name": "Amulette de Flamme Purificatrice",
+            "name_en": "Amulet of the Purifying Flame",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Cette délicate amulette d'argent d'apparence sobre possède une grande puissance protectrice. Les sorts ciblant le personnage ou l'unité qu'il accompagne subissent un malus de -3 à leur jet de lancement. Sans effet sur les sorts lancés avec un Pouvoir Irrésistible."
+        },
+        {
+            "id": "high_elves_enchanted_blessed_tome",
+            "name": "Tome Béni",
+            "name_en": "Blessed Tome",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le porteur récite des récits anciens de bravoure et de gloire au cœur de la bataille. Toutes les unités Hauts Elfes situées dans un rayon de 6 ps autour du porteur bénéficient d'un bonus de +1 en Commandement (jusqu'à un maximum de 10)."
+        },
+        {
+            "id": "high_elves_enchanted_ring_of_fury",
+            "name": "Anneau de Fureur",
+            "name_en": "Ring of Fury",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Objet de Sort (Niveau de Puissance 3). Cet anneau de fer noir peut lancer son sort lié une fois par phase de Magie sans utiliser de dés de Pouvoir. Il contient le sort Fureur de Khaine de la Haute Magie. Après chaque utilisation, même si le sort est dissipé, lancez 1D6 : sur un 1, l'énergie de l'anneau est épuisée et il ne peut plus être utilisé pour le reste de la bataille."
+        },
+        {
+            "id": "high_elves_enchanted_ring_of_corin",
+            "name": "Anneau de Corin",
+            "name_en": "Ring of Corin",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Objet de Sort (Niveau de Puissance 4). L'Anneau de Corin peut lancer son sort lié une fois par phase de Magie sans utiliser de dés de Pouvoir. Il contient le sort Anathème de Vaul de la Haute Magie."
+        },
+        {
+            "id": "high_elves_enchanted_cloak_of_beards",
+            "name": "Cape des Barbes",
+            "name_en": "Cloak of Beards",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Tissée de barbes prises aux Nains au fil des millénaires, cette cape concentre une rancœur qui draine la puissance des runes naines. Les Nains éprouvent à la fois de la Haine et de la Peur envers le porteur. De plus, pour la durée de chaque phase de Corps à Corps, chaque figurine ennemie au contact socle à socle perd toutes les runes d'un de ses objets runiques (déterminé aléatoirement), qui compte alors comme un objet normal de son type."
+        },
+        {
+            "id": "high_elves_enchanted_radiant_gem_of_hoeth",
+            "name": "Gemme Radiante de Hoeth",
+            "name_en": "Radiant Gem of Hoeth",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Normalement conservée dans un sac de velours noir pour cacher son éclat, cette gemme fait du porteur un Sorcier de Niveau 1. Le porteur peut néanmoins lancer des sorts tout en portant une armure. Sans effet sur les personnages déjà Sorciers."
+        },
+        {
+            "id": "high_elves_enchanted_healing_potion",
+            "name": "Potion de Soin",
+            "name_en": "Healing Potion",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique. Le personnage peut boire cette fiole de liquide bleu azur au début de n'importe quelle phase, durant son tour ou celui de l'adversaire (à condition d'être encore en vie). Elle restaure immédiatement tous les Points de Vie perdus par le personnage depuis le début de la bataille."
+        },
+        {
+            "id": "high_elves_enchanted_null_stone",
+            "name": "Pierre de Nullité",
+            "name_en": "Null Stone",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 80,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Un vide obscur dans le tissu même de la magie. Aucun Sorcier situé dans un rayon de 6 ps autour du porteur ne peut lancer de sort, et aucun autre objet magique ou runique dans un rayon de 6 ps ne fonctionne (traitez-les comme des armes, bannières, etc. ordinaires). Cet effet s'applique aussi bien aux sorciers et objets magiques amis qu'ennemis."
+        },
+        {
+            "id": "high_elves_honours_pure_of_heart",
+            "name": "Cœur Pur (obligatoire sur 1 perso.)",
+            "name_en": "Pure of Heart",
+            "category": "honours",
+            "category_fr": "Honneurs Elfiques",
+            "cost": 0,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Obligatoire sur exactement 1 personnage de l'armée (0 pt). Le personnage et son unité sont Immunisés à la Panique (+100 PV à l'adversaire s'il meurt)."
+        },
+        {
+            "id": "high_elves_honours_channeler",
+            "name": "Catalyseur",
+            "name_en": "Channeler",
+            "category": "honours",
+            "category_fr": "Honneurs Elfiques",
+            "cost": 10,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Mage uniquement. Le mage agit comme un conduit de puissance brute et peut utiliser jusqu'à +1 dé de Pouvoir supplémentaire par rapport à sa limite normale pour lancer un sort (par exemple, un Mage de Niveau 3 peut lancer jusqu'à 5 dés au lieu de 4)."
+        },
+        {
+            "id": "high_elves_honours_seer",
+            "name": "Devin",
+            "name_en": "Seer",
+            "category": "honours",
+            "category_fr": "Honneurs Elfiques",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Mage uniquement. Les domaines de magie n'ont aucun secret pour ce mage. Il peut choisir librement ses sorts au lieu de les déterminer aléatoirement aux dés."
+        },
+        {
+            "id": "high_elves_honours_swordmaster",
+            "name": "Maître des Épées",
+            "name_en": "Swordmaster",
+            "category": "honours",
+            "category_fr": "Honneurs Elfiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Entraîné par les adeptes de la Tour Blanche de Hoeth. Le personnage est équipé d'une arme lourde et ne peut pas prendre d'arme magique. Au lieu de frapper en dernier lorsqu'il ne charge pas, il frappe par ordre d'Initiative. Il bénéficie également de la règle spéciale Coup Fatal."
+        },
+        {
+            "id": "high_elves_honours_loremaster",
+            "name": "Maître du Savoir",
+            "name_en": "Loremaster",
+            "category": "honours",
+            "category_fr": "Honneurs Elfiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Après avoir maîtrisé les arts martiaux, ce personnage s'est engagé sur la voie de la magie. Il devient un Sorcier de Niveau 1. Notez qu'il ne peut pas lancer de sorts s'il porte une armure (le caparaçon de sa monture n'affecte toutefois pas ses lancements de sorts)."
+        },
+        {
+            "id": "high_elves_honours_lion_guard",
+            "name": "Garde du Lion",
+            "name_en": "Lion Guard",
+            "category": "honours",
+            "category_fr": "Honneurs Elfiques",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le personnage est équipé d'une peau de lion. Le personnage et toute unité qu'il commande sont Tenaces. Si votre armée comprend un personnage doté de l'honneur Garde du Lion, les Lions Blancs deviennent un choix d'unité Spéciale (mais restent limités à 0-1)."
+        },
+        {
+            "id": "high_elves_talismans_amulet_of_fire",
+            "name": "Amulette de Feu",
+            "name_en": "Amulet of Fire",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Bien que l'amulette scintille sans cesse de flammes pâles, elle ne brûle jamais son porteur. Confère la règle Résistance à la Magie (1). De plus, le porteur est totalement immunisé aux attaques enflammées (Lance-Feu skavens, Canons à Flammes nains, boules de feu, etc.)."
+        },
+        {
+            "id": "high_elves_talismans_guardian_phoenix",
+            "name": "Phénix Gardien",
+            "name_en": "Guardian Phoenix",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Une étincelle de la flamme sacrée du temple d'Asuryan est enfermée dans ce coffret ouvragé. Confère au porteur une sauvegarde invulnérable de 5+."
+        },
+        {
+            "id": "high_elves_talismans_sacred_incense",
+            "name": "Encens Sacré",
+            "name_en": "Sacred Incense",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Tous les tirs visant le porteur ou l'unité qu'il accompagne subissent un malus de -1 pour toucher."
+        },
+        {
+            "id": "high_elves_talismans_talisman_of_saphery",
+            "name": "Talisman de Saphery",
+            "name_en": "Talisman of Saphery",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "La petite taille de cet artefact dissimule un grand pouvoir. Les armes magiques des figurines ennemies au contact socle à socle avec le porteur perdent tous leurs effets spéciaux et sont traitées comme des armes ordinaires de leur type (par exemple, une Épée de Bataille compte comme une arme de base, le Pik'goret de Porko comme une lance, etc.)."
+        },
+        {
+            "id": "high_elves_talismans_loremaster_s_cloak",
+            "name": "Cape du Maître du Savoir",
+            "name_en": "Loremaster’s Cloak",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Enveloppé dans cette cape gris pâle, le porteur semble presque immatériel. Confère au porteur et à l'unité qu'il accompagne une sauvegarde invulnérable de 2+ contre les sorts ennemis lancés contre eux. Sans effet contre les tirs ou les attaques de corps à corps."
+        },
+        {
+            "id": "high_elves_talismans_golden_crown_of_atrazar",
+            "name": "Couronne d'Or d'Atrazar",
+            "name_en": "Golden Crown of Atrazar",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique. Ce cercle d'or serti de gemmes rares irradie une aura protectrice. Annule la première blessure subie par le porteur."
+        },
+        {
+            "id": "high_elves_talismans_vambraces_of_defence",
+            "name": "Bracelets de Défense",
+            "name_en": "Vambraces of Defence",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 55,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Ces bracelets dorés gravés de glyphes anciens proviendraient des rivages lointains de Lustrie. Confèrent au porteur une sauvegarde invulnérable de 4+ et lui permettent de relancer ses jets de sauvegarde d'armure ratés."
+        },
+        {
+            "id": "high_elves_weapons_foe_bane",
+            "name": "Fléau des Ennemis",
+            "name_en": "Foe Bane",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Cette lame étrange et torsadée fut arrachée à un champion du Chaos. Toutes les touches portées contre une cible possédant 3 Points de Vie ou plus sur son profil initial blessent toujours sur 2+. Les sauvegardes d'armure sont modifiées normalement par la Force du porteur."
+        },
+        {
+            "id": "high_elves_weapons_fusil_of_conflagration",
+            "name": "Tison de Conflagration",
+            "name_en": "Fusil of Conflagration",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le porteur bénéficie d'une attaque de souffle résolue avec une Force de 3. Il s'agit d'une attaque enflammée."
+        },
+        {
+            "id": "high_elves_weapons_reaver_bow",
+            "name": "Arc du Patrouilleur",
+            "name_en": "Reaver Bow",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Considéré comme un arc long normal, à ceci près que le porteur peut effectuer trois tirs lors de chacune de ses phases de Tir et que chaque touche est résolue avec une Force de 5."
+        },
+        {
+            "id": "high_elves_weapons_blade_of_sea_gold",
+            "name": "Lame d'Or des Mers",
+            "name_en": "Blade of Sea Gold",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Forgée dans le plus pur or des mers et aiguisée par les vagues, cette lame frappe avec la puissance irrésistible de l'océan. Aucune sauvegarde d'armure n'est autorisée contre les blessures causées par cette arme."
+        },
+        {
+            "id": "high_elves_weapons_blade_of_darting_steel",
+            "name": "Lame d'Acier Vif",
+            "name_en": "Blade of Darting Steel",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Cet acier bleu vif est enchanté de sorts de rapidité et de précision. Le porteur bénéficie de la règle Frappe toujours en premier, même si son adversaire a chargé ce tour-ci (si les deux combattants possèdent cette capacité, lancez un dé au début de chaque phase de Corps à Corps pour déterminer qui frappe en premier). De plus, le porteur ajoute +1 à ses jets pour toucher."
+        },
+        {
+            "id": "high_elves_weapons_bow_of_the_seafarer",
+            "name": "Arc du Navigateur",
+            "name_en": "Bow of the Seafarer",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 60,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Taillé dans une seule pièce de bois d'argent, cet arc long suit les règles normales d'un arc long, à ceci près que ses touches sont résolues exactement comme un trait unique de Baliste (voir le livre de règles de Warhammer). Le porteur peut effectuer une réaction de charge Maintenir sa position et tirer avec cet arc."
+        },
+        {
+            "id": "high_elves_weapons_blade_of_leaping_gold",
+            "name": "Lame d'Or Bondissant",
+            "name_en": "Blade of Leaping Gold",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 60,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Jamais épée ne fut plus parfaitement équilibrée. Cette lame confère un bonus de +3 Attaques au personnage qui la manie."
+        },
+        {
+            "id": "high_elves_weapons_sword_of_hoeth",
+            "name": "Épée de Hoeth",
+            "name_en": "Sword of Hoeth",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 60,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Généralement conservée dans l'armurerie de la Tour Blanche, cette fine épée est confiée aux plus grands héros. Toutes les touches portées avec cette arme blessent automatiquement. Les sauvegardes d'armure sont modifiées par la Force du porteur."
+        },
+        {
+            "id": "high_elves_weapons_claw_of_devastation",
+            "name": "Griffe de Dévastation",
+            "name_en": "Claw of Devastation",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 80,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le porteur peut relancer ses jets pour blesser ratés au corps à corps et ignore les sauvegardes d'armure."
+        }
+    ],
+    "units": [
+        {
+            "id": "high_elf_sea_patrol_sea_lord",
+            "name": "Seigneur des Mers (0–1)",
+            "name_en": "Sea Lord",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 125,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Prince",
+                    "M": "5",
+                    "CC": "7",
+                    "CT": "6",
+                    "F": "4",
+                    "E": "3",
+                    "PV": "3",
+                    "I": "8",
+                    "A": "4",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Stoïques",
+                    "description": "Lorsqu'ils affrontent une armée d'Elfes Noirs, les Hauts Elfes sont Immunisés à la Panique."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes de corps à corps",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "lance",
+                            "name": "Lance de cavalerie",
+                            "name_en": "Lance",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "two_hand_weapons",
+                            "name": "Deux armes de base",
+                            "name_en": "Two Hand Weapons",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "halberds",
+                            "name": "Hallebardes",
+                            "name_en": "Halberds",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "spear_infantry",
+                            "name": "Lance",
+                            "name_en": "Spear Infantry",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armures",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "light_armour",
+                            "name": "Armure légère",
+                            "name_en": "Light Armour",
+                            "cost": 3,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "heavy_armour",
+                            "name": "Armure lourde",
+                            "name_en": "Heavy Armour",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "dragon_armour",
+                            "name": "Armure Dragon",
+                            "name_en": "Dragon Armour",
+                            "cost": 8,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes et Armures",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "long_bow",
+                            "name": "Arc long",
+                            "name_en": "Long Bow",
+                            "cost": 15,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Bouclier & Protection",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 3,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "great_eagle",
+                    "name": "Grand Aigle",
+                    "name_en": "Great Eagle",
+                    "cost": 50,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Grand Aigle",
+                            "M": "2",
+                            "CC": "5",
+                            "CT": "0",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "3",
+                            "I": "4",
+                            "A": "2",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "3",
+                            "Socle": "40x40"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "griffion",
+                    "name": "Griffon",
+                    "name_en": "Griffion",
+                    "cost": 200,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Griffon",
+                            "M": "6",
+                            "CC": "5",
+                            "CT": "0",
+                            "F": "5",
+                            "E": "5",
+                            "PV": "4",
+                            "I": "5",
+                            "A": "4",
+                            "Cd": "7",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "4",
+                            "Socle": "50x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "dragon",
+                    "name": "Dragon",
+                    "name_en": "Dragon",
+                    "cost": 320,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Dragon",
+                            "M": "6",
+                            "CC": "6",
+                            "CT": "0",
+                            "F": "6",
+                            "E": "6",
+                            "PV": "6",
+                            "I": "3",
+                            "A": "5",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "6",
+                            "Socle": "50x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "armour",
+                "enchanted",
+                "honours",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "high_elf_sea_patrol_storm_weaver",
+            "name": "Tisseur de Tempêtes (Archimage)",
+            "name_en": "Storm Weaver",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 220,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Archimage",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "3",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Stoïques",
+                    "description": "Lorsqu'ils affrontent une armée d'Elfes Noirs, les Hauts Elfes sont Immunisés à la Panique."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "great_eagle",
+                    "name": "Grand Aigle",
+                    "name_en": "Great Eagle",
+                    "cost": 50,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Grand Aigle",
+                            "M": "2",
+                            "CC": "5",
+                            "CT": "0",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "3",
+                            "I": "4",
+                            "A": "2",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "3",
+                            "Socle": "40x40"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "arcane",
+                "enchanted",
+                "honours",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 3,
+                "max_level": 4,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 3,
+                "base_dispel_dice": 2
+            }
+        },
+        {
+            "id": "high_elf_sea_patrol_commodore",
+            "name": "Commodore",
+            "name_en": "Commodore",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 70,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Commandeur",
+                    "M": "5",
+                    "CC": "6",
+                    "CT": "6",
+                    "F": "4",
+                    "E": "3",
+                    "PV": "2",
+                    "I": "7",
+                    "A": "3",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Stoïques",
+                    "description": "Lorsqu'ils affrontent une armée d'Elfes Noirs, les Hauts Elfes sont Immunisés à la Panique."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "lance",
+                            "name": "Lance de cavalerie",
+                            "name_en": "Lance",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "two_hand_weapons",
+                            "name": "Deux armes de base",
+                            "name_en": "Two Hand Weapons",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "halberds",
+                            "name": "Hallebardes",
+                            "name_en": "Halberds",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "spear_infantry",
+                            "name": "Lance",
+                            "name_en": "Spear Infantry",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armures",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "light_armour",
+                            "name": "Armure légère",
+                            "name_en": "Light Armour",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "heavy_armour",
+                            "name": "Armure lourde",
+                            "name_en": "Heavy Armour",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "dragon_armour",
+                            "name": "Armure Dragon",
+                            "name_en": "Dragon Armour",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes et Armures",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "long_bow",
+                            "name": "Arc long",
+                            "name_en": "Long Bow",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Bouclier & Protection",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "great_eagle",
+                    "name": "Grand Aigle",
+                    "name_en": "Great Eagle",
+                    "cost": 50,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Grand Aigle",
+                            "M": "2",
+                            "CC": "5",
+                            "CT": "0",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "3",
+                            "I": "4",
+                            "A": "2",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "3",
+                            "Socle": "40x40"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": true,
+            "bsb_cost": 25,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "armour",
+                "enchanted",
+                "honours",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "high_elf_sea_patrol_mist_mage",
+            "name": "Mage des Brumes",
+            "name_en": "Mist Mage",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 95,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Mage",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "2",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Stoïques",
+                    "description": "Lorsqu'ils affrontent une armée d'Elfes Noirs, les Hauts Elfes sont Immunisés à la Panique."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "arcane",
+                "enchanted",
+                "honours",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 1,
+                "max_level": 2,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 1,
+                "base_dispel_dice": 1
+            }
+        },
+        {
+            "id": "high_elf_sea_patrol_sea_guard",
+            "name": "Garde Maritime de Lothern",
+            "name_en": "Lothern Sea Guard",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 15,
+            "min_size": 10,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Haut Elfe de Base",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Combat sur Trois Rangs",
+                    "description": "Les Hauts Elfes à pied armés de lances peuvent combattre sur trois rangs."
+                },
+                {
+                    "name": "Stoïques",
+                    "description": "Lorsqu'ils affrontent une armée d'Elfes Noirs, les Hauts Elfes sont Immunisés à la Panique."
+                }
+            ],
+            "default_equipment": [
+                "Lance de cavalerie",
+                "Arme de base",
+                "Armure légère",
+                "Arc long"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 7,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 14,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 50
+                },
+                {
+                    "id": "champion",
+                    "name": "Champion",
+                    "name_en": "Champion",
+                    "cost": 14,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Champion",
+                            "M": "5",
+                            "CC": "4",
+                            "CT": "4",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "5",
+                            "A": "2",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 25,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "high_elf_sea_patrol_ships_company",
+            "name": "Compagnie de Bord (hors min. Base)",
+            "name_en": "Ship's Company",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 7,
+            "min_size": 10,
+            "max_size": 30,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Marin de Lothern",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "6+",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Équipage de la Flotte",
+                    "description": "Unité auxiliaire de Base ne comptant pas dans le minimum d'unités de Base requis."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Armure légère"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes de Bord",
+                    "max_select": 1,
+                    "options": [
+                        {
+                            "id": "add_hw",
+                            "name": "Armes de base additionnelles",
+                            "name_en": "Additional Hand Weapons",
+                            "cost": 0,
+                            "cost_per_model": 2
+                        },
+                        {
+                            "id": "bows",
+                            "name": "Arcs",
+                            "name_en": "Bows",
+                            "cost": 0,
+                            "cost_per_model": 4
+                        },
+                        {
+                            "id": "spears",
+                            "name": "Lances & Boucliers",
+                            "name_en": "Spears and Shields",
+                            "cost": 0,
+                            "cost_per_model": 2
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 5,
+                    "profiles": []
+                },
+                {
+                    "id": "standard",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 10,
+                    "profiles": []
+                },
+                {
+                    "id": "champion",
+                    "name": "Maître d'Équipage",
+                    "name_en": "Bosun",
+                    "cost": 10,
+                    "profiles": [
+                        {
+                            "name": "Maître d'Équipage",
+                            "M": "5",
+                            "CC": "4",
+                            "CT": "4",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "5",
+                            "A": "2",
+                            "Cd": "8",
+                            "Svg": "6+",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "20x20"
+                        }
+                    ]
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "high_elf_sea_patrol_sea_rangers",
+            "name": "Rangers Maritimes de Lothern (2+)",
+            "name_en": "Lothern Sea Rangers",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 15,
+            "min_size": 5,
+            "max_size": 15,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Haut Elfe de Base",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Éclaireurs",
+                    "description": "Déployés après les deux armées, n'importe où sur la table à plus de 10 ps de toute figurine ennemie (et hors de ligne de vue s'ils se déploient à moins de 12 ps de l'ennemi). Ils ne peuvent pas charger lors du premier tour si leur camp commence."
+                },
+                {
+                    "name": "Tirailleurs",
+                    "description": "L'unité combat en formation dispersée selon les règles de Tirailleurs (ligne de vue à 360°, reformations libres, malus de -1 pour être touchée au tir, aucun bonus de rang)."
+                },
+                {
+                    "name": "Stoïques",
+                    "description": "Lorsqu'ils affrontent une armée d'Elfes Noirs, les Hauts Elfes sont Immunisés à la Panique."
+                },
+                {
+                    "name": "Haine des Elfes Noirs",
+                    "description": "Au premier tour de chaque corps à corps contre des Elfes Noirs, les figurines peuvent relancer tous leurs jets pour toucher ratés et doivent les poursuivre s'ils fuient."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Arc long",
+                "Armure légère"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shadow_walker",
+                            "name": "Rôdeur Fantôme",
+                            "name_en": "Shadow Walker",
+                            "cost": 14,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [
+                                {
+                                    "name": "Rôdeur Fantôme",
+                                    "M": "5",
+                                    "CC": "4",
+                                    "CT": "5",
+                                    "F": "3",
+                                    "E": "3",
+                                    "PV": "1",
+                                    "I": "5",
+                                    "A": "1",
+                                    "Cd": "8",
+                                    "Svg": "",
+                                    "Inv": "",
+                                    "PU": "1",
+                                    "Socle": "20x20"
+                                }
+                            ],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "high_elf_sea_patrol_rbt_special",
+            "name": "Baliste à Répétition (Spécial — 2 pour 1)",
+            "name_en": "Repeater Bolt Thrower",
+            "slot": "special",
+            "slot_weights": {
+                "special": 0.5
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 100,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Baliste à Répétition",
+                    "M": "-",
+                    "CC": "-",
+                    "CT": "-",
+                    "F": "-",
+                    "E": "7",
+                    "PV": "2",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "-",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "2",
+                    "Socle": ""
+                },
+                {
+                    "name": "Servant Haut Elfe (x2)",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "6+",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20mm"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "high_elf_sea_patrol_rbt_rare",
+            "name": "Baliste à Répétition",
+            "name_en": "Repeater Bolt Thrower",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 0.5
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 100,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Baliste à Répétition",
+                    "M": "-",
+                    "CC": "-",
+                    "CT": "-",
+                    "F": "-",
+                    "E": "7",
+                    "PV": "2",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "-",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "2",
+                    "Socle": ""
+                },
+                {
+                    "name": "Servant Haut Elfe (x2)",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "6+",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20mm"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "high_elf_sea_patrol_great_eagle",
+            "name": "Grand Aigle",
+            "name_en": "Great Eagle",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 0.5
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 50,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Grand Aigle",
+                    "M": "2",
+                    "CC": "5",
+                    "CT": "0",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "3",
+                    "I": "4",
+                    "A": "2",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "3",
+                    "Socle": "40x40"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Vol",
+                    "description": "Cette figurine ou unité peut voler (mouvement de vol de 20 ps au-dessus des terrains et des unités, selon les règles des créatures volantes)."
+                }
+            ],
+            "default_equipment": [],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "high_elf_sea_patrol_aislinn",
+            "name": "Seigneur des Mers Aislinn",
+            "name_en": "Sea Lord Aislinn",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 180,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Seigneur des Mers Aislinn",
+                    "M": "5",
+                    "CC": "6",
+                    "CT": "6",
+                    "F": "4",
+                    "E": "3",
+                    "PV": "3",
+                    "I": "7",
+                    "A": "3",
+                    "Cd": "10",
+                    "Svg": "4+",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Maître des Brumes (Tempête du Chaos)",
+                    "description": "Général obligatoire en Patrouille Maritime. Après le déploiement, la Garde Maritime et les Balistes bénéficient d'une phase de tir gratuite avant le tour 1."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Armure lourde",
+                "Bouclier",
+                "Honneur Maître des Brumes (gratuit)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "weapons",
+                "armour",
+                "talismans",
+                "enchanted",
+                "honours"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        }
+    ]
+}

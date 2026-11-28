@@ -1,0 +1,1715 @@
+{
+    "id": "slayer_army",
+    "name": "Armée Tueuse de Karak Kadrin",
+    "name_en": "Slayer Army of Karak Kadrin",
+    "book": "Tempête du Chaos (V6 — 2004) : Armée Tueuse de Karak Kadrin",
+    "year": 2004,
+    "era_2003": false,
+    "is_special_army": true,
+    "allows_mercenaries": false,
+    "accent": "#c8501e",
+    "emblem": "🪓",
+    "description": "Ost fanatique du Culte de Grimnir : 100 % Tueurs Indémoralisables, Chercheurs de Mort, Confrérie de Grimnir, Pirates de Long Drong en Spécial et Faucheuse de Gobelins de Malakai Makaisson.",
+    "lore_access": [],
+    "army_rules": [
+        "4 Dés de Dissipation de base (anti-magie Naine), aucun sorcier.",
+        "Au maximum la moitié de vos choix d'unités de Base peuvent être des Chercheurs de Mort (Doomseekers).",
+        "Pirates Tueurs de Long Drong (0–1) en choix Spécial ; Faucheuse de Gobelins de Malakai Makaisson (0–1) en choix Rare."
+    ],
+    "magic_items": [
+        {
+            "id": "dwarfs_2006_runes_armour_rune_of_stone",
+            "name": "Rune de Pierre",
+            "name_en": "Rune of Stone",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 5,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Plusieurs exemplaires de cette rune n'ont aucun effet supplémentaire. Cette rune ajoute +1 à la sauvegarde d'armure du personnage. Elle constitue une exception à la Règle de Fierté interdisant de reproduire la même combinaison de runes sur plusieurs objets : une Rune de Pierre isolée peut donc être gravée sur l'armure de n'importe quel personnage."
+        },
+        {
+            "id": "dwarfs_2006_runes_armour_rune_of_iron",
+            "name": "Rune de Fer",
+            "name_en": "Rune of Iron",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Cette rune confère une sauvegarde invulnérable de 6+. Deux runes confèrent une sauvegarde invulnérable de 5+, mais on ne peut en prendre trois car seule la Rune Majeure d'Invulnérabilité peut lier une telle puissance."
+        },
+        {
+            "id": "dwarfs_2006_runes_armour_rune_of_preservation",
+            "name": "Rune de Préservation",
+            "name_en": "Rune of Preservation",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Plusieurs exemplaires de cette rune n'ont aucun effet supplémentaire. Cette rune immunise le porteur aux règles spéciales Coup Fatal et Attaques Empoisonnées : les attaques dirigées contre cette figurine sont résolues comme si l'attaquant ne possédait ni l'une ni l'autre de ces capacités."
+        },
+        {
+            "id": "dwarfs_2006_runes_armour_master_rune_of_gromril",
+            "name": "Rune Majeure de Gromril",
+            "name_en": "Master Rune of Gromril",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère une sauvegarde d'armure de 1+ qui ne peut être améliorée d'aucune manière."
+        },
+        {
+            "id": "dwarfs_2006_runes_armour_rune_of_shielding",
+            "name": "Rune de Protection",
+            "name_en": "Rune of Shielding",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Plusieurs exemplaires de cette rune n'ont aucun effet supplémentaire. Le personnage bénéficie d'une sauvegarde invulnérable de 2+ contre les attaques de tir et les sorts définis comme des Projectiles Magiques."
+        },
+        {
+            "id": "dwarfs_2006_runes_armour_rune_of_resistance",
+            "name": "Rune de Résistance",
+            "name_en": "Rune of Resistance",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Plusieurs exemplaires de cette rune n'ont aucun effet supplémentaire. Permet au personnage de relancer toute sauvegarde d'armure ratée."
+        },
+        {
+            "id": "dwarfs_2006_runes_armour_master_rune_of_adamant",
+            "name": "Rune Majeure d'Adamant",
+            "name_en": "Master Rune of Adamant",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Cette rune ajoute +1 à l'Endurance du personnage."
+        },
+        {
+            "id": "dwarfs_2006_runes_armour_master_rune_of_steel",
+            "name": "Rune Majeure d'Acier",
+            "name_en": "Master Rune of Steel",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Toutes les attaques dirigées contre le porteur de cette rune dont la Force est supérieure à 5 sont traitées comme ayant une Force de 5."
+        },
+        {
+            "id": "dwarfs_2006_runes_armour_rune_of_fortitude",
+            "name": "Rune de Force d'Âme",
+            "name_en": "Rune of Fortitude",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Cette rune confère +1 Point de Vie à son porteur."
+        },
+        {
+            "id": "dwarfs_2006_runes_banners_ancestor_rune",
+            "name": "Rune des Ancêtres",
+            "name_en": "Ancestor Rune",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 10,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Une seule utilisation) Si l'unité portant une bannière gravée de cette rune doit effectuer un test de Moral, la rune est dépensée : lancez 1D6. Sur 4+, l'unité et tout personnage l'ayant rejointe effectuent le test comme s'ils étaient Tenaces. Une seule rune peut être dépensée par test de Moral."
+        },
+        {
+            "id": "dwarfs_2006_runes_banners_rune_of_sanctuary",
+            "name": "Rune de Sanctuaire",
+            "name_en": "Rune of Sanctuary",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Chaque rune confère une Résistance à la Magie (1) cumulative à l'unité portant l'étendard."
+        },
+        {
+            "id": "dwarfs_2006_runes_banners_rune_of_determination",
+            "name": "Rune de Détermination",
+            "name_en": "Rune of Determination",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Une seule utilisation ; plusieurs exemplaires n'ont aucun effet supplémentaire) L'unité peut effectuer un test de Moral avec un seul 1D6 au lieu de 2D6."
+        },
+        {
+            "id": "dwarfs_2006_runes_banners_rune_of_battle",
+            "name": "Rune de Bataille",
+            "name_en": "Rune of Battle",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Plusieurs exemplaires de cette rune n'ont aucun effet supplémentaire. L'unité ajoute un bonus supplémentaire de +1 à son résultat de combat."
+        },
+        {
+            "id": "dwarfs_2006_runes_banners_rune_of_stoicism",
+            "name": "Rune de Stoïcisme",
+            "name_en": "Rune of Stoicism",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Plusieurs exemplaires de cette rune n'ont aucun effet supplémentaire. La Puissance d'Unité de l'unité (y compris tout personnage qui l'a rejointe) est doublée pour déterminer la supériorité numérique."
+        },
+        {
+            "id": "dwarfs_2006_runes_banners_rune_of_courage",
+            "name": "Rune de Courage",
+            "name_en": "Rune of Courage",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Plusieurs exemplaires de cette rune n'ont aucun effet supplémentaire. L'unité est immunisée à la Peur et à la Terreur."
+        },
+        {
+            "id": "dwarfs_2006_runes_banners_rune_of_guarding",
+            "name": "Rune de Sauvegarde",
+            "name_en": "Rune of Guarding",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Porteur de la Grande Bannière uniquement ; plusieurs exemplaires n'ont aucun effet supplémentaire) Le porteur d'un étendard gravé de la Rune de Sauvegarde bénéficie d'une sauvegarde invulnérable de 5+."
+        },
+        {
+            "id": "dwarfs_2006_runes_banners_master_rune_of_grungni",
+            "name": "Rune Majeure de Grungni",
+            "name_en": "Master Rune of Grungni",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Toute unité naine amie située dans un rayon de 6 ps d'un étendard gravé de cette rune bénéficie d'une sauvegarde invulnérable de 5+ contre les attaques de tir et tous les sorts définis comme des Projectiles Magiques."
+        },
+        {
+            "id": "dwarfs_2006_runes_banners_rune_of_slowness",
+            "name": "Rune de Lenteur",
+            "name_en": "Rune of Slowness",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Tout ennemi chargeant l'unité soustrait 1D6 ps à sa distance de charge (s'il échoue à entrer au contact, toutes les règles habituelles de charge ratée s'appliquent). Si plusieurs runes de ce type sont gravées, leurs effets ne se cumulent pas : lancez 1D6 par rune et conservez le résultat le plus élevé."
+        },
+        {
+            "id": "dwarfs_2006_runes_banners_strollaz_s_rune",
+            "name": "Rune de Strollaz",
+            "name_en": "Strollaz's Rune",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 55,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Après le déploiement mais avant de lancer le dé pour déterminer qui joue en premier, l'unité portant cette bannière et toutes les unités naines amies (sauf les Gyrocoptères) situées dans un rayon de 12 ps peuvent effectuer un mouvement normal immédiat (y compris une marche forcée, mais pas une charge). Les unités ayant effectué ce mouvement comptent comme s'étant déplacées durant le premier tour pour les restrictions de tir."
+        },
+        {
+            "id": "dwarfs_2006_runes_banners_master_rune_of_fear",
+            "name": "Rune Majeure de Peur",
+            "name_en": "Master Rune of Fear",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 75,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "L'unité cause la Peur."
+        },
+        {
+            "id": "dwarfs_2006_runes_banners_master_rune_of_stromni_redbeard",
+            "name": "Rune Majeure de Stromni Barbe-Rouge",
+            "name_en": "Master Rune of Stromni Redbeard",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 100,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Cette rune ajoute un bonus supplémentaire de +1 au résultat de combat de tous les corps à corps impliquant au moins une unité naine amie située dans un rayon de 12 ps."
+        },
+        {
+            "id": "dwarfs_2006_runes_banners_master_rune_of_valaya",
+            "name": "Rune Majeure de Valaya",
+            "name_en": "Master Rune of Valaya",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 100,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Cette rune ajoute +2 à toutes les tentatives de dissipation effectuées par le joueur propriétaire. Tout sort qui Reste en jeu est dissipé automatiquement au début de la phase de Magie de n'importe quel joueur si la cible qu'il affecte se trouve dans un rayon de 12 ps de l'étendard."
+        },
+        {
+            "id": "dwarfs_2006_runes_engineering_rune_of_burning",
+            "name": "Rune Incandescente",
+            "name_en": "Rune of Burning",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 5,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Les munitions tirées par la machine de guerre effectuent des Attaques Enflammées (qui comptent aussi comme des attaques magiques grâce à la rune). Contre les cibles Inflammables (Momies, Hommes-Arbres, etc.), les blessures non sauvegardées sont doublées. Contre les créatures dotées de Régénération, subir une ou plusieurs blessures d'une Attaque Enflammée empêche d'utiliser la Régénération pour le reste de la phase (voire pour toute la bataille pour certaines créatures comme les Trolls)."
+        },
+        {
+            "id": "dwarfs_2006_runes_engineering_rune_of_reloading",
+            "name": "Rune de Rechargement",
+            "name_en": "Rune of Reloading",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 10,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "La machine de guerre peut tirer à chaque tour, tant qu'il reste au moins un servant en vie, même si elle a subi un Incident de tir au tour précédent."
+        },
+        {
+            "id": "dwarfs_2006_runes_engineering_flakkson_s_rune_of_seeking",
+            "name": "Rune Chercheuse de Flakkson",
+            "name_en": "Flakkson's Rune of Seeking",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Balistes uniquement) Chaque rune ajoute +1 aux jets pour toucher de la Baliste contre les cibles disposant de la règle spéciale Vol, sans toutefois pouvoir améliorer le résultat requis au-delà de 2+."
+        },
+        {
+            "id": "dwarfs_2006_runes_engineering_stalwart_rune",
+            "name": "Rune de Fermeté",
+            "name_en": "Stalwart Rune",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Cette rune ajoute +1 au résultat de combat des servants."
+        },
+        {
+            "id": "dwarfs_2006_runes_engineering_valiant_rune",
+            "name": "Rune de Vaillance",
+            "name_en": "Valiant Rune",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Tant que leur machine de guerre n'est pas détruite, les servants et tout Maître Ingénieur qui l'a rejointe sont Indémoralisables."
+        },
+        {
+            "id": "dwarfs_2006_runes_engineering_rune_of_fortune",
+            "name": "Rune de Fortune",
+            "name_en": "Rune of Fortune",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Une seule utilisation) Si une machine porte la Rune de Fortune, le joueur peut l'utiliser pour transformer le résultat d'un jet sur le Tableau des Incidents de tir de la machine en un 6."
+        },
+        {
+            "id": "dwarfs_2006_runes_engineering_rune_of_accuracy",
+            "name": "Rune de Précision",
+            "name_en": "Rune of Accuracy",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Catapulte à Rancunes uniquement ; plusieurs exemplaires n'ont aucun effet supplémentaire) Le joueur nain peut relancer le Dé de Dispersion s'il le souhaite (uniquement le Dé de Dispersion, pas le Dé d'Artillerie) afin d'améliorer la précision du tir. Vous devez accepter le résultat du second jet."
+        },
+        {
+            "id": "dwarfs_2006_runes_engineering_rune_of_penetrating",
+            "name": "Rune de Pénétration",
+            "name_en": "Rune of Penetrating",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "La Force d'une touche infligée par la machine de guerre augmente de +1, jusqu'à un maximum de 10."
+        },
+        {
+            "id": "dwarfs_2006_runes_engineering_master_rune_of_skewering",
+            "name": "Rune Majeure d'Empalement",
+            "name_en": "Master Rune of Skewering",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Une seule utilisation ; Baliste uniquement) Une fois par partie, la Baliste touche sur 2+ sans aucun modificateur. Vous devez déclarer l'utilisation de cette rune avant de lancer le dé pour toucher."
+        },
+        {
+            "id": "dwarfs_2006_runes_engineering_master_rune_of_immolation",
+            "name": "Rune Majeure d'Immolation",
+            "name_en": "Master Rune of Immolation",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Une seule utilisation) Le joueur nain peut faire exploser la machine à la fin de n'importe quelle manche de corps à corps, avant de calculer le résultat de combat. La machine et tous ses servants sont tués. Chaque unité ennemie engagée au corps à corps avec la machine de guerre subit 2D6 touches magiques de Force 4 réparties comme des tirs."
+        },
+        {
+            "id": "dwarfs_2006_runes_engineering_master_rune_of_disguise",
+            "name": "Rune Majeure de Dissimulation",
+            "name_en": "Master Rune of Disguise",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Tant qu'elle ne se déplace pas et ne tire pas, la machine ne peut pas être vue et ne peut donc être ni prise pour cible par des sorts, ni visée au tir, ni chargée. Dès que la machine se déplace, tire, ou qu'une unité ennemie s'approche à moins de 3 ps, elle est révélée et peut être vue et attaquée normalement pour le reste de la bataille."
+        },
+        {
+            "id": "dwarfs_2006_runes_engineering_rune_of_forging",
+            "name": "Rune de Forge",
+            "name_en": "Rune of Forging",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Canon uniquement ; plusieurs exemplaires n'ont aucun effet supplémentaire) Permet au joueur propriétaire de relancer le Dé d'Artillerie lorsqu'il obtient un Incident de tir (pour le tir initial comme pour le rebond). Vous devez conserver le second résultat, même s'il s'agit d'un autre Incident de tir."
+        },
+        {
+            "id": "dwarfs_2006_runes_engineering_master_rune_of_defence",
+            "name": "Rune Majeure de Défense",
+            "name_en": "Master Rune of Defence",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "La machine de guerre et ses servants sont toujours considérés comme bénéficiant d'un couvert lourd contre les tirs ennemis."
+        },
+        {
+            "id": "dwarfs_2006_runes_talismans_rune_of_the_furnace",
+            "name": "Rune de la Fournaise",
+            "name_en": "Rune of the Furnace",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 5,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Le porteur de cette rune est immunisé au feu et ne peut être affecté par aucune attaque ennemie purement composée de flammes (Boule de Feu, flammes d'un Lance-Feu skaven, souffle d'un Dragon Haut Elfe, etc.)."
+        },
+        {
+            "id": "dwarfs_2006_runes_talismans_rune_of_luck",
+            "name": "Rune de Chance",
+            "name_en": "Rune of Luck",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Une seule utilisation) Cette rune permet à son porteur de relancer n'importe quel jet unique pour toucher, pour blesser, de sauvegarde d'armure ou de sauvegarde invulnérable durant la partie."
+        },
+        {
+            "id": "dwarfs_2006_runes_talismans_rune_of_warding",
+            "name": "Rune de Garde",
+            "name_en": "Rune of Warding",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Chaque rune confère une Résistance à la Magie (1) cumulative au personnage et à l'unité qu'il accompagne."
+        },
+        {
+            "id": "dwarfs_2006_runes_talismans_rune_of_brotherhood",
+            "name": "Rune de Fraternité",
+            "name_en": "Rune of Brotherhood",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Une seule utilisation ; plusieurs exemplaires n'ont aucun effet supplémentaire ; ne peut pas être utilisée par un personnage doté d'une Pierre de Serment ou de Porteurs de Bouclier) Un personnage portant cette rune peut soit se déployer avec une unité de Rangers utilisant la règle Éclaireurs comme s'il possédait lui-même cette règle, soit rejoindre une unité de Mineurs utilisant la règle Progression Souterraine et arriver sur la table avec eux."
+        },
+        {
+            "id": "dwarfs_2006_runes_talismans_master_rune_of_dismay",
+            "name": "Rune Majeure de Consternation",
+            "name_en": "Master Rune of Dismay",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Une seule utilisation) Normalement gravée dans un livre ou sur un cor de guerre, cette rune s'utilise durant le tour adverse avant la déclaration des charges. Toutes les unités ennemies sur la table qui ne sont pas Immunisées à la Psychologie doivent effectuer un test de Commandement : en cas d'échec, elles sont si consternées qu'elles ne peuvent déclarer aucune charge durant ce tour. Les unités se déplaçant en phase des Mouvements Obligatoires ne sont pas affectées."
+        },
+        {
+            "id": "dwarfs_2006_runes_talismans_master_rune_of_challenge",
+            "name": "Rune Majeure de Défi",
+            "name_en": "Master Rune of Challenge",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Une seule utilisation) Normalement gravée dans un livre ou sur un cor de guerre, cette rune s'utilise durant le tour adverse avant la déclaration des charges. Désignez une unité ennemie dans un rayon de 20 ps du porteur (elle doit être en mesure de charger et d'atteindre le porteur ou son unité selon les règles normales). L'unité ennemie doit soit déclarer une charge contre le porteur (et son unité), soit fuir durant la phase des Mouvements Obligatoires comme si elle avait raté un test de Panique. Sans effet sur les unités Immunisées à la Psychologie."
+        },
+        {
+            "id": "dwarfs_2006_runes_talismans_rune_of_spellbreaking",
+            "name": "Rune d'Anti-Magie",
+            "name_en": "Rune of Spellbreaking",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Forgerons des Runes et Seigneurs des Runes uniquement ; Une seule utilisation) Permet de dissiper automatiquement un sort ennemi sans lancer de dés. Ne fonctionne pas contre les sorts lancés avec Pouvoir Irrésistible."
+        },
+        {
+            "id": "dwarfs_2006_runes_talismans_rune_of_fate",
+            "name": "Rune du Destin",
+            "name_en": "Rune of Fate",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Une seule utilisation ; plusieurs exemplaires n'ont aucun effet supplémentaire) La figurine bénéficie d'une sauvegarde invulnérable de 2+ contre la première blessure subie et non sauvegardée par son armure."
+        },
+        {
+            "id": "dwarfs_2006_runes_talismans_master_rune_of_spite",
+            "name": "Rune Majeure d'Invulnérabilité",
+            "name_en": "Master Rune of Spite",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Cette rune confère une sauvegarde invulnérable de 4+."
+        },
+        {
+            "id": "dwarfs_2006_runes_talismans_master_rune_of_balance",
+            "name": "Rune Majeure d'Équilibre",
+            "name_en": "Master Rune of Balance",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Forgerons des Runes et Seigneurs des Runes uniquement) Durant la phase de Magie adverse, cette rune permet au joueur propriétaire de retirer un dé de la réserve de Dés de Pouvoir ennemie et de l'ajouter à sa propre réserve de Dés de Dissipation."
+        },
+        {
+            "id": "dwarfs_2006_runes_talismans_master_rune_of_spellbinding",
+            "name": "Rune Majeure de Captation",
+            "name_en": "Master Rune of Spellbinding",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Forgerons des Runes et Seigneurs des Runes uniquement) Confère un bonus de +1 à toutes les tentatives de dissipation effectuées par le joueur propriétaire."
+        },
+        {
+            "id": "dwarfs_2006_runes_talismans_spelleater_rune",
+            "name": "Rune Tueuse de Sorts",
+            "name_en": "Spelleater Rune",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Forgerons des Runes et Seigneurs des Runes uniquement ; Une seule utilisation) Fonctionne exactement comme une Rune d'Anti-Magie (dissipe automatiquement un sort ennemi hors Pouvoir Irrésistible). De plus, lorsque le sort est annulé, lancez 1D6 : sur 4+, le Sorcier adverse oublie ce sort et ne peut plus le lancer pour le reste de la partie."
+        },
+        {
+            "id": "dwarfs_2006_runes_talismans_master_rune_of_kingship",
+            "name": "Rune Majeure de Royauté",
+            "name_en": "Master Rune of Kingship",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 100,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Couronne d'un Seigneur Nain uniquement) Le Seigneur Nain et l'unité qu'il mène sont Tenaces et immunisés à la Peur et à la Terreur."
+        },
+        {
+            "id": "dwarfs_2006_runes_weapons_rune_of_fire",
+            "name": "Rune de Feu",
+            "name_en": "Rune of Fire",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 5,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "L'arme effectue des Attaques Enflammées."
+        },
+        {
+            "id": "dwarfs_2006_runes_weapons_rune_of_speed",
+            "name": "Rune de Vitesse",
+            "name_en": "Rune of Speed",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 5,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Le porteur de cette arme ajoute +1 à son Initiative."
+        },
+        {
+            "id": "dwarfs_2006_runes_weapons_rune_of_striking",
+            "name": "Rune de Frappe",
+            "name_en": "Rune of Striking",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 10,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Le porteur de cette arme ajoute +1 à sa Capacité de Combat."
+        },
+        {
+            "id": "dwarfs_2006_runes_weapons_grudge_rune",
+            "name": "Rune de Rancune",
+            "name_en": "Grudge Rune",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Plusieurs exemplaires de cette rune n'ont aucun effet supplémentaire. Désignez un personnage ou un monstre ennemi au début de la partie en le notant secrètement sur votre liste d'armée. Le porteur peut relancer ses jets pour toucher ratés au corps à corps contre cette figurine."
+        },
+        {
+            "id": "dwarfs_2006_runes_weapons_master_rune_of_kragg_the_grim",
+            "name": "Rune Majeure de Kragg le Sévère",
+            "name_en": "Master Rune of Kragg The Grim",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Armes lourdes uniquement) Permet à une arme lourde runique de conserver toutes ses règles normales d'arme lourde (+2 en Force, frappe en dernier, etc.)."
+        },
+        {
+            "id": "dwarfs_2006_runes_weapons_rune_of_cleaving",
+            "name": "Rune Tranchante",
+            "name_en": "Rune of Cleaving",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Le porteur de cette arme ajoute +1 à sa Force."
+        },
+        {
+            "id": "dwarfs_2006_runes_weapons_master_rune_of_swiftness",
+            "name": "Rune Majeure de Rapidité",
+            "name_en": "Master Rune of Swiftness",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Une arme gravée de cette rune frappe toujours en premier, même contre des ennemis ayant chargé. Si les deux camps frappent en premier, la plus haute Initiative a priorité ; en cas d'égalité, suivez les règles habituelles pour déterminer qui frappe en premier."
+        },
+        {
+            "id": "dwarfs_2006_runes_weapons_rune_of_fury",
+            "name": "Rune de Fureur",
+            "name_en": "Rune of Fury",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Le porteur de cette arme ajoute +1 à sa caractéristique d'Attaques."
+        },
+        {
+            "id": "dwarfs_2006_runes_weapons_rune_of_might",
+            "name": "Rune de Puissance",
+            "name_en": "Rune of Might",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Plusieurs exemplaires de cette rune n'ont aucun effet supplémentaire. La Force du porteur est doublée contre tout ennemi ayant une Endurance de 5 ou supérieure."
+        },
+        {
+            "id": "dwarfs_2006_runes_weapons_rune_of_snorri_spangelhelm",
+            "name": "Rune de Snorri Spangelhelm",
+            "name_en": "Rune of Snorri Spangelhelm",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Tous les coups portés avec une arme gravée de cette rune bénéficient d'un bonus de +1 pour toucher. Plusieurs runes sont cumulatives, mais ne peuvent pas réduire le résultat requis pour toucher en dessous de 2+."
+        },
+        {
+            "id": "dwarfs_2006_runes_weapons_master_rune_of_flight",
+            "name": "Rune Majeure de Vol",
+            "name_en": "Master Rune of Flight",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Ne peut pas être utilisée par les personnages Tueurs) Une arme portant cette rune fonctionne comme une arme de jet d'une portée de 12 ps, à ceci près qu'elle peut cibler n'importe quelle figurine ennemie en ligne de vue non engagée au corps à corps. La cible subit automatiquement une touche résolue comme au corps à corps (toutes les autres runes de l'arme s'appliquent donc), puis l'arme revient dans la main du porteur. Elle peut aussi être utilisée au corps à corps comme une arme de base magique, sans autre effet particulier de cette rune."
+        },
+        {
+            "id": "dwarfs_2006_runes_weapons_master_rune_of_breaking",
+            "name": "Rune Majeure Brisante",
+            "name_en": "Master Rune of Breaking",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Si le personnage nain inflige une touche à un ennemi portant une arme magique, celle-ci est immédiatement détruite."
+        },
+        {
+            "id": "dwarfs_2006_runes_weapons_master_rune_of_alaric_the_mad",
+            "name": "Rune Majeure d'Alaric le Fou",
+            "name_en": "Master Rune of Alaric The Mad",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Lorsqu'une cible est blessée par cette arme, aucune sauvegarde d'armure n'est autorisée."
+        },
+        {
+            "id": "dwarfs_2006_runes_weapons_master_rune_of_smiting",
+            "name": "Rune Majeure de Châtiment",
+            "name_en": "Master Rune of Smiting",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 70,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Un ennemi blessé par une arme portant la Rune Majeure de Châtiment (après sauvegardes, etc.) subit non pas 1 mais 1D6 blessures."
+        },
+        {
+            "id": "dwarfs_2006_runes_weapons_master_rune_of_skalf_blackhammer",
+            "name": "Rune Majeure de Skalf Marteau-Noir",
+            "name_en": "Master Rune of Skalf Blackhammer",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 75,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Une arme portant cette rune frappe toujours avec une Force suffisante pour blesser sa cible sur 2+ en fonction de son Endurance. Cette Force est également utilisée pour calculer le modificateur de sauvegarde d'armure (par exemple, contre une Endurance de 4, une Force de 6 est nécessaire pour blesser sur 2+, d'où un modificateur de -3 à la sauvegarde)."
+        }
+    ],
+    "units": [
+        {
+            "id": "slayer_army_daemon_slayer",
+            "name": "Tueur de Démons",
+            "name_en": "Daemon Slayer",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 110,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Tueur de Démons",
+                    "M": "3",
+                    "CC": "7",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "5",
+                    "A": "4",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20mm"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Résolus",
+                    "description": "Les Nains (à l'exception des Gyrocoptères) fuient et poursuivent de 2D6-1 ps au lieu des 2D6 ps habituels."
+                },
+                {
+                    "name": "Rancune Ancestrale (Haine des Peaux-Vertes)",
+                    "description": "Les Nains haïssent tous les types d'Orques, de Gobelins, de Snotlings, de Gobelins de la Nuit, d'Orques Noirs, d'Hobgobelins et de Gnoblars : tous les Peaux-Vertes sans exception."
+                },
+                {
+                    "name": "Implacables",
+                    "description": "Les unités naines peuvent effectuer des marches forcées même si des ennemis se trouvent à moins de 8 ps."
+                },
+                {
+                    "name": "Indémoralisable",
+                    "description": "Ces troupes ne rompent jamais au corps à corps (elles ne font jamais de test de moral) et sont Immunisées à la Psychologie (Panique, Peur, Terreur, etc.)."
+                },
+                {
+                    "name": "Solitaire (Nains)",
+                    "description": "Les Tueurs de Démons et les Tueurs de Dragons ne peuvent combattre que seuls ou rejoindre une unité de Tueurs, et ne peuvent jamais être le Général de l'armée."
+                },
+                {
+                    "name": "Tueur",
+                    "description": "Pour blesser au corps à corps, la Force d'un Tueur (y compris les bonus d'armes, comme une arme lourde) est augmentée jusqu'à égaler l'Endurance de son adversaire, jusqu'à un maximum de Force 6. Si l'Endurance de la cible est inférieure, il utilise sa Force normale."
+                }
+            ],
+            "default_equipment": [
+                "Compétences de Tueur",
+                "Haches de Tueur"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "runes_weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "slayer_army_dragon_slayer",
+            "name": "Tueur de Dragons",
+            "name_en": "Dragon Slayer",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 50,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Tueur de Dragons",
+                    "M": "3",
+                    "CC": "6",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "4",
+                    "A": "3",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20mm"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Résolus",
+                    "description": "Les Nains (à l'exception des Gyrocoptères) fuient et poursuivent de 2D6-1 ps au lieu des 2D6 ps habituels."
+                },
+                {
+                    "name": "Rancune Ancestrale (Haine des Peaux-Vertes)",
+                    "description": "Les Nains haïssent tous les types d'Orques, de Gobelins, de Snotlings, de Gobelins de la Nuit, d'Orques Noirs, d'Hobgobelins et de Gnoblars : tous les Peaux-Vertes sans exception."
+                },
+                {
+                    "name": "Implacables",
+                    "description": "Les unités naines peuvent effectuer des marches forcées même si des ennemis se trouvent à moins de 8 ps."
+                },
+                {
+                    "name": "Indémoralisable",
+                    "description": "Ces troupes ne rompent jamais au corps à corps (elles ne font jamais de test de moral) et sont Immunisées à la Psychologie (Panique, Peur, Terreur, etc.)."
+                },
+                {
+                    "name": "Solitaire (Nains)",
+                    "description": "Les Tueurs de Démons et les Tueurs de Dragons ne peuvent combattre que seuls ou rejoindre une unité de Tueurs, et ne peuvent jamais être le Général de l'armée."
+                },
+                {
+                    "name": "Tueur",
+                    "description": "Pour blesser au corps à corps, la Force d'un Tueur (y compris les bonus d'armes, comme une arme lourde) est augmentée jusqu'à égaler l'Endurance de son adversaire, jusqu'à un maximum de Force 6. Si l'Endurance de la cible est inférieure, il utilise sa Force normale."
+                }
+            ],
+            "default_equipment": [
+                "Compétences de Tueur",
+                "Haches de Tueur"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "runes_weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "slayer_army_troll_slayers",
+            "name": "Tueurs de Trolls",
+            "name_en": "Troll Slayers",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 11,
+            "min_size": 5,
+            "max_size": 30,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Tueur de Trolls",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20mm"
+                },
+                {
+                    "name": "Tueur de Géants",
+                    "M": "3",
+                    "CC": "5",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "3",
+                    "A": "2",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20mm"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Rancune Ancestrale (Haine des Peaux-Vertes)",
+                    "description": "Les Nains haïssent tous les types d'Orques, de Gobelins, de Snotlings, de Gobelins de la Nuit, d'Orques Noirs, d'Hobgobelins et de Gnoblars : tous les Peaux-Vertes sans exception."
+                },
+                {
+                    "name": "Indémoralisable",
+                    "description": "Ces troupes ne rompent jamais au corps à corps (elles ne font jamais de test de moral) et sont Immunisées à la Psychologie (Panique, Peur, Terreur, etc.)."
+                },
+                {
+                    "name": "Résolus",
+                    "description": "Les Nains (à l'exception des Gyrocoptères) fuient et poursuivent de 2D6-1 ps au lieu des 2D6 ps habituels."
+                },
+                {
+                    "name": "Implacables",
+                    "description": "Les unités naines peuvent effectuer des marches forcées même si des ennemis se trouvent à moins de 8 ps."
+                },
+                {
+                    "name": "Tueur",
+                    "description": "Pour blesser au corps à corps, la Force d'un Tueur (y compris les bonus d'armes, comme une arme lourde) est augmentée jusqu'à égaler l'Endurance de son adversaire, jusqu'à un maximum de Force 6. Si l'Endurance de la cible est inférieure, il utilise sa Force normale."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Haches de Tueur"
+            ],
+            "option_groups": [],
+            "command_group": [
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 50
+                },
+                {
+                    "id": "champion",
+                    "name": "Champion",
+                    "name_en": "Champion",
+                    "cost": 15,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Nain",
+                            "M": "3",
+                            "CC": "4",
+                            "CT": "3",
+                            "F": "3",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "1",
+                            "Cd": "9",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "20x20"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 6,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 50,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "slayer_army_doomseeker",
+            "name": "Chercheur de Mort (Doomseeker)",
+            "name_en": "Slayer Doomseeker",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 65,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Chercheur de Mort",
+                    "M": "3",
+                    "CC": "5",
+                    "CT": "1",
+                    "F": "5",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "2",
+                    "A": "Spécial",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Tourbillon de Mort",
+                    "description": "Indémoralisable, Haine des Peaux-Vertes, -1 pour être touché. Inflige 1 touche auto à chaque figurine en contact (1D3 sur cible unique)."
+                },
+                {
+                    "name": "Limite de Base",
+                    "description": "Au maximum la moitié de vos choix de Base peuvent être des Chercheurs de Mort."
+                }
+            ],
+            "default_equipment": [
+                "Haches-fléaux tournoyantes"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "slayer_army_brotherhood_of_grimnir",
+            "name": "Confrérie de Grimnir",
+            "name_en": "Brotherhood of Grimnir",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 15,
+            "min_size": 5,
+            "max_size": 30,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Frère de Grimnir",
+                    "M": "3",
+                    "CC": "5",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Élite Tueuse de Karak Kadrin",
+                    "description": "Indémoralisable, Tueur, Haine des Peaux-Vertes, Svg Invulnérable 6+ (tatouages de Grimnir)."
+                }
+            ],
+            "default_equipment": [
+                "Haches de Tueur (2 armes de base & arme lourde)"
+            ],
+            "option_groups": [],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 6,
+                    "profiles": []
+                },
+                {
+                    "id": "standard",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 12,
+                    "profiles": []
+                },
+                {
+                    "id": "giant_slayer",
+                    "name": "Tueur de Géants",
+                    "name_en": "Giant Slayer",
+                    "cost": 15,
+                    "profiles": [
+                        {
+                            "name": "Tueur de Géants",
+                            "M": "3",
+                            "CC": "5",
+                            "CT": "3",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "2",
+                            "Cd": "10",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "20x20"
+                        }
+                    ]
+                }
+            ],
+            "unit_banner_allowance": 50,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "slayer_army_long_drong",
+            "name": "Pirates Tueurs de Long Drong (0–1)",
+            "name_en": "Long Drong's Slayer Pirates",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 75,
+            "model_cost": 12,
+            "min_size": 10,
+            "max_size": 30,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Nain",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "3",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Indémoralisable",
+                    "description": "Ces troupes ne rompent jamais au corps à corps (elles ne font jamais de test de moral) et sont Immunisées à la Psychologie (Panique, Peur, Terreur, etc.)."
+                },
+                {
+                    "name": "Nains",
+                    "description": "Les Nains fuient et poursuivent de 2D6-1 ps, haïssent tous les Orques et Gobelins, et peuvent effectuer des marches forcées même s'il y a des ennemis dans un rayon de 8 ps."
+                }
+            ],
+            "default_equipment": [
+                "Des tonnes de pistolets !",
+                "Arme de base"
+            ],
+            "option_groups": [],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 0,
+                    "cost_per_model": 0,
+                    "included": true,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "champion",
+                    "name": "Champion",
+                    "name_en": "Champion",
+                    "cost": 0,
+                    "cost_per_model": 0,
+                    "included": true,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Drong",
+                            "M": "3",
+                            "CC": "6",
+                            "CT": "4",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "2",
+                            "I": "4",
+                            "A": "3(4)",
+                            "Cd": "10",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 0,
+                    "cost_per_model": 0,
+                    "included": true,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "slayer_army_goblin_hewer",
+            "name": "Faucheuse de Gobelins de Malakai Makaisson (0–1)",
+            "name_en": "Malakai Makaisson's Goblin-Hewer",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 130,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Malakai Makaisson",
+                    "M": "3",
+                    "CC": "5",
+                    "CT": "5",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "3",
+                    "A": "3",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "3",
+                    "Socle": ""
+                },
+                {
+                    "name": "Servant Tueur (×2)",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": ""
+                },
+                {
+                    "name": "Faucheuse de Gobelins",
+                    "M": "-",
+                    "CC": "-",
+                    "CT": "-",
+                    "F": "-",
+                    "E": "7",
+                    "PV": "3",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "-",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Tueurs Indémoralisables",
+                    "description": "Malakai et ses 2 servants sont des Tueurs (Indémoralisables, Haine des Peaux-Vertes)."
+                },
+                {
+                    "name": "Lancer de Haches",
+                    "description": "Utilise la CT 5 de Malakai (portée 48 ps) ; inflige 1D3 touches F4 (-2 Svg) par rang de la cible."
+                }
+            ],
+            "default_equipment": [
+                "Faucheuse de Gobelins (48 ps, F4, -2 Svg)",
+                "Arquebuse à répétition de Malakai (Tirs Multiples ×3)",
+                "Armes lourdes (servants)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "slayer_army_ungrim",
+            "name": "Ungrim Poing de Fer, Roi Tueur de Karak Kadrin",
+            "name_en": "Ungrim Ironfist, Slayer King of Karak Kadrin",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1,
+                "hero": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 465,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Ungrim Poing de Fer, Roi Tueur de Karak Kadrin",
+                    "M": "3",
+                    "CC": "7",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "3(4)",
+                    "I": "5",
+                    "A": "4",
+                    "Cd": "10",
+                    "Svg": "3",
+                    "Inv": "4",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Rancune Ancestrale (Haine des Peaux-Vertes)",
+                    "description": "Les Nains haïssent tous les types d'Orques, de Gobelins, de Snotlings, de Gobelins de la Nuit, d'Orques Noirs, d'Hobgobelins et de Gnoblars : tous les Peaux-Vertes sans exception."
+                },
+                {
+                    "name": "Indémoralisable",
+                    "description": "Ces troupes ne rompent jamais au corps à corps (elles ne font jamais de test de moral) et sont Immunisées à la Psychologie (Panique, Peur, Terreur, etc.)."
+                },
+                {
+                    "name": "Résolus",
+                    "description": "Les Nains (à l'exception des Gyrocoptères) fuient et poursuivent de 2D6-1 ps au lieu des 2D6 ps habituels."
+                },
+                {
+                    "name": "Implacables",
+                    "description": "Les unités naines peuvent effectuer des marches forcées même si des ennemis se trouvent à moins de 8 ps."
+                }
+            ],
+            "default_equipment": [
+                "Cape de Dragon (Talisman)",
+                "Hache de Dargo (Arme Runique)",
+                "Couronne du Tueur (Armure Runique)",
+                "Armure de Gromril"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "slayer_army_garagrim",
+            "name": "Garagrim Poing de Fer, Maître des Deuils de Karak Kadrin",
+            "name_en": "Garagrim Ironfist, War-mourner of Karak Kadrin",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 305,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Garagrim",
+                    "M": "3",
+                    "CC": "6",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "3",
+                    "A": "4(5)",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Tueur",
+                    "description": "Pour blesser au corps à corps, la Force d'un Tueur (y compris les bonus d'armes, comme une arme lourde) est augmentée jusqu'à égaler l'Endurance de son adversaire, jusqu'à un maximum de Force 6. Si l'Endurance de la cible est inférieure, il utilise sa Force normale."
+                },
+                {
+                    "name": "Le Porteur de Deuil",
+                    "description": "Les Tueurs de Géants d'une armée menée par Garagrim peuvent recevoir une unique rune d'arme d'une valeur maximale de 25 points (la Règle de Fierté s'applique). Une figurine portant une hache runique perd les bonus normaux d'arme lourde ou d'arme de base additionnelle."
+                }
+            ],
+            "default_equipment": [
+                "Haches de Kadrin"
+            ],
+            "option_groups": [
+                {
+                    "name": "Compétences de Tueur",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "vampireslayer",
+                            "name": "Tueur de Vampires",
+                            "name_en": "Vampireslayer",
+                            "cost": 45,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "beastslayer",
+                            "name": "Tueur de Bêtes",
+                            "name_en": "Beastslayer",
+                            "cost": 25,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "deathblow",
+                            "name": "Coup Mortel",
+                            "name_en": "Deathblow",
+                            "cost": 20,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "slayer_army_gotrek_felix",
+            "name": "Gotrek Gurnisson & Félix Jaeger",
+            "name_en": "Gotrek and Felix",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 1,
+                "hero": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 475,
+            "model_cost": 0,
+            "min_size": 2,
+            "max_size": 2,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Gotrek Gurnisson",
+                    "M": "3",
+                    "CC": "7",
+                    "CT": "2",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "5",
+                    "A": "4",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "4+",
+                    "PU": "1",
+                    "Socle": "20x20"
+                },
+                {
+                    "name": "Félix Jaeger",
+                    "M": "4",
+                    "CC": "5",
+                    "CT": "5",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "5",
+                    "A": "3",
+                    "Cd": "8",
+                    "Svg": "6+",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Duo Légendaire (1 Rare + 1 Héros)",
+                    "description": "Gotrek (313 pts) et Félix (162 pts) = 475 pts. Opèrent en duo de Tirailleurs Indémoralisables (Haine des Peaux-Vertes)."
+                },
+                {
+                    "name": "Hache Runique de Gotrek",
+                    "description": "Blesse toujours au minimum sur 4+ (Force au moins égale à l'Endurance), inflige 1D3 blessures contre les monstres/démons."
+                }
+            ],
+            "default_equipment": [
+                "Hache Runique de Gotrek",
+                "Lame Tueuse de Wyrm (Félix)",
+                "Armure légère (Félix)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        }
+    ]
+}

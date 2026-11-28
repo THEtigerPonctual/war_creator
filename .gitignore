@@ -1,0 +1,4 @@
+storage/rosters/*.json
+!storage/rosters/.gitkeep
+.DS_Store
+Thumbs.db

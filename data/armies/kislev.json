@@ -1,0 +1,1120 @@
+{
+  "id": "kislev",
+  "name": "Kislev",
+  "name_en": "Kislev",
+  "book": "Supplément White Dwarf (2003) : Kislev",
+  "year": 2003,
+  "era_2003": true,
+  "accent": "#5b8fb9",
+  "emblem": "❄️",
+  "description": "Contingent allié et armée officielle White Dwarf 2003 : Lanciers Ailés, Légion du Griffon, Kossars, Archers à Cheval Ungols, Boyards et Sorcières de Glace.",
+  "special_rules": [
+    "Supplément officiel Games Workshop (octobre 2003) : jouable en armée indépendante ou en contingent allié.",
+    "Charge Glorieuse : les Lanciers Ailés et la Légion du Griffon provoquent la panique lors d'une charge réussie."
+  ],
+  "lore_access": [
+    "ice_magic"
+  ],
+  "units": [
+    {
+      "id": "kislev_boyar",
+      "name": "Boyard",
+      "name_en": "Boyar",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 90,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Boyard",
+          "M": "4",
+          "CC": "5",
+          "CT": "5",
+          "F": "4",
+          "E": "4",
+          "PV": "2",
+          "I": "5",
+          "A": "3",
+          "Cd": "8",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Tenace",
+          "description": "L'unité effectue toujours ses tests de moral sans tenir compte du modificateur de résultat de combat (Commandement non modifié)."
+        },
+        {
+          "name": "Tenace (Boyards)",
+          "description": "Un Boyard est Tenace, tout comme n'importe quelle unité qu'il mène."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [
+        {
+          "name": "Armes de corps à corps",
+          "max": 2,
+          "options": [
+            {
+              "id": "great_weapon",
+              "name": "Arme lourde",
+              "name_en": "Great Weapon",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "two_hand_weapons",
+              "name": "Deux armes de base",
+              "name_en": "Two Hand Weapons",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armes de tir",
+          "max": 1,
+          "options": [
+            {
+              "id": "handgun",
+              "name": "Arquebuse",
+              "name_en": "Handgun",
+              "cost": 10,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "bow",
+              "name": "Arc",
+              "name_en": "Bow",
+              "cost": 6,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "pistol",
+              "name": "Pistolet",
+              "name_en": "Pistol",
+              "cost": 7,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armures",
+          "max": 1,
+          "options": [
+            {
+              "id": "heavy_armour",
+              "name": "Armure lourde",
+              "name_en": "Heavy Armour",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 2,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Bouclier & Protection",
+          "max": 99,
+          "options": [
+            {
+              "id": "shield",
+              "name": "Bouclier",
+              "name_en": "Shield",
+              "cost": 2,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "warhorse",
+          "name": "Destrier",
+          "name_en": "Warhorse",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Destrier",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "1",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x50"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "warhorse_barded",
+          "name": "Destrier caparaçonné",
+          "name_en": "Warhorse (Barded)",
+          "cost": 14,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Destrier",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "1",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x50"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": true,
+      "can_be_bsb": true,
+      "bsb_cost": 25,
+      "magic_allowance": 50,
+      "allowed_magic_categories": [
+        "armour",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "kislev_ice_witch",
+      "name": "Sorcière de Glace",
+      "name_en": "Ice Witch",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 115,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Sorcière de Glace",
+          "M": "4",
+          "CC": "3",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "2",
+          "I": "4",
+          "A": "1",
+          "Cd": "8",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20mm"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Le Domaine de la Glace",
+          "description": "Magie hivernale des Sorcières de Glace de Kislev, comprenant 6 sorts dédiés au froid et à la glace (dont Tempête d'Éclats, valeur de lancement 6+, projectile magique de traits de glace)."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "warhorse",
+          "name": "Destrier",
+          "name_en": "Warhorse",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Destrier",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "1",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x50"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "warhorse_barded",
+          "name": "Destrier caparaçonné",
+          "name_en": "Warhorse (Barded)",
+          "cost": 14,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Destrier",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "1",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x50"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 50,
+      "allowed_magic_categories": [
+        "arcane",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": true,
+        "base_level": 1,
+        "max_level": 2,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 1,
+        "base_dispel_dice": 1
+      }
+    },
+    {
+      "id": "kislev_ungol_horse_archers",
+      "name": "Archers à Cheval Ungols",
+      "name_en": "Ungol Horse Archers",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 17,
+      "min_size": 5,
+      "max_size": 20,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Archer à Cheval Ungol",
+          "M": "4",
+          "CC": "3",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "7",
+          "Svg": "",
+          "Inv": "",
+          "PU": "2",
+          "Socle": "25x50mm"
+        },
+        {
+          "name": "Destrier",
+          "M": "8",
+          "CC": "3",
+          "CT": "0",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "",
+          "Socle": ""
+        }
+      ],
+      "rules": [
+        {
+          "name": "Cavalerie Légère",
+          "description": "Suit les règles de la Cavalerie Légère : reformations gratuites durant le mouvement, tir possible après une marche forcée ou un ralliement, mouvement normal après ralliement d'une fuite volontaire, et aucun bonus de rang au corps à corps."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base",
+        "Arc",
+        "Destrier"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "champion",
+          "name": "Champion",
+          "name_en": "Champion",
+          "cost": 14,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Ungol Horse Archer Champion",
+              "M": "4",
+              "CC": "3",
+              "CT": "3",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "2",
+              "Cd": "7",
+              "Svg": "6",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "-"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 7,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard bearer",
+          "cost": 14,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "kislev_kislev_kossars",
+      "name": "Kossars de Kislev",
+      "name_en": "Kislev Kossars",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 9,
+      "min_size": 10,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Kossar",
+          "M": "4",
+          "CC": "3",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "7",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Fermes dans les Rangs",
+          "description": "Les Kossars peuvent choisir « Maintenir sa position et tirer » en réaction à une charge même si l'ennemi est à moins de la moitié de sa distance de charge. Si l'ennemi est au-delà de cette moitié, ils ne subissent pas le malus normal de -1 pour toucher."
+        }
+      ],
+      "default_equipment": [
+        "Arme lourde",
+        "Arme de base",
+        "Arc"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "champion",
+          "name": "Champion",
+          "name_en": "Champion",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Kossar Champion",
+              "M": "4",
+              "CC": "3",
+              "CT": "3",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "2",
+              "Cd": "7",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "20x20"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 5,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard bearer",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "kislev_winged_lancers",
+      "name": "Lanciers Ailés",
+      "name_en": "Winged Lancers",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 24,
+      "min_size": 5,
+      "max_size": 20,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Lancier Ailé",
+          "M": "4",
+          "CC": "4",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "8",
+          "Svg": "4+",
+          "Inv": "",
+          "PU": "2",
+          "Socle": "25x50mm"
+        },
+        {
+          "name": "Destrier",
+          "M": "8",
+          "CC": "3",
+          "CT": "0",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "",
+          "Socle": ""
+        }
+      ],
+      "rules": [
+        {
+          "name": "Charge Glorieuse",
+          "description": "Toute unité chargée par une unité de Lanciers Ailés ayant une Puissance d'Unité de 5 ou plus doit effectuer un test de Panique, comme si elle avait été chargée de flanc alors qu'elle était déjà engagée de front."
+        }
+      ],
+      "default_equipment": [
+        "Destrier",
+        "Bouclier",
+        "Arme de base",
+        "Lance de cavalerie",
+        "Armure lourde"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "champion",
+          "name": "Champion",
+          "name_en": "Champion",
+          "cost": 16,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Rotamaster",
+              "M": "4",
+              "CC": "4",
+              "CT": "3",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "2",
+              "Cd": "8",
+              "Svg": "3",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "-"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 8,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard bearer",
+          "cost": 16,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "kislev_0_1_gryphon_legion",
+      "name": "Légion du Griffon (0-1)",
+      "name_en": "0-1 Gryphon Legion",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 26,
+      "min_size": 5,
+      "max_size": 20,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Chevalier de la Légion du Griffon",
+          "M": "4",
+          "CC": "4",
+          "CT": "3",
+          "F": "4",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "8",
+          "Svg": "4+",
+          "Inv": "",
+          "PU": "2",
+          "Socle": "25x50mm"
+        },
+        {
+          "name": "Destrier",
+          "M": "8",
+          "CC": "3",
+          "CT": "0",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "",
+          "Socle": ""
+        }
+      ],
+      "rules": [
+        {
+          "name": "Charge Glorieuse",
+          "description": "Toute unité chargée par une unité de Lanciers Ailés ayant une Puissance d'Unité de 5 ou plus doit effectuer un test de Panique, comme si elle avait été chargée de flanc alors qu'elle était déjà engagée de front."
+        },
+        {
+          "name": "Mercenaires (Légion du Griffon)",
+          "description": "Si une armée de l'Empire ne comprend pas de contingent allié de Kislev, elle peut inclure une unique unité de la Légion du Griffon en Unité Rare, traitée comme une unité impériale ordinaire."
+        }
+      ],
+      "default_equipment": [
+        "Destrier"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 16,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 50
+        },
+        {
+          "id": "champion",
+          "name": "Champion",
+          "name_en": "Champion",
+          "cost": 16,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 8,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 50,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "kislev_boris_ursus_the_red_tzar",
+      "name": "Boris Ursus, le Tzar Rouge",
+      "name_en": "Boris Ursus, the Red Tzar",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 1
+      },
+      "is_special_character": true,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 285,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Boris Bokha",
+          "M": "4",
+          "CC": "5",
+          "CT": "4",
+          "F": "5",
+          "E": "4",
+          "PV": "3",
+          "I": "3",
+          "A": "4",
+          "Cd": "10",
+          "Svg": "4",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Fils du Dieu Ours",
+          "description": "Si Boris Bokha dirige le contingent allié, les unités de Kossars peuvent être désignées Fils du Dieu Ours pour +30 points par unité, gagnant +1 Attaque lors du tour où elles chargent."
+        }
+      ],
+      "default_equipment": [
+        "Armure d'Ursun (Armure Magique)",
+        "Lame d'Éclat (Arme Magique)"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "urskin_the_bear",
+          "name": "Urskin, l'Ours",
+          "name_en": "Urskin, the Bear",
+          "cost": 90,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Urskin",
+              "M": "6",
+              "CC": "4",
+              "CT": "0",
+              "F": "6",
+              "E": "5",
+              "PV": "3",
+              "I": "4",
+              "A": "4",
+              "Cd": "7",
+              "Svg": "5",
+              "Inv": "",
+              "PU": "3",
+              "Socle": "50x50"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "kislev_tzarina_katarin_the_ice_queen",
+      "name": "Tzarine Katarin, la Reine de Glace",
+      "name_en": "Tzarina Katarin, the Ice Queen",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 1
+      },
+      "is_special_character": true,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 495,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Tzarine Katarin",
+          "M": "4",
+          "CC": "4",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "3",
+          "I": "3",
+          "A": "1",
+          "Cd": "10",
+          "Svg": "6",
+          "Inv": "4",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Protecteurs de la Reine-Khan",
+          "description": "Si la Tzarine Katarin dirige le contingent allié, la restriction 0-1 sur les unités de la Légion du Griffon est levée."
+        },
+        {
+          "name": "Bien-Aimée de Kislev",
+          "description": "Toute unité kislévite rejointe par la Tzarine Katarin devient Tenace, et toutes les unités kislévites situées dans un rayon de 12 ps d'elle peuvent relancer leurs tests de Psychologie ratés."
+        },
+        {
+          "name": "Le Domaine de la Glace",
+          "description": "Magie hivernale des Sorcières de Glace de Kislev, comprenant 6 sorts dédiés au froid et à la glace (dont Tempête d'Éclats, valeur de lancement 6+, projectile magique de traits de glace)."
+        }
+      ],
+      "default_equipment": [
+        "La Cape de Cristal (Talisman)",
+        "Givrefroi (Arme Magique)",
+        "Destrier"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": true,
+        "base_level": 4,
+        "max_level": 4,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 4,
+        "base_dispel_dice": 2
+      }
+    }
+  ],
+  "magic_items": [
+    {
+      "id": "kislev_banners_standard_of_the_ice_queen",
+      "name": "Étendard de la Reine de Glace",
+      "name_en": "Standard of the Ice Queen",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 45,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "L'unité est immunisée à la Psychologie et cause la Peur lors du tour où elle charge."
+    },
+    {
+      "id": "kislev_talismans_talisman_of_ursun",
+      "name": "Talisman d'Ursun",
+      "name_en": "Talisman of Ursun",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Confère une sauvegarde invulnérable de 5+ et +1 en Force lors du premier tour de corps à corps."
+    },
+    {
+      "id": "kislev_weapons_frost_blade_of_kislev",
+      "name": "Lame de Givre de Kislev",
+      "name_en": "Frost Blade of Kislev",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 40,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Toute figurine blessée non sauvegardée subit -1 en Attaques et en Initiative."
+    }
+  ]
+}

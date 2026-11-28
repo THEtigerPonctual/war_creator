@@ -1,0 +1,3436 @@
+{
+  "id": "bretonnia",
+  "name": "Bretonnie",
+  "name_en": "Bretonnia",
+  "book": "Livre d'Armée : Bretonnie (V6 — 2004)",
+  "year": 2004,
+  "era_2003": false,
+  "accent": "#28559a",
+  "emblem": "⚜️",
+  "description": "Chevalerie noble bénie par la Dame du Lac : formation en Fer de Lance, Serments et Vertus chevaleresques, Chevaliers du Graal, Chevaliers Pégases et Trébuchet.",
+  "special_rules": [
+    "Grande Bannière OBLIGATOIRE et hors quota : toute armée bretonnienne inclut un Paladin Porteur de la Grande Bannière hors limite de personnages.",
+    "Chevaliers du Royaume : 1+ obligatoire. Chevaliers Pégases : 0-1 (illimités si le Général monte un Pégase Royal). Reliquaire du Graal (0-1) : exige un Serment du Graal.",
+    "Vertus Chevaleresques : uniques dans l'armée (max 1 par personnage), déduites du budget d'objets magiques."
+  ],
+  "lore_access": [
+    "beasts",
+    "life",
+    "heavens"
+  ],
+  "units": [
+    {
+      "id": "bretonnia_prophetess_of_the_lady",
+      "name": "Prophétesse de la Dame",
+      "name_en": "Prophetess of the Lady",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 190,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Prophétesse de la Dame",
+          "M": "4",
+          "CC": "3",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "3",
+          "I": "3",
+          "A": "1",
+          "Cd": "8",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Aura de la Dame",
+          "description": "Les Damoiselles et les Prophétesses sont protégées par la Dame du Lac : les Damoiselles bénéficient d'une Résistance à la Magie (1) et les Prophétesses d'une Résistance à la Magie (2)."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "bretonnian_warhorse",
+          "name": "Destrier bretonnien",
+          "name_en": "Bretonnian Warhorse",
+          "cost": 15,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Destrier Bretonnien",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "1",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x50"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "royal_pegasus",
+          "name": "Pégase royal",
+          "name_en": "Royal Pegasus",
+          "cost": 50,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Pégase Royal",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "4",
+              "E": "4",
+              "PV": "3",
+              "I": "4",
+              "A": "2",
+              "Cd": "7",
+              "Svg": "",
+              "Inv": "",
+              "PU": "3",
+              "Socle": "40x40"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "unicorn",
+          "name": "Licorne",
+          "name_en": "Unicorn",
+          "cost": 20,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Licorne",
+              "M": "10",
+              "CC": "5",
+              "CT": "0",
+              "F": "4(6)",
+              "E": "4",
+              "PV": "3",
+              "I": "5",
+              "A": "2",
+              "Cd": "8",
+              "Svg": "",
+              "Inv": "",
+              "PU": "2",
+              "Socle": "25x50mm"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 100,
+      "allowed_magic_categories": [
+        "arcane",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": true,
+        "base_level": 3,
+        "max_level": 4,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 3,
+        "base_dispel_dice": 2
+      }
+    },
+    {
+      "id": "bretonnia_bretonnian_lord",
+      "name": "Seigneur Bretonnien",
+      "name_en": "Bretonnian Lord",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 110,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Seigneur Bretonnien",
+          "M": "4",
+          "CC": "6",
+          "CT": "3",
+          "F": "4",
+          "E": "4",
+          "PV": "3",
+          "I": "6",
+          "A": "4",
+          "Cd": "9",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [],
+      "default_equipment": [
+        "Arme de base",
+        "Armure lourde",
+        "Serment du Chevalier"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "morning_star",
+              "name": "Morgenstern",
+              "name_en": "Morning Star",
+              "cost": 3,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "shield",
+              "name": "Bouclier",
+              "name_en": "Shield",
+              "cost": 3,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Serment",
+          "max": 1,
+          "options": [
+            {
+              "id": "grail_vow",
+              "name": "Serment du Graal",
+              "name_en": "Grail Vow",
+              "cost": 28,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "questing_vow",
+              "name": "Serment de la Quête",
+              "name_en": "Questing Vow",
+              "cost": 12,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armes de Serment",
+          "max": 1,
+          "options": [
+            {
+              "id": "great_weapon_with_questing_vow",
+              "name": "Arme lourde (avec Serment de la Quête)",
+              "name_en": "Great Weapon (with Questing Vow)",
+              "cost": 6,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "lance_with_knight_vow_or_grail_vow",
+              "name": "Lance de cavalerie (Serment du Chevalier ou du Graal)",
+              "name_en": "Lance (with Knight Vow or Grail Vow)",
+              "cost": 6,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "bretonnian_warhorse",
+          "name": "Destrier bretonnien",
+          "name_en": "Bretonnian Warhorse",
+          "cost": 21,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Destrier Bretonnien",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "1",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x50"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "hippogryph",
+          "name": "Hippogriffe",
+          "name_en": "Hippogryph",
+          "cost": 200,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Hippogriffe",
+              "M": "8",
+              "CC": "4",
+              "CT": "0",
+              "F": "5",
+              "E": "5",
+              "PV": "4",
+              "I": "4",
+              "A": "4",
+              "Cd": "8",
+              "Svg": "",
+              "Inv": "",
+              "PU": "4",
+              "Socle": "50x50"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "royal_pegasus",
+          "name": "Pégase royal",
+          "name_en": "Royal Pegasus",
+          "cost": 50,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Pégase Royal",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "4",
+              "E": "4",
+              "PV": "3",
+              "I": "4",
+              "A": "2",
+              "Cd": "7",
+              "Svg": "",
+              "Inv": "",
+              "PU": "3",
+              "Socle": "40x40"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 100,
+      "allowed_magic_categories": [
+        "armour",
+        "enchanted",
+        "talismans",
+        "virtues",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "bretonnia_damsel_of_the_lady",
+      "name": "Damoiselle du Graal",
+      "name_en": "Damsel of the Lady",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 70,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Damoiselle du Graal",
+          "M": "4",
+          "CC": "3",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "2",
+          "I": "3",
+          "A": "1",
+          "Cd": "7",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Aura de la Dame",
+          "description": "Les Damoiselles et les Prophétesses sont protégées par la Dame du Lac : les Damoiselles bénéficient d'une Résistance à la Magie (1) et les Prophétesses d'une Résistance à la Magie (2)."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "bretonnian_warhorse",
+          "name": "Destrier bretonnien",
+          "name_en": "Bretonnian Warhorse",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Destrier Bretonnien",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "1",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x50"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "bretonnian_warhorse_barded",
+          "name": "Destrier bretonnien caparaçonné",
+          "name_en": "Bretonnian Warhorse (Barded)",
+          "cost": 14,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Destrier Bretonnien",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "1",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x50"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "royal_pegasus",
+          "name": "Pégase royal",
+          "name_en": "Royal Pegasus",
+          "cost": 50,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Pégase Royal",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "4",
+              "E": "4",
+              "PV": "3",
+              "I": "4",
+              "A": "2",
+              "Cd": "7",
+              "Svg": "",
+              "Inv": "",
+              "PU": "3",
+              "Socle": "40x40"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 50,
+      "allowed_magic_categories": [
+        "arcane",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": true,
+        "base_level": 1,
+        "max_level": 2,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 1,
+        "base_dispel_dice": 1
+      }
+    },
+    {
+      "id": "bretonnia_paladin",
+      "name": "Paladin",
+      "name_en": "Paladin",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 60,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Paladin",
+          "M": "4",
+          "CC": "5",
+          "CT": "3",
+          "F": "4",
+          "E": "4",
+          "PV": "2",
+          "I": "5",
+          "A": "3",
+          "Cd": "8",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [],
+      "default_equipment": [
+        "Arme de base",
+        "Armure lourde",
+        "Serment du Chevalier"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "morning_star",
+              "name": "Morgenstern",
+              "name_en": "Morning Star",
+              "cost": 2,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "shield",
+              "name": "Bouclier",
+              "name_en": "Shield",
+              "cost": 2,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Serment",
+          "max": 1,
+          "options": [
+            {
+              "id": "grail_vow",
+              "name": "Serment du Graal",
+              "name_en": "Grail Vow",
+              "cost": 21,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "questing_vow",
+              "name": "Serment de la Quête",
+              "name_en": "Questing Vow",
+              "cost": 8,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armes de Serment",
+          "max": 1,
+          "options": [
+            {
+              "id": "great_weapon_with_questing_vow",
+              "name": "Arme lourde (avec Serment de la Quête)",
+              "name_en": "Great Weapon (with Questing Vow)",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "lance_with_knight_vow_or_grail_vow",
+              "name": "Lance de cavalerie (Serment du Chevalier ou du Graal)",
+              "name_en": "Lance (with Knight Vow or Grail Vow)",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "bretonnian_warhorse",
+          "name": "Destrier bretonnien",
+          "name_en": "Bretonnian Warhorse",
+          "cost": 14,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Destrier Bretonnien",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "1",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x50"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "royal_pegasus",
+          "name": "Pégase royal",
+          "name_en": "Royal Pegasus",
+          "cost": 50,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Pégase Royal",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "4",
+              "E": "4",
+              "PV": "3",
+              "I": "4",
+              "A": "2",
+              "Cd": "7",
+              "Svg": "",
+              "Inv": "",
+              "PU": "3",
+              "Socle": "40x40"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 50,
+      "allowed_magic_categories": [
+        "armour",
+        "enchanted",
+        "talismans",
+        "virtues",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "bretonnia_paladin_battle_standard_bearer",
+      "name": "Paladin Porteur de la Grande Bannière",
+      "name_en": "Paladin Battle Standard Bearer",
+      "slot": "hero",
+      "slot_weights": {},
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 60,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Paladin",
+          "M": "4",
+          "CC": "5",
+          "CT": "3",
+          "F": "4",
+          "E": "4",
+          "PV": "2",
+          "I": "5",
+          "A": "3",
+          "Cd": "8",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [],
+      "default_equipment": [
+        "Arme de base",
+        "Armure lourde",
+        "Serment du Chevalier"
+      ],
+      "option_groups": [
+        {
+          "name": "Serment",
+          "max": 1,
+          "options": [
+            {
+              "id": "grail_vow",
+              "name": "Serment du Graal",
+              "name_en": "Grail Vow",
+              "cost": 21,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "questing_vow",
+              "name": "Serment de la Quête",
+              "name_en": "Questing Vow",
+              "cost": 8,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "bretonnian_warhorse",
+          "name": "Destrier bretonnien",
+          "name_en": "Bretonnian Warhorse",
+          "cost": 14,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Destrier Bretonnien",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "1",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x50"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "royal_pegasus",
+          "name": "Pégase royal",
+          "name_en": "Royal Pegasus",
+          "cost": 50,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Pégase Royal",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "4",
+              "E": "4",
+              "PV": "3",
+              "I": "4",
+              "A": "2",
+              "Cd": "7",
+              "Svg": "",
+              "Inv": "",
+              "PU": "3",
+              "Socle": "40x40"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": false,
+      "can_be_bsb": true,
+      "bsb_cost": 0,
+      "magic_allowance": 50,
+      "allowed_magic_categories": [
+        "armour",
+        "enchanted",
+        "talismans",
+        "virtues",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "bretonnia_peasant_bowmen",
+      "name": "Archers Paysans",
+      "name_en": "Peasant Bowmen",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 6,
+      "min_size": 10,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Archer Paysan",
+          "M": "4",
+          "CC": "2",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Devoir du Paysan",
+          "description": "Les figurines soumises au Devoir du Paysan peuvent utiliser le Commandement de tout Chevalier non en fuite situé dans un rayon de 6 ps. Les étendards capturés sur une unité dotée de cette règle ne rapportent aucun Point de Victoire supplémentaire."
+        },
+        {
+          "name": "Pieux Défensifs",
+          "description": "Placés devant chaque figurine du premier rang lors du déploiement (dans la zone de déploiement). Ils sont retirés définitivement si l'unité effectue le moindre mouvement (y compris roue, reformation, demi-tour ou fuite). Tant qu'ils sont en place, tout ennemi chargeant de front compte comme franchissant un obstacle défendu et perd ses bonus de charge (lances, touches d'impact de chars, etc.), tandis que l'unité frappe en premier face à la cavalerie, aux monstres et aux chars chargeant de front."
+        }
+      ],
+      "default_equipment": [
+        "Arc long",
+        "Arme de base"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "drop_defensive_stakes_take_skirmish",
+              "name": "Retirer les pieux défensifs, passer en Tirailleurs",
+              "name_en": "Drop defensive stakes, Take Skirmish",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "braziers_arrows_count_as_flaming_atacks",
+              "name": "Braseros (les flèches comptent comme des attaques enflammées)",
+              "name_en": "Braziers (Arrows count as flaming atacks)",
+              "cost": 5,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [
+        {
+          "id": "villein",
+          "name": "Vilain",
+          "name_en": "Villein",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Vilain",
+              "M": "4",
+              "CC": "2",
+              "CT": "4",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "1",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": ""
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 5,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "bretonnia_knight_errant",
+      "name": "Chevaliers Errants",
+      "name_en": "Knight Errant",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 20,
+      "min_size": 5,
+      "max_size": 15,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Chevalier Errant",
+          "M": "4",
+          "CC": "3",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "7",
+          "Svg": "2",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "-"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Impétueux",
+          "description": "Après la déclaration des charges, toute unité Impétueuse qui n'a pas déclaré de charge alors qu'un ennemi se trouve à portée de charge doit réussir un test de Commandement sous peine de devoir charger. De plus, les Chevaliers Errants sont Immunisés à la Psychologie durant le tour où ils chargent."
+        },
+        {
+          "name": "Destrier Bretonnien",
+          "description": "Élevés depuis des générations pour porter le poids d'un chevalier en armure complète, les destriers bretonniens ne subissent aucune pénalité de Mouvement lorsqu'ils portent un caparaçon."
+        },
+        {
+          "name": "Serment du Chevalier",
+          "description": "Les Chevaliers ayant prononcé ce serment ignorent la Panique provoquée par les unités et figurines amies soumises au Devoir du Paysan."
+        }
+      ],
+      "default_equipment": [
+        "Destrier bretonnien",
+        "Cavalier",
+        "Bouclier",
+        "Arme de base",
+        "Armure lourde",
+        "Lance de cavalerie"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 14,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 25
+        },
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 7,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 25,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "bretonnia_knights_of_the_realm",
+      "name": "Chevaliers du Royaume",
+      "name_en": "Knights of the Realm",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 24,
+      "min_size": 5,
+      "max_size": 15,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Chevalier du Royaume",
+          "M": "4",
+          "CC": "4",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "8",
+          "Svg": "2",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "-"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Destrier Bretonnien",
+          "description": "Élevés depuis des générations pour porter le poids d'un chevalier en armure complète, les destriers bretonniens ne subissent aucune pénalité de Mouvement lorsqu'ils portent un caparaçon."
+        },
+        {
+          "name": "Serment du Chevalier",
+          "description": "Les Chevaliers ayant prononcé ce serment ignorent la Panique provoquée par les unités et figurines amies soumises au Devoir du Paysan."
+        }
+      ],
+      "default_equipment": [
+        "Destrier bretonnien",
+        "Bouclier",
+        "Arme de base",
+        "Armure lourde",
+        "Lance de cavalerie"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 8,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 16,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 25
+        },
+        {
+          "id": "gallant",
+          "name": "Preux",
+          "name_en": "Gallant",
+          "cost": 0,
+          "cost_per_model": 0,
+          "included": true,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Preux",
+              "M": "4",
+              "CC": "4",
+              "CT": "3",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "2",
+              "Cd": "8",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": ""
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 25,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "bretonnia_men_at_arms",
+      "name": "Hommes d'Armes",
+      "name_en": "Men at Arms",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 5,
+      "min_size": 10,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Homme d'Armes",
+          "M": "4",
+          "CC": "2",
+          "CT": "2",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": ""
+        }
+      ],
+      "rules": [
+        {
+          "name": "Devoir du Paysan",
+          "description": "Les figurines soumises au Devoir du Paysan peuvent utiliser le Commandement de tout Chevalier non en fuite situé dans un rayon de 6 ps. Les étendards capturés sur une unité dotée de cette règle ne rapportent aucun Point de Victoire supplémentaire."
+        }
+      ],
+      "default_equipment": [
+        "Hallebardes",
+        "Lance de cavalerie",
+        "Arme de base",
+        "Armure légère",
+        "Bouclier"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "yeoman_warden",
+          "name": "Prévôt",
+          "name_en": "Yeoman Warden",
+          "cost": 12,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Prévôt",
+              "M": "4",
+              "CC": "3",
+              "CT": "3",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "2",
+              "Cd": "6",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": ""
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 5,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "bretonnia_pegasus_knights",
+      "name": "Chevaliers Pégases",
+      "name_en": "Pegasus Knights",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 55,
+      "min_size": 3,
+      "max_size": 10,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Chevalier Pégase",
+          "M": "4",
+          "CC": "4",
+          "CT": "3",
+          "F": "3",
+          "E": "4",
+          "PV": "2",
+          "I": "4",
+          "A": "1",
+          "Cd": "8",
+          "Svg": "3",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "40x40"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Serment du Chevalier",
+          "description": "Les Chevaliers ayant prononcé ce serment ignorent la Panique provoquée par les unités et figurines amies soumises au Devoir du Paysan."
+        }
+      ],
+      "default_equipment": [
+        "Pégase",
+        "Bouclier",
+        "Lance de cavalerie",
+        "Armure lourde",
+        "Arme de base"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 20,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 25
+        },
+        {
+          "id": "gallant",
+          "name": "Preux",
+          "name_en": "Gallant",
+          "cost": 0,
+          "cost_per_model": 0,
+          "included": true,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Preux",
+              "M": "4",
+              "CC": "4",
+              "CT": "3",
+              "F": "3",
+              "E": "4",
+              "PV": "2",
+              "I": "4",
+              "A": "2",
+              "Cd": "8",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": ""
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 25,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "bretonnia_questing_knights",
+      "name": "Chevaliers de la Quête",
+      "name_en": "Questing Knights",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 28,
+      "min_size": 5,
+      "max_size": 12,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Chevalier de la Quête",
+          "M": "4",
+          "CC": "4",
+          "CT": "3",
+          "F": "4",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "8",
+          "Svg": "2",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "-"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Destrier Bretonnien",
+          "description": "Élevés depuis des générations pour porter le poids d'un chevalier en armure complète, les destriers bretonniens ne subissent aucune pénalité de Mouvement lorsqu'ils portent un caparaçon."
+        },
+        {
+          "name": "Serment de la Quête",
+          "description": "Les Chevaliers de la Quête ignorent la Panique provoquée par les unités et figurines amies soumises au Devoir du Paysan, peuvent relancer tous leurs tests de Psychologie ratés et ne peuvent pas être rejoints par un personnage lié par le Serment du Chevalier. Un personnage ayant prêté le Serment de la Quête ne peut pas utiliser de lance de cavalerie (ordinaire ou magique)."
+        }
+      ],
+      "default_equipment": [
+        "Destrier bretonnien",
+        "Bouclier",
+        "Arme lourde",
+        "Arme de base",
+        "Armure lourde"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 18,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 50
+        },
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 9,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "paragon",
+          "name": "Parangon",
+          "name_en": "Paragon",
+          "cost": 0,
+          "cost_per_model": 0,
+          "included": true,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Parangon",
+              "M": "4",
+              "CC": "4",
+              "CT": "3",
+              "F": "4",
+              "E": "3",
+              "PV": "1",
+              "I": "4",
+              "A": "2",
+              "Cd": "8",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": ""
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 50,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "bretonnia_grail_reliquae_with_battle_pilgrims",
+      "name": "Reliquaire du Graal et Pèlerins du Graal",
+      "name_en": "Grail Reliquae with Battle Pilgrims",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 64,
+      "model_cost": 9,
+      "min_size": 6,
+      "max_size": 24,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Pèlerin du Graal",
+          "M": "4",
+          "CC": "2",
+          "CT": "2",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "8",
+          "Svg": "4",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Reliquaire du Graal",
+          "description": "Placé au centre du premier rang comme un Porte-Étendard ou un Musicien (et replacé au premier rang si l'unité se retourne). Il dispose d'une sauvegarde d'armure de 5+. Tant que le Reliquaire n'est pas détruit, les Pèlerins du Graal bénéficient de la Bénédiction de la Dame et sont Tenaces."
+        },
+        {
+          "name": "Tenace",
+          "description": "L'unité effectue toujours ses tests de moral sans tenir compte du modificateur de résultat de combat (Commandement non modifié)."
+        },
+        {
+          "name": "Devoir du Paysan",
+          "description": "Les figurines soumises au Devoir du Paysan peuvent utiliser le Commandement de tout Chevalier non en fuite situé dans un rayon de 6 ps. Les étendards capturés sur une unité dotée de cette règle ne rapportent aucun Point de Victoire supplémentaire."
+        },
+        {
+          "name": "Haine",
+          "description": "Au premier tour de chaque corps à corps contre un ennemi haï, les figurines peuvent relancer tous leurs jets pour toucher ratés. Ce bonus ne s'applique qu'au premier tour de combat. Les troupes qui haïssent leur ennemi doivent toujours le poursuivre s'il fuit."
+        },
+        {
+          "name": "Puissance d'Unité 6",
+          "description": "Cette figurine possède une Puissance d'Unité de 6."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base",
+        "Armure légère",
+        "Bouclier",
+        "Grail Reliquae"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "bretonnia_mounted_yeoman",
+      "name": "Sergents Montés",
+      "name_en": "Mounted Yeoman",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 15,
+      "min_size": 5,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Sergent Monté",
+          "M": "4",
+          "CC": "3",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "6",
+          "Svg": "",
+          "Inv": "",
+          "PU": "2",
+          "Socle": ""
+        }
+      ],
+      "rules": [
+        {
+          "name": "Cavalerie Légère",
+          "description": "Suit les règles de la Cavalerie Légère : reformations gratuites durant le mouvement, tir possible après une marche forcée ou un ralliement, mouvement normal après ralliement d'une fuite volontaire, et aucun bonus de rang au corps à corps."
+        },
+        {
+          "name": "Devoir du Paysan",
+          "description": "Les figurines soumises au Devoir du Paysan peuvent utiliser le Commandement de tout Chevalier non en fuite situé dans un rayon de 6 ps. Les étendards capturés sur une unité dotée de cette règle ne rapportent aucun Point de Victoire supplémentaire."
+        }
+      ],
+      "default_equipment": [
+        "Horse",
+        "Arc",
+        "Arme de base",
+        "Lance (monté)"
+      ],
+      "option_groups": [
+        {
+          "name": "Armes et Armures",
+          "max": 99,
+          "options": [
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 0,
+              "cost_per_model": 2,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Bouclier & Protection",
+          "max": 99,
+          "options": [
+            {
+              "id": "shield",
+              "name": "Bouclier",
+              "name_en": "Shield",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [
+        {
+          "id": "warden",
+          "name": "Prévôt",
+          "name_en": "Warden",
+          "cost": 14,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Prévôt",
+              "M": "4",
+              "CC": "3",
+              "CT": "3",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "2",
+              "Cd": "6",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": ""
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 14,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 7,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "bretonnia_grail_knights",
+      "name": "Chevaliers du Graal",
+      "name_en": "Grail Knights",
+      "slot": "rare",
+      "slot_weights": {
+        "rare": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 38,
+      "min_size": 3,
+      "max_size": 12,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Chevalier du Graal",
+          "M": "4",
+          "CC": "5",
+          "CT": "3",
+          "F": "4",
+          "E": "3",
+          "PV": "1",
+          "I": "5",
+          "A": "2",
+          "Cd": "8",
+          "Svg": "2",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "-"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Saints Vivants",
+          "description": "Chaque figurine d'une unité de Chevaliers du Graal peut lancer et relever des défis comme s'il s'agissait d'un champion."
+        },
+        {
+          "name": "Destrier Bretonnien",
+          "description": "Élevés depuis des générations pour porter le poids d'un chevalier en armure complète, les destriers bretonniens ne subissent aucune pénalité de Mouvement lorsqu'ils portent un caparaçon."
+        }
+      ],
+      "default_equipment": [
+        "Destrier bretonnien",
+        "Serment du Graal",
+        "Bouclier",
+        "Arme de base",
+        "Armure lourde",
+        "Lance de cavalerie"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 20,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 50
+        },
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 50,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "bretonnia_field_trebuchet",
+      "name": "Trébuchet",
+      "name_en": "Field Trebuchet",
+      "slot": "rare",
+      "slot_weights": {
+        "rare": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": true,
+      "is_chariot": false,
+      "base_cost": 90,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Trébuchet",
+          "M": "-",
+          "CC": "-",
+          "CT": "-",
+          "F": "-",
+          "E": "7",
+          "PV": "4",
+          "I": "-",
+          "A": "-",
+          "Cd": "-",
+          "Svg": "",
+          "Inv": "",
+          "PU": "(4)",
+          "Socle": "60x100"
+        },
+        {
+          "name": "Paysans",
+          "M": "4",
+          "CC": "2",
+          "CT": "2",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": ""
+        }
+      ],
+      "rules": [
+        {
+          "name": "Devoir du Paysan",
+          "description": "Les figurines soumises au Devoir du Paysan peuvent utiliser le Commandement de tout Chevalier non en fuite situé dans un rayon de 6 ps. Les étendards capturés sur une unité dotée de cette règle ne rapportent aucun Point de Victoire supplémentaire."
+        },
+        {
+          "name": "Trébuchet",
+          "description": "Machine de guerre suivant les règles de la catapulte (portée de 12 à 60 ps, Force 5 ; la figurine sous le trou central subit une touche de Force 10 infligeant 1D6 blessures sans sauvegarde d'armure)."
+        }
+      ],
+      "default_equipment": [],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "yeoman_craftsman",
+              "name": "Maître Artisan",
+              "name_en": "Yeoman Craftsman",
+              "cost": 10,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [
+                {
+                  "name": "Maître Artisan",
+                  "M": "4",
+                  "CC": "3",
+                  "CT": "3",
+                  "F": "3",
+                  "E": "3",
+                  "PV": "1",
+                  "I": "3",
+                  "A": "1",
+                  "Cd": "6",
+                  "Svg": "",
+                  "Inv": "",
+                  "PU": "1",
+                  "Socle": ""
+                }
+              ],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "bretonnia_the_fay_enchantress",
+      "name": "La Fée Enchanteresse",
+      "name_en": "The Fay Enchantress",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 1,
+        "hero": 1
+      },
+      "is_special_character": true,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 480,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Fée Enchanteresse",
+          "M": "4",
+          "CC": "4",
+          "CT": "4",
+          "F": "3",
+          "E": "3",
+          "PV": "3",
+          "I": "5",
+          "A": "1",
+          "Cd": "9",
+          "Svg": "",
+          "Inv": "4+",
+          "PU": "1",
+          "Socle": "25x50mm"
+        },
+        {
+          "name": "Silvaron (Licorne)",
+          "M": "10",
+          "CC": "5",
+          "CT": "0",
+          "F": "4",
+          "E": "4",
+          "PV": "1",
+          "I": "5",
+          "A": "2",
+          "Cd": "8",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "25x50mm"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Aura de la Dame",
+          "description": "Les Damoiselles et les Prophétesses sont protégées par la Dame du Lac : les Damoiselles bénéficient d'une Résistance à la Magie (1) et les Prophétesses d'une Résistance à la Magie (2)."
+        },
+        {
+          "name": "Peur",
+          "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+        },
+        {
+          "name": "Résistance à la Magie (3)",
+          "description": "Confère 3 dés de dissipation supplémentaires contre chaque sort visant cette unité."
+        },
+        {
+          "name": "Bénédiction de la Dame (Fée Enchanteresse)",
+          "description": "L'armée bretonnienne n'a pas besoin de prier pour obtenir la Bénédiction. Toutes les unités de Chevaliers possèdent une sauvegarde invulnérable de 6+ contre toute attaque, ou de 5+ contre les attaques de Force 5 ou plus. Les Chevaliers accompagnant la Fée Enchanteresse disposent d'une sauvegarde invulnérable de 5+."
+        },
+        {
+          "name": "Gardiens du Graal (Fée Enchanteresse)",
+          "description": "La Fée Enchanteresse peut être accompagnée de 2 à 8 Gardiens du Graal (Chevaliers du Graal). Elle ne peut pas quitter cette unité, qui ne compte pas dans la limite 0-1 des Chevaliers du Graal."
+        },
+        {
+          "name": "Regard Malveillant",
+          "description": "Au début de chaque phase de Corps à Corps (avant toute attaque, y compris les touches d'impact de chars), toute figurine ennemie au contact socle à socle doit réussir un test d'Initiative (un 6 est toujours un échec) ou subir 1 blessure sans sauvegarde d'armure ni sauvegarde invulnérable. Ces blessures comptent dans le résultat de combat."
+        },
+        {
+          "name": "Faveur de la Fée",
+          "description": "Après le déploiement et avant le début de la partie, désignez le Champion d'une unité de Chevaliers bretonniens : il bénéficie de +1 à tous ses jets pour toucher au corps à corps. S'il perd la Bénédiction de la Dame, il perd également la Faveur de la Fée pour le reste de la bataille."
+        },
+        {
+          "name": "Aura Suprême de la Dame",
+          "description": "La Fée Enchanteresse possède une Résistance à la Magie (3) et provoque la Peur. Contre les Skavens, les Orques et Gobelins et toutes les créatures du livre d'armée Bêtes du Chaos, elle provoque la Terreur."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "unicorn",
+          "name": "Licorne",
+          "name_en": "Unicorn",
+          "cost": 65,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Licorne",
+              "M": "10",
+              "CC": "5",
+              "CT": "0",
+              "F": "4(6)",
+              "E": "4",
+              "PV": "3",
+              "I": "5",
+              "A": "2",
+              "Cd": "8",
+              "Svg": "",
+              "Inv": "5",
+              "PU": "1",
+              "Socle": "40x40"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [
+        "talismans",
+        "virtues"
+      ],
+      "magic": {
+        "is_wizard": true,
+        "base_level": 4,
+        "max_level": 4,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 4,
+        "base_dispel_dice": 2
+      }
+    },
+    {
+      "id": "bretonnia_the_green_knight",
+      "name": "Le Chevalier de Sinople",
+      "name_en": "The Green Knight",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 1
+      },
+      "is_special_character": true,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 275,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Le Chevalier de Sinople",
+          "M": "4",
+          "CC": "7",
+          "CT": "3",
+          "F": "4",
+          "E": "4",
+          "PV": "3",
+          "I": "6",
+          "A": "4",
+          "Cd": "9",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "-"
+        },
+        {
+          "name": "Destrier des Ombres",
+          "M": "8",
+          "CC": "4",
+          "CT": "0",
+          "F": "4",
+          "E": "3",
+          "PV": "1",
+          "I": "4",
+          "A": "1",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "25x50"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Forme Spirituelle",
+          "description": "Le Chevalier de Sinople est Indémoralisable, mais s'il perd un combat, il perd 1 Point de Vie (sans aucune sauvegarde possible) pour chaque point de résultat de combat perdu. S'il est détruit au résultat de combat lors du premier tour de combat, l'ennemi peut effectuer une charge irrésistible normalement."
+        },
+        {
+          "name": "Immunisé à la Panique",
+          "description": "Cette unité n'effectue jamais de tests de Panique."
+        },
+        {
+          "name": "Terreur",
+          "description": "Cette unité provoque la Terreur (et la Peur). Toute unité ennemie dans un rayon de 6 ps au début de son tour, chargée par la créature ou voulant la charger doit réussir un test de Commandement (une seule fois par bataille si le test est réussi) sous peine de fuir."
+        },
+        {
+          "name": "Éthéré",
+          "description": "Créature immatérielle ne subissant aucune pénalité de mouvement en terrain difficile, sur les obstacles ou face aux effets réduisant le mouvement (comme la Rune d'Eau ou l'Abîme de Noirceur), pouvant traverser les bâtiments (mais pas les autres figurines) et ne pouvant être blessée que par des attaques magiques."
+        },
+        {
+          "name": "Bénédiction de la Dame",
+          "description": "Toutes les unités de Chevaliers bénéficient d'une sauvegarde invulnérable de 6+ contre toute attaque, ou de 5+ contre les attaques de Force 5 ou plus. Que l'armée bretonnienne prie ou non, le Chevalier de Sinople dispose toujours d'une sauvegarde invulnérable de 5+."
+        },
+        {
+          "name": "Gardien des Sites Sacrés",
+          "description": "Le Chevalier de Sinople n'est pas déployé au début de la partie. Lors de la phase des Autres Mouvements de chaque tour bretonnien, le joueur peut tenter de l'éveiller : sur 3+ sur 1D6, il apparaît dans n'importe quel élément de terrain naturel (bois, colline, rivière, etc.) et peut agir normalement (sans pouvoir charger ce tour-ci). En cas d'échec, il peut réessayer au tour suivant."
+        },
+        {
+          "name": "Aura de la Fée",
+          "description": "Être surnaturel, le Chevalier de Sinople ne peut jamais être véritablement tué. Si ses Points de Vie sont réduits à zéro, il disparaît instantanément, mais le joueur bretonnien peut tenter de le faire réapparaître dès la phase des Autres Mouvements du tour bretonnien suivant selon la règle Gardien des Sites Sacrés."
+        },
+        {
+          "name": "Le Destrier d'Ombre",
+          "description": "La monture du Chevalier de Sinople n'est pas ralentie par son caparaçon et conserve un Mouvement de 8 ps."
+        }
+      ],
+      "default_equipment": [
+        "La Lame Douloureuse",
+        "Armure lourde",
+        "Bouclier"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "barding",
+              "name": "Caparaçon",
+              "name_en": "Barding",
+              "cost": 6,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "bretonnia_louen_leoncoeur_king_of_bretonnia",
+      "name": "Louen Cœur de Lion, Roi de Bretonnie",
+      "name_en": "Louen Leoncoeur, King of Bretonnia",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 1,
+        "hero": 1
+      },
+      "is_special_character": true,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 528,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Roi Louen",
+          "M": "4",
+          "CC": "7",
+          "CT": "5",
+          "F": "4(5)",
+          "E": "4",
+          "PV": "3",
+          "I": "7",
+          "A": "5",
+          "Cd": "9",
+          "Svg": "4",
+          "Inv": "5",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Fils Bien-Aimé de Bretonnie",
+          "description": "Si Louen Cœur de Lion est retiré comme perte, toutes les unités bretonniennes doivent effectuer un test de Panique. Déterminées à venger leur roi, toutes les troupes bretonniennes deviennent alors Tenaces pour le reste de la bataille, même si elles sont normalement Immunisées à la Psychologie."
+        },
+        {
+          "name": "Régénération",
+          "description": "Après avoir calculé les blessures subies (au corps à corps, au tir ou par magie), la créature peut tenter de régénérer chaque blessure sur un 4+ sur 1D6 (une seule tentative par blessure). Les attaques enflammées annulent la Régénération."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base",
+        "Armure lourde",
+        "Serment du Graal"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "beaquis_hippogryph",
+          "name": "Beaquis (Hippogriffe)",
+          "name_en": "Beaquis (Hippogryph)",
+          "cost": 200,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Beaquis",
+              "M": "8",
+              "CC": "5",
+              "CT": "0",
+              "F": "5",
+              "E": "5",
+              "PV": "4",
+              "I": "6",
+              "A": "4",
+              "Cd": "9",
+              "Svg": "",
+              "Inv": "5",
+              "PU": "4",
+              "Socle": "50x50"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [
+        "talismans",
+        "virtues"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "bretonnia_sir_amalric_of_gaudaron",
+      "name": "Sire Amalric de Gaudaron",
+      "name_en": "Sir Amalric of Gaudaron",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": true,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 160,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Sire Amalric",
+          "M": "4",
+          "CC": "6",
+          "CT": "3",
+          "F": "4",
+          "E": "4",
+          "PV": "2",
+          "I": "5",
+          "A": "3",
+          "Cd": "8",
+          "Svg": "2",
+          "Inv": "5",
+          "PU": "1",
+          "Socle": "-"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Fléau des Morts-Vivants",
+          "description": "Toute unité de Morts-Vivants au contact socle à socle avec Amalric au début de la phase de Corps à Corps subit automatiquement 1D6 blessures sans sauvegarde d'armure. Ces blessures sont réparties comme des pertes au corps à corps et comptent dans le résultat de combat."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base",
+        "Bouclier",
+        "Armure lourde"
+      ],
+      "option_groups": [
+        {
+          "name": "Serment",
+          "max": 1,
+          "options": [
+            {
+              "id": "grail_vow",
+              "name": "Serment du Graal",
+              "name_en": "Grail Vow",
+              "cost": 21,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "bretonnian_warhorse",
+          "name": "Destrier bretonnien",
+          "name_en": "Bretonnian Warhorse",
+          "cost": 14,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Destrier Bretonnien",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "1",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x50"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [
+        "virtues"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "bretonnia_sir_tristan_the_troubadour_and_jules_the_jester",
+      "name": "Sire Tristan le Troubadour (et Jules le Bouffon)",
+      "name_en": "Sir Tristan the Troubadour (and Jules the Jester)",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": true,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 269,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Sire Tristan (monté)",
+          "M": "4",
+          "CC": "5",
+          "CT": "3",
+          "F": "4(4)",
+          "E": "4",
+          "PV": "2",
+          "I": "5",
+          "A": "3",
+          "Cd": "8",
+          "Svg": "2",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "-"
+        },
+        {
+          "name": "Jules le Bouffon (à pied)",
+          "M": "4",
+          "CC": "2",
+          "CT": "2",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "7",
+          "Svg": "",
+          "Inv": "2",
+          "PU": "1",
+          "Socle": ""
+        }
+      ],
+      "rules": [
+        {
+          "name": "Chat échaudé craint l'eau froide",
+          "description": "Jules doit être déployé dans un rayon de 6 ps de Tristan au début de la partie, mais peut se déplacer librement par la suite. Il peut rejoindre les unités soumises au Devoir du Paysan, mais aucune unité dotée d'un Serment de Chevalerie."
+        },
+        {
+          "name": "Acrobate",
+          "description": "Jules bénéficie d'une sauvegarde invulnérable de 2+ contre toutes les attaques non magiques."
+        },
+        {
+          "name": "Je vais vous railler une seconde fois !",
+          "description": "Toutes les figurines ennemies situées dans un rayon de 6 ps de Jules subissent un malus de -1 à leurs jets pour toucher au corps à corps."
+        },
+        {
+          "name": "Devoir du Paysan",
+          "description": "Les figurines soumises au Devoir du Paysan peuvent utiliser le Commandement de tout Chevalier non en fuite situé dans un rayon de 6 ps. Les étendards capturés sur une unité dotée de cette règle ne rapportent aucun Point de Victoire supplémentaire."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base",
+        "Armure lourde",
+        "Bouclier",
+        "Lance de cavalerie"
+      ],
+      "option_groups": [
+        {
+          "name": "Serment",
+          "max": 1,
+          "options": [
+            {
+              "id": "questing_vow",
+              "name": "Serment de la Quête",
+              "name_en": "Questing Vow",
+              "cost": 21,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "bretonnian_warhorse",
+          "name": "Destrier bretonnien",
+          "name_en": "Bretonnian Warhorse",
+          "cost": 14,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Destrier Bretonnien",
+              "M": "8",
+              "CC": "3",
+              "CT": "0",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "1",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x50"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [
+        "virtues"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    }
+  ],
+  "magic_items": [
+    {
+      "id": "bretonnia_arcane_potion_sacre",
+      "name": "Potion Sacrée",
+      "name_en": "Potion Sacre",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 10,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Une seule utilisation) Cette potion protectrice est brassée à partir des larmes d'une Damoiselle dont le champion est mort au combat, mêlées à l'eau bénite d'une grande cathédrale bretonnienne. Elle s'utilise avant de lancer les dés pour lancer ou dissiper un sort. Une fois les dés lancés, le joueur peut ajouter +1 au résultat d'un dé. Cela peut provoquer un Pouvoir Irrésistible ou empêcher un Fiasco."
+    },
+    {
+      "id": "bretonnia_arcane_chalice_of_maifleur",
+      "name": "Calice de Malfleur",
+      "name_en": "Chalice of Maifleur",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Ce calice serti de joyaux a été façonné à l'image d'un crâne et n'accorde à quiconque y boit continuellement que deux issues : le salut ou la mort. Au début de la phase de Magie adverse, la porteuse peut boire dans le Calice. Si elle le fait, sur un jet de 1 elle subit une blessure sans aucune sauvegarde autorisée, y compris les sauvegardes invulnérables. Sur un résultat de 2 à 6, un Dé de Dissipation supplémentaire est ajouté à la réserve du joueur."
+    },
+    {
+      "id": "bretonnia_arcane_prayer_icon_of_quenelles",
+      "name": "Icône de Quenelles",
+      "name_en": "Prayer Icon of Quenelles",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Une seule utilisation) De tous les Compagnons du Graal, le Duc Frédémond de Quenelles était sans doute le plus dévoué à la Dame du Lac. Lorsqu'elle est ouverte, cette icône de prière révèle une image miraculeusement peinte de la Dame qui inspire une dévotion sans limite. L'Icône peut être dévoilée à tout moment : la porteuse et l'unité qu'elle accompagne reçoivent immédiatement la Bénédiction de la Dame selon toutes les règles habituelles. Cela permet notamment à une unité ayant perdu la Bénédiction de la regagner."
+    },
+    {
+      "id": "bretonnia_arcane_the_verdant_heart",
+      "name": "Cœur Verdoyant",
+      "name_en": "The Verdant Heart",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 40,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Cette pierre moussue et palpitante d'origine inconnue rayonne de la lumière de la vie. Tout autour de la porteuse, la végétation croît et prospère, les glands germant en pousses et les pousses en chênes sur le passage du Cœur Verdoyant. Tout bois ou forêt dans lequel se trouve la porteuse compte comme un terrain très difficile tant que le personnage demeure entièrement à l'intérieur de cet élément de décor. De plus, la porteuse bénéficie d'un bonus de +1 pour lancer les sorts du Domaine de la Vie."
+    },
+    {
+      "id": "bretonnia_arcane_the_silver_mirror",
+      "name": "Miroir d'Argent",
+      "name_en": "The Silver Mirror",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 40,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Une seule utilisation) Ce bibelot mortel ressemble à première vue à un simple miroir de courtoisie, mais malheur au sorcier qui sous-estime ses véritables capacités : même les reflets ont un pouvoir dans le royaume de la magie. Peut être utilisé avec exactement les mêmes effets qu'un Parchemin de Dissipation. De plus, le Sorcier ennemi ayant lancé le sort subit immédiatement une touche de Force 6."
+    },
+    {
+      "id": "bretonnia_arcane_sacrament_of_the_lady",
+      "name": "Sacrement de la Dame",
+      "name_en": "Sacrament of the Lady",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 40,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Ces fines hosties translucides ont été bénies par la Dame elle-même et imprégnées de l'essence de la gloire de Bretonnie. Lorsqu'on en dépose une sur la langue, le porteur sombre dans une extase religieuse tandis que les visions des Compagnons du Graal tombés envahissent son esprit. Au début de n'importe quelle phase de Magie bretonnienne, la porteuse peut utiliser le Sacrement : elle génère le double de son nombre habituel de Dés de Pouvoir, mais ne peut lancer aucun sort durant ce tour. À chaque utilisation, lancez un dé : sur un 1, la réserve d'hosties est épuisée et le Sacrement ne peut plus être utilisé pour le reste de la partie."
+    },
+    {
+      "id": "bretonnia_armour_orcbane_shield",
+      "name": "Bouclier Fléau des Orques",
+      "name_en": "Orcbane Shield",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 15,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Ce bouclier présente une immense gueule sanglante sculptée sur sa face avant et est devenu un symbole de terreur et de confusion pour les tribus peaux-vertes qui assaillent la Bretonnie. Confère une sauvegarde d'armure de 6+ et peut être combiné normalement avec d'autres armures. Toute unité d'Orques ou de Gobelins non engagée au corps à corps dans un rayon de 12 ps qui doit effectuer un test d'Animosité le rate sur un 1 ou un 2 au lieu d'un 1."
+    },
+    {
+      "id": "bretonnia_armour_cuirass_of_fortune",
+      "name": "Cuirasse de Fortune",
+      "name_en": "Cuirass of Fortune",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Cette cuirasse est une pièce d'équipement remarquable forgée par l'artisan fou Gurdillème le Manifestement Dément. Ceux qui la portent constatent non seulement que leurs coups sont plus précis, mais jouissent aussi des faveurs des damoiselles et de marchands étrangement généreux. Remplace l'armure lourde du Chevalier et confère une sauvegarde d'armure de 5+ pouvant être combinée normalement avec d'autres armures. Lorsqu'il lance ses jets pour blesser au corps à corps, le Chevalier peut relancer tous ses résultats de 1."
+    },
+    {
+      "id": "bretonnia_armour_armour_of_agilulf",
+      "name": "Armure d'Agilulf",
+      "name_en": "Armour of Agilulf",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "On raconte que le chevalier Agilulf portait cette armure, mais le folklore prétend qu'Agilulf n'a jamais existé et que l'armure était animée d'une volonté propre. Lorsque le chevalier fut tué — s'il fut jamais vivant — l'armure fut retrouvée vide et son éclat brillant s'assombrit peu à peu jusqu'à sa teinte obscure actuelle. Remplace l'armure lourde du Chevalier et inclut un bouclier, conférant une sauvegarde d'armure de 4+. Le bouclier doit toujours être utilisé, le porteur ne peut donc pas manier d'arme à deux mains. De plus, l'armure confère une Capacité de Combat de 10 (qui ne peut être modifiée par d'autres objets, Vertus, etc.) à son porteur."
+    },
+    {
+      "id": "bretonnia_armour_gromril_great_helm",
+      "name": "Grand Heaume de Gromril",
+      "name_en": "Gromril Great Helm",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Ce heaume ouvragé fut offert par le Roi Nain Grundbar Ventre-de-Fer après qu'un groupe de Chevaliers de la Quête eut brisé un siège peau-verte devant Karaz-a-Karak. Il porte une puissante rune de protection et n'a jamais été terni au cours de sa longue histoire. Confère une sauvegarde d'armure de 6+ et peut être porté en plus d'une armure normale. Le porteur peut relancer ses sauvegardes d'armure ratées."
+    },
+    {
+      "id": "bretonnia_armour_the_grail_shield",
+      "name": "Bouclier du Graal",
+      "name_en": "The Grail Shield",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Personnage ayant prêté le Serment du Graal uniquement) Le Bouclier du Graal a été béni par chacun des Compagnons du Graal. On dit que son porteur ne vieillit pas d'un seul jour tant qu'il le possède. Ce bouclier confère une sauvegarde d'armure de 6+ pouvant être combinée normalement avec d'autres armures. La sauvegarde invulnérable octroyée au porteur par la Bénédiction de la Dame passe à 4+ contre les attaques de n'importe quelle Force. Si la figurine perd la Bénédiction, elle perd cette sauvegarde invulnérable normalement."
+    },
+    {
+      "id": "bretonnia_armour_armour_of_the_midsummer_sun",
+      "name": "Armure du Soleil d'Été",
+      "name_en": "Armour of the Midsummer Sun",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 45,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Cette armure enchantée reflète et amplifie la lumière du soleil, faisant jaillir des rayons aveuglants de toute sa surface lorsque le chevalier galope vers l'ennemi. Remplace l'armure lourde du Chevalier et confère une sauvegarde d'armure de 5+ pouvant être combinée normalement avec d'autres armures. Les adversaires subissent un malus de -1 à tous leurs jets pour toucher contre le porteur et sa monture, aussi bien au tir qu'au corps à corps."
+    },
+    {
+      "id": "bretonnia_armour_gilded_cuirass",
+      "name": "Cuirasse Dorée",
+      "name_en": "Gilded Cuirass",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 55,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Personnage ayant prêté le Serment du Graal uniquement) Ce plastron porte les paroles gravées du Serment du Graal et, même sous le soleil le plus éclatant, ses délicates lettres en filigrane brillent d'une lueur propre. Les blessures les plus graves se referment sous la faveur de la Dame. Remplace l'armure lourde du Chevalier et confère une sauvegarde d'armure de 5+ pouvant être combinée normalement avec d'autres équipements. De plus, le porteur bénéficie de la règle spéciale Régénération."
+    },
+    {
+      "id": "bretonnia_banners_banner_of_chalons",
+      "name": "Bannière de Chalons",
+      "name_en": "Banner of Chalons",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 10,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Cette magnifique bannière reste enroulée jusqu'au dernier instant avant la charge. Lorsqu'elle est déployée dans toute sa splendeur, les ennemis sont frappés de stupeur et incapables d'en détacher le regard. L'ennemi ne peut pas choisir la réaction « Maintenir sa position et tirer » contre l'unité portant cette Bannière."
+    },
+    {
+      "id": "bretonnia_banners_errantry_banner",
+      "name": "Bannière des Errants",
+      "name_en": "Errantry Banner",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Unité de Chevaliers Errants uniquement) Cette bannière en lambeaux a parcouru le Vieux Monde en long et en large, fouettée par les vents glacials du Pays des Trolls et blanchie par le soleil brûlant d'Arabie. Elle insuffle à ses porteurs une ferveur ardente et une force sacrée. Tous les Chevaliers Errants de l'unité gagnent un bonus de +1 en Force lors de tout tour où ils chargent (sans effet sur les destriers ni les personnages). En contrepartie, une unité portant cette bannière subit un malus de -2 en Commandement pour tous ses tests d'Impétuosité."
+    },
+    {
+      "id": "bretonnia_banners_twilight_banner",
+      "name": "Bannière du Crépuscule",
+      "name_en": "Twilight Banner",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Une seule utilisation) Tissée de soie d'araignée et brodée de cheveux de nymphes et de vierges, cette bannière n'est visible que de nuit. Ses gardiens peuvent se fondre un instant dans l'éther et traverser les obstacles telles des ombres spectrales. La Bannière du Crépuscule ne peut être utilisée que durant la sous-phase des Autres Mouvements (une unité ne peut donc pas l'utiliser lors d'un tour où elle charge). L'unité ne subit aucune pénalité de mouvement pour les terrains difficiles, les obstacles ou toute autre réduction de mouvement, et peut traverser les bâtiments tout aussi aisément, mais ne peut ni traverser d'autres unités ni terminer son mouvement dans un terrain infranchissable. Cet effet dure uniquement pour cette phase de Mouvement."
+    },
+    {
+      "id": "bretonnia_banners_conqueror_s_tapestry",
+      "name": "Tapisserie du Conquérant",
+      "name_en": "Conqueror's Tapestry",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Cette tapisserie magnifiquement brodée représente toutes les plus grandes victoires de son porteur. Au lendemain de chaque bataille, le chevalier découvre ses derniers exploits délicatement tissés en fils de soie les plus fins. Chaque étendard ennemi capturé par l'unité portant la Tapisserie du Conquérant rapporte 200 Points de Victoire au lieu de 100. Si un ennemi capture la Tapisserie du Conquérant, il gagne également 200 Points de Victoire au lieu de 100."
+    },
+    {
+      "id": "bretonnia_banners_banner_of_defence",
+      "name": "Bannière de Défense",
+      "name_en": "Banner of Defence",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Le motif simple et entrelacé brodé sur cette bannière dissimule en réalité un puissant symbole capable d'arrêter net même un boulet de canon. Tant que l'unité bénéficie de la Bénédiction de la Dame, toutes les figurines de l'unité portant cette Bannière disposent d'une sauvegarde invulnérable de 4+ contre tous les projectiles (y compris les projectiles magiques) de Force 5 ou supérieure. Si la Bénédiction de la Dame est perdue, la Bannière perd également cette capacité."
+    },
+    {
+      "id": "bretonnia_banners_valorous_standard",
+      "name": "Étendard de Vaillance",
+      "name_en": "Valorous Standard",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 50,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Unité de Chevaliers uniquement) Les chevaliers chevauchant sous cet étendard sont emplis de pensées de gloire et entonnent des chants guerriers par pure joie du combat, même à un contre cent. L'unité lance 3D6 pour tous les tests basés sur le Commandement (y compris les tests de Moral) et écarte le dé ayant obtenu le résultat le plus élevé."
+    },
+    {
+      "id": "bretonnia_banners_banner_of_the_lady",
+      "name": "Bannière de la Dame",
+      "name_en": "Banner of the Lady",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 100,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Figurine à pied ou sur Destrier Bretonnien uniquement) Cette bannière fut portée pour la première fois par Gilles le Breton lui-même, qui chevaucha vers la victoire sous le regard bienveillant de la Dame en inspirant la terreur de son courroux à ses ennemis. Toutes les unités ennemies ayant au moins une figurine en contact socle à socle avec le porteur de la Bannière de la Dame ne reçoivent aucun bonus de rangs au résultat de combat."
+    },
+    {
+      "id": "bretonnia_enchanted_gauntlet_of_the_duel",
+      "name": "Gantelet du Duel",
+      "name_en": "Gauntlet of the Duel",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 10,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Lorsqu'il est jeté à terre, ce gantelet enchanté amplifie la moindre parcelle d'orgueil ou de vanité en un sursaut d'assurance chevaleresque. Même des Skavens ont été vus affronter le porteur en combat singulier honorable (avec des résultats prévisibles). Tout défi lancé par le porteur du Gantelet du Duel ne peut pas être refusé."
+    },
+    {
+      "id": "bretonnia_enchanted_tress_of_isoulde",
+      "name": "Tresse d'Isoulde",
+      "name_en": "Tress of Isoulde",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Une seule utilisation) Isoulde, une Damoiselle célèbre pour sa terrible colère envers les ennemis de la Bretonnie, imprégna cette délicate tresse de cheveux d'enchantements de vengeance et de juste fureur. Désignez une figurine ennemie au début de n'importe quelle phase de Corps à Corps : le porteur touche cette figurine sur 2+ pour cette manche de corps à corps, quels que soient les autres modificateurs."
+    },
+    {
+      "id": "bretonnia_enchanted_the_mane_of_the_purebreed",
+      "name": "Crinière de Pur-Sang",
+      "name_en": "The Mane of the Purebreed",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Personnage sur Destrier uniquement ; Une seule utilisation) La crinière du fidèle destrier de Gilles est une relique vénérée de Bretonnie. Des crins de cet artefact précieux peuvent être tressés dans la crinière d'un cheval pour conférer la force et la vigueur du Seigneur des Chevaux à l'un de ses descendants. La Crinière confère +1 en Force au Destrier du personnage ainsi qu'à ceux de toute unité qu'il accompagne lors de leur première charge."
+    },
+    {
+      "id": "bretonnia_enchanted_antlers_of_the_great_hunt",
+      "name": "Ramure de la Grande Chasse",
+      "name_en": "Antlers of the Great Hunt",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Seigneur Bretonnien ou Paladin uniquement) Le heaume du chevalier est orné d'une splendide ramure prélevée sur le gibier d'une grande chasse abattu par le chevalier lui-même. Cette ramure témoigne d'une maîtrise exceptionnelle de l'équitation et de la vénerie, tout en conférant vigueur et longévité. Le Chevalier (et toute unité qu'il accompagne) peut lancer un dé supplémentaire lors d'une poursuite et conserver les trois meilleurs résultats (les deux meilleurs s'il est à pied)."
+    },
+    {
+      "id": "bretonnia_enchanted_the_ruby_goblet",
+      "name": "Coupe de Rubis",
+      "name_en": "The Ruby Goblet",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "La Coupe de Rubis est un ancien artefact récupéré dans le château du Duc Rouge. Si la moindre goutte de sang versée avec colère effleure la coupe, elle déploie une aura protectrice rougeoyante autour de ses porteurs. Cet objet magique s'active à la fin de la première phase au cours de laquelle le porteur ou son unité subit une blessure non sauvegardée. À partir de cet instant, le porteur (et toute unité qu'il accompagne) ne peut pas être blessé sur mieux que 3+ par toute attaque non magique."
+    },
+    {
+      "id": "bretonnia_enchanted_holy_icon",
+      "name": "Sainte Icône",
+      "name_en": "Holy Icon",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 40,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Ce triptyque inestimable représente les aspects de la Dame et arbore l'héraldique de Bretonnie. Quiconque combat sous les auspices de cet artefact se sent empli de foi et devient pratiquement immunisé à la magie hostile. La Sainte Icône confère au personnage une Résistance à la Magie (3)."
+    },
+    {
+      "id": "bretonnia_enchanted_falcon_horn_of_fredemund",
+      "name": "Cor de Fredemund",
+      "name_en": "Falcon-horn of Fredemund",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 45,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Une seule utilisation) Cet ancien cor appartenait au Compagnon du Graal, le Duc Frédémond d'Aquitaine. Lorsqu'on en sonne, il émet un cri perçant et le ciel se remplit d'oiseaux de toutes sortes en mémoire du grand homme. Le Cor peut être sonné au début de n'importe quel tour bretonnien. Jusqu'au début du tour bretonnien suivant, aucune unité ennemie ne peut voler : toutes les créatures volantes doivent utiliser leur mouvement au sol. Notez que cela peut également modifier leur distance de fuite ou de poursuite."
+    },
+    {
+      "id": "bretonnia_talismans_mantle_of_damsel_elena",
+      "name": "Manteau de Damoiselle Éléna",
+      "name_en": "Mantle of Damsel Elena",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "La légende raconte qu'Éléna continua à combattre le Chef de Guerre Orque Aghdrac alors même qu'elle avait perdu son épée, un œil et presque tout son sang. Ce manteau conserve la chaleur de sa passion ardente et sa volonté indomptable malgré les blessures les plus graves. Les Attaques Empoisonnées ne blessent pas automatiquement un personnage portant ce Manteau. De plus, la règle spéciale Coup Fatal n'a aucun effet sur le porteur."
+    },
+    {
+      "id": "bretonnia_talismans_dragon_s_claw",
+      "name": "Griffe de Dragon",
+      "name_en": "Dragon's Claw",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Prélevée sur la dépouille du féroce dragon Malgrimace, la Griffe de Dragon fut sculptée par l'artisan Ellabeau et enchantée par les Damoiselles de la Dame. Son porteur peut traverser un brasier rugissant comme une douce brise d'été. La sauvegarde invulnérable conférée au porteur par la Bénédiction de la Dame passe à 5+ contre les attaques de toute Force (si la Bénédiction est perdue, cette sauvegarde invulnérable est perdue normalement). De plus, tant que le porteur possède la Bénédiction, il est immunisé aux attaques basées sur le feu (souffle de Dragon, Lance-Feu skaven, sorts du Domaine du Feu, etc.)."
+    },
+    {
+      "id": "bretonnia_talismans_braid_of_bordeleaux",
+      "name": "Tresse de Bordeleaux",
+      "name_en": "Braid of Bordeleaux",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Une seule utilisation) Censée être une tresse coupée dans la chevelure du dieu Manann, cette relique sacrée appartenait au premier Duc de Bordeleaux. Ses cheveux sombres entrelacés de varech et de coquillages ruissellent sans cesse d'eau salée. Lorsqu'on la serre en invoquant Manann, le porteur est empli d'énergie divine, bien que cela soit très éprouvant. La Tresse peut être utilisée au début de n'importe quel tour bretonnien : jusqu'au début du tour bretonnien suivant, le Commandement du personnage augmente de +1, et le porteur ainsi que toute unité qu'il accompagne peuvent traverser marais, rivières, lacs et tout autre obstacle aquatique sans pénalité tout en bénéficiant d'un couvert léger dans un tel terrain."
+    },
+    {
+      "id": "bretonnia_talismans_insignia_of_the_quest",
+      "name": "Insigne de la Quête",
+      "name_en": "Insignia of the Quest",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Personnage ayant prêté le Serment de la Quête uniquement) Presque tous les vaillants chevaliers ayant porté l'Insigne de la Quête ont fini par boire au Graal, transmettant ensuite l'Insigne à un autre Chevalier de la Quête pour l'assister dans ses exploits. Si le porteur est réduit à 1 Point de Vie, il obtient instantanément une sauvegarde invulnérable de 3+. Si le personnage subit plusieurs blessures simultanées qui devraient le tuer avant qu'il ne bénéficie de cette sauvegarde (par exemple s'il a plusieurs PV restants et est touché par un boulet de canon), il est réduit à 1 Point de Vie puis peut tenter sa sauvegarde invulnérable à 3+ pour survivre et annuler toute blessure excédentaire de cette même touche."
+    },
+    {
+      "id": "bretonnia_talismans_token_of_the_damsel",
+      "name": "Gage de la Damoiselle",
+      "name_en": "Token of the Damsel",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Une seule utilisation / Seigneur Bretonnien ou Paladin uniquement) À la veille de la bataille, les nobles dames offrent souvent à leur chevalier favori un gage de leur soutien, tel qu'une mèche de cheveux, un ruban ou une broche. Les gages offerts par des Damoiselles recèlent souvent de puissants enchantements. Contre la première touche qui le blesse, le Chevalier bénéficie d'une sauvegarde invulnérable de 2+."
+    },
+    {
+      "id": "bretonnia_talismans_sirienne_s_locket",
+      "name": "Médaillon de Sirienne",
+      "name_en": "Sirienne's Locket",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 55,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Seigneur Bretonnien uniquement) La Damoiselle Sirienne était aussi habile dans les arts profanes que dans celui de la magie. Elle offre à ses favoris l'un de ces superbes médaillons protecteurs à porter sur le cœur, figurant la Dame d'un côté et son propre portrait de l'autre. Un Chevalier portant le Médaillon de Sirienne ne peut jamais subir plus d'une blessure par phase provenant d'attaques non magiques : même les armes infligeant des blessures multiples (y compris les machines de guerre) ne peuvent lui infliger qu'un seul Point de Vie. Après la première blessure subie durant cette phase, toutes les blessures suivantes infligées durant cette phase sont ignorées. Le porteur peut toujours être rattrapé en poursuite et reste affecté normalement par le Coup Fatal."
+    },
+    {
+      "id": "bretonnia_virtues_virtue_of_empathy",
+      "name": "Vertu d'Empathie",
+      "name_en": "Virtue of Empathy",
+      "category": "virtues",
+      "category_fr": "Vertus Chevaleresques",
+      "cost": 10,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "« Champion des humbles, Martrud était aimé de ceux qu'il protégeait. Partout où il combattait, les paysans redoublaient d'efforts et se battaient jusqu'à la mort plutôt que de déshonorer leur seigneur. » Le Chevalier peut être déployé à pied. De plus, s'il n'est pas le Général de l'armée, les unités de Paysans situées dans un rayon de 12 ps peuvent utiliser son Commandement, au lieu des 6 ps habituels."
+    },
+    {
+      "id": "bretonnia_virtues_virtue_of_discipline",
+      "name": "Vertu de Discipline",
+      "name_en": "Virtue of Discipline",
+      "category": "virtues",
+      "category_fr": "Vertus Chevaleresques",
+      "cost": 15,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "« Quel que soit le nombre d'adversaires, Marcus marchait au combat sans craindre les hordes innombrables de ses ennemis. » L'ennemi ne bénéficie jamais du bonus de +1 au résultat de combat pour la supériorité numérique dans tout corps à corps auquel participe le personnage. Notez toutefois que lui et l'unité qu'il a rejointe fuient toujours automatiquement s'ils perdent un combat face à un ennemi causant la Peur qui est en supériorité numérique, selon les règles normales."
+    },
+    {
+      "id": "bretonnia_virtues_virtue_of_noble_disdain",
+      "name": "Vertu de Noble Dédain",
+      "name_en": "Virtue of Noble Disdain",
+      "category": "virtues",
+      "category_fr": "Vertus Chevaleresques",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "« Bien qu'une douzaine de destriers eussent été abattus sous lui sur les champs de bataille d'Aquitaine, Frédémond ne perdit jamais son mépris pour ceux qui renient les vertus martiales du combat face à face. » Le Chevalier est sujet à la Haine envers tous les ennemis utilisant des armes de tir, y compris les servants de machines de guerre. De plus, toute unité que le Chevalier a rejointe n'effectue jamais de test de Panique suite à la perte de 25 % de ses effectifs (au tir, à la magie, etc.)."
+    },
+    {
+      "id": "bretonnia_virtues_virtue_of_purity",
+      "name": "Vertu de Pureté",
+      "name_en": "Virtue of Purity",
+      "category": "virtues",
+      "category_fr": "Vertus Chevaleresques",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Le Chevalier commence toujours la partie avec la Bénédiction de la Dame, même si l'armée n'a pas prié. De plus, la sauvegarde invulnérable octroyée au Chevalier par la Bénédiction est toujours de 5+, quelle que soit la Force de l'attaque."
+    },
+    {
+      "id": "bretonnia_virtues_virtue_of_confidence",
+      "name": "Vertu de Confiance",
+      "name_en": "Virtue of Confidence",
+      "category": "virtues",
+      "category_fr": "Vertus Chevaleresques",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "« Hautain, fier et habile, Carleond de Couronne ne recula jamais d'un pas face à l'adversité. » Le Chevalier doit toujours lancer des défis et les relever si possible. Lors des défis, le Chevalier peut relancer tous ses jets pour toucher et pour blesser ratés."
+    },
+    {
+      "id": "bretonnia_virtues_virtue_of_the_joust",
+      "name": "Vertu de la Joute",
+      "name_en": "Virtue of the Joust",
+      "category": "virtues",
+      "category_fr": "Vertus Chevaleresques",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "« Grande était l'adresse du Duc Folgar d'Artois à la lance : nul ne pouvait le désarçonner, hormis peut-être Landuin lui-même. » Le Chevalier peut relancer ses jets pour toucher ratés lorsqu'il charge et utilise une lance de cavalerie (y compris une lance magique)."
+    },
+    {
+      "id": "bretonnia_virtues_virtue_of_audacity",
+      "name": "Vertu de Témérité",
+      "name_en": "Virtue of Audacity",
+      "category": "virtues",
+      "category_fr": "Vertus Chevaleresques",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "« Maître de la feinte et de la riposte, l'art d'Agilgar pour retourner la force de l'ennemi contre lui est légendaire. Bien des adversaires puissants périrent au bout de sa lance. » Contre les ennemis possédant une Force supérieure à la sienne (avant modificateurs d'armes, etc.), le Chevalier peut relancer tous ses jets pour toucher et pour blesser ratés."
+    },
+    {
+      "id": "bretonnia_virtues_virtue_of_duty",
+      "name": "Vertu du Devoir",
+      "name_en": "Virtue of Duty",
+      "category": "virtues",
+      "category_fr": "Vertus Chevaleresques",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Une seule par armée ; ne peut pas être prise par le Général) « Le plus loyal des Compagnons, le brave Duc Thierulf de Lyonesse combattit toujours aux côtés de son suzerain et pleura amèrement la chute du Breton... » Tant que le Général est en vie, la figurine dotée de cette Vertu ajoute +1 au résultat de combat de tout corps à corps auquel elle participe."
+    },
+    {
+      "id": "bretonnia_virtues_virtue_of_stoicism",
+      "name": "Vertu de Stoïcisme",
+      "name_en": "Virtue of Stoicism",
+      "category": "virtues",
+      "category_fr": "Vertus Chevaleresques",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "« On conte encore comment Lambard tint seul face aux hordes d'Orques et sauva son duché de Carcassonne. Trempés par sa bravoure, ceux qui l'entouraient combattaient avec le courage du Breton lui-même. » Le Chevalier (et toute unité qu'il a rejointe) peut relancer ses tests de Moral ratés."
+    },
+    {
+      "id": "bretonnia_virtues_virtue_of_the_ideal",
+      "name": "Vertu de l'Idéal",
+      "name_en": "Virtue of the Ideal",
+      "category": "virtues",
+      "category_fr": "Vertus Chevaleresques",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "« Inégalés étaient l'adresse et les prouesses de Landuin de Moussillon. Sa maîtrise de la lame et de la lance était sans pareille, et sa bravoure, son art équestre et sa chevalerie surpassaient tous les autres. Hélas, Moussillon a sombré... » Le Chevalier reçoit les bonus suivants sur son profil : +2 en Capacité de Combat, +1 en Initiative et +1 Attaque. Il ne peut pas être le Général de l'armée (même s'il possède le plus haut Commandement) et toute unité amie (y compris les autres personnages chevaliers ou les unités utilisant le Commandement d'un Chevalier) effectuant un test de Commandement dans un rayon de 6 ps de cette figurine subit un malus de -1 en Commandement."
+    },
+    {
+      "id": "bretonnia_virtues_virtue_of_the_impetuous_knight",
+      "name": "Vertu du Chevalier Impétueux",
+      "name_en": "Virtue of the Impetuous Knight",
+      "category": "virtues",
+      "category_fr": "Vertus Chevaleresques",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "« C'est dans la gloire de la charge que Balduin se sentait le plus vivant, et bien que d'autres plus aguerris sussent mieux tempérer leur ardeur, il était toujours au premier rang de la bataille. » Le Chevalier, ainsi que toute unité montée qu'il accompagne, ajoute +1D6 ps à la distance de la première charge qu'ils déclarent (lancez le dé après avoir déclaré la charge). Si la charge est ratée, l'unité n'ajoute pas ce 1D6 ps supplémentaire à son mouvement de charge ratée."
+    },
+    {
+      "id": "bretonnia_virtues_virtue_of_heroism",
+      "name": "Vertu d'Héroïsme",
+      "name_en": "Virtue of Heroism",
+      "category": "virtues",
+      "category_fr": "Vertus Chevaleresques",
+      "cost": 40,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "« Connu comme le Pourfendeur de Monstres, Gilles combattit et tua nombre des grandes bêtes qui hantaient le Massif Orcal, exposant leurs têtes sur les murs de sa forteresse. » Contre les Grandes Cibles, et s'il manie une arme non magique, le Chevalier bénéficie de la règle spéciale Coup Fatal. Cela outrepasse la limitation habituelle du Coup Fatal qui ne s'applique normalement qu'aux figurines de taille humaine."
+    },
+    {
+      "id": "bretonnia_virtues_virtue_of_the_penitent",
+      "name": "Vertu du Pénitent",
+      "name_en": "Virtue of the Penitent",
+      "category": "virtues",
+      "category_fr": "Vertus Chevaleresques",
+      "cost": 40,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "« Après avoir perdu sa bien-aimée à cause de la malédiction d'une sorcière, le Duc Corduin de L'Anguille devint le Chevalier Ermite. Pourtant, à l'appel aux armes, il revenait toujours combattre pour son roi bien-aimé. » Le Chevalier est Tenace, mais il ne peut jamais rejoindre d'unité amie. Il ne peut porter aucun objet magique et ne peut monter ni un Hippogriffe ni un Pégase Royal."
+    },
+    {
+      "id": "bretonnia_virtues_virtue_of_knightly_temper",
+      "name": "Vertu du Tempérament Chevaleresque",
+      "name_en": "Virtue of Knightly Temper",
+      "category": "virtues",
+      "category_fr": "Vertus Chevaleresques",
+      "cost": 40,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "« D'un cœur de pierre et d'un tempérament résolu, Béren demeurait inflexible, et à chaque coup d'épée comme à chaque coup de lance, le sang ennemi coulait. » Pour chaque attaque portée lors d'un tour de charge avec laquelle le Chevalier touche et blesse (avant les sauvegardes, etc.), il peut effectuer une attaque supplémentaire immédiatement. Ces attaques supplémentaires ne génèrent pas de nouvelles attaques si elles touchent et blessent à leur tour. Un personnage doté de cette Vertu ne peut pas utiliser d'armes magiques."
+    },
+    {
+      "id": "bretonnia_weapons_the_wyrmlance",
+      "name": "Lance du Dragon",
+      "name_en": "The Wyrmlance",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Personnage monté uniquement) La légende veut que la lance du Duc Belligulf Sans-Peur fut plongée dans la gueule du dragon Malifex à l'instant même où celui-ci allait cracher un torrent de flammes. Elle aurait absorbé le pouvoir du souffle draconique et, en prononçant le nom du dragon tué, son porteur peut libérer ce feu à volonté. Le porteur bénéficie de +2 en Force lorsqu'il charge monté. De plus, une fois par partie, le porteur de la Lance du Dragon peut effectuer une attaque de souffle de Force 3 depuis la pointe de la lance, à condition de ne pas être engagé au corps à corps. En outre, toutes les attaques de la Lance du Dragon comptent comme des Attaques Enflammées."
+    },
+    {
+      "id": "bretonnia_weapons_the_lance_of_artois",
+      "name": "Lance d'Artois",
+      "name_en": "The Lance of Artois",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Personnage monté uniquement) Telle fut la lance maniée par Folgar d'Artois, Compagnon du Graal renommé pour sa maîtrise de la joute. Sa pointe demeure aussi acérée qu'au premier jour malgré les siècles. En temps de péril, elle est retirée de la Chapelle du Graal de Saint-Folgar et confiée à un chevalier pour la durée de la bataille. Le porteur gagne +2 en Force lorsqu'il charge monté. De plus, la lance confère la règle spéciale Coup Fatal au porteur, uniquement lors des tours où il charge."
+    },
+    {
+      "id": "bretonnia_weapons_morningstar_of_fracasse",
+      "name": "Morgenstern de Fracasse",
+      "name_en": "Morningstar of Fracasse",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Ce puissant morgenstern nourrit une haine des artifices magiques et des artefacts impies héritée de son premier possesseur, Fracasse Langoustine, le Fléau d'Arabie. Il s'enroule autour des armes magiques adverses pour les arracher des mains de leur porteur, à moins qu'un coup de boule hérissée de pointes dans le crâne ne règle l'affaire plus vite. Le porteur gagne +2 en Force lors du premier tour de corps à corps. Pour chaque touche infligée à un adversaire au corps à corps, lancez 1D6 : sur 4+, si l'adversaire porte une arme magique, celle-ci est détruite."
+    },
+    {
+      "id": "bretonnia_weapons_the_heartwood_lance",
+      "name": "Lance du Chêne Sacré",
+      "name_en": "The Heartwood Lance",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Personnage monté uniquement) Cette lance est taillée dans le cœur du Grand Chêne, le plus vaste arbre de Bretonnie, foudroyé au moment même où Gilles fut frappé à mort. Son bois noirci est couvert de fines gravures dépeignant les douze batailles de Gilles ; plus dur que la pierre et acéré comme le diamant, il demeure léger et magnifique. Le porteur bénéficie de +2 en Force lorsqu'il charge monté. La Lance du Chêne Sacré permet au porteur de relancer tous ses jets pour blesser ratés."
+    },
+    {
+      "id": "bretonnia_weapons_birth_sword_of_carcassonne",
+      "name": "Épée de Naissance de Carcassonne",
+      "name_en": "Birth-sword of Carcassonne",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "À leur naissance, tous les fils nobles du duché de Carcassonne doivent toucher une lame spécialement forgée, suspendue au-dessus de leur berceau jusqu'à ce qu'ils soient en âge de la manier, perpétuant ainsi la légende du premier duc, Lambard, qui aurait saisi une épée avant même de téter le sein de sa mère. Cette épée ajoute +1 en Force au porteur. Les ennemis blessés par cette épée doivent relancer toute sauvegarde d'armure réussie."
+    },
+    {
+      "id": "bretonnia_weapons_sword_of_heroes",
+      "name": "Épée des Héros",
+      "name_en": "Sword of Heroes",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Cette puissante lame recèle de redoutables enchantements contre le mal. Forgée sous le soleil du solstice d'été et trempée dans le sang d'une manticore, sa longue histoire sanglante a vu ses porteurs abattre assez de créatures fantastiques pour remplir maintes fois la ménagerie de Louen Cœur de Lion. Contre les ennemis possédant une Endurance de 5 ou plus, le porteur bénéficie de +1 en Force et chaque blessure non sauvegardée infligée par l'Épée des Héros cause 1D3 Points de Vie au lieu d'un seul."
+    },
+    {
+      "id": "bretonnia_weapons_sword_of_the_lady_s_champion",
+      "name": "Épée du Champion de la Dame",
+      "name_en": "Sword of the Lady's Champion",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 40,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Personnage ayant prêté le Serment du Graal uniquement) À la veille de la bataille, un chevalier qui s'agenouille pour prier près d'une eau calme peut être récompensé par la vision d'une main pâle et gracile émergeant des flots, serrant une splendide épée entre ses doigts délicats. Le personnage compte toujours comme ayant une Force supérieure de 1 à l'Endurance de sa cible, sauf si sa propre Force normale est déjà plus élevée. En pratique, il blesse toujours ses adversaires sur au moins 3+. Cette Force modifiée est également utilisée pour calculer les modificateurs de sauvegarde d'armure."
+    },
+    {
+      "id": "bretonnia_weapons_sword_of_the_quest",
+      "name": "Épée de la Quête",
+      "name_en": "Sword of the Quest",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 50,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Figurine ayant prêté le Serment de la Quête uniquement) Cette grande épée bâtarde s'est transmise de chevalier en chevalier et fut maniée par des figures telles que Perceval de Lyonesse et Saint Balgar de Carcassonne. Peut être utilisée comme une arme de base ou comme une arme lourde, au choix au début de chaque corps à corps. Aucune sauvegarde d'armure n'est autorisée contre les blessures infligées par l'Épée de la Quête."
+    },
+    {
+      "id": "bretonnia_weapons_the_silver_lance_of_the_blessed",
+      "name": "Lance d'Argent du Béni",
+      "name_en": "The Silver Lance of the Blessed",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 65,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Personnage monté uniquement) Forgée par Gilles lui-même, la Lance d'Argent du Béni ne peut être portée que par un chevalier au cœur parfaitement pur. Saisir cette lance est la véritable épreuve du courage et de la force spirituelle, car quiconque en est indigne est consumé par une flamme blanche ardente. Le porteur bénéficie de +2 en Force lorsqu'il charge monté. Si la figurine possède la Bénédiction de la Dame, toutes ses attaques portées avec la Lance d'Argent du Béni touchent automatiquement."
+    }
+  ]
+}

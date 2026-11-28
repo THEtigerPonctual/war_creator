@@ -1,0 +1,3930 @@
+{
+    "id": "dwarfs_2001",
+    "name": "Nains (LA 2001)",
+    "name_en": "Dwarfs (2001)",
+    "book": "Livre d'Armée : Nains (V6 — 2001, version 2003)",
+    "year": 2001,
+    "era_2003": true,
+    "accent": "#4675a8",
+    "emblem": "⚒️",
+    "description": "Édition originale 2001 (en vigueur en 2003) : infanterie inébranlable, maîtres des Runes, artillerie de précision et défense anti-magie naturelle (4 Dés de Dissipation).",
+    "special_rules": [
+        "Résistance à la Magie Naine : 4 Dés de Dissipation de base, aucun sorcier.",
+        "Objets Runiques : max 3 runes par objet (Arme, Armure, Talisman, Étendard, Machine), max 1 Rune Majeure par objet, Règle de l'Orgueil (aucune combinaison identique).",
+        "2 pour 1 (Spécial) : jusqu'à 2 Balistes pour un seul choix Spécial. Enclume du Destin = +1 choix Rare.",
+        "Longues-Barbes : pas plus d'unités que de Guerriers Nains."
+    ],
+    "lore_access": [],
+    "units": [
+        {
+            "id": "dwarfs_2001_dwarf_lord",
+            "name": "Seigneur Nain",
+            "name_en": "Dwarf Lord",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 135,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Seigneur Nain",
+                    "M": "3",
+                    "CC": "7",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "4",
+                    "A": "4",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 3,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "pistol",
+                            "name": "Pistolet",
+                            "name_en": "Pistol",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes de tir",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "crossbow",
+                            "name": "Arbalète",
+                            "name_en": "Crossbow",
+                            "cost": 15,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "dwarf_handgun",
+                            "name": "Arquebuse naine",
+                            "name_en": "Dwarf Handgun",
+                            "cost": 21,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armures",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "light_armour",
+                            "name": "Armure légère",
+                            "name_en": "Light Armour",
+                            "cost": 3,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "heavy_armour",
+                            "name": "Armure lourde",
+                            "name_en": "Heavy Armour",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "gromril_armour",
+                            "name": "Armure de Gromril",
+                            "name_en": "Gromril Armour",
+                            "cost": 12,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 125,
+            "allowed_magic_categories": [
+                "runes_armour",
+                "runes_talismans",
+                "runes_weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_rune_lord",
+            "name": "Seigneur des Runes",
+            "name_en": "Rune Lord",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 140,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Seigneur des Runes",
+                    "M": "3",
+                    "CC": "6",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "3",
+                    "A": "2",
+                    "Cd": "10",
+                    "Svg": "4+",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20mm"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 3,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armures",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "light_armour",
+                            "name": "Armure légère",
+                            "name_en": "Light Armour",
+                            "cost": 3,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "heavy_armour",
+                            "name": "Armure lourde",
+                            "name_en": "Heavy Armour",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "gromril_armour",
+                            "name": "Armure de Gromril",
+                            "name_en": "Gromril Armour",
+                            "cost": 12,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "anvil_of_doom",
+                    "name": "Enclume du Destin",
+                    "name_en": "Anvil of Doom",
+                    "cost": 175,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Enclume du Destin",
+                            "M": "-",
+                            "CC": "-",
+                            "CT": "-",
+                            "F": "-",
+                            "E": "-",
+                            "PV": "-",
+                            "I": "-",
+                            "A": "-",
+                            "Cd": "-",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "2",
+                            "Socle": "60x60"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 150,
+            "allowed_magic_categories": [
+                "runes_armour",
+                "runes_talismans",
+                "runes_weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 2
+            }
+        },
+        {
+            "id": "dwarfs_2001_daemon_slayer",
+            "name": "Tueur de Démons",
+            "name_en": "Daemon Slayer",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 130,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Tueur de Démons",
+                    "M": "3",
+                    "CC": "7",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "5",
+                    "A": "4",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Tueur",
+                    "description": "Pour blesser au corps à corps, la Force d'un Tueur (y compris les bonus d'armes, comme une arme lourde) est augmentée jusqu'à égaler l'Endurance de son adversaire, jusqu'à un maximum de Force 6. Si l'Endurance de la cible est inférieure, il utilise sa Force normale."
+                },
+                {
+                    "name": "Solitaire",
+                    "description": "Les Tueurs de Démons et les Tueurs de Dragons ne peuvent combattre que seuls ou rejoindre une unité de Tueurs, et ne peuvent jamais être le Général de l'armée."
+                },
+                {
+                    "name": "Indémoralisable",
+                    "description": "Ces troupes ne rompent jamais au corps à corps (elles ne font jamais de test de moral) et sont Immunisées à la Psychologie (Panique, Peur, Terreur, etc.)."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Compétences de Tueur"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "two_hand_weapons",
+                            "name": "Deux armes de base",
+                            "name_en": "Two Hand Weapons",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "runes_weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_engineer",
+            "name": "Maître Ingénieur",
+            "name_en": "Engineer",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 65,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Maître Ingénieur",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Maître Artilleur",
+                    "description": "Un Canon ou une Catapulte (mais pas un Canon à Flammes) rejoint par un Ingénieur peut estimer deux portées et choisir laquelle utiliser avant de lancer les dés. Une Baliste rejointe par un Ingénieur peut utiliser sa Capacité de Tir."
+                },
+                {
+                    "name": "Servant Supplémentaire",
+                    "description": "Un Ingénieur peut remplacer un servant de la machine de guerre qu'il rejoint (y compris un Canon Orgue), auquel cas il ne peut pas tirer avec sa propre arme de tir. Si la machine explose sur un incident de tir alors qu'il agit comme servant ou utilise sa capacité de relance, il est tué avec le reste des servants."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "brace_of_pistols",
+                            "name": "Paire de pistolets",
+                            "name_en": "Brace Of Pistols",
+                            "cost": 14,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "pistol",
+                            "name": "Pistolet",
+                            "name_en": "Pistol",
+                            "cost": 7,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes de tir",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "dwarf_handgun",
+                            "name": "Arquebuse naine",
+                            "name_en": "Dwarf Handgun",
+                            "cost": 14,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armures",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "light_armour",
+                            "name": "Armure légère",
+                            "name_en": "Light Armour",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "heavy_armour",
+                            "name": "Armure lourde",
+                            "name_en": "Heavy Armour",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "gromril_armour",
+                            "name": "Armure de Gromril",
+                            "name_en": "Gromril Armour",
+                            "cost": 8,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "runes_armour",
+                "runes_talismans",
+                "runes_weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_rune_smith",
+            "name": "Maître des Runes",
+            "name_en": "Rune Smith",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 70,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Maître des Runes",
+                    "M": "3",
+                    "CC": "5",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "2",
+                    "A": "2",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armures",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "light_armour",
+                            "name": "Armure légère",
+                            "name_en": "Light Armour",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "heavy_armour",
+                            "name": "Armure lourde",
+                            "name_en": "Heavy Armour",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "gromril_armour",
+                            "name": "Armure de Gromril",
+                            "name_en": "Gromril Armour",
+                            "cost": 8,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 75,
+            "allowed_magic_categories": [
+                "runes_armour",
+                "runes_talismans",
+                "runes_weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 1
+            }
+        },
+        {
+            "id": "dwarfs_2001_thane",
+            "name": "Thane",
+            "name_en": "Thane",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 55,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Thane Nain",
+                    "M": "3",
+                    "CC": "6",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "3",
+                    "A": "3",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes additionnelles",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "pistol",
+                            "name": "Pistolet",
+                            "name_en": "Pistol",
+                            "cost": 7,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes de tir",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "crossbow",
+                            "name": "Arbalète",
+                            "name_en": "Crossbow",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "dwarf_handgun",
+                            "name": "Arquebuse naine",
+                            "name_en": "Dwarf Handgun",
+                            "cost": 14,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armures",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "light_armour",
+                            "name": "Armure légère",
+                            "name_en": "Light Armour",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "heavy_armour",
+                            "name": "Armure lourde",
+                            "name_en": "Heavy Armour",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "gromril_armour",
+                            "name": "Armure de Gromril",
+                            "name_en": "Gromril Armour",
+                            "cost": 8,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": true,
+            "bsb_cost": 25,
+            "magic_allowance": 75,
+            "allowed_magic_categories": [
+                "runes_armour",
+                "runes_talismans",
+                "runes_weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_dragon_slayer",
+            "name": "Tueur de Dragons",
+            "name_en": "Dragon Slayer",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 65,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Tueur de Dragons",
+                    "M": "3",
+                    "CC": "6",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "4",
+                    "A": "3",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Tueur",
+                    "description": "Pour blesser au corps à corps, la Force d'un Tueur (y compris les bonus d'armes, comme une arme lourde) est augmentée jusqu'à égaler l'Endurance de son adversaire, jusqu'à un maximum de Force 6. Si l'Endurance de la cible est inférieure, il utilise sa Force normale."
+                },
+                {
+                    "name": "Solitaire",
+                    "description": "Les Tueurs de Démons et les Tueurs de Dragons ne peuvent combattre que seuls ou rejoindre une unité de Tueurs, et ne peuvent jamais être le Général de l'armée."
+                },
+                {
+                    "name": "Indémoralisable",
+                    "description": "Ces troupes ne rompent jamais au corps à corps (elles ne font jamais de test de moral) et sont Immunisées à la Psychologie (Panique, Peur, Terreur, etc.)."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Compétences de Tueur"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "two_hand_weapons",
+                            "name": "Deux armes de base",
+                            "name_en": "Two Hand Weapons",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "runes_weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_crossbowmen",
+            "name": "Arbalétriers",
+            "name_en": "Crossbowmen",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 12,
+            "min_size": 10,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Guerrier Nain",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base",
+                "Armure légère",
+                "Arbalète"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 5,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "veteran",
+                    "name": "Vétéran",
+                    "name_en": "Veteran",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Vétéran",
+                            "M": "3",
+                            "CC": "4",
+                            "CT": "3",
+                            "F": "3",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "2",
+                            "Cd": "9",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_thunderers",
+            "name": "Arquebusiers Nains",
+            "name_en": "Thunderers",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 14,
+            "min_size": 10,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Guerrier Nain",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base",
+                "Armure légère",
+                "Arquebuse naine"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 5,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "veteran",
+                    "name": "Vétéran",
+                    "name_en": "Veteran",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Vétéran",
+                            "M": "3",
+                            "CC": "4",
+                            "CT": "3",
+                            "F": "3",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "2",
+                            "Cd": "9",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_warriors",
+            "name": "Guerriers Nains",
+            "name_en": "Warriors",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 7,
+            "min_size": 10,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Guerrier Nain",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base",
+                "Armure légère"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 0,
+                            "cost_per_model": 2,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armures",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "heavy_armour",
+                            "name": "Armure lourde",
+                            "name_en": "Heavy Armour",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 5,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "veteran",
+                    "name": "Vétéran",
+                    "name_en": "Veteran",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Vétéran",
+                            "M": "3",
+                            "CC": "4",
+                            "CT": "3",
+                            "F": "3",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "2",
+                            "Cd": "9",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_0_1_miners",
+            "name": "Mineurs (0-1)",
+            "name_en": "0-1 Miners",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 12,
+            "min_size": 10,
+            "max_size": 20,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Guerrier Nain",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Progression Souterraine",
+                    "description": "Les Mineurs ne sont pas déployés sur la table au début de la bataille. À partir du tour 2, lancez 1D6 au début de chaque tour nain : sur 4+ au tour 2, 3+ au tour 3, 2+ au tour 4 et automatiquement au tour 5, ils entrent en jeu depuis n'importe quel bord de table (ils ne peuvent pas charger ce tour-ci)."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Armure lourde",
+                "Arme lourde"
+            ],
+            "option_groups": [],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 6,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "prospector",
+                    "name": "Prospecteur",
+                    "name_en": "Prospector",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Prospecteur",
+                            "M": "3",
+                            "CC": "4",
+                            "CT": "3",
+                            "F": "3",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "2",
+                            "Cd": "9",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_0_1_rangers",
+            "name": "Rangers (0-1)",
+            "name_en": "0-1 Rangers",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 12,
+            "min_size": 10,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Guerrier Nain",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Éclaireurs",
+                    "description": "Déployés après les deux armées, n'importe où sur la table à plus de 10 ps de toute figurine ennemie (et hors de ligne de vue s'ils se déploient à moins de 12 ps de l'ennemi). Ils ne peuvent pas charger lors du premier tour si leur camp commence."
+                }
+            ],
+            "default_equipment": [
+                "Armure légère",
+                "Arme lourde"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes de tir",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "crossbow",
+                            "name": "Arbalète",
+                            "name_en": "Crossbow",
+                            "cost": 0,
+                            "cost_per_model": 5,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "throwing_axe",
+                            "name": "Hache de lancer",
+                            "name_en": "Throwing Axe",
+                            "cost": 0,
+                            "cost_per_model": 3,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 6,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "veteran",
+                    "name": "Vétéran",
+                    "name_en": "Veteran",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Vétéran",
+                            "M": "3",
+                            "CC": "4",
+                            "CT": "3",
+                            "F": "3",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "2",
+                            "Cd": "9",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_bolt_throwers",
+            "name": "Balistes",
+            "name_en": "Bolt Throwers",
+            "slot": "special",
+            "slot_weights": {
+                "special": 0.5
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 45,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Baliste Naine",
+                    "M": "-",
+                    "CC": "-",
+                    "CT": "-",
+                    "F": "-",
+                    "E": "7",
+                    "PV": "3",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "-",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "3",
+                    "Socle": ""
+                },
+                {
+                    "name": "Servant Nain (x3)",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "6+",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20mm"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "runes_engineering"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_ironbreakers",
+            "name": "Brise-Fer",
+            "name_en": "Ironbreakers",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 13,
+            "min_size": 10,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Nain d'Élite",
+                    "M": "3",
+                    "CC": "5",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Bouclier",
+                "Armure de Gromril",
+                "Arme de base"
+            ],
+            "option_groups": [],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 6,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 50
+                },
+                {
+                    "id": "ironbeard",
+                    "name": "Barbe de Fer",
+                    "name_en": "Ironbeard",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Barbe de Fer",
+                            "M": "3",
+                            "CC": "5",
+                            "CT": "4",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "2",
+                            "Cd": "9",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 50,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_cannon",
+            "name": "Canon",
+            "name_en": "Cannon",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 100,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Machines de Guerre",
+                    "M": "-",
+                    "CC": "-",
+                    "CT": "-",
+                    "F": "-",
+                    "E": "7",
+                    "PV": "3",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "-",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": "40x40"
+                },
+                {
+                    "name": "Guerrier Nain",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base",
+                "Armure légère"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "runes_engineering"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_stone_thrower",
+            "name": "Catapulte",
+            "name_en": "Stone Thrower",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 85,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Machines de Guerre",
+                    "M": "-",
+                    "CC": "-",
+                    "CT": "-",
+                    "F": "-",
+                    "E": "7",
+                    "PV": "3",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "-",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": "40x40"
+                },
+                {
+                    "name": "Guerrier Nain",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base",
+                "Armure légère"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "runes_engineering"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_longbeards",
+            "name": "Longues-Barbes",
+            "name_en": "Longbeards",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 14,
+            "min_size": 10,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Nain d'Élite",
+                    "M": "3",
+                    "CC": "5",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Immunisé à la Panique",
+                    "description": "L'unité n'effectue jamais de tests de Panique (mais effectue normalement ses tests de moral)."
+                }
+            ],
+            "default_equipment": [
+                "Arme lourde",
+                "Bouclier",
+                "Armure lourde",
+                "Arme de base"
+            ],
+            "option_groups": [],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 6,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 50
+                },
+                {
+                    "id": "greatbeard",
+                    "name": "Vénérable",
+                    "name_en": "Greatbeard",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Vénérable",
+                            "M": "3",
+                            "CC": "5",
+                            "CT": "4",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "2",
+                            "Cd": "9",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 50,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_0_1_hammerers",
+            "name": "Marteliers (0-1)",
+            "name_en": "0-1 Hammerers",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 14,
+            "min_size": 10,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Nain d'Élite",
+                    "M": "3",
+                    "CC": "5",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Garde du Corps",
+                    "description": "L'unité devient Tenace tant qu'elle est accompagnée par le personnage qu'elle protège (un Seigneur ou un Noble pour les Gardes Éternels, ou le Général pour les Gardes du Corps)."
+                }
+            ],
+            "default_equipment": [
+                "Arme lourde",
+                "Armure lourde",
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 6,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 50
+                },
+                {
+                    "id": "gate_keeper",
+                    "name": "Gardien de la Porte",
+                    "name_en": "Gate Keeper",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Gardien de la Porte",
+                            "M": "3",
+                            "CC": "5",
+                            "CT": "4",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "2",
+                            "Cd": "9",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 50,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_0_1_slayers",
+            "name": "Tueurs de Trolls (0-1)",
+            "name_en": "0-1 Slayers",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 11,
+            "min_size": 5,
+            "max_size": 30,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Tueur de Trolls",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20mm"
+                },
+                {
+                    "name": "Tueur de Géants",
+                    "M": "3",
+                    "CC": "5",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "3",
+                    "A": "2",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20mm"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Indémoralisable",
+                    "description": "Ces troupes ne rompent jamais au corps à corps (elles ne font jamais de test de moral) et sont Immunisées à la Psychologie (Panique, Peur, Terreur, etc.)."
+                },
+                {
+                    "name": "Tueur",
+                    "description": "Pour blesser au corps à corps, la Force d'un Tueur (y compris les bonus d'armes, comme une arme lourde) est augmentée jusqu'à égaler l'Endurance de son adversaire, jusqu'à un maximum de Force 6. Si l'Endurance de la cible est inférieure, il utilise sa Force normale."
+                }
+            ],
+            "default_equipment": [],
+            "option_groups": [
+                {
+                    "name": "Slayers",
+                    "max": 30,
+                    "options": [
+                        {
+                            "id": "troll_slayer",
+                            "name": "Tueur de Trolls",
+                            "name_en": "Troll Slayer",
+                            "cost": 11,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [
+                                {
+                                    "name": "Troll Slayers",
+                                    "M": "3",
+                                    "CC": "4",
+                                    "CT": "3",
+                                    "F": "3",
+                                    "E": "4",
+                                    "PV": "1",
+                                    "I": "2",
+                                    "A": "1",
+                                    "Cd": "10",
+                                    "Svg": "",
+                                    "Inv": "",
+                                    "PU": "1",
+                                    "Socle": ""
+                                }
+                            ],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "giant_slayer",
+                            "name": "Tueur de Géants",
+                            "name_en": "Giant Slayer",
+                            "cost": 26,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [
+                                {
+                                    "name": "Tueur de Géants",
+                                    "M": "3",
+                                    "CC": "5",
+                                    "CT": "3",
+                                    "F": "4",
+                                    "E": "4",
+                                    "PV": "1",
+                                    "I": "3",
+                                    "A": "2",
+                                    "Cd": "10",
+                                    "Svg": "",
+                                    "Inv": "",
+                                    "PU": "",
+                                    "Socle": ""
+                                }
+                            ],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 6,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_organ_gun",
+            "name": "Canon Orgue",
+            "name_en": "Organ Gun",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 125,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Machines de Guerre",
+                    "M": "-",
+                    "CC": "-",
+                    "CT": "-",
+                    "F": "-",
+                    "E": "7",
+                    "PV": "3",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "-",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": "40x40"
+                },
+                {
+                    "name": "Guerrier Nain",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base",
+                "Armure légère"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [
+                "runes_engineering"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_flame_cannon",
+            "name": "Canon à Flammes",
+            "name_en": "Flame Cannon",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 140,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Machines de Guerre",
+                    "M": "-",
+                    "CC": "-",
+                    "CT": "-",
+                    "F": "-",
+                    "E": "7",
+                    "PV": "3",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "-",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": "40x40"
+                },
+                {
+                    "name": "Guerrier Nain",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base",
+                "Armure légère"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [
+                "runes_engineering"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_gyrocopter",
+            "name": "Gyrocoptère",
+            "name_en": "Gyrocopter",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 140,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Gyrocoptère",
+                    "M": "1/20",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "2",
+                    "A": "2",
+                    "Cd": "9",
+                    "Svg": "4+",
+                    "Inv": "",
+                    "PU": "3",
+                    "Socle": "40x40mm"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Vol",
+                    "description": "Cette figurine ou unité peut voler (mouvement de vol de 20 ps au-dessus des terrains et des unités, selon les règles des créatures volantes)."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Armour Save:4+"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_garagrim_ironfist_war_mourner_of_karak_kadrin",
+            "name": "Garagrim Poing de Fer, Maître des Deuils de Karak Kadrin",
+            "name_en": "Garagrim Ironfist, War-mourner of Karak Kadrin",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 305,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Garagrim",
+                    "M": "3",
+                    "CC": "6",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "3",
+                    "A": "4(5)",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Tueur",
+                    "description": "Pour blesser au corps à corps, la Force d'un Tueur (y compris les bonus d'armes, comme une arme lourde) est augmentée jusqu'à égaler l'Endurance de son adversaire, jusqu'à un maximum de Force 6. Si l'Endurance de la cible est inférieure, il utilise sa Force normale."
+                },
+                {
+                    "name": "Le Porteur de Deuil",
+                    "description": "Les Tueurs de Géants d'une armée menée par Garagrim peuvent recevoir une unique rune d'arme d'une valeur maximale de 25 points (la Règle de Fierté s'applique). Une figurine portant une hache runique perd les bonus normaux d'arme lourde ou d'arme de base additionnelle."
+                }
+            ],
+            "default_equipment": [
+                "Haches de Kadrin"
+            ],
+            "option_groups": [
+                {
+                    "name": "Compétences de Tueur",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "vampireslayer",
+                            "name": "Tueur de Vampires",
+                            "name_en": "Vampireslayer",
+                            "cost": 45,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "beastslayer",
+                            "name": "Tueur de Bêtes",
+                            "name_en": "Beastslayer",
+                            "cost": 25,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "deathblow",
+                            "name": "Coup Mortel",
+                            "name_en": "Deathblow",
+                            "cost": 20,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_high_king_thorgrim_grudgebearer_an_02",
+            "name": "Haut Roi Thorgrim le Rancunier (Annales 2002)",
+            "name_en": "High King Thorgrim Grudgebearer (AN-02)",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 2
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 535,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Thorgrim le Rancunier",
+                    "M": "3",
+                    "CC": "8",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "4",
+                    "I": "4",
+                    "A": "4+1",
+                    "Cd": "10",
+                    "Svg": "1",
+                    "Inv": "4",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Armure de Skaldour (Armure Magique)",
+                "Trône de Pouvoir (Objet Enchanté)",
+                "Hache de Grimnir (Arme Magique)",
+                "Dammaz Kron, le Grand Livre des Rancunes (Objet Enchanté)",
+                "Couronne de Dragon de Karaz (Talisman)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_king_alrik_ranulfsson_of_karak_hirn_dw1_ab",
+            "name": "Roi Alrik Ranulfsson de Karak Hirn (LA Nains 2001)",
+            "name_en": "King Alrik Ranulfsson of Karak-Hirn (DW1-AB)",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1,
+                "hero": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 425,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Alrik Ranulfsson",
+                    "M": "3",
+                    "CC": "7",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "5",
+                    "I": "4",
+                    "A": "6",
+                    "Cd": "10",
+                    "Svg": "4",
+                    "Inv": "2+ (shooting) 5+",
+                    "PU": "3",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_thorek_ironbrow_dwarf_runelord",
+            "name": "Thorek Tête de Fer, Seigneur des Runes",
+            "name_en": "Thorek Ironbrow, Dwarf Runelord",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1,
+                "hero": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 505,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Thorek",
+                    "M": "3",
+                    "CC": "6",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "3",
+                    "A": "2+1",
+                    "Cd": "10",
+                    "Svg": "1",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Kraggi"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "anvil_of_doom",
+                    "name": "Enclume du Destin",
+                    "name_en": "Anvil of Doom",
+                    "cost": 175,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Enclume du Destin",
+                            "M": "-",
+                            "CC": "-",
+                            "CT": "-",
+                            "F": "-",
+                            "E": "-",
+                            "PV": "-",
+                            "I": "-",
+                            "A": "-",
+                            "Cd": "-",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "2",
+                            "Socle": "60x60"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 2
+            }
+        },
+        {
+            "id": "dwarfs_2001_ungrim_ironfist_slayer_king_of_karak_kadrin",
+            "name": "Ungrim Poing de Fer, Roi Tueur de Karak Kadrin",
+            "name_en": "Ungrim Ironfist, Slayer King of Karak Kadrin",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1,
+                "hero": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 465,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Ungrim Poing de Fer, Roi Tueur de Karak Kadrin",
+                    "M": "3",
+                    "CC": "7",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "3(4)",
+                    "I": "5",
+                    "A": "4",
+                    "Cd": "10",
+                    "Svg": "3",
+                    "Inv": "4",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Rancune Ancestrale (Haine des Peaux-Vertes)",
+                    "description": "Les Nains haïssent tous les types d'Orques, de Gobelins et de Snotlings, y compris les Gobelins de la Nuit, les Orques Noirs et les Hobgobelins : tous les Peaux-Vertes sans exception."
+                },
+                {
+                    "name": "Indémoralisable",
+                    "description": "Ces troupes ne rompent jamais au corps à corps (elles ne font jamais de test de moral) et sont Immunisées à la Psychologie (Panique, Peur, Terreur, etc.)."
+                },
+                {
+                    "name": "Résolus",
+                    "description": "Les Nains (à l'exception des Gyrocoptères) fuient et poursuivent de 2D6-1 ps au lieu des 2D6 ps habituels."
+                },
+                {
+                    "name": "Implacables",
+                    "description": "Les unités naines peuvent effectuer des marches forcées même si des ennemis se trouvent à moins de 8 ps."
+                }
+            ],
+            "default_equipment": [
+                "Cape de Dragon (Talisman)",
+                "Hache de Dargo (Arme Runique)",
+                "Couronne du Tueur (Armure Runique)",
+                "Armure de Gromril"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dwarfs_2001_malakai_goblin_hewer",
+            "name": "Faucheuse de Gobelins de Malakai Makaisson (0–1)",
+            "name_en": "Malakai Makaisson's Goblin-Hewer",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 130,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Malakai Makaisson",
+                    "M": "3",
+                    "CC": "5",
+                    "CT": "5",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "3",
+                    "A": "3",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "3",
+                    "Socle": ""
+                },
+                {
+                    "name": "Servant Tueur (×2)",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": ""
+                },
+                {
+                    "name": "Faucheuse de Gobelins",
+                    "M": "-",
+                    "CC": "-",
+                    "CT": "-",
+                    "F": "-",
+                    "E": "7",
+                    "PV": "3",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "-",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Tueurs Indémoralisables",
+                    "description": "Malakai et ses 2 servants sont des Tueurs (Indémoralisables, Haine des Peaux-Vertes)."
+                },
+                {
+                    "name": "Lancer de Haches",
+                    "description": "Utilise la CT 5 de Malakai (portée 48 ps) ; inflige 1D3 touches F4 (-2 Svg) par rang de la cible."
+                }
+            ],
+            "default_equipment": [
+                "Faucheuse de Gobelins (48 ps, F4, -2 Svg)",
+                "Arquebuse à répétition de Malakai (Tirs Multiples ×3)",
+                "Armes lourdes (servants)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        }
+    ],
+    "magic_items": [
+        {
+            "id": "dwarfs_2001_runes_armour_rune_of_stone",
+            "name": "Rune de Pierre",
+            "name_en": "RUNE OF STONE",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 5,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "La tradition naine enseigne que les ancêtres furent façonnés dans la roche des premières montagnes ; la Rune de Pierre est donc la première qu'apprend un apprenti. Cette rune ajoute +1 à la sauvegarde d'armure du personnage. Elle constitue une exception à la Règle de Fierté qui interdit d'utiliser la même combinaison de runes sur plusieurs objets : une Rune de Pierre isolée peut ainsi être gravée sur l'armure de n'importe quel personnage. En revanche, elle ne peut pas être gravée plus d'une fois sur le même objet."
+        },
+        {
+            "id": "dwarfs_2001_runes_armour_rune_of_iron",
+            "name": "Rune de Fer",
+            "name_en": "RUNE OF IRON",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Lorsque le fer est saturé de magie, il devient magnétite. Cette rune concentre ses propriétés pour créer une protection magique. Une rune confère une sauvegarde invulnérable de 6+. Deux runes confèrent une sauvegarde invulnérable de 5+, mais on ne peut en graver trois car seule la Rune Majeure d'Invulnérabilité peut lier une telle puissance."
+        },
+        {
+            "id": "dwarfs_2001_runes_armour_master_rune_of_gromril",
+            "name": "Rune Majeure de Gromril",
+            "name_en": "MASTER RUNE OF GROMRIL",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Une petite quantité de gromril pur est l'élément indispensable pour graver cette rune ; si l'échantillon comporte le moindre défaut, la rune échoue. Confère une sauvegarde d'armure de 1+ qui ne peut être améliorée d'aucune manière."
+        },
+        {
+            "id": "dwarfs_2001_runes_armour_rune_of_resistance",
+            "name": "Rune de Résistance",
+            "name_en": "RUNE OF RESISTANCE",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Gravée à l'origine par Gorgi Barbe-Forte sur l'armure du Thane de Karak Azgal, elle fut crue perdue dans la forteresse en ruine avant que son créateur survivant ne la reproduise. Cette rune permet au personnage de relancer toute sauvegarde d'armure ratée. Un dé ne pouvant être relancé qu'une fois, plusieurs exemplaires n'ont aucun effet supplémentaire."
+        },
+        {
+            "id": "dwarfs_2001_runes_armour_rune_of_shielding",
+            "name": "Rune de Protection",
+            "name_en": "RUNE OF SHIELDING",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Créée durant la Guerre de la Vengeance pour contrer la puissance de tir supérieure des Hauts Elfes. Le personnage bénéficie d'une sauvegarde invulnérable de 2+ contre les attaques de tir uniquement (y compris les projectiles magiques). Plusieurs exemplaires n'ont aucun effet supplémentaire."
+        },
+        {
+            "id": "dwarfs_2001_runes_armour_rune_of_fortitude",
+            "name": "Rune de Force d'Âme",
+            "name_en": "RUNE OF FORTITUDE",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "La rumeur veut chez les Nains ayant porté cette armure qu'elle soit dotée d'une conscience propre ; aucun Forgeron des Runes ne l'a jamais confirmé, ni démenti. Cette rune confère +1 Point de Vie à son porteur."
+        },
+        {
+            "id": "dwarfs_2001_runes_armour_master_rune_of_steel",
+            "name": "Rune Majeure d'Acier",
+            "name_en": "MASTER RUNE OF STEEL",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 75,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Une fois forgée, cette rune lie les métaux entre eux pour les rendre plus résistants et empêche l'armure de jamais rouiller. Votre adversaire doit relancer tous ses jets pour blesser réussis contre le personnage."
+        },
+        {
+            "id": "dwarfs_2001_runes_armour_master_rune_of_adamant",
+            "name": "Rune Majeure d'Adamant",
+            "name_en": "MASTER RUNE OF ADAMANT",
+            "category": "runes_armour",
+            "category_fr": "Runes d'Armures",
+            "cost": 75,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Forgée à l'origine sur un bouclier offert au flamboyant Prince Nain Guddi Deux-Bottes, puis volée par un brigand qui hantait les Voies Souterraines. Cette rune ajoute +1 à l'Endurance du personnage."
+        },
+        {
+            "id": "dwarfs_2001_runes_banners_rune_of_sanctuary",
+            "name": "Rune de Sanctuaire",
+            "name_en": "RUNE OF SANCTUARY",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Cette rune crée une zone d'anti-magie en s'appuyant sur l'opiniâtreté des Nains pour dévier les attaques mystiques. Chaque rune ajoute un dé supplémentaire à toute tentative de dissipation contre les sorts ennemis lancés sur l'unité."
+        },
+        {
+            "id": "dwarfs_2001_runes_banners_rune_of_battle",
+            "name": "Rune de Bataille",
+            "name_en": "RUNE OF BATTLE",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Chacune des forteresses naines possédait jadis une bannière portant la Rune de Bataille ; beaucoup sont perdues, mais celles qui subsistent sont brandies avec fierté. L'unité ajoute un bonus supplémentaire de +1 à son résultat de combat. Une bannière ne peut porter plusieurs Runes de Bataille."
+        },
+        {
+            "id": "dwarfs_2001_runes_banners_rune_of_courage",
+            "name": "Rune de Courage",
+            "name_en": "RUNE OF COURAGE",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Résonnant du sens du devoir et de la loyauté, cette rune affermit encore la détermination des Nains à proximité. L'unité est Immunisée à la Psychologie."
+        },
+        {
+            "id": "dwarfs_2001_runes_banners_rune_of_kadrin",
+            "name": "Rune de Kadrin",
+            "name_en": "RUNE OF KADRIN",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "On raconte que quiconque accomplit le pèlerinage au sanctuaire de Grimnir à Karak Kadrin est béni de bonne fortune. Gravée sur les bannières à l'image de la rune rougeoyante du sanctuaire, elle permet à l'unité de relancer tous ses jets de 1 pour toucher, au tir comme au corps à corps. Plusieurs exemplaires n'ont aucun effet supplémentaire."
+        },
+        {
+            "id": "dwarfs_2001_runes_banners_rune_of_slowness",
+            "name": "Rune de Lenteur",
+            "name_en": "RUNE OF SLOWNESS",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Cette rune matérialise l'obstination inébranlable des Nains en une barrière quasi physique. Tout ennemi chargeant l'unité soustrait 1D6 ps à sa distance de charge (s'il n'atteint pas le contact, toutes les règles habituelles de charge ratée s'appliquent). Si plusieurs runes de ce type sont gravées, leurs effets ne se cumulent pas : lancez 1D6 par rune et conservez le résultat le plus élevé."
+        },
+        {
+            "id": "dwarfs_2001_runes_banners_master_runeof_groth_one_eye",
+            "name": "Rune Majeure de Groth le Borgne",
+            "name_en": "MASTER RUNEOF GROTH ONE-EYE",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 60,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Groth le Borgne, célèbre pour n'avoir jamais cédé dans une dispute, grava cette rune à l'époque de Kurgan Barbe-de-Fer lorsque les peaux-vertes furent chassés de l'ouest. L'unité est Tenace."
+        },
+        {
+            "id": "dwarfs_2001_runes_banners_master_rune_of_taunting",
+            "name": "Rune Majeure d'Insulte",
+            "name_en": "MASTER RUNE OF TAUNTING",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 75,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Une seule utilisation) Cette rune amplifie l'art nain de la provocation et des chants outrageants jusqu'à rendre l'ennemi fou de rage. Désignez une unité ennemie dans un rayon de 12 ps au moment où l'adversaire déclare ses charges (cette unité doit être en mesure de charger selon les règles normales). L'unité ennemie doit soit déclarer une charge contre l'unité portant la bannière, soit fuir lors de la phase des Mouvements Obligatoires comme si elle avait raté un test de Panique. Sans effet sur les unités Immunisées à la Psychologie."
+        },
+        {
+            "id": "dwarfs_2001_runes_banners_master_rune_of_fear",
+            "name": "Rune Majeure de Peur",
+            "name_en": "MASTER RUNE OF FEAR",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 75,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le clan qui porte cette bannière au combat donne l'illusion de dominer l'ennemi d'une stature gigantesque, ce qui suffit à terrifier les adversaires les plus aguerris. L'unité cause la Peur (et une unité causant la Peur n'est pas affectée par la Peur elle-même)."
+        },
+        {
+            "id": "dwarfs_2001_runes_banners_master_runeof_stromni_redbeard",
+            "name": "Rune Majeure de Stromni Barbe-Rouge",
+            "name_en": "MASTER RUNEOF STROMNI REDBEARD",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 100,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Stromni Barbe-Rouge créa cette rune au temps de Bael, Seigneur de Karak Azul, et la grava d'abord sur la grande bannière de Durgin, fils de Grindol. La Grande Bannière ajoute un bonus supplémentaire de +1 au résultat de combat de toutes les unités naines situées dans un rayon de 12 ps."
+        },
+        {
+            "id": "dwarfs_2001_runes_banners_master_rune_of_valaya",
+            "name": "Rune Majeure de Valaya",
+            "name_en": "MASTER RUNE OF VALAYA",
+            "category": "runes_banners",
+            "category_fr": "Runes d'Étendards",
+            "cost": 125,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Cette très ancienne rune aurait été inventée à l'aube des temps par la Déesse Ancestrale Valaya. Elle ajoute +2 à toutes les tentatives de dissipation du joueur nain. De plus, tout sort qui Reste en jeu est automatiquement dissipé au début de la phase de Magie si la cible qu'il affecte se trouve dans un rayon de 12 ps de l'étendard."
+        },
+        {
+            "id": "dwarfs_2001_runes_engineering_rune_of_burning",
+            "name": "Rune Incandescente",
+            "name_en": "RUNE OF BURNING",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 5,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Toute munition tirée par la machine de guerre s'embrase en frappant sa cible. La machine de guerre effectue des Attaques Enflammées."
+        },
+        {
+            "id": "dwarfs_2001_runes_engineering_stalwart_rune",
+            "name": "Rune de Fermeté",
+            "name_en": "STALWART RUNE",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Beaucoup de Nains croient qu'une machine portant cette rune résistera éternellement. Cette rune ajoute +1 au résultat de combat des servants."
+        },
+        {
+            "id": "dwarfs_2001_runes_engineering_flakkson_s_rune_of_seeking",
+            "name": "Rune Chercheuse de Flakkson",
+            "name_en": "FLAKKSON'S RUNE OF SEEKING",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Rend les balistes redoutables contre les créatures volantes en guidant magiquement les traits vers leur cible. Chaque rune ajoute +1 aux jets pour toucher de la baliste contre les cibles disposant de la règle spéciale Vol."
+        },
+        {
+            "id": "dwarfs_2001_runes_engineering_master_rune_of_skewering",
+            "name": "Rune Majeure d'Empalement",
+            "name_en": "MASTER RUNE OF SKEWERING",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Une seule utilisation ; Baliste uniquement) Des mages elfes contribuèrent à sa création avant la Guerre de la Barbe, bien que les annales naines n'en fassent nulle mention. Une fois par partie, la Baliste touche sur 2+ sans aucun modificateur. Vous devez déclarer l'utilisation de cette rune avant de lancer le dé pour toucher."
+        },
+        {
+            "id": "dwarfs_2001_runes_engineering_rune_of_fortune",
+            "name": "Rune de Fortune",
+            "name_en": "RUNE OF FORTUNE",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Découverte par Magnus Hammerson, qui rompit la tradition des Forgerons des Runes en la vendant à la Guilde des Ingénieurs. Si une machine porte la Rune de Fortune, le joueur peut relancer un dé sur le Tableau des Incidents de tir de la machine (par exemple pour un Canon ou une Catapulte), mais doit accepter le second résultat. Plusieurs exemplaires n'ont aucun effet supplémentaire."
+        },
+        {
+            "id": "dwarfs_2001_runes_engineering_rune_of_accuracy",
+            "name": "Rune de Précision",
+            "name_en": "RUNE OF ACCURACY",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Catapulte uniquement) Une fois le projectile gravé de cette rune lancé, elle s'illumine et invoque les vents de magie pour guider la pierre vers sa cible. Le joueur nain peut relancer le Dé de Dispersion s'il le souhaite pour améliorer la précision du tir, mais doit accepter le second résultat. Plusieurs exemplaires n'ont aucun effet supplémentaire."
+        },
+        {
+            "id": "dwarfs_2001_runes_engineering_rune_of_penetrating",
+            "name": "Rune de Pénétration",
+            "name_en": "RUNE OF PENETRATING",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Cette rune est gravée sur les munitions de la machine de guerre, les rendant encore plus destructrices. La Force des touches infligées par la machine de guerre augmente de +1."
+        },
+        {
+            "id": "dwarfs_2001_runes_engineering_valiant_rune",
+            "name": "Rune de Vaillance",
+            "name_en": "VALIANT RUNE",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Les servants nains sont célèbres pour défendre leurs machines jusqu'au bout lorsqu'ils sont attaqués. Tant que leur machine de guerre n'est pas détruite, les servants sont Indémoralisables."
+        },
+        {
+            "id": "dwarfs_2001_runes_engineering_master_rune_of_immolation",
+            "name": "Rune Majeure d'Immolation",
+            "name_en": "MASTER RUNE OF IMMOLATION",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Conçue pour empêcher les machines de tomber aux mains de l'ennemi, elle n'est invoquée qu'en dernier recours. Le joueur nain peut faire exploser la machine à tout moment : placez le grand gabarit circulaire centré sur la machine. Celle-ci est détruite et toutes les figurines sous le gabarit subissent une touche de Force 4 (les figurines partiellement recouvertes sont touchées sur 4+)."
+        },
+        {
+            "id": "dwarfs_2001_runes_engineering_master_rune_of_disguise",
+            "name": "Rune Majeure de Dissimulation",
+            "name_en": "MASTER RUNE OF DISGUISE",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Cette rune distord magiquement l'espace autour de la machine, la rendant presque invisible. Tant qu'elle ne se déplace pas et ne tire pas, la machine ne peut pas être vue et ne peut donc être ni prise pour cible par des sorts, ni visée au tir, ni chargée. Dès que la machine se déplace, tire, ou qu'une unité ennemie s'approche à moins de 3 ps, elle est révélée et peut être vue et attaquée normalement pour le reste de la bataille."
+        },
+        {
+            "id": "dwarfs_2001_runes_engineering_rune_of_reloading",
+            "name": "Rune de Rechargement",
+            "name_en": "RUNE OF RELOADING",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Lorsqu'un canon a prouvé sa fiabilité, un Forgeron des Runes peut le juger digne de cette rune. Le canon peut tirer à chaque tour tant qu'il reste au moins un servant en vie, même s'il a obtenu un résultat de 2-3 sur le Tableau des Incidents de tir au tour précédent. Plusieurs exemplaires n'ont aucun effet supplémentaire."
+        },
+        {
+            "id": "dwarfs_2001_runes_engineering_rune_of_forging",
+            "name": "Rune de Forge",
+            "name_en": "RUNE OF FORGING",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Canon uniquement) Lors de la fabrication du canon, un Forgeron des Runes récite une litanie spéciale à chaque coup de marteau de l'Ingénieur, un labeur qui dure des semaines. Permet au joueur nain de relancer le Dé d'Artillerie lorsqu'il obtient un Incident de tir (aussi bien pour le tir initial que pour le rebond). Vous devez conserver le second résultat même s'il s'agit d'un nouvel Incident de tir. Plusieurs exemplaires n'ont aucun effet supplémentaire."
+        },
+        {
+            "id": "dwarfs_2001_runes_engineering_master_rune_of_defence",
+            "name": "Rune Majeure de Défense",
+            "name_en": "MASTER RUNE OF DEFENCE",
+            "category": "runes_engineering",
+            "category_fr": "Runes d'Ingénierie",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Développée durant la Guerre de la Vengeance face à la puissance de feu des Hauts Elfes, cette rune a sauvé la vie de nombreux servants. Tous les tirs ennemis (y compris les projectiles magiques) touchent la machine elle-même sur un résultat de 1 à 5 et les servants uniquement sur un 6."
+        },
+        {
+            "id": "dwarfs_2001_runes_talismans_rune_of_the_furnace",
+            "name": "Rune de la Fournaise",
+            "name_en": "RUNE OF THE FURNACE",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 5,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Conçue pour aider les Nains travaillant dans les forges brûlantes, cette rune fut bientôt adaptée pour le combat. Le porteur de cette rune est immunisé au feu et ne peut être affecté par aucune attaque basée sur le feu (y compris le feu magique, les flammes d'un Lance-Feu skaven, etc.)."
+        },
+        {
+            "id": "dwarfs_2001_runes_talismans_rune_of_warding",
+            "name": "Rune de Garde",
+            "name_en": "RUNE OF WARDING",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Les apprentis Forgerons des Runes apprennent très tôt les techniques nécessaires à la création de cette rune. Elle ajoute un dé supplémentaire à toute tentative de dissipation contre les sorts ennemis lancés sur le personnage ou l'unité qu'il accompagne."
+        },
+        {
+            "id": "dwarfs_2001_runes_talismans_rune_of_spellbreaking",
+            "name": "Rune d'Anti-Magie",
+            "name_en": "RUNE OF SPELLBREAKING",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Forgerons des Runes et Seigneurs des Runes uniquement ; Une seule utilisation) Une fois la Rune de Garde maîtrisée, le Forgeron des Runes apprend cette rune plus complexe qui stoppe net la magie adverse. Peut être utilisée une fois par bataille pour dissiper automatiquement un sort ennemi sans lancer de dés. Ne fonctionne pas contre les sorts lancés avec Pouvoir Irrésistible."
+        },
+        {
+            "id": "dwarfs_2001_runes_talismans_rune_of_luck",
+            "name": "Rune de Chance",
+            "name_en": "RUNE OF LUCK",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Une seule utilisation) Gravée pour la première fois sur un anneau porté par Magrund Hammerson, qui amassa ensuite une fortune au jeu. Cette rune permet à son porteur de relancer n'importe quel jet de dé unique une fois durant la partie."
+        },
+        {
+            "id": "dwarfs_2001_runes_talismans_rune_of_fate",
+            "name": "Rune du Destin",
+            "name_en": "RUNE OF FATE",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Une seule utilisation) Un Nain possédant cette rune reçoit des présages en rêve la veille de la bataille et anticipe chaque coup de l'ennemi. La figurine bénéficie d'une sauvegarde invulnérable de 2+ contre la première blessure subie."
+        },
+        {
+            "id": "dwarfs_2001_runes_talismans_master_rune_of_dismay",
+            "name": "Rune Majeure de Consternation",
+            "name_en": "MASTER RUNE OF DISMAY",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Une seule utilisation) Lorsqu'on sonne d'un cor de guerre gravé de cette rune, son timbre étrange fait trembler tous les ennemis. Le cor peut être sonné une fois par bataille, à la fin du tour du joueur nain : toutes les unités ennemies sur la table qui ne sont pas Immunisées à la Psychologie doivent effectuer un test de Commandement. En cas d'échec, elles sont si consternées qu'elles ne peuvent déclarer aucune charge lors de la phase de Mouvement de leur tour suivant. Les unités se déplaçant durant la phase des Mouvements Obligatoires ne sont pas affectées."
+        },
+        {
+            "id": "dwarfs_2001_runes_talismans_master_rune_of_spite",
+            "name": "Rune Majeure d'Invulnérabilité",
+            "name_en": "MASTER RUNE OF SPITE",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Créée à l'origine pour protéger les portes de Karaz-a-Karak, cette rune a depuis été gravée sur d'autres objets. Elle confère une sauvegarde invulnérable de 4+."
+        },
+        {
+            "id": "dwarfs_2001_runes_talismans_master_rune_of_balance",
+            "name": "Rune Majeure d'Équilibre",
+            "name_en": "MASTER RUNE OF BALANCE",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Forgerons des Runes et Seigneurs des Runes uniquement) Forgée dans les braises d'un grimoire capturé, cette rune est avide de pouvoir magique et le dérobe à l'ennemi. Durant la phase de Magie adverse, cette rune permet au joueur nain de retirer un dé de la réserve de Dés de Pouvoir de l'adversaire pour l'ajouter à sa propre réserve de Dés de Dissipation."
+        },
+        {
+            "id": "dwarfs_2001_runes_talismans_master_rune_of_spellbinding",
+            "name": "Rune Majeure de Captation",
+            "name_en": "MASTER RUNE OF SPELLBINDING",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Forgerons des Runes et Seigneurs des Runes uniquement) Cette rune permet au Forgeron des Runes de canaliser et disperser plus aisément les vents de magie afin de contrer les attaques magiques ennemies. Confère un bonus de +1 à toutes vos tentatives de dissipation."
+        },
+        {
+            "id": "dwarfs_2001_runes_talismans_spelleater_rune",
+            "name": "Rune Tueuse de Sorts",
+            "name_en": "SPELLEATER RUNE",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "(Forgerons des Runes et Seigneurs des Runes uniquement ; Une seule utilisation) Cette rune rend les Forgerons et Seigneurs des Runes presque invulnérables à la magie. Elle fonctionne exactement comme une Rune d'Anti-Magie (dissipe automatiquement un sort ennemi hors Pouvoir Irrésistible). De plus, une fois le sort annulé, lancez 1D6 : sur 4+, le sort est détruit et ne peut plus être lancé pour le reste de la partie."
+        },
+        {
+            "id": "dwarfs_2001_runes_talismans_master_rune_of_kingship",
+            "name": "Rune Majeure de Royauté",
+            "name_en": "MASTER RUNE OF KINGSHIP",
+            "category": "runes_talismans",
+            "category_fr": "Runes de Talismans",
+            "cost": 100,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Couronne d'un Seigneur Nain uniquement) Gotrek Brise-Étoiles fut le premier grand Seigneur Nain à faire orner sa couronne de cette rune inestimable qui absorbe la sagesse de ses anciens porteurs pour la transmettre aux suivants. Le Seigneur Nain et l'unité qu'il mène sont Tenaces et totalement immunisés à la Peur et à la Terreur."
+        },
+        {
+            "id": "dwarfs_2001_runes_weapons_rune_of_fire",
+            "name": "Rune de Feu",
+            "name_en": "RUNE OF FIRE",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 5,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Un Forgeron des Runes expérimenté parvient à graver cette rune sur le métal alors qu'il est encore chauffé à blanc par la forge. L'arme effectue des Attaques Enflammées, ce qui peut infliger des dégâts supplémentaires à certaines cibles (Hommes-Arbres, Momies, etc.)."
+        },
+        {
+            "id": "dwarfs_2001_runes_weapons_rune_of_speed",
+            "name": "Rune de Vitesse",
+            "name_en": "RUNE OF SPEED",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 5,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Cette rune aiguise les sens et les réflexes du Nain. Le porteur de cette arme ajoute +1 à son Initiative."
+        },
+        {
+            "id": "dwarfs_2001_runes_weapons_rune_of_striking",
+            "name": "Rune de Frappe",
+            "name_en": "RUNE OF STRIKING",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 10,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Les propriétés de cette rune permettent au porteur de l'arme de déceler aisément les points faibles de l'ennemi. Le porteur de cette arme ajoute +1 à sa Capacité de Combat."
+        },
+        {
+            "id": "dwarfs_2001_runes_weapons_grudge_rune",
+            "name": "Rune de Rancune",
+            "name_en": "GRUDGE RUNE",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Il arrive que les méfaits d'un ennemi soient si graves qu'un Nain fasse graver cette rune sur son arme et ne connaisse de repos qu'après avoir lavé l'affront dans le sang. Désignez un personnage ou un monstre ennemi au début de la partie : le porteur peut relancer ses jets pour toucher ratés au corps à corps contre cette figurine. Plusieurs exemplaires de cette rune n'ont aucun effet supplémentaire (un dé ne pouvant être relancé qu'une seule fois)."
+        },
+        {
+            "id": "dwarfs_2001_runes_weapons_rune_of_cleaving",
+            "name": "Rune Tranchante",
+            "name_en": "RUNE OF CLEAVING",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Gravée à l'origine sur les pioches et haches des mineurs pour leur permettre de briser la roche la plus dure. Le porteur de cette arme ajoute +1 à sa Force."
+        },
+        {
+            "id": "dwarfs_2001_runes_weapons_master_rune_of_swiftness",
+            "name": "Rune Majeure de Rapidité",
+            "name_en": "MASTER RUNE OF SWIFTNESS",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Gravée pour la première fois par Thurgrom l'Ermite, le dernier Forgeron des Runes à œuvrer dans les cités elfiques du Vieux Monde. Une arme portant cette rune frappe toujours en premier. Si les deux camps bénéficient de cette règle, la figurine ayant la plus haute Initiative frappe en premier (en cas d'égalité, lancez 1D6)."
+        },
+        {
+            "id": "dwarfs_2001_runes_weapons_rune_of_fury",
+            "name": "Rune de Fureur",
+            "name_en": "RUNE OF FURY",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Le Nain maniant cette arme se concentre sur une rancune inassouvie, ce qui le plonge dans une rage vengeresse face aux torts subis par son peuple. Le porteur de cette arme ajoute +1 à sa caractéristique d'Attaques."
+        },
+        {
+            "id": "dwarfs_2001_runes_weapons_rune_of_might",
+            "name": "Rune de Puissance",
+            "name_en": "RUNE OF MIGHT",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": true,
+            "description": "Bien que de petite taille, un Nain maniant une arme gravée de cette rune est un adversaire redoutable. La Force du porteur est doublée contre tout ennemi ayant une Endurance de 5 ou supérieure. Plusieurs exemplaires de cette rune n'ont aucun effet supplémentaire."
+        },
+        {
+            "id": "dwarfs_2001_runes_weapons_master_rune_of_breaking",
+            "name": "Rune Majeure Brisante",
+            "name_en": "MASTER RUNE OF BREAKING",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Utilisée pour la première fois durant la Guerre de la Vengeance sur la hache du Roi Gorrin, qui brisa la lame enchantée du Général Haut Elfe Ellithor. Si le personnage nain inflige une touche à un ennemi portant une arme magique, celle-ci est immédiatement détruite. Plusieurs exemplaires n'ont aucun effet supplémentaire."
+        },
+        {
+            "id": "dwarfs_2001_runes_weapons_master_runeof_alaric_the_mad",
+            "name": "Rune Majeure d'Alaric le Fou",
+            "name_en": "MASTER RUNEOF ALARIC THE MAD",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Nul ne sait ce qu'il advint d'Alaric le Fou après qu'il eut forgé les célèbres Crocs Runiques des Comtes Électeurs de l'Empire, bien que certains prétendent qu'il façonna des armes runiques pour les Tsars de Kislev. Cette rune annule la sauvegarde d'armure adverse : aucune sauvegarde d'armure d'aucune sorte n'est autorisée contre les blessures infligées par cette arme."
+        },
+        {
+            "id": "dwarfs_2001_runes_weapons_master_rune_of_flight",
+            "name": "Rune Majeure de Vol",
+            "name_en": "MASTER RUNE OF FLIGHT",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Marteau uniquement) L'inscription d'origine n'indiquait pas comment rattraper l'arme, et bien des Nains furent assommés par le retour de leur propre marteau. Le marteau peut être lancé sur n'importe quelle figurine en ligne de vue dans un rayon de 12 ps, y compris celles qui ne peuvent normalement pas être ciblées par un tir ordinaire (comme un personnage dans une unité). La cible subit automatiquement une touche résolue comme au corps à corps, puis le marteau revient dans la main du porteur."
+        },
+        {
+            "id": "dwarfs_2001_runes_weapons_master_runeof_skalf_blackhammer",
+            "name": "Rune Majeure de Skalf Marteau-Noir",
+            "name_en": "MASTER RUNEOF SKALF BLACKHAMMER",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 75,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le légendaire Forgeron des Runes Skalf forgea de grands marteaux — certains prétendent même que celui de Sigmar est son œuvre. Toute arme gravée de cette rune blesse automatiquement dès qu'elle touche : lancez pour toucher normalement, aucun jet pour blesser n'est nécessaire. Utilisez la Force du personnage pour le modificateur de sauvegarde d'armure."
+        },
+        {
+            "id": "dwarfs_2001_runes_weapons_master_runeof_snorri_spangelhelm",
+            "name": "Rune Majeure de Snorri Spangelhelm",
+            "name_en": "MASTER RUNEOF SNORRI SPANGELHELM",
+            "category": "runes_weapons",
+            "category_fr": "Runes d'Armes",
+            "cost": 75,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Forgeron des Runes du Haut Roi à Karaz-a-Karak à l'époque de Kallon, Snorri forgea la magnifique panoplie des Hauts Rois ainsi que cette rune d'arme unique. Toutes les attaques portées avec une arme gravée de cette rune touchent automatiquement (aucun jet pour toucher n'est nécessaire)."
+        }
+    ]
+}

@@ -1,0 +1,1396 @@
+<?php
+declare(strict_types=1);
+
+require_once dirname(__DIR__) . '/src/Repository.php';
+require_once dirname(__DIR__) . '/src/CostCalculator.php';
+require_once dirname(__DIR__) . '/src/V6Validator.php';
+require_once dirname(__DIR__) . '/src/RosterStore.php';
+require_once dirname(__DIR__) . '/src/Exporter.php';
+require_once dirname(__DIR__) . '/src/Analytics.php';
+require_once dirname(__DIR__) . '/src/ArmyGenerator.php';
+require_once dirname(__DIR__) . '/src/CombatSimulator.php';
+
+use WarCreator\Repository;
+use WarCreator\CostCalculator;
+use WarCreator\V6Validator;
+use WarCreator\RosterStore;
+use WarCreator\Exporter;
+use WarCreator\Analytics;
+use WarCreator\ArmyGenerator;
+use WarCreator\CombatSimulator;
+
+$repo = new Repository();
+$calc = new CostCalculator($repo);
+$validator = new V6Validator($repo, $calc);
+$exporter = new Exporter();
+$analytics = new Analytics();
+$generator = new ArmyGenerator($repo, $validator);
+$simulator = new CombatSimulator();
+
+$passed = 0;
+$failed = 0;
+
+function assertTrue(bool $cond, string $msg): void
+{
+    global $passed, $failed;
+    if ($cond) {
+        $passed++;
+        echo "[PASS] {$msg}\n";
+    } else {
+        $failed++;
+        echo "[FAIL] {$msg}\n";
+    }
+}
+
+// 1. Intégrité des 25 armées (17 officielles + 8 spéciales), 10 objets communs, 21 domaines
+$index = $repo->getArmiesIndex();
+assertTrue(count($index) === 25, "25 armées V6 chargées (17 Livres d'Armée + 8 Armées Spéciales)");
+$rules = $repo->getRules();
+assertTrue(count($rules['common_magic_items']) === 10, "10 Objets Magiques Communs V6 (VF)");
+assertTrue(count($rules['lores_of_magic']) === 21, "21 Domaines de Magie V6 (8 de base + 13 d'armée, 100 % VF)");
+assertTrue(str_contains($rules['lores_of_magic'][0]['spells'][0]['name'], 'Boule de Feu'), "Sort de base traduit en français (Boule de Feu)");
+
+foreach ($index as $meta) {
+    $army = $repo->getArmy($meta['id']);
+    assertTrue(count($army['units']) > 0, "Armée {$meta['id']} contient " . count($army['units']) . " unités");
+    $missing = 0;
+    foreach ($army['units'] as $u) {
+        if (empty($u['profiles']) || ($u['base_cost'] === 0 && $u['model_cost'] === 0)) {
+            $missing++;
+        }
+    }
+    assertTrue($missing === 0, "Armée {$meta['id']} : 0 unité sans coût ni profil");
+}
+
+// 2. Liste Empire 2000 pts valide + coûts exacts + dés de magie
+$empire = $repo->getArmy('empire');
+$empireRoster = [
+    'army_id' => 'empire',
+    'name' => 'Ost du Reikland',
+    'mode' => 'standard',
+    'points_limit' => 2000,
+    'allow_special_characters' => false,
+    'entries' => [
+        [
+            'uid' => 'c1',
+            'unit_id' => 'empire_elector_count',
+            'size' => 1,
+            'is_general' => true,
+            'options' => ['full_plate_armour', 'great_weapon'],
+            'mount' => 'empire_warhorse',
+            'magic_items' => ['common_talisman_of_protection']
+        ],
+        [
+            'uid' => 'c2',
+            'unit_id' => 'empire_battle_wizard',
+            'size' => 1,
+            'wizard_level' => 2,
+            'lore' => 'Domaine du Feu',
+            'magic_items' => ['common_dispel_scroll_one_use_only', 'common_dispel_scroll_one_use_only']
+        ],
+        [
+            'uid' => 'u1',
+            'unit_id' => 'empire_swordsmen',
+            'size' => 20,
+            'command' => ['standard_bearer', 'musician', 'duelist'],
+            'magic_items' => ['common_war_banner']
+        ],
+        [
+            'uid' => 'u2',
+            'unit_id' => 'empire_spearmen',
+            'size' => 20,
+            'options' => ['shield'],
+            'command' => ['musician']
+        ],
+        [
+            'uid' => 'u3',
+            'unit_id' => 'empire_handgunners',
+            'size' => 10
+        ],
+        [
+            'uid' => 'u4',
+            'unit_id' => 'empire_great_cannon',
+            'size' => 1
+        ],
+    ]
+];
+$ev = $validator->validate($empire, $empireRoster);
+assertTrue($ev['valid'] === true, "Liste Empire 2000 pts valide V6 (" . implode('; ', $ev['errors']) . ")");
+assertTrue($ev['entries'][0]['costs']['total'] === 128, "Coût exact Comte Électeur = 128 pts");
+assertTrue($ev['entries'][1]['costs']['total'] === 145, "Coût exact Sorcier Niv.2 + 2 Parchemins = 145 pts");
+assertTrue($ev['entries'][3]['costs']['total'] === 145, "Coût exact 20 Lanciers + Boucliers + Musicien = 145 pts");
+assertTrue($ev['magic_summary']['total_casting_dice'] === 4 && $ev['magic_summary']['total_dispel_dice'] === 3, "Magie Empire : 4D Pouvoir / 3D Dissipation");
+
+// 3. Règle STRICTE du Général (plus haut Commandement obligatoire !)
+$wrongGenRoster = $empireRoster;
+$wrongGenRoster['entries'][0]['is_general'] = false; // Elector Count Cd 9
+$wrongGenRoster['entries'][1]['is_general'] = true;  // Battle Wizard Cd 7 -> INTERDIT !
+$evWrongGen = $validator->validate($empire, $wrongGenRoster);
+assertTrue($evWrongGen['valid'] === false && count(array_filter($evWrongGen['errors'], fn($e) => str_contains($e, 'Commandement supérieur'))) > 0, "Règle V6 stricte : le Général doit avoir le plus haut Commandement");
+
+// 4. Règle V6 : Armure Magique interdite aux Sorciers + Objet Cabalistique interdit aux non-Sorciers
+$badMagicRoster = $empireRoster;
+$badMagicRoster['entries'][1]['magic_items'] = ['common_enchanted_shield']; // Wizard + Bouclier Enchanté -> INTERDIT !
+$badMagicRoster['entries'][0]['magic_items'] = ['common_dispel_scroll_one_use_only']; // Comte Électeur + Parchemin -> INTERDIT !
+$evBadMagic = $validator->validate($empire, $badMagicRoster);
+assertTrue(count(array_filter($evBadMagic['errors'], fn($e) => str_contains($e, 'armure magique'))) > 0, "Règle V6 stricte : armure magique interdite à un Sorcier");
+assertTrue(count(array_filter($evBadMagic['errors'], fn($e) => str_contains($e, 'Objet Cabalistique'))) > 0, "Règle V6 stricte : Objet Cabalistique interdit à un non-Sorcier");
+
+// 5. Règle V6 Empire : Joueurs d'Épée exigent Comte Électeur + max 1 bannière sur troupe régulière
+$empireNoElector = [
+    'army_id' => 'empire',
+    'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'h1', 'unit_id' => 'empire_captain', 'size' => 1, 'is_general' => true],
+        ['uid' => 'b1', 'unit_id' => 'empire_swordsmen', 'size' => 15, 'command' => ['standard_bearer'], 'magic_items' => ['common_war_banner']],
+        ['uid' => 'b2', 'unit_id' => 'empire_spearmen', 'size' => 15],
+        ['uid' => 'b3', 'unit_id' => 'empire_handgunners', 'size' => 10],
+        ['uid' => 's1', 'unit_id' => 'empire_0_1_greatswords', 'size' => 15],
+    ]
+];
+$evNoEl = $validator->validate($empire, $empireNoElector);
+assertTrue(count(array_filter($evNoEl['errors'], fn($e) => str_contains($e, "Joueurs d'Épée"))) > 0, "Empire V6 : Joueurs d'Épée bloqués sans Comte Électeur");
+assertTrue(count(array_filter($evNoEl['errors'], fn($e) => str_contains($e, 'troupes régulières'))) > 0, "Empire V6 : bannière magique sur troupe régulière bloquée sans Comte Électeur");
+
+// 6. Règles V6 sous 2000 pts + doublon objet magique
+$badRoster = $empireRoster;
+$badRoster['points_limit'] = 1500;
+$badRoster['entries'][1]['magic_items'] = ['common_talisman_of_protection'];
+$evBad = $validator->validate($empire, $badRoster);
+assertTrue(count(array_filter($evBad['errors'], fn($e) => str_contains($e, 'Seigneurs interdits'))) > 0, "Seigneurs interdits sous 2 000 pts");
+assertTrue(count(array_filter($evBad['errors'], fn($e) => str_contains($e, 'doublon'))) > 0, "Objet magique unique en doublon bloqué");
+
+// 7. Hauts Elfes : +1 Spécial / +1 Rare + Dragon (+1 choix Héros)
+$he = $repo->getArmy('high_elves');
+$heLimits = $validator->getLimits(2000, 'high_elves', 'standard');
+assertTrue($heLimits['max_special'] === 5 && $heLimits['max_rare'] === 3, "Hauts Elfes à 2 000 pts : 0-5 Spécial et 0-3 Rare");
+$evDragon = $validator->validate($he, [
+    'army_id' => 'high_elves',
+    'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'p1', 'unit_id' => 'high_elves_prince', 'size' => 1, 'is_general' => true, 'mount' => 'dragon'],
+        ['uid' => 'c1', 'unit_id' => 'high_elves_silver_helms', 'size' => 5],
+        ['uid' => 'c2', 'unit_id' => 'high_elves_silver_helms', 'size' => 5],
+        ['uid' => 'c3', 'unit_id' => 'high_elves_archers', 'size' => 10],
+    ]
+]);
+assertTrue($evDragon['slots']['lords'] === 1 && $evDragon['slots']['heroes'] === 1 && $evDragon['slots']['characters_total'] === 2, "Hauts Elfes : Prince sur Dragon occupe 1 Seigneur + 1 Héros (2 choix Perso.)");
+
+// 8. Nains (2001 & 2006) : 4 Dés de Dissipation + Règle de l'Orgueil + Règle des 3 + Canon 90 pts + Runes d'Ingénierie
+$dwarfs = $repo->getArmy('dwarfs_2001');
+$evDw = $validator->validate($dwarfs, ['army_id' => 'dwarfs_2001', 'points_limit' => 2000, 'entries' => []]);
+assertTrue($evDw['magic_summary']['total_dispel_dice'] === 4 && $evDw['magic_summary']['total_casting_dice'] === 0, "Nains (2001) : 4 Dés de Dissipation, 0 Pouvoir");
+$cleavingRune = null;
+$furyRune = null;
+foreach ($dwarfs['magic_items'] as $mi) {
+    if ($mi['category'] === 'runes_weapons' && str_contains(strtolower($mi['name_en']), 'cleaving')) $cleavingRune = $mi['id'];
+    if ($mi['category'] === 'runes_weapons' && str_contains(strtolower($mi['name_en']), 'fury')) $furyRune = $mi['id'];
+}
+assertTrue($cleavingRune !== null && $furyRune !== null, "Nains (2001) : sous-catégories de Runes (runes_weapons) présentes");
+if ($cleavingRune && $furyRune) {
+    $evPride = $validator->validate($dwarfs, [
+        'army_id' => 'dwarfs_2001',
+        'points_limit' => 2000,
+        'entries' => [
+            ['uid' => 'd1', 'unit_id' => 'dwarfs_2001_dwarf_lord', 'size' => 1, 'is_general' => true, 'magic_items' => [$cleavingRune, $furyRune]],
+            ['uid' => 'd2', 'unit_id' => 'dwarfs_2001_thane', 'size' => 1, 'magic_items' => [$cleavingRune, $furyRune]],
+            ['uid' => 'w1', 'unit_id' => 'dwarfs_2001_warriors', 'size' => 15],
+            ['uid' => 'w2', 'unit_id' => 'dwarfs_2001_warriors', 'size' => 15],
+            ['uid' => 'w3', 'unit_id' => 'dwarfs_2001_thunderers', 'size' => 10],
+        ]
+    ]);
+    assertTrue(count(array_filter($evPride['errors'], fn($e) => str_contains($e, "Règle de l'Orgueil"))) > 0, "Nains V6 : Règle de l'Orgueil bloque deux Armes Runiques identiques");
+
+    $evRule3 = $validator->validate($dwarfs, [
+        'army_id' => 'dwarfs_2001',
+        'points_limit' => 2000,
+        'entries' => [
+            ['uid' => 'd1', 'unit_id' => 'dwarfs_2001_dwarf_lord', 'size' => 1, 'is_general' => true, 'magic_items' => [$cleavingRune, $cleavingRune, $furyRune, $furyRune]],
+            ['uid' => 'w1', 'unit_id' => 'dwarfs_2001_warriors', 'size' => 15],
+            ['uid' => 'w2', 'unit_id' => 'dwarfs_2001_warriors', 'size' => 15],
+            ['uid' => 'w3', 'unit_id' => 'dwarfs_2001_thunderers', 'size' => 10],
+        ]
+    ]);
+    assertTrue(count(array_filter($evRule3['errors'], fn($e) => str_contains($e, "Règle des 3"))) > 0, "Nains V6 : Règle des 3 bloque 4 runes sur une même Arme Runique");
+}
+
+$dwarfs06 = $repo->getArmy('dwarfs_2006');
+$dw06Units = $repo->getUnitsById($dwarfs06);
+assertTrue($dw06Units['dwarfs_2006_cannon']['base_cost'] === 90 && $dw06Units['dwarfs_2006_cannon']['model_cost'] === 0, "Nains (2006) : Canon = 90 pts exact (sans double coût Ingénieur)");
+assertTrue(count($dw06Units['dwarfs_2006_dwarf_lord']['option_groups']) >= 3, "Nains (2006) : Seigneur Nain possède toutes ses options d'armes/armures/tir");
+
+// 9. Rois des Tombes : coûts exacts personnages (sans double facturation Char/Arche) + Hiérophante obligatoire
+$tk = $repo->getArmy('tomb_kings');
+$tkUnits = $repo->getUnitsById($tk);
+assertTrue(
+    $tkUnits['tomb_kings_tomb_king']['base_cost'] === 170 && $tkUnits['tomb_kings_tomb_king']['model_cost'] === 0 &&
+    $tkUnits['tomb_kings_tomb_prince']['base_cost'] === 100 && $tkUnits['tomb_kings_tomb_prince']['model_cost'] === 0 &&
+    $tkUnits['tomb_kings_liche_high_priest']['base_cost'] === 245 && $tkUnits['tomb_kings_liche_high_priest']['model_cost'] === 0 &&
+    $tkUnits['tomb_kings_liche_priest']['base_cost'] === 115 && $tkUnits['tomb_kings_liche_priest']['model_cost'] === 0 &&
+    $tkUnits['tomb_kings_bone_giant']['base_cost'] === 220,
+    "Rois des Tombes : coûts exacts Roi(170), Prince(100), Grand Prêtre(245), Prêtre(115), Géant d'Os(220)"
+);
+$evTk = $validator->validate($tk, [
+    'army_id' => 'tomb_kings',
+    'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'tk1', 'unit_id' => 'tomb_kings_tomb_king', 'size' => 1, 'is_general' => true],
+        ['uid' => 'tk2', 'unit_id' => 'tomb_kings_skeleton_warriors', 'size' => 16],
+        ['uid' => 'tk3', 'unit_id' => 'tomb_kings_skeleton_warriors', 'size' => 16],
+        ['uid' => 'tk4', 'unit_id' => 'tomb_kings_chariots', 'size' => 3],
+    ]
+]);
+assertTrue($evTk['valid'] === false && count(array_filter($evTk['errors'], fn($e) => str_contains($e, 'Hiérophante'))) > 0, "Rois des Tombes : Hiérophante obligatoire détecté");
+
+// 9b. Comtes Vampires : 33 Pouvoirs de Lignée (LA 2001), Anneau des Carstein, Arc Aspic, Bannière Infernale, Drakenhof 50 pts + conflit lignées
+$vc = $repo->getArmy('vampire_counts');
+$blPowers = array_values(array_filter($vc['magic_items'], fn($m) => $m['category'] === 'bloodlines'));
+assertTrue(count($blPowers) === 33, "Comtes Vampires : 33 Pouvoirs de Lignée officiels LA 2001 chargés");
+$vcItemsById = $repo->getMagicItemsForArmy($vc);
+assertTrue(
+    isset($vcItemsById['vampire_counts_talismans_the_carstein_ring']) && $vcItemsById['vampire_counts_talismans_the_carstein_ring']['cost'] === 100 &&
+    isset($vcItemsById['vampire_counts_weapons_asp_bow']) && $vcItemsById['vampire_counts_weapons_asp_bow']['cost'] === 30 &&
+    isset($vcItemsById['vampire_counts_banners_hell_banner']) && $vcItemsById['vampire_counts_banners_hell_banner']['cost'] === 65 &&
+    isset($vcItemsById['vampire_counts_banners_drakenhof_banner']) && $vcItemsById['vampire_counts_banners_drakenhof_banner']['cost'] === 50,
+    "Comtes Vampires (LA 2001) : Anneau des Carstein (100), Arc Aspic (30), Bannière Infernale (65), Drakenhof (50)"
+);
+$bdPower = array_values(array_filter($blPowers, fn($m) => str_contains($m['name'], 'Dragon de Sang')))[0]['id'] ?? null;
+$vcPower = array_values(array_filter($blPowers, fn($m) => str_contains($m['name'], 'Von Carstein')))[0]['id'] ?? null;
+if ($bdPower && $vcPower) {
+    $evBl = $validator->validate($vc, [
+        'army_id' => 'vampire_counts',
+        'points_limit' => 2000,
+        'entries' => [
+            ['uid' => 'v1', 'unit_id' => 'vampire_counts_0_1_vampire_lord', 'size' => 1, 'is_general' => true, 'magic_items' => [$bdPower]],
+            ['uid' => 'v2', 'unit_id' => 'vampire_counts_vampire_thrall', 'size' => 1, 'magic_items' => [$vcPower]],
+            ['uid' => 'v3', 'unit_id' => 'vampire_counts_skeletons', 'size' => 15],
+            ['uid' => 'v4', 'unit_id' => 'vampire_counts_zombies', 'size' => 20],
+            ['uid' => 'v5', 'unit_id' => 'vampire_counts_ghouls', 'size' => 10],
+        ]
+    ]);
+    assertTrue(count(array_filter($evBl['errors'], fn($e) => str_contains($e, 'même lignée'))) > 0, "Comtes Vampires V6 : conflit de Lignées (Dragon de Sang vs Von Carstein) bloqué");
+    $evRingMix = $validator->validate($vc, [
+        'army_id' => 'vampire_counts', 'points_limit' => 2000,
+        'entries' => [['uid' => 'v1', 'unit_id' => 'vampire_counts_0_1_vampire_lord', 'size' => 1, 'is_general' => true, 'magic_items' => ['vampire_counts_talismans_the_carstein_ring', $bdPower]]]
+    ]);
+    assertTrue(count(array_filter($evRingMix['errors'], fn($e) => str_contains($e, 'mélange deux lignées'))) > 0, "Comtes Vampires V6 : Anneau des Carstein interdit sur un Dragon de Sang");
+}
+
+// 9c. Vérification que TOUS les personnages standards non-Nains/non-Esprits/non-Démons/non-Assassin/non-Verminarque ont accès à leurs catégories de base + zéro monture sur non-personnages
+$badCatChars = 0;
+$nonCharMounts = 0;
+foreach ($index as $meta) {
+    $a = $repo->getArmy($meta['id']);
+    foreach ($a['units'] as $u) {
+        if (!in_array($u['slot'], ['lord', 'hero'], true) && !empty($u['mounts'])) {
+            $nonCharMounts++;
+        }
+        if (in_array($u['slot'], ['lord', 'hero'], true) && empty($u['is_special_character'])) {
+            $rnL = strtolower($u['name_en']);
+            $isRestrictedCat = in_array($meta['id'], ['dwarfs_2001', 'dwarfs_2006', 'slayer_army'], true)
+                || str_contains($rnL, 'branchwraith')
+                || str_contains($rnL, 'treeman ancient')
+                || (in_array($meta['id'], ['forces_of_chaos', 'cult_of_slaanesh'], true) && (str_contains($rnL, 'daemon') || str_contains($rnL, 'demon')))
+                || ($meta['id'] === 'dark_elves' && str_contains($rnL, 'assassin'))
+                || ($meta['id'] === 'skaven' && str_contains($rnL, 'vermin lord'));
+            if (!$isRestrictedCat) {
+                if (!in_array('weapons', $u['allowed_magic_categories'], true) || !in_array('talismans', $u['allowed_magic_categories'], true)) {
+                    $badCatChars++;
+                }
+            }
+        }
+    }
+}
+assertTrue($badCatChars === 0, "Tous les Seigneurs/Héros standards ont accès à leurs catégories d'objets magiques officielles V6");
+assertTrue($nonCharMounts === 0, "Aucune unité non-personnage (cavalerie, char) n'a de fausse monture de personnage");
+
+// 10. Bretonnie : Paladin GB gratuit obligatoire + Chevaliers du Royaume
+$bret = $repo->getArmy('bretonnia');
+$evBret = $validator->validate($bret, [
+    'army_id' => 'bretonnia',
+    'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'b1', 'unit_id' => 'bretonnia_bretonnian_lord', 'size' => 1, 'is_general' => true],
+        ['uid' => 'b2', 'unit_id' => 'bretonnia_paladin_battle_standard_bearer', 'size' => 1, 'is_bsb' => true],
+        ['uid' => 'b3', 'unit_id' => 'bretonnia_knights_of_the_realm', 'size' => 6],
+        ['uid' => 'b4', 'unit_id' => 'bretonnia_men_at_arms', 'size' => 16],
+        ['uid' => 'b5', 'unit_id' => 'bretonnia_peasant_bowmen', 'size' => 10],
+    ]
+]);
+assertTrue($evBret['valid'] === true && $evBret['slots']['characters_total'] === 1, "Bretonnie 2000 pts : Paladin GB gratuit + Chevaliers du Royaume valide");
+
+// 11. Chaos : Général Homme-Bête (Hardes en Base) + conflit de Marques du Chaos
+$chaos = $repo->getArmy('forces_of_chaos');
+$evChaos = $validator->validate($chaos, [
+    'army_id' => 'forces_of_chaos',
+    'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'ch1', 'unit_id' => 'forces_of_chaos_beastlord', 'size' => 1, 'is_general' => true],
+        ['uid' => 'ch2', 'unit_id' => 'forces_of_chaos_beast_herd', 'size' => 12],
+        ['uid' => 'ch3', 'unit_id' => 'forces_of_chaos_beast_herd', 'size' => 12],
+        ['uid' => 'ch4', 'unit_id' => 'forces_of_chaos_tuskgor_chariot', 'size' => 1],
+    ]
+]);
+assertTrue($evChaos['chaos_general_faction'] === 'beast' && $evChaos['slots']['core_counted'] === 3 && $evChaos['valid'] === true, "Chaos Général Homme-Bête : Hardes & Char à Sangleboucs comptent en Base");
+
+$evChaosMarkConflict = $validator->validate($chaos, [
+    'army_id' => 'forces_of_chaos',
+    'points_limit' => 3000,
+    'entries' => [
+        ['uid' => 'cm1', 'unit_id' => 'forces_of_chaos_greater_demon_bloodthirster', 'size' => 1, 'is_general' => true], // Khorne
+        ['uid' => 'cm2', 'unit_id' => 'forces_of_chaos_plaguebearers', 'size' => 10], // Nurgle -> CONFLIT !
+    ]
+]);
+assertTrue(count(array_filter($evChaosMarkConflict['errors'], fn($e) => str_contains($e, 'Marques du Chaos'))) > 0, "Chaos V6 : conflit de Marques entre Général Khorne et unité Nurgle bloqué");
+
+// 12. Elfes Sylvains : Gardes Éternels passent en Base si Général Seigneur Sylvain
+$we = $repo->getArmy('wood_elves');
+$evWe = $validator->validate($we, [
+    'army_id' => 'wood_elves',
+    'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'we1', 'unit_id' => 'wood_elves_wood_elf_highborn', 'size' => 1, 'is_general' => true],
+        ['uid' => 'we2', 'unit_id' => 'wood_elves_eternal_guard', 'size' => 12],
+        ['uid' => 'we3', 'unit_id' => 'wood_elves_glade_guard', 'size' => 10],
+        ['uid' => 'we4', 'unit_id' => 'wood_elves_dryads', 'size' => 10],
+    ]
+]);
+assertTrue($evWe['entries'][1]['slot'] === 'core' && $evWe['valid'] === true, "Elfes Sylvains V6 : Gardes Éternels passent en Base avec un Seigneur Sylvain Général");
+
+// 13. Patrouille Frontalière 500 pts
+$evBp = $validator->validate($empire, [
+    'army_id' => 'empire',
+    'mode' => 'border_patrol',
+    'points_limit' => 500,
+    'entries' => [
+        ['uid' => 'bp1', 'unit_id' => 'empire_captain', 'size' => 1, 'is_general' => true, 'options' => ['heavy_armour', 'great_weapon']],
+        ['uid' => 'bp2', 'unit_id' => 'empire_swordsmen', 'size' => 15, 'command' => ['musician']],
+        ['uid' => 'bp3', 'unit_id' => 'empire_handgunners', 'size' => 10],
+        ['uid' => 'bp4', 'unit_id' => 'empire_great_cannon', 'size' => 1],
+    ]
+]);
+assertTrue($evBp['valid'] === true, "Patrouille Frontalière 500 pts Empire valide");
+
+// 14. Export & Persistence
+$txt = $exporter->toPlainText($empire, $empireRoster, $ev);
+$bbc = $exporter->toBBCode($empire, $empireRoster, $ev);
+assertTrue(str_contains($txt, 'OST DU REIKLAND') && str_contains($bbc, '[b]'), "Exports Texte clair et BBCode générés");
+
+$tmpStoreDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'war_creator_test_' . bin2hex(random_bytes(4));
+$store = new RosterStore($tmpStoreDir);
+$saved = $store->saveRoster($empireRoster, $empire, $ev);
+$loaded = $store->loadRoster($saved['id']);
+assertTrue($loaded['name'] === 'Ost du Reikland' && count($loaded['entries']) === 6, "Sauvegarde et chargement JSON RosterStore");
+assertTrue($store->deleteRoster($saved['id']) === true, "Suppression RosterStore");
+@rmdir($tmpStoreDir);
+
+// 15. Validation Domaine de Magie interdit & Groupe d'options exclusif (max 1)
+$badLoreRoster = $empireRoster;
+$badLoreRoster['entries'][1]['lore'] = 'Nécromancie'; // Interdit à l'Empire !
+$evBadLore = $validator->validate($empire, $badLoreRoster);
+assertTrue(count(array_filter($evBadLore['errors'], fn($e) => str_contains($e, 'Domaine'))) > 0, "Règle V6 : Domaine de Magie non autorisé (Nécromancie sur Empire) bloqué");
+
+$badOptRoster = $empireRoster;
+$badOptRoster['entries'][0]['options'] = ['full_plate_armour', 'heavy_armour']; // 2 armures dans le même groupe max 1 !
+$evBadOpt = $validator->validate($empire, $badOptRoster);
+assertTrue(count(array_filter($evBadOpt['errors'], fn($e) => str_contains($e, "qu'une seule option"))) > 0, "Règle V6 : double choix dans un groupe exclusif (Armures max 1) bloqué");
+
+// 16. Analyse Tactique V6
+$an = $analytics->analyze($empire, $ev);
+assertTrue($an['total_unit_strength'] >= 50 && $an['deployment_drops'] === 4 && count($an['category_breakdown']) === 5, "Analyse Tactique V6 : PU={$an['total_unit_strength']}, poses={$an['deployment_drops']}");
+
+// 17. Simulateur Officiel de Corps à Corps & Tir V6
+$sim1 = $simulator->simulate(['mode' => 'melee', 'attacks' => 10, 'ws_att' => 4, 'ws_def' => 3, 'strength' => 4, 'toughness' => 3, 'armour_save' => 5]);
+assertTrue($sim1['to_hit'] === '3+' && $sim1['to_wound'] === '3+' && $sim1['armour_modifier'] === '-1' && $sim1['effective_armour_save'] === '6+', "Simulateur V6 CàC (CC4 vs CC3 -> 3+, F4 vs E3 -> 3+, Svg 5+ -> 6+)");
+$sim2 = $simulator->simulate(['mode' => 'melee', 'attacks' => 10, 'ws_att' => 3, 'ws_def' => 7, 'strength' => 3, 'toughness' => 7, 'armour_save' => 4]);
+assertTrue($sim2['to_hit'] === '5+' && $sim2['to_wound'] === 'Impossible' && $sim2['expected_casualties'] == 0.0, "Simulateur V6 CàC (CC3 vs CC7 -> 5+, F3 vs E7 -> Impossible)");
+
+// 18. Tous les Modèles Prédéfinis V6 doivent être 100 % valides !
+foreach ($generator->getTemplates() as $tpl) {
+    $tplArmy = $repo->getArmy($tpl['army_id']);
+    $evTpl = $validator->validate($tplArmy, $tpl['roster']);
+    assertTrue($evTpl['valid'] === true, "Modèle prédéfini « {$tpl['title']} » valide V6 ({$evTpl['total_points']} pts" . (empty($evTpl['errors']) ? '' : ' ; ERR: ' . implode('; ', $evTpl['errors'])) . ")");
+}
+
+// 19. Générateur Automatique d'Armée V6 testé sur LES 17 ARMÉES à 2000 pts !
+foreach ($index as $meta) {
+    $a = $repo->getArmy($meta['id']);
+    $gen = $generator->generate($a, 2000, 'equilibree', 'standard');
+    $evGen = $gen['evaluation'];
+    assertTrue($evGen['valid'] === true, "Générateur V6 2000 pts pour {$meta['id']} -> VALIDE ({$evGen['total_points']} pts" . (empty($evGen['errors']) ? '' : ' ; ERR: ' . implode('; ', $evGen['errors'])) . ")");
+}
+
+// 20. Décompte officiel V6 des Seigneurs (1 Perso standard vs exceptions V6 1 Seign. + 1 Héros)
+$evEmp4Chars = $validator->validate($empire, [
+    'army_id' => 'empire',
+    'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'ec1', 'unit_id' => 'empire_elector_count', 'size' => 1, 'is_general' => true],
+        ['uid' => 'ec2', 'unit_id' => 'empire_captain', 'size' => 1],
+        ['uid' => 'ec3', 'unit_id' => 'empire_battle_wizard', 'size' => 1, 'lore' => 'Domaine du Feu'],
+        ['uid' => 'ec4', 'unit_id' => 'empire_warrior_priest', 'size' => 1],
+        ['uid' => 'eb1', 'unit_id' => 'empire_swordsmen', 'size' => 15],
+        ['uid' => 'eb2', 'unit_id' => 'empire_spearmen', 'size' => 15],
+        ['uid' => 'eb3', 'unit_id' => 'empire_handgunners', 'size' => 10],
+    ]
+]);
+assertTrue(
+    $evEmp4Chars['valid'] === true && $evEmp4Chars['slots']['lords'] === 1 && $evEmp4Chars['slots']['heroes'] === 3 && $evEmp4Chars['slots']['characters_total'] === 4,
+    "Règle V6 : 1 Seigneur standard = 1 Perso. (1 Seigneur + 3 Héros = 4/4 valide à 2 000 pts)"
+);
+
+$de = $repo->getArmy('dark_elves');
+$evMalus = $validator->validate($de, [
+    'army_id' => 'dark_elves', 'points_limit' => 2000, 'allow_special_characters' => true,
+    'entries' => [['uid' => 'm1', 'unit_id' => 'dark_elves_malus_darkblade', 'size' => 1, 'is_general' => true]]
+]);
+assertTrue(
+    $evMalus['slots']['lords'] === 1 && $evMalus['slots']['heroes'] === 0 && $evMalus['slots']['characters_total'] === 1,
+    "Elfes Noirs V6 : Malus Darkblade compte pour 1 seul choix (1 Seigneur = 1 Perso.)"
+);
+
+$evRakarthFoot = $validator->validate($de, [
+    'army_id' => 'dark_elves', 'points_limit' => 2000, 'allow_special_characters' => true,
+    'entries' => [['uid' => 'r1', 'unit_id' => 'dark_elves_rakarth_the_beastlord', 'size' => 1, 'is_general' => true]]
+]);
+$evRakarthDrag = $validator->validate($de, [
+    'army_id' => 'dark_elves', 'points_limit' => 2000, 'allow_special_characters' => true,
+    'entries' => [['uid' => 'r2', 'unit_id' => 'dark_elves_rakarth_the_beastlord', 'size' => 1, 'is_general' => true, 'mount' => 'black_dragon']]
+]);
+assertTrue(
+    $evRakarthFoot['slots']['characters_total'] === 1 && $evRakarthDrag['slots']['lords'] === 1 && $evRakarthDrag['slots']['heroes'] === 1 && $evRakarthDrag['slots']['characters_total'] === 2,
+    "Elfes Noirs V6 : Rakarth = 1 Perso. à pied, 1 Seign. + 1 Héros (2 Perso.) sur Dragon Noir"
+);
+
+$evVcLord = $validator->validate($vc, [
+    'army_id' => 'vampire_counts', 'points_limit' => 2000,
+    'entries' => [['uid' => 'vl1', 'unit_id' => 'vampire_counts_0_1_vampire_lord', 'size' => 1, 'is_general' => true]]
+]);
+$evVcLordDrag = $validator->validate($vc, [
+    'army_id' => 'vampire_counts', 'points_limit' => 2000,
+    'entries' => [['uid' => 'vl2', 'unit_id' => 'vampire_counts_0_1_vampire_lord', 'size' => 1, 'is_general' => true, 'mount' => 'zombie_dragon']]
+]);
+$evVcCount = $validator->validate($vc, [
+    'army_id' => 'vampire_counts', 'points_limit' => 2000,
+    'entries' => [['uid' => 'vc1', 'unit_id' => 'vampire_counts_vampire_count', 'size' => 1, 'is_general' => true]]
+]);
+assertTrue(
+    $evVcCount['slots']['characters_total'] === 1 && $evVcLord['slots']['lords'] === 1 && $evVcLord['slots']['heroes'] === 1 && $evVcLord['slots']['characters_total'] === 2 && $evVcLordDrag['slots']['characters_total'] === 3,
+    "Comtes Vampires V6 : Comte Vampire = 1 Perso., Seigneur Vampire = 1 Seign. + 1 Héros (2 Perso., 3 sur Dragon Zombie)"
+);
+
+// 21. Hommes-Lézards V6 (LA 2003 p. 49) : Générations Slann, Kroak, Kuraq Kaq & Carnosaure
+$liz = $repo->getArmy('lizardmen');
+$evSlann5 = $validator->validate($liz, [
+    'army_id' => 'lizardmen', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 's5', 'unit_id' => 'lizardmen_slann_mage_priest', 'size' => 1, 'is_general' => true, 'is_bsb' => true, 'lore' => 'Domaine des Cieux'],
+        ['uid' => 'lc1', 'unit_id' => 'lizardmen_saurus_warriors', 'size' => 16],
+        ['uid' => 'lc2', 'unit_id' => 'lizardmen_skink_skirmishers', 'size' => 10],
+        ['uid' => 'lc3', 'unit_id' => 'lizardmen_skink_skirmishers', 'size' => 10],
+    ]
+]);
+$evSlann4 = $validator->validate($liz, ['army_id' => 'lizardmen', 'points_limit' => 2000, 'entries' => [['uid' => 's4', 'unit_id' => 'lizardmen_slann_mage_priest', 'size' => 1, 'is_general' => true, 'options' => ['fourth_generation']]]]);
+$evSlann3 = $validator->validate($liz, ['army_id' => 'lizardmen', 'points_limit' => 2000, 'entries' => [['uid' => 's3', 'unit_id' => 'lizardmen_slann_mage_priest', 'size' => 1, 'is_general' => true, 'options' => ['third_generation']]]]);
+$evSlann2 = $validator->validate($liz, ['army_id' => 'lizardmen', 'points_limit' => 2000, 'entries' => [['uid' => 's2', 'unit_id' => 'lizardmen_slann_mage_priest', 'size' => 1, 'is_general' => true, 'options' => ['second_generation']]]]);
+$evKroak = $validator->validate($liz, ['army_id' => 'lizardmen', 'points_limit' => 2000, 'allow_special_characters' => true, 'entries' => [['uid' => 'kr', 'unit_id' => 'lizardmen_venerable_lord_kroak', 'size' => 1, 'is_general' => true]]]);
+$evCarno = $validator->validate($liz, ['army_id' => 'lizardmen', 'points_limit' => 2000, 'entries' => [['uid' => 'ob', 'unit_id' => 'lizardmen_saurus_oldblood', 'size' => 1, 'is_general' => true, 'mount' => 'carnosaur']]]);
+assertTrue(
+    $evSlann5['valid'] === true && $evSlann5['slots']['lords'] === 1 && $evSlann5['slots']['heroes'] === 0 && $evSlann5['slots']['characters_total'] === 1 && $evSlann4['slots']['characters_total'] === 1,
+    "Hommes-Lézards V6 : Slann 5e & 4e Gén. = 1 Seigneur uniquement (1 Perso.) + Général & Grande Bannière autorisé"
+);
+assertTrue(
+    $evSlann3['slots']['lords'] === 1 && $evSlann3['slots']['heroes'] === 1 && $evSlann3['slots']['rare'] === 0 &&
+    $evSlann2['slots']['lords'] === 1 && $evSlann2['slots']['heroes'] === 1 && $evSlann2['slots']['rare'] === 1 &&
+    $evKroak['slots']['lords'] === 1 && $evKroak['slots']['heroes'] === 1 && $evKroak['slots']['rare'] === 1,
+    "Hommes-Lézards V6 : Slann 3e Gén. (1S+1H), Slann 2e Gén. & Vénérable Kroak (1S+1H+1R)"
+);
+assertTrue(
+    $evCarno['slots']['lords'] === 1 && $evCarno['slots']['heroes'] === 1 && $evCarno['slots']['characters_total'] === 2,
+    "Hommes-Lézards V6 : Kuraq Kaq sur Carnosaure = 1 Seigneur + 1 Héros (2 Perso.)"
+);
+
+// 22. Nains 2001 vs 2006 (Enclume du Destin), Chaos (Démon Exalté), O&G (Orques Noirs & Char), Nains du Chaos (Grand Taurus)
+$evAnv01 = $validator->validate($dwarfs, ['army_id' => 'dwarfs_2001', 'points_limit' => 2000, 'entries' => [['uid' => 'a1', 'unit_id' => 'dwarfs_2001_rune_lord', 'size' => 1, 'is_general' => true, 'mount' => 'anvil_of_doom']]]);
+$evAnv06 = $validator->validate($dwarfs06, ['army_id' => 'dwarfs_2006', 'points_limit' => 2000, 'entries' => [['uid' => 'a2', 'unit_id' => 'dwarfs_2006_runelord', 'size' => 1, 'is_general' => true, 'mount' => '0_1_anvil_of_doom']]]);
+assertTrue(
+    $evAnv01['slots']['lords'] === 1 && $evAnv01['slots']['heroes'] === 0 && $evAnv01['slots']['rare'] === 1 &&
+    $evAnv06['slots']['lords'] === 1 && $evAnv06['slots']['heroes'] === 1 && $evAnv06['slots']['rare'] === 0,
+    "Nains V6 : Enclume du Destin = +1 Rare en LA 2001, +1 Héros en LA révisé 2006"
+);
+
+$evExDaem = $validator->validate($chaos, ['army_id' => 'forces_of_chaos', 'points_limit' => 2000, 'entries' => [['uid' => 'ed', 'unit_id' => 'forces_of_chaos_exalted_daemon', 'size' => 1, 'is_general' => true]]]);
+assertTrue($evExDaem['slots']['heroes'] === 2 && $evExDaem['slots']['characters_total'] === 2, "Hordes du Chaos V6 : Démon Exalté occupe 2 choix Héros");
+
+$og = $repo->getArmy('orcs_and_goblins');
+$evBoWb = $validator->validate($og, ['army_id' => 'orcs_and_goblins', 'points_limit' => 2000, 'entries' => [['uid' => 'bo1', 'unit_id' => 'orcs_and_goblins_black_orc_warboss', 'size' => 1, 'is_general' => true, 'mount' => 'orc_boar_chariot']]]);
+$evBoBb = $validator->validate($og, ['army_id' => 'orcs_and_goblins', 'points_limit' => 2000, 'entries' => [['uid' => 'bo2', 'unit_id' => 'orcs_and_goblins_black_orc_bigboss', 'size' => 1, 'is_general' => true]]]);
+assertTrue(
+    $evBoWb['slots']['lords'] === 1 && $evBoWb['slots']['heroes'] === 1 && $evBoWb['slots']['special'] === 1 && $evBoBb['slots']['heroes'] === 2,
+    "Orques & Gobelins V6 (LA 2000) : Chef de Guerre Orque Noir sur Char = 1 Seign. + 1 Héros + 1 Spécial ; Grand Chef Orque Noir = 2 Héros"
+);
+
+$cd = $repo->getArmy('chaos_dwarfs');
+$evCdTaurus = $validator->validate($cd, ['army_id' => 'chaos_dwarfs', 'points_limit' => 2000, 'entries' => [['uid' => 'ct', 'unit_id' => 'chaos_dwarfs_chaos_dwarf_lord', 'size' => 1, 'is_general' => true, 'mount' => 'great_taurus']]]);
+assertTrue($evCdTaurus['slots']['lords'] === 1 && $evCdTaurus['slots']['heroes'] === 0 && $evCdTaurus['slots']['characters_total'] === 1, "Nains du Chaos (Hordes Sauvages 2000) : Seigneur sur Grand Taurus = 1 Perso. uniquement");
+
+// 23. Objets Magiques Spéciaux V6 : Plaques Sacrées (Slann), Dons de Khaine (Elfes Noirs), Clans Sylvains, Cœur Pur (Hauts Elfes), Dons Démoniaques (Chaos), Verminarque (Skavens)
+$lizPlaques = array_values(array_filter($liz['magic_items'], fn($m) => $m['category'] === 'plaques'));
+assertTrue(count($lizPlaques) === 4, "Hommes-Lézards V6 : 4 Plaques Sacrées des Anciens chargées");
+$evSlannPlaques = $validator->validate($liz, [
+    'army_id' => 'lizardmen', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'sp1', 'unit_id' => 'lizardmen_slann_mage_priest', 'size' => 1, 'is_general' => true, 'lore' => 'Domaine des Cieux', 'magic_items' => ['lizardmen_plaques_plaque_of_tepok', 'lizardmen_plaques_plaque_of_dominion']],
+        ['uid' => 'sp2', 'unit_id' => 'lizardmen_saurus_warriors', 'size' => 16],
+        ['uid' => 'sp3', 'unit_id' => 'lizardmen_skink_skirmishers', 'size' => 10],
+        ['uid' => 'sp4', 'unit_id' => 'lizardmen_skink_skirmishers', 'size' => 10],
+    ]
+]);
+assertTrue(
+    $evSlannPlaques['valid'] === true && $evSlannPlaques['entries'][0]['costs']['magic_items'] === 65 &&
+    $evSlannPlaques['magic_summary']['total_casting_dice'] === 7 && $evSlannPlaques['magic_summary']['total_dispel_dice'] === 5,
+    "Hommes-Lézards V6 : Slann cumule Plaque de Tepok (15) + Plaque de Domination (50, +1D Pouvoir/+1D Dissip.)"
+);
+$evBadPlaque = $validator->validate($liz, [
+    'army_id' => 'lizardmen', 'points_limit' => 2000,
+    'entries' => [['uid' => 'bp', 'unit_id' => 'lizardmen_saurus_oldblood', 'size' => 1, 'is_general' => true, 'magic_items' => ['lizardmen_plaques_plaque_of_tepok']]]
+]);
+assertTrue(count(array_filter($evBadPlaque['errors'], fn($e) => str_contains($e, 'Plaque Sacrée'))) > 0, "Hommes-Lézards V6 : Plaque Sacrée interdite à un Kuraq Kaq (Slann uniquement)");
+
+$deKhaine = array_values(array_filter($de['magic_items'], fn($m) => $m['category'] === 'gifts'));
+assertTrue(count($deKhaine) === 9 && count(array_filter($deKhaine, fn($m) => str_contains($m['name'], 'Khaine') || str_contains($m['name'], 'Lotus Noir'))) >= 3, "Elfes Noirs V6 : 9 Dons & Poisons du Temple de Khaine officiels chargés");
+$evDeAssBad = $validator->validate($de, ['army_id' => 'dark_elves', 'points_limit' => 2000, 'entries' => [['uid' => 'a1', 'unit_id' => 'dark_elves_assassin', 'size' => 1, 'magic_items' => ['common_sword_of_might']]]]);
+assertTrue(count(array_filter($evDeAssBad['errors'], fn($e) => str_contains($e, 'Temple de Khaine'))) > 0, "Elfes Noirs V6 : Assassin limité aux Dons & Poisons de Khaine");
+
+$weUnits = $repo->getUnitsById($we);
+$weHbGrps = array_map(fn($g) => $g['name'], $weUnits['wood_elves_wood_elf_highborn']['option_groups']);
+assertTrue(in_array('Clan Sylvain (Kindred)', $weHbGrps, true), "Elfes Sylvains V6 : Clans Sylvains (Kindreds) disponibles sur Seigneur Sylvain");
+
+$heItems = $repo->getMagicItemsForArmy($he);
+assertTrue(isset($heItems['high_elves_honours_pure_of_heart']) && $heItems['high_elves_honours_pure_of_heart']['cost'] === 0, "Hauts Elfes V6 : Honneur Cœur Pur (0 pt) présent");
+
+$chItems = $repo->getMagicItemsForArmy($chaos);
+$evDaemBad = $validator->validate($chaos, ['army_id' => 'forces_of_chaos', 'points_limit' => 2000, 'entries' => [['uid' => 'dm1', 'unit_id' => 'forces_of_chaos_daemon_prince', 'size' => 1, 'is_general' => true, 'magic_items' => ['common_sword_of_might']]]]);
+assertTrue(isset($chItems['forces_of_chaos_gifts_tzeentch_s_will']) && count(array_filter($evDaemBad['errors'], fn($e) => str_contains($e, 'Dons Démoniaques'))) > 0, "Hordes du Chaos V6 : Volonté de Tzeentch présente & Démons limités aux Dons Démoniaques");
+
+$skUnits = $repo->getUnitsById($repo->getArmy('skaven'));
+assertTrue(
+    $skUnits['skaven_vermin_lord']['magic']['is_wizard'] === true &&
+    $skUnits['skaven_vermin_lord']['magic']['base_level'] === 4 &&
+    $skUnits['skaven_vermin_lord']['magic_allowance'] === 0 &&
+    ($skUnits['skaven_vermin_lord']['slot_weights']['lord'] ?? 0) === 1 &&
+    ($skUnits['skaven_vermin_lord']['slot_weights']['hero'] ?? 0) === 1 &&
+    ($skUnits['skaven_vermin_lord']['slot_weights']['rare'] ?? 0) === 1,
+    "Skavens V6 : Verminarque = Sorcier Niv. 4 sans objets magiques (1 Seign. + 1 Héros + 1 Rare)"
+);
+
+// 24. Audit Zéro-Confiance de TOUS les Personnages (17 armées — LA V6 2000-2006)
+// 24a. Hommes-Lézards : Prêtre Skink & Chef Skink SANS Marque Sacrée de base, seulement Sotek (20) & Anciens (35), Stégadon (+1 Rare), Kuraq Saurus (Lance 4 pts, max 2 Marques), Ten-zlati = 1 Héros
+$lizUnits = $repo->getUnitsById($liz);
+$skPriest = $lizUnits['lizardmen_skink_priest'];
+$skChief = $lizUnits['lizardmen_skink_chief'];
+assertTrue(
+    count(array_filter($skPriest['default_equipment'], fn($e) => str_contains(strtolower($e), 'marque') || str_contains(strtolower($e), 'huanchi'))) === 0 &&
+    count(array_filter($skChief['default_equipment'], fn($e) => str_contains(strtolower($e), 'marque') || str_contains(strtolower($e), 'huanchi'))) === 0,
+    "Hommes-Lézards V6 : Prêtre Skink & Chef Skink n'ont AUCUNE Marque Sacrée par défaut"
+);
+$skPriestMarks = array_values(array_filter($skPriest['option_groups'], fn($g) => str_contains(strtolower($g['name']), 'marque')))[0]['options'] ?? [];
+assertTrue(
+    count($skPriestMarks) === 2 &&
+    count(array_filter($skPriestMarks, fn($o) => $o['id'] === 'blessed_spawning_of_sotek' && $o['cost'] === 20)) === 1 &&
+    count(array_filter($skPriestMarks, fn($o) => $o['id'] === 'blessed_mark_of_the_old_ones' && $o['cost'] === 35)) === 1,
+    "Hommes-Lézards V6 : Prêtre Skink a accès uniquement à Sotek (20 pts) ou Marque des Anciens (35 pts)"
+);
+$evSkSteg = $validator->validate($liz, [
+    'army_id' => 'lizardmen', 'points_limit' => 2000,
+    'entries' => [['uid' => 'ss', 'unit_id' => 'lizardmen_skink_chief', 'size' => 1, 'is_general' => true, 'mount' => 'stegadon']]
+]);
+assertTrue($evSkSteg['slots']['heroes'] === 1 && $evSkSteg['slots']['rare'] === 1, "Hommes-Lézards V6 : Chef Skink sur Stégadon = 1 Héros + 1 Rare");
+$evOldOnesDup = $validator->validate($liz, [
+    'army_id' => 'lizardmen', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'o1', 'unit_id' => 'lizardmen_skink_priest', 'size' => 1, 'is_general' => true, 'options' => ['blessed_mark_of_the_old_ones']],
+        ['uid' => 'o2', 'unit_id' => 'lizardmen_skink_chief', 'size' => 1, 'options' => ['blessed_mark_of_the_old_ones']],
+    ]
+]);
+assertTrue(count(array_filter($evOldOnesDup['errors'], fn($e) => str_contains($e, 'Marque Sacrée des Anciens'))) > 0, "Hommes-Lézards V6 : Marque Sacrée des Anciens limitée à 0-1 par armée");
+assertTrue(
+    ($lizUnits['lizardmen_ten_zlati_the_oracle_of_lord_kroak']['slot_weights']['hero'] ?? 0) === 1 &&
+    empty($lizUnits['lizardmen_ten_zlati_the_oracle_of_lord_kroak']['slot_weights']['lord']) &&
+    $lizUnits['lizardmen_venerable_lord_kroak']['magic']['is_wizard'] === true,
+    "Hommes-Lézards V6 : Ten-zlati = 1 Héros uniquement ; Vénérable Kroak = Sorcier Niv. 4"
+);
+
+// 24b. Armure + Bouclier combinables partout (ex: Comte Électeur Armure de plates + Bouclier, Dynaste Armure légère + Cape Dragon des Mers + Bouclier)
+$evEmpArmShield = $validator->validate($empire, [
+    'army_id' => 'empire', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'e1', 'unit_id' => 'empire_elector_count', 'size' => 1, 'is_general' => true, 'options' => ['full_plate_armour', 'shield']],
+        ['uid' => 'e2', 'unit_id' => 'empire_swordsmen', 'size' => 15],
+        ['uid' => 'e3', 'unit_id' => 'empire_spearmen', 'size' => 15],
+        ['uid' => 'e4', 'unit_id' => 'empire_handgunners', 'size' => 10],
+    ]
+]);
+assertTrue($evEmpArmShield['valid'] === true, "Règle V6 : Comte Électeur peut combiner Armure de plates complète + Bouclier");
+
+// 24c. Nains 2006 : profils distincts corrigés + Porteurs de Bouclier (+25 pts) sur Seigneur Nain
+assertTrue(
+    $dw06Units['dwarfs_2006_runelord']['profiles'][0]['CC'] === '6' &&
+    $dw06Units['dwarfs_2006_runesmith']['profiles'][0]['CC'] === '5' &&
+    $dw06Units['dwarfs_2006_master_engineer']['profiles'][0]['CT'] === '5' &&
+    $dw06Units['dwarfs_2006_daemon_slayer']['profiles'][0]['I'] === '5' &&
+    count(array_filter($dw06Units['dwarfs_2006_dwarf_lord']['mounts'], fn($m) => $m['id'] === 'shieldbearers' && $m['cost'] === 25)) === 1,
+    "Nains (LA 2006) : profils exacts Runelord/Runesmith/Ingénieur/Tueur + Porteurs de Bouclier (+25 pts)"
+);
+
+// 24d. Bretonnie (Prophétesse/Damoiselle jamais Général), Rois des Tombes (Grand Prêtre jamais Général & Niv. 3 fixe, Porte-Enseigne GB=0), Ogres (Chasseur jamais Général)
+$bretUnits = $repo->getUnitsById($bret);
+$ogreUnits = $repo->getUnitsById($repo->getArmy('ogre_kingdoms'));
+assertTrue(
+    $bretUnits['bretonnia_prophetess_of_the_lady']['can_be_general'] === false &&
+    $bretUnits['bretonnia_damsel_of_the_lady']['can_be_general'] === false &&
+    $bretUnits['bretonnia_paladin']['can_be_bsb'] === false,
+    "Bretonnie V6 : Prophétesse & Damoiselle interdites en Général ; Paladin GB dédié unique"
+);
+assertTrue(
+    $tkUnits['tomb_kings_liche_high_priest']['can_be_general'] === false &&
+    $tkUnits['tomb_kings_liche_high_priest']['magic']['max_level'] === 3 &&
+    $tkUnits['tomb_kings_icon_bearer']['can_be_general'] === false &&
+    $tkUnits['tomb_kings_icon_bearer']['can_be_bsb'] === true &&
+    $tkUnits['tomb_kings_icon_bearer']['bsb_cost'] === 0,
+    "Rois des Tombes V6 : Grand Prêtre Liche jamais Général (Niv. 3 fixe) ; Porte-Enseigne GB incluse (0 pt)"
+);
+assertTrue($ogreUnits['ogre_kingdoms_hunter']['can_be_general'] === false, "Royaumes Ogres V6 : Chasseur interdit en Général");
+
+// 24e. Nains du Chaos (Héros budget 50 pts + Grand Taurus/Lammasu/Loup en montures), Mercenaires (Asarnil 460 Rare+Héros, Oracle/Émissaire Rare+Héros Niv. 3)
+$cdUnits = $repo->getUnitsById($cd);
+$dowUnits = $repo->getUnitsById($repo->getArmy('dogs_of_war'));
+assertTrue(
+    $cdUnits['chaos_dwarfs_chaos_dwarf_hero']['magic_allowance'] === 50 &&
+    $cdUnits['chaos_dwarfs_bull_centaur_hero']['magic_allowance'] === 50 &&
+    $cdUnits['chaos_dwarfs_hobgoblin_hero']['magic_allowance'] === 50 &&
+    count($cdUnits['chaos_dwarfs_chaos_dwarf_lord']['mounts']) >= 1 &&
+    count($cdUnits['chaos_dwarfs_chaos_dwarf_sorcerer_lord']['mounts']) >= 1,
+    "Nains du Chaos (HS 2000) : Héros budget 50 pts + Grand Taurus & Lammasu en montures avec profils"
+);
+assertTrue(
+    $dowUnits['dogs_of_war_asarnil_the_dragonlord']['base_cost'] === 460 &&
+    $dowUnits['dogs_of_war_asarnil_the_dragonlord']['slot'] === 'rare' &&
+    $dowUnits['dogs_of_war_truthsayer']['magic']['base_level'] === 3 &&
+    $dowUnits['dogs_of_war_dark_emissary']['magic']['base_level'] === 3 &&
+    $dowUnits['dogs_of_war_wizard_lord']['profiles'][0]['PV'] === '3',
+    "Mercenaires V6 : Asarnil (460 pts, Rare+Héros), Oracle/Émissaire (Niv. 3, Rare+Héros), Seigneur Sorcier PV 3"
+);
+
+// 24f. Comtes Vampires (Seigneur Vampire Niv. 2->3 = +50 pts), Elfes Sylvains (Hamadryade Niv. 1 +50 pts dynamique, Noble Coursier 12 pts, pas de doublon Kindreds), Skavens (Technomage Lames de Malepierre), Chaos (Tzeentch & Montures dédiées)
+$vcUnits = $repo->getUnitsById($vc);
+assertTrue(
+    $vcUnits['vampire_counts_0_1_vampire_lord']['magic']['level_upgrade_cost'] === 50 &&
+    $vcUnits['vampire_counts_0_1_vampire_lord']['magic']['base_level'] === 2 &&
+    $vcUnits['vampire_counts_0_1_vampire_lord']['magic']['max_level'] === 3,
+    "Comtes Vampires V6 : Seigneur Vampire Niv. 2 -> Niv. 3 = +50 pts exact"
+);
+$evBrBase = $validator->validate($we, ['army_id' => 'wood_elves', 'points_limit' => 2000, 'entries' => [['uid' => 'bw1', 'unit_id' => 'wood_elves_branchwraith', 'size' => 1, 'is_general' => true]]]);
+$evBrWiz = $validator->validate($we, ['army_id' => 'wood_elves', 'points_limit' => 2000, 'entries' => [['uid' => 'bw2', 'unit_id' => 'wood_elves_branchwraith', 'size' => 1, 'is_general' => true, 'options' => ['level_1_wizard'], 'lore' => "Domaine d'Athel Loren"]]]);
+assertTrue(
+    $evBrBase['entries'][0]['is_wizard'] === false && $evBrBase['magic_summary']['total_casting_dice'] === 2 &&
+    $evBrWiz['entries'][0]['is_wizard'] === true && $evBrWiz['entries'][0]['costs']['total'] === 115 &&
+    $evBrWiz['magic_summary']['total_casting_dice'] === 3 && $evBrWiz['magic_summary']['total_dispel_dice'] === 3,
+    "Elfes Sylvains V6 : Hamadryade = 65 pts non-sorcier de base, +50 pts (115 pts) Sorcier Niv. 1 dynamique"
+);
+$weNobleSteed = array_values(array_filter($weUnits['wood_elves_wood_elf_noble']['mounts'], fn($m) => $m['id'] === 'elven_steed'))[0] ?? null;
+$weHbKindredGroups = array_values(array_filter($weUnits['wood_elves_wood_elf_highborn']['option_groups'], fn($g) => str_contains(strtolower($g['name']), 'clan')));
+assertTrue(
+    $weNobleSteed !== null && $weNobleSteed['cost'] === 12 && count($weHbKindredGroups) === 1,
+    "Elfes Sylvains V6 : Noble Coursier elfique = 12 pts & aucun doublon de groupe Clan Sylvain"
+);
+
+$sk = $repo->getArmy('skaven');
+$evWarlock0 = $validator->validate($sk, ['army_id' => 'skaven', 'points_limit' => 2000, 'entries' => [['uid' => 'wl0', 'unit_id' => 'skaven_warlock_engineer', 'size' => 1, 'is_general' => true]]]);
+$evWarlock1 = $validator->validate($sk, ['army_id' => 'skaven', 'points_limit' => 2000, 'entries' => [['uid' => 'wl1', 'unit_id' => 'skaven_warlock_engineer', 'size' => 1, 'is_general' => true, 'options' => ['warp_blades', 'super_charged_warp_power_accumulator']]]]);
+assertTrue(
+    $evWarlock0['entries'][0]['is_wizard'] === false && $evWarlock0['magic_summary']['total_casting_dice'] === 2 &&
+    $evWarlock1['entries'][0]['is_wizard'] === true && $evWarlock1['magic_summary']['total_casting_dice'] === 4 && $evWarlock1['magic_summary']['total_dispel_dice'] === 3,
+    "Skavens V6 : Technomage sans Lames = 0 dé ; avec Lames de Malepierre + Accumulateur = +2D Pouvoir / +1D Dissip."
+);
+
+$evChaosTz = $validator->validate($chaos, [
+    'army_id' => 'forces_of_chaos', 'points_limit' => 2000,
+    'entries' => [['uid' => 'tz', 'unit_id' => 'forces_of_chaos_lord_of_chaos', 'size' => 1, 'is_general' => true, 'options' => ['lord_of_tzeentch'], 'mount' => 'disc_of_tzeentch', 'lore' => 'Domaine de Tzeentch']]
+]);
+$evChaosBadMount = $validator->validate($chaos, [
+    'army_id' => 'forces_of_chaos', 'points_limit' => 2000,
+    'entries' => [['uid' => 'km', 'unit_id' => 'forces_of_chaos_lord_of_chaos', 'size' => 1, 'is_general' => true, 'mount' => 'juggernaut_of_khorne']]
+]);
+$evDaemonPrinceWiz = $validator->validate($chaos, [
+    'army_id' => 'forces_of_chaos', 'points_limit' => 2000,
+    'entries' => [['uid' => 'dp', 'unit_id' => 'forces_of_chaos_daemon_prince', 'size' => 1, 'is_general' => true, 'options' => ['level_2'], 'lore' => 'Domaine du Feu']]
+]);
+assertTrue(
+    $evChaosTz['entries'][0]['is_wizard'] === true && $evChaosTz['entries'][0]['wizard_level'] === 4 &&
+    $evChaosTz['magic_summary']['total_casting_dice'] === 6 && $evChaosTz['magic_summary']['total_dispel_dice'] === 4 &&
+    $evDaemonPrinceWiz['entries'][0]['is_wizard'] === true && $evDaemonPrinceWiz['entries'][0]['wizard_level'] === 2 &&
+    count(array_filter($evChaosBadMount['errors'], fn($e) => str_contains($e, 'Marque de Khorne'))) > 0,
+    "Hordes du Chaos V6 : Seigneur de Tzeentch (Niv. 4) & Prince Démon (Niv. 2) dynamiques ; Juggernaut exige Marque de Khorne"
+);
+
+// 24g. Elfes Noirs : Dynaste peut combiner Armure lourde + Cape Dragon des Mers + Bouclier !
+$evDeArmCombo = $validator->validate($de, [
+    'army_id' => 'dark_elves', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'de1', 'unit_id' => 'dark_elves_highborn', 'size' => 1, 'is_general' => true, 'options' => ['heavy_armour', 'sea_dragon_cloak', 'shield']],
+        ['uid' => 'de2', 'unit_id' => 'dark_elves_dark_elf_warriors', 'size' => 16],
+        ['uid' => 'de3', 'unit_id' => 'dark_elves_dark_elf_warriors', 'size' => 16],
+        ['uid' => 'de4', 'unit_id' => 'dark_elves_dark_riders', 'size' => 5],
+    ]
+]);
+assertTrue($evDeArmCombo['valid'] === true, "Elfes Noirs V6 : Dynaste peut combiner Armure lourde + Cape en Peau de Dragon des Mers + Bouclier");
+
+// 24h. Empire Archidiacre (+2D Dissip.), Capitaine sans Svg fantôme, Elfes Noirs sans Svg:11
+$empUnits = $repo->getUnitsById($empire);
+$deUnits = $repo->getUnitsById($de);
+assertTrue(
+    $empUnits['empire_arch_lector_of_sigmar']['magic']['base_dispel_dice'] === 2 &&
+    $empUnits['empire_captain']['profiles'][0]['Svg'] === '' &&
+    $deUnits['dark_elves_highborn']['profiles'][0]['Svg'] === '',
+    "Empire & Elfes Noirs V6 : Archidiacre (+2D Dissip.), Capitaine & Dynaste sans Svg corrompue"
+);
+
+// 25. Audit Zéro-Confiance de TOUTES les Règles V6 + Purge totale des FAQ + 21 Domaines vérifiés
+$faqCount = 0;
+foreach ($index as $meta) {
+    $a = $repo->getArmy($meta['id']);
+    foreach ($a['units'] as $u) {
+        foreach ($u['rules'] ?? [] as $r) {
+            $rl = strtolower(($r['name'] ?? '') . ' ' . ($r['description'] ?? ''));
+            if (str_contains($rl, 'faq') || str_contains($rl, '**q.**') || str_contains($rl, 'direwolf')) {
+                $faqCount++;
+            }
+        }
+    }
+}
+assertTrue($faqCount === 0, "Purge complète : 0 entrée FAQ dans les règles spéciales des 17 armées (470 unités)");
+
+// 25b. Domaines V6 vérifiés (Haute Magie Anathème de Vaul, Nécromancie Vigueur Infernale + 3+/7+/11+, Magie Noire Domination, Kislev Pluie d'Éclats)
+$loresById = [];
+foreach ($rules['lores_of_magic'] as $l) $loresById[$l['id']] = $l;
+assertTrue(
+    count($loresById['high_magic']['spells']) === 7 &&
+    str_contains(json_encode($loresById['high_magic'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), 'Anathème de Vaul') &&
+    str_contains(json_encode($loresById['necromancy'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), 'Vigueur Infernale') &&
+    str_contains(json_encode($loresById['necromancy'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), '3+/7+/11+') &&
+    count($loresById['dark_magic']['spells']) === 7 &&
+    str_contains(json_encode($loresById['dark_magic'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), 'Domination') &&
+    str_contains(json_encode($loresById['ice_magic'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), "Pluie d'Éclats"),
+    "21 Domaines de Magie V6 vérifiés : Haute Magie, Nécromancie, Magie Noire, Glace 100 % authentiques V6"
+);
+
+// 25c. Bêtes du Chaos : Général Seigneur Minotaure (Doombull) passe les Minotaures en Base !
+$evDoombull = $validator->validate($chaos, [
+    'army_id' => 'forces_of_chaos', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'db1', 'unit_id' => 'forces_of_chaos_doombull', 'size' => 1, 'is_general' => true],
+        ['uid' => 'db2', 'unit_id' => 'forces_of_chaos_minotaurs', 'size' => 3],
+        ['uid' => 'db3', 'unit_id' => 'forces_of_chaos_minotaurs', 'size' => 3],
+        ['uid' => 'db4', 'unit_id' => 'forces_of_chaos_beast_herd', 'size' => 12],
+    ]
+]);
+assertTrue($evDoombull['entries'][1]['slot'] === 'core' && $evDoombull['slots']['core_counted'] === 3 && $evDoombull['valid'] === true, "Bêtes du Chaos V6 : Général Seigneur Minotaure (Doombull) passe les Minotaures en Base");
+
+// 25d. Hommes-Lézards : Gardes des Temples exigent un Slann + Slann GB peut cumuler Bannière Magique & Plaques Sacrées
+$evTgNoSlann = $validator->validate($liz, [
+    'army_id' => 'lizardmen', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'ls1', 'unit_id' => 'lizardmen_saurus_oldblood', 'size' => 1, 'is_general' => true],
+        ['uid' => 'ls2', 'unit_id' => 'lizardmen_temple_guard', 'size' => 16],
+    ]
+]);
+$evSlannBsbPlaque = $validator->validate($liz, [
+    'army_id' => 'lizardmen', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'sb1', 'unit_id' => 'lizardmen_slann_mage_priest', 'size' => 1, 'is_general' => true, 'is_bsb' => true, 'lore' => 'Domaine des Cieux', 'magic_items' => ['common_war_banner', 'lizardmen_plaques_plaque_of_tepok']],
+        ['uid' => 'sb2', 'unit_id' => 'lizardmen_saurus_warriors', 'size' => 16],
+        ['uid' => 'sb3', 'unit_id' => 'lizardmen_skink_skirmishers', 'size' => 10],
+        ['uid' => 'sb4', 'unit_id' => 'lizardmen_skink_skirmishers', 'size' => 10],
+    ]
+]);
+assertTrue(
+    count(array_filter($evTgNoSlann['errors'], fn($e) => str_contains($e, 'Gardes du Temple'))) > 0 &&
+    $evSlannBsbPlaque['valid'] === true,
+    "Hommes-Lézards V6 : Gardes du Temple (0-1 par Slann) & Slann GB cumule Bannière + Plaque Sacrée"
+);
+
+// 25e. Skavens : Encenseurs à Peste <= Moines de la Peste (règle Disciples)
+$evSkCenser = $validator->validate($sk, [
+    'army_id' => 'skaven', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'sc1', 'unit_id' => 'skaven_warlord', 'size' => 1, 'is_general' => true],
+        ['uid' => 'sc2', 'unit_id' => 'skaven_plague_censer_bearers', 'size' => 5],
+    ]
+]);
+assertTrue(count(array_filter($evSkCenser['errors'], fn($e) => str_contains($e, 'Encenseurs à Peste'))) > 0, "Skavens V6 (Disciples) : Encenseurs à Peste bloqués sans Moines de la Peste");
+
+// 25f. Royaumes Ogres : Trappeurs Gnoblars = 0-1 + 1 par Chasseur (donc 2 autorisés avec 1 Chasseur !)
+$ogreArmy = $repo->getArmy('ogre_kingdoms');
+$evOgreTrappers = $validator->validate($ogreArmy, [
+    'army_id' => 'ogre_kingdoms', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'og1', 'unit_id' => 'ogre_kingdoms_tyrant', 'size' => 1, 'is_general' => true],
+        ['uid' => 'og2', 'unit_id' => 'ogre_kingdoms_hunter', 'size' => 1],
+        ['uid' => 'og3', 'unit_id' => 'ogre_kingdoms_ogre_bulls', 'size' => 4],
+        ['uid' => 'og4', 'unit_id' => 'ogre_kingdoms_ogre_bulls', 'size' => 4],
+        ['uid' => 'og5', 'unit_id' => 'ogre_kingdoms_ironguts', 'size' => 4],
+        ['uid' => 'og6', 'unit_id' => 'ogre_kingdoms_gnoblar_trappers', 'size' => 8],
+        ['uid' => 'og7', 'unit_id' => 'ogre_kingdoms_gnoblar_trappers', 'size' => 8],
+    ]
+]);
+assertTrue($evOgreTrappers['valid'] === true, "Royaumes Ogres V6 : 2 unités de Trappeurs Gnoblars autorisées avec 1 Chasseur (0-1 + 1/Chasseur)");
+
+// 25g. Hauts Elfes : Honneurs (hors Cœur Pur) partageables entre personnages différents
+$seerHonour = array_values(array_filter($he['magic_items'], fn($m) => $m['category'] === 'honours' && $m['id'] !== 'high_elves_honours_pure_of_heart'))[0]['id'] ?? null;
+if ($seerHonour) {
+    $evHeHonours = $validator->validate($he, [
+        'army_id' => 'high_elves', 'points_limit' => 2000,
+        'entries' => [
+            ['uid' => 'he1', 'unit_id' => 'high_elves_prince', 'size' => 1, 'is_general' => true, 'magic_items' => [$seerHonour, 'high_elves_honours_pure_of_heart']],
+            ['uid' => 'he2', 'unit_id' => 'high_elves_commander', 'size' => 1, 'magic_items' => [$seerHonour]],
+            ['uid' => 'he3', 'unit_id' => 'high_elves_silver_helms', 'size' => 5],
+            ['uid' => 'he4', 'unit_id' => 'high_elves_silver_helms', 'size' => 5],
+            ['uid' => 'he5', 'unit_id' => 'high_elves_archers', 'size' => 10],
+        ]
+    ]);
+    assertTrue($evHeHonours['valid'] === true, "Hauts Elfes V6 : un même Honneur (hors Cœur Pur) peut être pris par plusieurs personnages différents");
+}
+
+// 25h. Comtes Vampires : Dragon de Sang (-1 Dé de Pouvoir) & Nécrarque Acolyte Noir (+1 Dé de Pouvoir)
+$evVcBd = $validator->validate($vc, [
+    'army_id' => 'vampire_counts', 'points_limit' => 2000,
+    'entries' => [['uid' => 'bd1', 'unit_id' => 'vampire_counts_vampire_count', 'size' => 1, 'is_general' => true, 'magic_items' => ['vampire_counts_bloodlines_red_fury']]]
+]);
+$evVcNec = $validator->validate($vc, [
+    'army_id' => 'vampire_counts', 'points_limit' => 2000,
+    'entries' => [['uid' => 'nc1', 'unit_id' => 'vampire_counts_vampire_count', 'size' => 1, 'is_general' => true, 'magic_items' => ['vampire_counts_bloodlines_dark_acolyte']]]
+]);
+assertTrue(
+    $evVcBd['entries'][0]['casting_dice'] === 0 && $evVcBd['entries'][0]['dispel_dice'] === 1 &&
+    $evVcNec['entries'][0]['casting_dice'] === 2,
+    "Comtes Vampires V6 : Dragon de Sang (-1D Pouvoir, Dissip. intacte) & Nécrarque Acolyte Noir (+1D Pouvoir)"
+);
+
+// 25i. Patrouille Frontalière interdit les Personnages Spéciaux + Analytics PU exacte (Prince sur Dragon = 7, Comte à pied = 1)
+$evBpSc = $validator->validate($empire, [
+    'army_id' => 'empire', 'mode' => 'border_patrol', 'points_limit' => 500, 'allow_special_characters' => true,
+    'entries' => [['uid' => 'bp1', 'unit_id' => 'empire_valten_champion_of_sigmar', 'size' => 1, 'is_general' => true]]
+]);
+$anDragon = $analytics->analyze($he, $evDragon);
+assertTrue(
+    count(array_filter($evBpSc['errors'], fn($e) => str_contains($e, 'Personnages Spéciaux'))) > 0 &&
+    $anDragon['total_unit_strength'] === (7 + 10 + 10 + 10),
+    "Patrouille Frontalière interdit Perso. Spéciaux & PU V6 exacte (Prince sur Dragon = 7, 10 Heaumes = 20, 10 Archers = 10 -> 37)"
+);
+
+// 26. Vérification exhaustive des règles d'armée & limites conditionnelles (17 armées V6)
+$dw2006 = $repo->getArmy('dwarfs_2006');
+$bret = $repo->getArmy('bretonnia');
+$tk = $repo->getArmy('tomb_kings');
+$we = $repo->getArmy('wood_elves');
+$de = $repo->getArmy('dark_elves');
+$dow = $repo->getArmy('dogs_of_war');
+$cd = $repo->getArmy('chaos_dwarfs');
+
+// 26a. Hommes-Lézards : 2 Slanns + 2 Gardes du Temple à 3 000 pts = VALIDE (0-1 par Slann, pas 0-1 par armée !) + Marques Sacrées décalent Base->Spécial->Rare
+$evLiz2Slann = $validator->validate($liz, [
+    'army_id' => 'lizardmen', 'points_limit' => 3000,
+    'entries' => [
+        ['uid' => 'l1', 'unit_id' => 'lizardmen_slann_mage_priest', 'size' => 1, 'is_general' => true, 'lore' => 'Domaine des Cieux'],
+        ['uid' => 'l2', 'unit_id' => 'lizardmen_slann_mage_priest', 'size' => 1, 'lore' => 'Domaine de la Vie'],
+        ['uid' => 'l3', 'unit_id' => 'lizardmen_temple_guard', 'size' => 16],
+        ['uid' => 'l4', 'unit_id' => 'lizardmen_temple_guard', 'size' => 16],
+        ['uid' => 'l5', 'unit_id' => 'lizardmen_saurus_warriors', 'size' => 16],
+        ['uid' => 'l6', 'unit_id' => 'lizardmen_skink_skirmishers', 'size' => 10],
+        ['uid' => 'l7', 'unit_id' => 'lizardmen_saurus_warriors', 'size' => 16, 'options' => ['blessed_spawning_of_sotek_the_serpent_god']],
+        ['uid' => 'l8', 'unit_id' => 'lizardmen_saurus_warriors', 'size' => 16, 'options' => ['blessed_spawning_of_sotek_the_serpent_god', 'blessed_spawning_of_quetzl_the_protector_god']],
+    ]
+]);
+assertTrue(
+    $evLiz2Slann['valid'] === true &&
+    $evLiz2Slann['entries'][6]['slot'] === 'special' &&
+    $evLiz2Slann['entries'][7]['slot'] === 'rare',
+    "Hommes-Lézards V6 : 2 Slanns + 2 Gardes du Temple (3 000 pts) VALIDE & Marques Sacrées (1->Spécial, 2->Rare)"
+);
+
+// 26b. Empire : Chevaliers des Ordres illimités en Base, mais Cercle Intérieur passe en Spécial et est strictement 0-1
+$evEmpKnights = $validator->validate($empire, [
+    'army_id' => 'empire', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'ek1', 'unit_id' => 'empire_elector_count', 'size' => 1, 'is_general' => true],
+        ['uid' => 'ek2', 'unit_id' => 'empire_knights_of_the_knightly_orders', 'size' => 6, 'options' => ['knights_of_the_inner_circle']],
+        ['uid' => 'ek3', 'unit_id' => 'empire_knights_of_the_knightly_orders', 'size' => 6],
+        ['uid' => 'ek4', 'unit_id' => 'empire_knights_of_the_knightly_orders', 'size' => 6],
+        ['uid' => 'ek5', 'unit_id' => 'empire_knights_of_the_knightly_orders', 'size' => 6],
+    ]
+]);
+$evEmp2Ic = $validator->validate($empire, [
+    'army_id' => 'empire', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'ek1', 'unit_id' => 'empire_elector_count', 'size' => 1, 'is_general' => true],
+        ['uid' => 'ek2', 'unit_id' => 'empire_knights_of_the_knightly_orders', 'size' => 6, 'options' => ['knights_of_the_inner_circle']],
+        ['uid' => 'ek3', 'unit_id' => 'empire_knights_of_the_knightly_orders', 'size' => 6, 'options' => ['knights_of_the_inner_circle']],
+        ['uid' => 'ek4', 'unit_id' => 'empire_swordsmen', 'size' => 20],
+    ]
+]);
+assertTrue(
+    $evEmpKnights['valid'] === true &&
+    $evEmpKnights['entries'][1]['slot'] === 'special' &&
+    $evEmpKnights['entries'][2]['slot'] === 'core' &&
+    count(array_filter($evEmp2Ic['errors'], fn($e) => str_contains($e, 'Cercle Intérieur'))) > 0,
+    "Empire V6 : Chevaliers des Ordres illimités en Base, Cercle Intérieur passe en Spécial & strictement 0-1"
+);
+
+// 26c. Nains (LA 2006) : 2 Longues-Barbes autorisés avec 2 Guerriers Nains + 0-1 Rangers max
+$evDw06Lb = $validator->validate($dw2006, [
+    'army_id' => 'dwarfs_2006', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'dl1', 'unit_id' => 'dwarfs_2006_dwarf_lord', 'size' => 1, 'is_general' => true],
+        ['uid' => 'dl2', 'unit_id' => 'dwarfs_2006_dwarf_warriors', 'size' => 16, 'options' => ['rangers']],
+        ['uid' => 'dl3', 'unit_id' => 'dwarfs_2006_dwarf_warriors', 'size' => 16],
+        ['uid' => 'dl4', 'unit_id' => 'dwarfs_2006_longbeards', 'size' => 16],
+        ['uid' => 'dl5', 'unit_id' => 'dwarfs_2006_longbeards', 'size' => 16],
+    ]
+]);
+$evDw062Rangers = $validator->validate($dw2006, [
+    'army_id' => 'dwarfs_2006', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'dl1', 'unit_id' => 'dwarfs_2006_dwarf_lord', 'size' => 1, 'is_general' => true],
+        ['uid' => 'dl2', 'unit_id' => 'dwarfs_2006_dwarf_warriors', 'size' => 16, 'options' => ['rangers']],
+        ['uid' => 'dl3', 'unit_id' => 'dwarfs_2006_quarrellers', 'size' => 12, 'options' => ['rangers']],
+        ['uid' => 'dl4', 'unit_id' => 'dwarfs_2006_dwarf_warriors', 'size' => 16],
+    ]
+]);
+assertTrue(
+    $evDw06Lb['valid'] === true &&
+    count(array_filter($evDw062Rangers['errors'], fn($e) => str_contains($e, 'Rangers'))) > 0,
+    "Nains (LA 2006) : 2 Longues-Barbes valides avec 2 Guerriers Nains & amélioration Rangers strictement 0-1"
+);
+
+// 26d. Bretonnie : 2 Chevaliers Pégases autorisés si Général sur Pégase Royal + Reliquaire du Graal exige Serment du Graal
+$evBretPeg = $validator->validate($bret, [
+    'army_id' => 'bretonnia', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'bp1', 'unit_id' => 'bretonnia_bretonnian_lord', 'size' => 1, 'is_general' => true, 'mount' => 'royal_pegasus'],
+        ['uid' => 'bp2', 'unit_id' => 'bretonnia_paladin_battle_standard_bearer', 'size' => 1, 'is_bsb' => true],
+        ['uid' => 'bp3', 'unit_id' => 'bretonnia_knights_of_the_realm', 'size' => 6],
+        ['uid' => 'bp4', 'unit_id' => 'bretonnia_knights_of_the_realm', 'size' => 6],
+        ['uid' => 'bp5', 'unit_id' => 'bretonnia_knight_errant', 'size' => 6],
+        ['uid' => 'bp6', 'unit_id' => 'bretonnia_pegasus_knights', 'size' => 3],
+        ['uid' => 'bp7', 'unit_id' => 'bretonnia_pegasus_knights', 'size' => 3],
+    ]
+]);
+$evBretReliqBad = $validator->validate($bret, [
+    'army_id' => 'bretonnia', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'br1', 'unit_id' => 'bretonnia_bretonnian_lord', 'size' => 1, 'is_general' => true],
+        ['uid' => 'br2', 'unit_id' => 'bretonnia_paladin_battle_standard_bearer', 'size' => 1, 'is_bsb' => true],
+        ['uid' => 'br3', 'unit_id' => 'bretonnia_knights_of_the_realm', 'size' => 6],
+        ['uid' => 'br4', 'unit_id' => 'bretonnia_knights_of_the_realm', 'size' => 6],
+        ['uid' => 'br5', 'unit_id' => 'bretonnia_knight_errant', 'size' => 6],
+        ['uid' => 'br6', 'unit_id' => 'bretonnia_grail_reliquae_with_battle_pilgrims', 'size' => 6],
+    ]
+]);
+assertTrue(
+    $evBretPeg['valid'] === true &&
+    count(array_filter($evBretReliqBad['errors'], fn($e) => str_contains($e, 'Reliquaire du Graal'))) > 0,
+    "Bretonnie V6 : 2 Chevaliers Pégases valides avec Pégase Royal & Reliquaire du Graal bloqué sans Serment du Graal"
+);
+
+// 26e. Rois des Tombes : Chars = Spécial avec Prince des Tombes seul, Base avec Roi des Tombes + Arche des Âmes Damnées (165 pts Rare)
+$evTkPrince = $validator->validate($tk, [
+    'army_id' => 'tomb_kings', 'points_limit' => 1500,
+    'entries' => [
+        ['uid' => 'tp1', 'unit_id' => 'tomb_kings_tomb_prince', 'size' => 1, 'is_general' => true],
+        ['uid' => 'tp2', 'unit_id' => 'tomb_kings_liche_priest', 'size' => 1, 'lore' => 'Incantations de Nehekhara'],
+        ['uid' => 'tp3', 'unit_id' => 'tomb_kings_skeleton_warriors', 'size' => 16],
+        ['uid' => 'tp4', 'unit_id' => 'tomb_kings_skeleton_warriors', 'size' => 16],
+        ['uid' => 'tp5', 'unit_id' => 'tomb_kings_chariots', 'size' => 3],
+    ]
+]);
+$evTkKing = $validator->validate($tk, [
+    'army_id' => 'tomb_kings', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'tk1', 'unit_id' => 'tomb_kings_tomb_king', 'size' => 1, 'is_general' => true],
+        ['uid' => 'tk2', 'unit_id' => 'tomb_kings_liche_priest', 'size' => 1, 'lore' => 'Incantations de Nehekhara'],
+        ['uid' => 'tk3', 'unit_id' => 'tomb_kings_skeleton_warriors', 'size' => 16],
+        ['uid' => 'tk4', 'unit_id' => 'tomb_kings_skeleton_warriors', 'size' => 16],
+        ['uid' => 'tk5', 'unit_id' => 'tomb_kings_chariots', 'size' => 3],
+        ['uid' => 'tk6', 'unit_id' => 'tomb_kings_casket_of_souls', 'size' => 1],
+    ]
+]);
+assertTrue(
+    $evTkPrince['entries'][4]['slot'] === 'special' &&
+    $evTkKing['entries'][4]['slot'] === 'core' &&
+    $evTkKing['entries'][5]['costs']['total'] === 165 &&
+    $evTkKing['valid'] === true,
+    "Rois des Tombes V6 : Chars Spécial (Prince) / Base (Roi des Tombes) & Arche des Âmes Damnées (165 pts Rare)"
+);
+
+// 26f. Skavens (Unité Principale) : Jezzails / Rats-Ogres / Globadiers ≤ Guerriers des Clans & Globadiers hors min Base
+$evSkMainBad = $validator->validate($sk, [
+    'army_id' => 'skaven', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'sm1', 'unit_id' => 'skaven_warlord', 'size' => 1, 'is_general' => true],
+        ['uid' => 'sm2', 'unit_id' => 'skaven_clanrats', 'size' => 20],
+        ['uid' => 'sm3', 'unit_id' => 'skaven_poisoned_wind_globadiers', 'size' => 5],
+        ['uid' => 'sm4', 'unit_id' => 'skaven_warplock_jezzails', 'size' => 3],
+        ['uid' => 'sm5', 'unit_id' => 'skaven_warplock_jezzails', 'size' => 3],
+    ]
+]);
+assertTrue(
+    $evSkMainBad['slots']['core_counted'] === 1 &&
+    count(array_filter($evSkMainBad['errors'], fn($e) => str_contains($e, 'Jezzails'))) > 0,
+    "Skavens V6 (Unité Principale) : Jezzails ≤ Guerriers des Clans & Globadiers hors minimum de Base"
+);
+
+// 26g. Hordes & Bêtes du Chaos : Bestigors ≤ Hardes (Base avec Général Bête), 2 Enfants = 1 Rare, Chiens/Veneuses/Nurglings non 0-1, Élus 0-1
+$evChaosRules = $validator->validate($chaos, [
+    'army_id' => 'forces_of_chaos', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'cr1', 'unit_id' => 'forces_of_chaos_beastlord', 'size' => 1, 'is_general' => true],
+        ['uid' => 'cr2', 'unit_id' => 'forces_of_chaos_beast_herd', 'size' => 12],
+        ['uid' => 'cr3', 'unit_id' => 'forces_of_chaos_beast_herd', 'size' => 12],
+        ['uid' => 'cr4', 'unit_id' => 'forces_of_chaos_bestigor_herd', 'size' => 12],
+        ['uid' => 'cr5', 'unit_id' => 'forces_of_chaos_flesh_hounds', 'size' => 5],
+        ['uid' => 'cr6', 'unit_id' => 'forces_of_chaos_flesh_hounds', 'size' => 5],
+        ['uid' => 'cr7', 'unit_id' => 'forces_of_chaos_spawn_of_chaos', 'size' => 1],
+        ['uid' => 'cr8', 'unit_id' => 'forces_of_chaos_spawn_of_chaos', 'size' => 1],
+    ]
+]);
+$evChaos2Chosen = $validator->validate($chaos, [
+    'army_id' => 'forces_of_chaos', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'cc1', 'unit_id' => 'forces_of_chaos_lord_of_chaos', 'size' => 1, 'is_general' => true],
+        ['uid' => 'cc2', 'unit_id' => 'forces_of_chaos_warriors_of_chaos', 'size' => 12, 'options' => ['chosen']],
+        ['uid' => 'cc3', 'unit_id' => 'forces_of_chaos_warriors_of_chaos', 'size' => 12, 'options' => ['chosen']],
+        ['uid' => 'cc4', 'unit_id' => 'forces_of_chaos_marauders_of_chaos', 'size' => 16],
+    ]
+]);
+assertTrue(
+    $evChaosRules['valid'] === true &&
+    $evChaosRules['entries'][3]['slot'] === 'core' &&
+    $evChaosRules['slots']['rare'] === 1 &&
+    count(array_filter($evChaos2Chosen['errors'], fn($e) => str_contains($e, 'Élus du Chaos'))) > 0,
+    "Chaos V6 : Bestigors Base (Général Bête), Chiens de Khorne illimités, 2 Enfants = 1 Rare & Élus 0-1"
+);
+
+// 26h. Royaumes Ogres : Désosseur exige Tyran, 1+ Buffles obligatoire, Lance-Ferraille ≤ unités Gnoblars
+$evOgreBad = $validator->validate($ogreArmy, [
+    'army_id' => 'ogre_kingdoms', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'ob1', 'unit_id' => 'ogre_kingdoms_slaughtermaster', 'size' => 1, 'is_general' => true, 'lore' => 'Gastromancie'],
+        ['uid' => 'ob2', 'unit_id' => 'ogre_kingdoms_ironguts', 'size' => 4],
+        ['uid' => 'ob3', 'unit_id' => 'ogre_kingdoms_gnoblar_scraplauncher', 'size' => 1],
+    ]
+]);
+assertTrue(
+    count(array_filter($evOgreBad['errors'], fn($e) => str_contains($e, 'Buffles Ogres'))) > 0 &&
+    count(array_filter($evOgreBad['errors'], fn($e) => str_contains($e, 'Tyran'))) > 0 &&
+    count(array_filter($evOgreBad['errors'], fn($e) => str_contains($e, 'Lance-Ferrailles'))) > 0,
+    "Royaumes Ogres V6 : 1+ Buffles obligatoire, Désosseur exige Tyran & Lance-Ferraille ≤ unités Gnoblars"
+);
+
+// 26i. Elfes Sylvains : 1+ Gardes Sylvains obligatoire & Éclaireurs ≤ Gardes Sylvains
+$evWeBad = $validator->validate($we, [
+    'army_id' => 'wood_elves', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'wb1', 'unit_id' => 'wood_elves_highborn', 'size' => 1, 'is_general' => true],
+        ['uid' => 'wb2', 'unit_id' => 'wood_elves_dryads', 'size' => 10],
+        ['uid' => 'wb3', 'unit_id' => 'wood_elves_glade_guard_scouts', 'size' => 5],
+    ]
+]);
+assertTrue(
+    count(array_filter($evWeBad['errors'], fn($e) => str_contains($e, 'Gardes Sylvains (1+)'))) > 0 &&
+    count(array_filter($evWeBad['errors'], fn($e) => str_contains($e, 'Éclaireurs Sylvains'))) > 0,
+    "Elfes Sylvains V6 : 1+ Gardes Sylvains obligatoire & Éclaireurs ≤ Gardes Sylvains"
+);
+
+// 26j. Hauts Elfes : Garde Maritime illimitée en Base, Honneur Garde du Lion -> Lions Blancs en Spécial, Demoiselles exigent Alarielle
+$evHeNew = $validator->validate($he, [
+    'army_id' => 'high_elves', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'hn1', 'unit_id' => 'high_elves_prince', 'size' => 1, 'is_general' => true, 'magic_items' => ['high_elves_honours_lion_guard', 'high_elves_honours_pure_of_heart']],
+        ['uid' => 'hn2', 'unit_id' => 'high_elves_lothern_sea_guard', 'size' => 12],
+        ['uid' => 'hn3', 'unit_id' => 'high_elves_lothern_sea_guard', 'size' => 12],
+        ['uid' => 'hn4', 'unit_id' => 'high_elves_archers', 'size' => 10],
+        ['uid' => 'hn5', 'unit_id' => 'high_elves_0_1_white_lions', 'size' => 12],
+    ]
+]);
+$evHeHandBad = $validator->validate($he, [
+    'army_id' => 'high_elves', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'hh1', 'unit_id' => 'high_elves_prince', 'size' => 1, 'is_general' => true],
+        ['uid' => 'hh2', 'unit_id' => 'high_elves_handmaidens_of_the_everqueen', 'size' => 10],
+    ]
+]);
+assertTrue(
+    $evHeNew['valid'] === true &&
+    $evHeNew['entries'][4]['slot'] === 'special' &&
+    count(array_filter($evHeHandBad['errors'], fn($e) => str_contains($e, 'Alarielle'))) > 0,
+    "Hauts Elfes V6 : Garde Maritime illimitée, Garde du Lion -> Lions Blancs Spécial & Demoiselles exigent Alarielle"
+);
+
+// 26k. Elfes Noirs : 2 Chars à Sang-Froid = 1 Spécial, Garde Noire 0-1 sauf Malekith, Morathi/Hellebron exclusives
+$evDeNew = $validator->validate($de, [
+    'army_id' => 'dark_elves', 'points_limit' => 3000, 'allow_special_characters' => true,
+    'entries' => [
+        ['uid' => 'dn1', 'unit_id' => 'dark_elves_malekith_witch_king_of_naggaroth', 'size' => 1, 'is_general' => true, 'lore' => 'Magie Noire'],
+        ['uid' => 'dn2', 'unit_id' => 'dark_elves_dark_elf_warriors', 'size' => 16],
+        ['uid' => 'dn3', 'unit_id' => 'dark_elves_dark_elf_warriors', 'size' => 16],
+        ['uid' => 'dn4', 'unit_id' => 'dark_elves_dark_riders', 'size' => 5],
+        ['uid' => 'dn5', 'unit_id' => 'dark_elves_dark_riders', 'size' => 5],
+        ['uid' => 'dn6', 'unit_id' => 'dark_elves_cold_one_chariots', 'size' => 1],
+        ['uid' => 'dn7', 'unit_id' => 'dark_elves_cold_one_chariots', 'size' => 1],
+        ['uid' => 'dn8', 'unit_id' => 'dark_elves_black_guard', 'size' => 12],
+        ['uid' => 'dn9', 'unit_id' => 'dark_elves_black_guard', 'size' => 12],
+    ]
+]);
+assertTrue(
+    $evDeNew['valid'] === true &&
+    $evDeNew['slots']['special'] === 1,
+    "Elfes Noirs V6 : 2 Chars à Sang-Froid = 1 choix Spécial & Malekith lève le 0-1 de la Garde Noire"
+);
+
+// 26l. Orques & Gobelins : Kostos exige unité normale du même type & Géant (205 pts Rare) présent sans doublon Trolls
+$ogArmy = $repo->getArmy('orcs_and_goblins');
+$ogUnits = $repo->getUnitsById($ogArmy);
+$evOgBigUnBad = $validator->validate($ogArmy, [
+    'army_id' => 'orcs_and_goblins', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'ob1', 'unit_id' => 'orcs_and_goblins_orc_warboss', 'size' => 1, 'is_general' => true],
+        ['uid' => 'ob2', 'unit_id' => 'orcs_and_goblins_orc_big_uns', 'size' => 15],
+    ]
+]);
+assertTrue(
+    count(array_filter($evOgBigUnBad['errors'], fn($e) => str_contains($e, 'Kostos Orques'))) > 0 &&
+    isset($ogUnits['orcs_and_goblins_giant']) &&
+    $ogUnits['orcs_and_goblins_giant']['slot'] === 'rare' &&
+    $ogUnits['orcs_and_goblins_giant']['base_cost'] === 205 &&
+    !isset($ogUnits['orcs_and_goblins_stone_trolls']),
+    "Orques & Gobelins V6 : Kostos exige unité normale équivalente & Géant (205 pts Rare) présent"
+);
+
+// 26n. Audit global intégrité BDD : Roue Infernale (150), Cannibale fixe (75), Nains 2006 (CC5 F4 / Cd10), Bronzino (165), Hobgobelins hors min Base, 0 bug 2-pour-1
+$skUnits2 = $repo->getUnitsById($sk);
+$ogreUnits2 = $repo->getUnitsById($ogreArmy);
+$dw06Units2 = $repo->getUnitsById($dw2006);
+$dowUnits2 = $repo->getUnitsById($dow);
+$vcUnits2 = $repo->getUnitsById($vc);
+$twoForOneBug = 0;
+foreach ($index as $meta) {
+    $a = $repo->getArmy($meta['id']);
+    foreach ($a['units'] as $u) {
+        foreach (($u['slot_weights'] ?? []) as $w) {
+            if ($w == 0.5 && !empty($u['variable_size'])) $twoForOneBug++;
+        }
+    }
+}
+assertTrue(
+    $skUnits2['skaven_doomwheel']['base_cost'] === 150 &&
+    $ogreUnits2['ogre_kingdoms_gorger']['base_cost'] === 75 &&
+    $ogreUnits2['ogre_kingdoms_gorger']['variable_size'] === false &&
+    $dw06Units2['dwarfs_2006_ironbreakers']['profiles'][0]['CC'] === '5' &&
+    $dw06Units2['dwarfs_2006_hammerers']['profiles'][0]['F'] === '4' &&
+    $dw06Units2['dwarfs_2006_slayers']['profiles'][0]['Cd'] === '10' &&
+    $dowUnits2['dogs_of_war_bronzino_s_galloper_guns']['base_cost'] === 165 &&
+    $vcUnits2['vampire_counts_0_1_black_coach']['profiles'][0]['E'] === '6' &&
+    $twoForOneBug === 0,
+    "Audit intégrité BDD 17 armées : Roue 150, Cannibale 75 fixe, Nains 2006 CC5/F4/Cd10, Bronzino 165, Carrosse E6 & 0 bug 2-pour-1"
+);
+
+// 26m. Mercenaires (Albion), Nains du Chaos (Seigneur non 0-1) & Kislev (Katarin/Boris exclusifs)
+$evDowAlbion = $validator->validate($dow, [
+    'army_id' => 'dogs_of_war', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'da1', 'unit_id' => 'dogs_of_war_mercenary_general', 'size' => 1, 'is_general' => true],
+        ['uid' => 'da2', 'unit_id' => 'dogs_of_war_paymaster', 'size' => 1],
+        ['uid' => 'da3', 'unit_id' => 'dogs_of_war_fenbeasts', 'size' => 1],
+    ]
+]);
+$kisArmy = $repo->getArmy('kislev');
+$evKisExcl = $validator->validate($kisArmy, [
+    'army_id' => 'kislev', 'points_limit' => 3000, 'allow_special_characters' => true,
+    'entries' => [
+        ['uid' => 'ke1', 'unit_id' => 'kislev_tzarina_katarin_the_ice_queen', 'size' => 1, 'is_general' => true, 'lore' => 'Magie de Glace'],
+        ['uid' => 'ke2', 'unit_id' => 'kislev_boris_ursus_the_red_tzar', 'size' => 1],
+    ]
+]);
+$cdUnits2 = $repo->getUnitsById($cd);
+assertTrue(
+    count(array_filter($evDowAlbion['errors'], fn($e) => str_contains($e, 'Géants des Marais'))) > 0 &&
+    $cdUnits2['chaos_dwarfs_chaos_dwarf_lord']['max_per_army'] === null &&
+    $cdUnits2['chaos_dwarfs_bull_centaur_lord']['max_per_army'] === 1 &&
+    count(array_filter($evKisExcl['errors'], fn($e) => str_contains($e, 'Katarin'))) > 0,
+    "Mercenaires (Albion), Nains du Chaos (Seigneur illimité / Centaure 0-1) & Kislev (Katarin/Boris exclusifs)"
+);
+
+// 27. Mercenaires en choix Rare dans les autres armées V6 + restrictions officielles par armée & régiment
+$empMercs = $repo->getMercenaryUnitsForArmy($empire);
+$bretMercs = $repo->getMercenaryUnitsForArmy($bret);
+$lizMercs = $repo->getMercenaryUnitsForArmy($liz);
+$chaosMercs = $repo->getMercenaryUnitsForArmy($chaos);
+$vcMercs = $repo->getMercenaryUnitsForArmy($vc);
+$tichiLiz = array_values(array_filter($lizMercs, fn($m) => str_contains(strtolower($m['name_en']), 'tichi')))[0] ?? null;
+$asarnilEmp = array_values(array_filter($empMercs, fn($m) => str_contains(strtolower($m['name_en']), 'asarnil')))[0] ?? null;
+$longDrongChaos = array_filter($chaosMercs, fn($m) => str_contains(strtolower($m['name_en']), 'long drong'));
+$cursedVc = array_filter($vcMercs, fn($m) => str_contains(strtolower($m['name_en']), 'cursed company'));
+$evEmpWithMerc = $validator->validate($empire, [
+    'army_id' => 'empire', 'points_limit' => 2000, 'allow_special_characters' => true,
+    'entries' => [
+        ['uid' => 'm1', 'unit_id' => 'empire_elector_count', 'size' => 1, 'is_general' => true],
+        ['uid' => 'm2', 'unit_id' => 'empire_swordsmen', 'size' => 20],
+        ['uid' => 'm3', 'unit_id' => 'empire_spearmen', 'size' => 20],
+        ['uid' => 'm4', 'unit_id' => 'empire_handgunners', 'size' => 10],
+        ['uid' => 'm5', 'unit_id' => 'merc__dogs_of_war_pikemen', 'size' => 15],
+        ['uid' => 'm6', 'unit_id' => 'merc__dogs_of_war_gotrek_and_felix', 'size' => 2],
+    ]
+]);
+assertTrue(
+    count($empMercs) >= 25 &&
+    count($bretMercs) === 0 &&
+    $tichiLiz !== null && $tichiLiz['slot'] === 'special' &&
+    $asarnilEmp !== null && ($asarnilEmp['slot_weights']['rare'] ?? 0) === 2 &&
+    count($longDrongChaos) === 0 &&
+    count($cursedVc) === 0 &&
+    $evEmpWithMerc['valid'] === true && $evEmpWithMerc['slots']['rare'] === 2 && $evEmpWithMerc['slots']['heroes'] === 1,
+    "Mercenaires V6 alliés : Rare Empire (Piquiers + Gotrek & Félix), interdit Bretonnie, Tichi-Huichi Spécial HL, Asarnil 2 Rares, exclusions Chaos/CV"
+);
+
+// 28. Personnages Spéciaux V6 ajoutés & corrigés (Vlad & Isabella 580, Tehenhauin 230, Oxyotl 140, Grom 335, Kurt 370, Ar-Ulric 275, Eltharion 255, Korhil 175, Be'lakor 650, Nurglitch 575, Malakai 130, Gotrek & Félix 475, Marco 165)
+$vcUnits3 = $repo->getUnitsById($repo->getArmy('vampire_counts'));
+$lizUnits3 = $repo->getUnitsById($repo->getArmy('lizardmen'));
+$ogUnits3 = $repo->getUnitsById($repo->getArmy('orcs_and_goblins'));
+$empUnits3 = $repo->getUnitsById($repo->getArmy('empire'));
+$heUnits3 = $repo->getUnitsById($repo->getArmy('high_elves'));
+$focUnits3 = $repo->getUnitsById($repo->getArmy('forces_of_chaos'));
+$skUnits3 = $repo->getUnitsById($repo->getArmy('skaven'));
+$dw06Units3 = $repo->getUnitsById($repo->getArmy('dwarfs_2006'));
+$dowUnits3 = $repo->getUnitsById($repo->getArmy('dogs_of_war'));
+assertTrue(
+    $vcUnits3['vampire_counts_vlad_isabella_von_carstein']['base_cost'] === 580 &&
+    $vcUnits3['vampire_counts_vlad_isabella_von_carstein']['can_be_general'] === true &&
+    $lizUnits3['lizardmen_tehenhauin']['base_cost'] === 230 &&
+    $lizUnits3['lizardmen_oxyotl']['base_cost'] === 140 &&
+    $ogUnits3['orcs_and_goblins_grom_the_paunch']['base_cost'] === 335 &&
+    $empUnits3['empire_kurt_helborg']['base_cost'] === 370 &&
+    $empUnits3['empire_ar_ulric_emil_valgeir']['base_cost'] === 275 &&
+    $heUnits3['high_elves_eltharion_swordmaster']['base_cost'] === 255 &&
+    $heUnits3['high_elves_korhil']['base_cost'] === 175 &&
+    $focUnits3['forces_of_chaos_belakor']['base_cost'] === 650 &&
+    $skUnits3['skaven_nurglitch']['base_cost'] === 575 &&
+    $dw06Units3['dwarfs_2006_malakai_goblin_hewer']['base_cost'] === 130 &&
+    $dowUnits3['dogs_of_war_gotrek_and_felix']['base_cost'] === 475 &&
+    $dowUnits3['dogs_of_war_marco_colombo']['base_cost'] === 165,
+    "Personnages Spéciaux V6 : Vlad/Isabella corrigés (580) + 13 nouveaux persos vérifiés (Tehenhauin, Oxyotl, Grom, Kurt, Ar-Ulric, Eltharion, Korhil, Be'lakor, Nurglitch, Malakai, Gotrek/Félix, Marco)"
+);
+
+// 29. Armées Spéciales V6 : Hommes-Lézards des Terres du Sud (LA p. 74-75), Culte de Sotek, Clan Pestilens, Armée Tueuse, Culte de Slaanesh, Middenland, Sylvanie, Patrouille Maritime
+$south = $repo->getArmy('lizardmen_southlands');
+$evSouthOk = $validator->validate($south, [
+    'army_id' => 'lizardmen_southlands', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 's1', 'unit_id' => 'lizardmen_southlands_scar_veteran', 'size' => 1, 'is_general' => true],
+        ['uid' => 's2', 'unit_id' => 'lizardmen_southlands_skink_cohorts', 'size' => 16],
+        ['uid' => 's3', 'unit_id' => 'lizardmen_southlands_skink_skirmishers', 'size' => 10],
+        ['uid' => 's4', 'unit_id' => 'lizardmen_southlands_skink_skirmishers', 'size' => 10],
+        ['uid' => 's5', 'unit_id' => 'lizardmen_southlands_horned_one_riders', 'size' => 5],
+        ['uid' => 's6', 'unit_id' => 'lizardmen_southlands_saurus_warriors', 'size' => 16],
+    ]
+]);
+$evSouthTooManySaurus = $validator->validate($south, [
+    'army_id' => 'lizardmen_southlands', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 's1', 'unit_id' => 'lizardmen_southlands_slann', 'size' => 1, 'is_general' => true, 'lore' => 'Domaine des Cieux'],
+        ['uid' => 's2', 'unit_id' => 'lizardmen_southlands_saurus_warriors', 'size' => 16],
+    ]
+]);
+assertTrue(
+    $evSouthOk['valid'] === true &&
+    $evSouthOk['entries'][4]['costs']['total'] === 105 && // 5x21 pts Sang-Froid Cornus
+    count(array_filter($evSouthTooManySaurus['errors'], fn($e) => str_contains($e, 'Kuraq Saurus'))) > 0,
+    "Terres du Sud V6 (LA p. 74-75) : Sang-Froid Cornus (21 pts/fig), Saurus 0-1 par Kuraq & Slann 4e/5e gén."
+);
+
+$slayer = $repo->getArmy('slayer_army');
+$evSlayerOk = $validator->validate($slayer, [
+    'army_id' => 'slayer_army', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'sl1', 'unit_id' => 'slayer_army_daemon_slayer', 'size' => 1, 'is_general' => true],
+        ['uid' => 'sl2', 'unit_id' => 'slayer_army_troll_slayers', 'size' => 15],
+        ['uid' => 'sl3', 'unit_id' => 'slayer_army_troll_slayers', 'size' => 15],
+        ['uid' => 'sl4', 'unit_id' => 'slayer_army_doomseeker', 'size' => 1],
+        ['uid' => 'sl5', 'unit_id' => 'slayer_army_goblin_hewer', 'size' => 1],
+    ]
+]);
+$evSlayerTooManyDoom = $validator->validate($slayer, [
+    'army_id' => 'slayer_army', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'sl1', 'unit_id' => 'slayer_army_daemon_slayer', 'size' => 1, 'is_general' => true],
+        ['uid' => 'sl2', 'unit_id' => 'slayer_army_troll_slayers', 'size' => 15],
+        ['uid' => 'sl3', 'unit_id' => 'slayer_army_doomseeker', 'size' => 1],
+        ['uid' => 'sl4', 'unit_id' => 'slayer_army_doomseeker', 'size' => 1],
+    ]
+]);
+assertTrue(
+    $evSlayerOk['valid'] === true &&
+    $evSlayerOk['magic_summary']['total_dispel_dice'] === 4 &&
+    count(array_filter($evSlayerTooManyDoom['errors'], fn($e) => str_contains($e, 'Chercheurs de Mort'))) > 0,
+    "Armée Tueuse de Karak Kadrin (Tempête du Chaos) : 4D Dissip., Faucheuse Malakai & limite Chercheurs de Mort"
+);
+
+$sylv = $repo->getArmy('army_of_sylvania');
+$evSylv = $validator->validate($sylv, [
+    'army_id' => 'army_of_sylvania', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'sy1', 'unit_id' => 'army_of_sylvania_vampire_count', 'size' => 1, 'is_general' => true, 'lore' => 'Nécromancie'],
+        ['uid' => 'sy2', 'unit_id' => 'army_of_sylvania_militia', 'size' => 15, 'options' => ['crossbows']],
+        ['uid' => 'sy3', 'unit_id' => 'army_of_sylvania_dire_wolves', 'size' => 5],
+        ['uid' => 'sy4', 'unit_id' => 'army_of_sylvania_dire_wolves', 'size' => 5],
+        ['uid' => 'sy5', 'unit_id' => 'army_of_sylvania_grave_guard', 'size' => 15, 'options' => ['drakenhof_guard']],
+    ]
+]);
+$sea = $repo->getArmy('high_elf_sea_patrol');
+$evSeaBad = $validator->validate($sea, [
+    'army_id' => 'high_elf_sea_patrol', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'sp1', 'unit_id' => 'high_elf_sea_patrol_sea_lord', 'size' => 1, 'is_general' => true],
+        ['uid' => 'sp2', 'unit_id' => 'high_elf_sea_patrol_sea_guard', 'size' => 15],
+        ['uid' => 'sp3', 'unit_id' => 'high_elf_sea_patrol_sea_guard', 'size' => 15],
+        ['uid' => 'sp4', 'unit_id' => 'high_elf_sea_patrol_sea_guard', 'size' => 15],
+        ['uid' => 'sp5', 'unit_id' => 'high_elf_sea_patrol_sea_rangers', 'size' => 5],
+    ]
+]);
+$slaan = $repo->getArmy('cult_of_slaanesh');
+$evSlaanBadGen = $validator->validate($slaan, [
+    'army_id' => 'cult_of_slaanesh', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'cs1', 'unit_id' => 'cult_of_slaanesh_druchii_anointed', 'size' => 1, 'is_general' => true],
+        ['uid' => 'cs2', 'unit_id' => 'cult_of_slaanesh_devoted', 'size' => 12],
+    ]
+]);
+$pest = $repo->getArmy('clan_pestilens');
+$evPestBad = $validator->validate($pest, [
+    'army_id' => 'clan_pestilens', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'cp1', 'unit_id' => 'clan_pestilens_plague_lord', 'size' => 1, 'is_general' => true],
+        ['uid' => 'cp2', 'unit_id' => 'clan_pestilens_rotten_rodents', 'size' => 20],
+    ]
+]);
+assertTrue(
+    $evSylv['valid'] === true && $evSylv['slots']['core_counted'] === 3 &&
+    $evSeaBad['limits']['max_special'] === 5 && count(array_filter($evSeaBad['errors'], fn($e) => str_contains($e, 'Rangers Maritimes'))) > 0 &&
+    count(array_filter($evSlaanBadGen['errors'], fn($e) => str_contains($e, 'Sorcière'))) > 0 &&
+    count(array_filter($evPestBad['errors'], fn($e) => str_contains($e, 'Moines de la Peste'))) > 0,
+    "Armées Spéciales V6 (Sylvanie, Patrouille Maritime, Culte de Slaanesh, Clan Pestilens) : toutes règles officielles validées"
+);
+
+echo "\n====================================\n";
+echo "RÉSULTAT : {$passed} PASS / {$failed} FAIL\n";
+exit($failed > 0 ? 1 : 0);

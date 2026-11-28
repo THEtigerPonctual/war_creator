@@ -1,0 +1,2577 @@
+{
+  "id": "ogre_kingdoms",
+  "name": "Royaumes Ogres",
+  "name_en": "Ogre Kingdoms",
+  "book": "Livre d'Armée : Royaumes Ogres (V6 — 2005)",
+  "year": 2005,
+  "era_2003": false,
+  "accent": "#a65e2e",
+  "emblem": "🍖",
+  "description": "Tribus nomades des Montagnes des Larmes : Charge Ogre dévastatrice, Buffles, Ventres-Durs, Crache-Plomb, Désosseurs pratiquant la Gastromancie et Gnoblars.",
+  "special_rules": [
+    "Charge Ogre : touches d'impact automatiques lors d'une charge de 6 ps ou plus. Buffles Ogres : 1+ obligatoire.",
+    "Tyran (0-1 par armée) : un Désosseur ne peut être pris que si l'armée inclut un Tyran (ou Greasus).",
+    "Gnoblars : hors minimum de Base ; Guerriers Gnoblars ≤ Buffles Ogres ; Trappeurs ≤ 1 + Chasseurs ; Lance-Ferraille ≤ unités Gnoblars."
+  ],
+  "lore_access": [
+    "gut_magic"
+  ],
+  "units": [
+    {
+      "id": "ogre_kingdoms_slaughtermaster",
+      "name": "Désosseur",
+      "name_en": "Slaughtermaster",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 200,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Désosseur",
+          "M": "6",
+          "CC": "4",
+          "CT": "3",
+          "F": "4",
+          "E": "5",
+          "PV": "5",
+          "I": "3",
+          "A": "4",
+          "Cd": "8",
+          "Svg": "",
+          "Inv": "",
+          "PU": "3",
+          "Socle": "40x40"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Peur",
+          "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+        },
+        {
+          "name": "Charge Buffle",
+          "description": "Toute unité comptant au moins trois figurines d'Ogres (Tyrans, Cognes, Désosseurs, Bouchers, Buffles, Ventres-Durs, Crache-Plomb ou Mangeurs d'Hommes) qui charge sur une distance de 6 ps ou plus inflige 1 touche d'impact à sa Force de base par Ogre au contact socle à socle (plus 1 touche supplémentaire si l'unité possède au moins un bonus de rang)."
+        },
+        {
+          "name": "Immunisé au Poison",
+          "description": "Les Attaques Empoisonnées n'ont aucun effet spécial contre cette figurine (les jets pour toucher naturels de 6 ne blessent pas automatiquement et doivent être lancés normalement pour blesser)."
+        }
+      ],
+      "default_equipment": [
+        "Massue ogre"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "luck_gnoblar",
+              "name": "Gnoblar Porte-Bonheur",
+              "name_en": "Luck Gnoblar",
+              "cost": 5,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "tooth_gnoblar",
+              "name": "Gnoblar Porte-Dents",
+              "name_en": "Tooth Gnoblar",
+              "cost": 5,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 100,
+      "allowed_magic_categories": [
+        "arcane",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": true,
+        "base_level": 3,
+        "max_level": 4,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 4,
+        "base_dispel_dice": 2
+      }
+    },
+    {
+      "id": "ogre_kingdoms_tyrant",
+      "name": "Tyran",
+      "name_en": "Tyrant",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 200,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Tyran",
+          "M": "6",
+          "CC": "6",
+          "CT": "4",
+          "F": "5",
+          "E": "5",
+          "PV": "5",
+          "I": "4",
+          "A": "5",
+          "Cd": "9",
+          "Svg": "",
+          "Inv": "",
+          "PU": "3",
+          "Socle": "40x40"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Peur",
+          "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+        }
+      ],
+      "default_equipment": [
+        "Massue ogre",
+        "Armure légère"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "brace_of_handguns",
+              "name": "Paire d'Arquebuses",
+              "name_en": "Brace of Handguns",
+              "cost": 12,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "luck_gnoblar",
+              "name": "Gnoblar Porte-Bonheur",
+              "name_en": "Luck Gnoblar",
+              "cost": 5,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "sword_gnoblar",
+              "name": "Gnoblar Porte-Épée",
+              "name_en": "Sword Gnoblar",
+              "cost": 5,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Sélection d'armes",
+          "max": 1,
+          "options": [
+            {
+              "id": "great_weapon",
+              "name": "Arme lourde",
+              "name_en": "Great Weapon",
+              "cost": 14,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "two_hand_weapons",
+              "name": "Deux armes de base",
+              "name_en": "Two Hand Weapons",
+              "cost": 10,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "cathayan_longsword",
+              "name": "Épée longue de Cathay",
+              "name_en": "Cathayan Longsword",
+              "cost": 10,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "ogre_ironfist",
+              "name": "Poing d'Acier",
+              "name_en": "Ogre Ironfist",
+              "cost": 12,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armures",
+          "max": 1,
+          "options": [
+            {
+              "id": "heavy_armour",
+              "name": "Armure lourde",
+              "name_en": "Heavy Armour",
+              "cost": 6,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 100,
+      "allowed_magic_categories": [
+        "armour",
+        "big_names",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "ogre_kingdoms_butcher",
+      "name": "Boucher",
+      "name_en": "Butcher",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 130,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Boucher",
+          "M": "6",
+          "CC": "3",
+          "CT": "2",
+          "F": "4",
+          "E": "5",
+          "PV": "4",
+          "I": "2",
+          "A": "3",
+          "Cd": "7",
+          "Svg": "",
+          "Inv": "",
+          "PU": "3",
+          "Socle": "40x40"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Peur",
+          "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+        },
+        {
+          "name": "Charge Buffle",
+          "description": "Toute unité comptant au moins trois figurines d'Ogres (Tyrans, Cognes, Désosseurs, Bouchers, Buffles, Ventres-Durs, Crache-Plomb ou Mangeurs d'Hommes) qui charge sur une distance de 6 ps ou plus inflige 1 touche d'impact à sa Force de base par Ogre au contact socle à socle (plus 1 touche supplémentaire si l'unité possède au moins un bonus de rang)."
+        },
+        {
+          "name": "Immunisé au Poison",
+          "description": "Les Attaques Empoisonnées n'ont aucun effet spécial contre cette figurine (les jets pour toucher naturels de 6 ne blessent pas automatiquement et doivent être lancés normalement pour blesser)."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "luck_gnoblar",
+              "name": "Gnoblar Porte-Bonheur",
+              "name_en": "Luck Gnoblar",
+              "cost": 5,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "tooth_gnoblar",
+              "name": "Gnoblar Porte-Dents",
+              "name_en": "Tooth Gnoblar",
+              "cost": 5,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 50,
+      "allowed_magic_categories": [
+        "arcane",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": true,
+        "base_level": 1,
+        "max_level": 2,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 2,
+        "base_dispel_dice": 1
+      }
+    },
+    {
+      "id": "ogre_kingdoms_hunter",
+      "name": "Chasseur",
+      "name_en": "Hunter",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 145,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Chasseur",
+          "M": "6",
+          "CC": "5",
+          "CT": "4",
+          "F": "5",
+          "E": "5",
+          "PV": "4",
+          "I": "3",
+          "A": "4",
+          "Cd": "9",
+          "Svg": "",
+          "Inv": "",
+          "PU": "3",
+          "Socle": "40x40"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Peur",
+          "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+        },
+        {
+          "name": "Charge Buffle",
+          "description": "Toute unité comptant au moins trois figurines d'Ogres (Tyrans, Cognes, Désosseurs, Bouchers, Buffles, Ventres-Durs, Crache-Plomb ou Mangeurs d'Hommes) qui charge sur une distance de 6 ps ou plus inflige 1 touche d'impact à sa Force de base par Ogre au contact socle à socle (plus 1 touche supplémentaire si l'unité possède au moins un bonus de rang)."
+        },
+        {
+          "name": "« À l'Attaque, les Gars ! »",
+          "description": "Un Chasseur peut être accompagné de jusqu'à 2 Crocs de Sabre, formant avec lui une seule unité et utilisant son Commandement ; il peut également les lâcher au combat afin qu'ils chargent et agissent comme une unité indépendante de Crocs de Sabre."
+        }
+      ],
+      "default_equipment": [
+        "Massue ogre",
+        "Arbalète Harpon",
+        "Armure légère"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "sabertusk",
+              "name": "Croc de Sabre",
+              "name_en": "Sabertusk",
+              "cost": 20,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [
+                {
+                  "name": "Croc de Sabre",
+                  "M": "8",
+                  "CC": "4",
+                  "CT": "0",
+                  "F": "4",
+                  "E": "4",
+                  "PV": "2",
+                  "I": "4",
+                  "A": "3",
+                  "Cd": "4",
+                  "Svg": "",
+                  "Inv": "",
+                  "PU": "1",
+                  "Socle": "25x50"
+                }
+              ],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 50,
+      "allowed_magic_categories": [
+        "armour",
+        "big_names",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "ogre_kingdoms_bruiser",
+      "name": "Cogne",
+      "name_en": "Bruiser",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 130,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Cogne",
+          "M": "6",
+          "CC": "5",
+          "CT": "3",
+          "F": "5",
+          "E": "5",
+          "PV": "4",
+          "I": "3",
+          "A": "4",
+          "Cd": "8",
+          "Svg": "",
+          "Inv": "",
+          "PU": "3",
+          "Socle": "40x40"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Peur",
+          "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+        },
+        {
+          "name": "Charge Buffle",
+          "description": "Toute unité comptant au moins trois figurines d'Ogres (Tyrans, Cognes, Désosseurs, Bouchers, Buffles, Ventres-Durs, Crache-Plomb ou Mangeurs d'Hommes) qui charge sur une distance de 6 ps ou plus inflige 1 touche d'impact à sa Force de base par Ogre au contact socle à socle (plus 1 touche supplémentaire si l'unité possède au moins un bonus de rang)."
+        }
+      ],
+      "default_equipment": [
+        "Massue ogre",
+        "Armure légère"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "brace_of_handguns",
+              "name": "Paire d'Arquebuses",
+              "name_en": "Brace of Handguns",
+              "cost": 12,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "luck_gnoblar",
+              "name": "Gnoblar Porte-Bonheur",
+              "name_en": "Luck Gnoblar",
+              "cost": 5,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "sword_gnoblar",
+              "name": "Gnoblar Porte-Épée",
+              "name_en": "Sword Gnoblar",
+              "cost": 5,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Sélection d'armes",
+          "max": 1,
+          "options": [
+            {
+              "id": "great_weapon",
+              "name": "Arme lourde",
+              "name_en": "Great Weapon",
+              "cost": 8,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "two_hand_weapons",
+              "name": "Deux armes de base",
+              "name_en": "Two Hand Weapons",
+              "cost": 8,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "cathayan_longsword",
+              "name": "Épée longue de Cathay",
+              "name_en": "Cathayan Longsword",
+              "cost": 8,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "ogre_ironfist",
+              "name": "Poing d'Acier",
+              "name_en": "Ogre Ironfist",
+              "cost": 10,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armures",
+          "max": 1,
+          "options": [
+            {
+              "id": "heavy_armour",
+              "name": "Armure lourde",
+              "name_en": "Heavy Armour",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": true,
+      "can_be_bsb": true,
+      "bsb_cost": 25,
+      "magic_allowance": 50,
+      "allowed_magic_categories": [
+        "armour",
+        "big_names",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "ogre_kingdoms_ogre_bulls",
+      "name": "Buffles Ogres",
+      "name_en": "Ogre Bulls",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 35,
+      "min_size": 3,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Buffle Ogre",
+          "M": "6",
+          "CC": "3",
+          "CT": "2",
+          "F": "4",
+          "E": "4",
+          "PV": "3",
+          "I": "2",
+          "A": "3",
+          "Cd": "7",
+          "Svg": "",
+          "Inv": "",
+          "PU": "3",
+          "Socle": "40x40"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Charge Buffle",
+          "description": "Toute unité comptant au moins trois figurines d'Ogres (Tyrans, Cognes, Désosseurs, Bouchers, Buffles, Ventres-Durs, Crache-Plomb ou Mangeurs d'Hommes) qui charge sur une distance de 6 ps ou plus inflige 1 touche d'impact à sa Force de base par Ogre au contact socle à socle (plus 1 touche supplémentaire si l'unité possède au moins un bonus de rang)."
+        },
+        {
+          "name": "Peur",
+          "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+        }
+      ],
+      "default_equipment": [
+        "Massue ogre"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 0,
+              "cost_per_model": 3,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Sélection d'arme supplémentaire",
+          "max": 99,
+          "options": [
+            {
+              "id": "two_hand_weapons",
+              "name": "Deux armes de base",
+              "name_en": "Two Hand Weapons",
+              "cost": 0,
+              "cost_per_model": 4,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "ogre_ironfist",
+              "name": "Poing d'Acier",
+              "name_en": "Ogre Ironfist",
+              "cost": 0,
+              "cost_per_model": 5,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 20,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "crusher",
+          "name": "Broyeur",
+          "name_en": "Crusher",
+          "cost": 20,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Broyeur",
+              "M": "6",
+              "CC": "3",
+              "CT": "2",
+              "F": "4",
+              "E": "4",
+              "PV": "3",
+              "I": "2",
+              "A": "4",
+              "Cd": "7",
+              "Svg": "",
+              "Inv": "",
+              "PU": "3",
+              "Socle": "40x40"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "bellower",
+          "name": "Beugleur",
+          "name_en": "Bellower",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "ogre_kingdoms_gnoblar_fighters",
+      "name": "Guerriers Gnoblars",
+      "name_en": "Gnoblar Fighters",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": false,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 2,
+      "min_size": 20,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Gnoblars",
+          "M": "4",
+          "CC": "2",
+          "CT": "3",
+          "F": "2",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Chamailleries",
+          "description": "Au début de chaque tour, si une unité de Gnoblars n'est pas au corps à corps ni soumise à un mouvement obligatoire, lancez 1D6 : sur un 1, elle se chamaille et ne fait rien durant ce tour."
+        },
+        {
+          "name": "Largement Insignifiants",
+          "description": "Les Gnoblars ne provoquent aucun test de Panique chez les autres unités lorsqu'ils fuient, rompent le combat ou sont détruits."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base",
+        "Bidules Pointus"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "groinbiter",
+          "name": "Mord-Entrejambe",
+          "name_en": "Groinbiter",
+          "cost": 2,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Mord-Entrejambe",
+              "M": "4",
+              "CC": "2",
+              "CT": "3",
+              "F": "2",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "2",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "20x20"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "ogre_kingdoms_gnoblar_trappers",
+      "name": "Trappeurs Gnoblars",
+      "name_en": "Gnoblar Trappers",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": false,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 6,
+      "min_size": 8,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Trappeur",
+          "M": "4",
+          "CC": "2",
+          "CT": "3",
+          "F": "2",
+          "E": "3",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Chamailleries",
+          "description": "Au début de chaque tour, si une unité de Gnoblars n'est pas au corps à corps ni soumise à un mouvement obligatoire, lancez 1D6 : sur un 1, elle se chamaille et ne fait rien durant ce tour."
+        },
+        {
+          "name": "Largement Insignifiants",
+          "description": "Les Gnoblars ne provoquent aucun test de Panique chez les autres unités lorsqu'ils fuient, rompent le combat ou sont détruits."
+        },
+        {
+          "name": "Éclaireurs",
+          "description": "Déployés après les deux armées, n'importe où sur la table à plus de 10 ps de toute figurine ennemie (et hors de ligne de vue s'ils se déploient à moins de 12 ps de l'ennemi). Ils ne peuvent pas charger lors du premier tour si leur camp commence."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base",
+        "Bidules Pointus"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "snarefinger",
+              "name": "Doigt-Piège",
+              "name_en": "Snarefinger",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [
+                {
+                  "name": "Doigt-Piège",
+                  "M": "4",
+                  "CC": "2",
+                  "CT": "4",
+                  "F": "2",
+                  "E": "3",
+                  "PV": "1",
+                  "I": "3",
+                  "A": "1",
+                  "Cd": "5",
+                  "Svg": "",
+                  "Inv": "",
+                  "PU": "1",
+                  "Socle": "20x20"
+                }
+              ],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "ogre_kingdoms_ironguts",
+      "name": "Ventres-Durs",
+      "name_en": "Ironguts",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 48,
+      "min_size": 3,
+      "max_size": 16,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Ventre-Dur",
+          "M": "6",
+          "CC": "3",
+          "CT": "2",
+          "F": "4",
+          "E": "4",
+          "PV": "3",
+          "I": "2",
+          "A": "3",
+          "Cd": "8",
+          "Svg": "",
+          "Inv": "",
+          "PU": "3",
+          "Socle": "40x40"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Charge Buffle",
+          "description": "Toute unité comptant au moins trois figurines d'Ogres (Tyrans, Cognes, Désosseurs, Bouchers, Buffles, Ventres-Durs, Crache-Plomb ou Mangeurs d'Hommes) qui charge sur une distance de 6 ps ou plus inflige 1 touche d'impact à sa Force de base par Ogre au contact socle à socle (plus 1 touche supplémentaire si l'unité possède au moins un bonus de rang)."
+        },
+        {
+          "name": "Peur",
+          "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+        }
+      ],
+      "default_equipment": [
+        "Arme lourde",
+        "Armure lourde"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 20,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 50
+        },
+        {
+          "id": "gutlord",
+          "name": "Ventre-Lourd",
+          "name_en": "Gutlord",
+          "cost": 20,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Ventre-Lourd",
+              "M": "6",
+              "CC": "3",
+              "CT": "2",
+              "F": "4",
+              "E": "4",
+              "PV": "3",
+              "I": "2",
+              "A": "4",
+              "Cd": "8",
+              "Svg": "",
+              "Inv": "",
+              "PU": "3",
+              "Socle": "40x40"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "bellower",
+          "name": "Beugleur",
+          "name_en": "Bellower",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 50,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "ogre_kingdoms_leadbelchers",
+      "name": "Crache-Plomb",
+      "name_en": "Leadbelchers",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 55,
+      "min_size": 2,
+      "max_size": 5,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Crache-Plomb",
+          "M": "6",
+          "CC": "3",
+          "CT": "3",
+          "F": "4",
+          "E": "4",
+          "PV": "3",
+          "I": "2",
+          "A": "3",
+          "Cd": "7",
+          "Svg": "",
+          "Inv": "",
+          "PU": "3",
+          "Socle": "40x40"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Charge Buffle",
+          "description": "Toute unité comptant au moins trois figurines d'Ogres (Tyrans, Cognes, Désosseurs, Bouchers, Buffles, Ventres-Durs, Crache-Plomb ou Mangeurs d'Hommes) qui charge sur une distance de 6 ps ou plus inflige 1 touche d'impact à sa Force de base par Ogre au contact socle à socle (plus 1 touche supplémentaire si l'unité possède au moins un bonus de rang)."
+        },
+        {
+          "name": "Peur",
+          "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+        }
+      ],
+      "default_equipment": [
+        "Canon Crache-Plomb",
+        "Armure légère"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "thunderfist",
+          "name": "Poing de Tonnerre",
+          "name_en": "Thunderfist",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Poing de Tonnerre",
+              "M": "6",
+              "CC": "3",
+              "CT": "3",
+              "F": "4",
+              "E": "4",
+              "PV": "3",
+              "I": "2",
+              "A": "4",
+              "Cd": "4",
+              "Svg": "",
+              "Inv": "",
+              "PU": "3",
+              "Socle": "40x40"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 20,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "bellower",
+          "name": "Beugleur",
+          "name_en": "Bellower",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "ogre_kingdoms_gnoblar_scraplauncher",
+      "name": "Lance-Ferraille Gnoblar",
+      "name_en": "Gnoblar Scraplauncher",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": true,
+      "is_chariot": false,
+      "base_cost": 165,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Lance-Ferraille",
+          "M": "-",
+          "CC": "-",
+          "CT": "-",
+          "F": "5",
+          "E": "5",
+          "PV": "5",
+          "I": "-",
+          "A": "-",
+          "Cd": "-",
+          "Svg": "",
+          "Inv": "",
+          "PU": "(5)",
+          "Socle": "50x100"
+        },
+        {
+          "name": "Rhinox",
+          "M": "6",
+          "CC": "3",
+          "CT": "-",
+          "F": "5",
+          "E": "-",
+          "PV": "-",
+          "I": "2",
+          "A": "3",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "40x40"
+        },
+        {
+          "name": "Servants Gnoblars",
+          "M": "",
+          "CC": "2",
+          "CT": "",
+          "F": "2",
+          "E": "",
+          "PV": "",
+          "I": "3",
+          "A": "6",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Peur",
+          "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+        },
+        {
+          "name": "Puissance d'Unité 5",
+          "description": "Cette figurine possède une Puissance d'Unité de 5."
+        },
+        {
+          "name": "Mauvais Caractère",
+          "description": "Si une unité ennemie se trouve à portée de charge lors de la phase de Déclaration des Charges, le Rhinox tirant le Lance-Ferraille doit réussir un test de Commandement sous peine de charger immédiatement l'ennemi le plus proche."
+        },
+        {
+          "name": "Char",
+          "description": "Suit les règles des chars du livre de règles (touches d'impact en charge, pas de marche forcée, détruit instantanément par toute touche de Force 7 ou plus)."
+        },
+        {
+          "name": "Catapulte",
+          "description": "Suit les règles de la catapulte du livre de règles (gabarit circulaire de 3 ps, dé d'artillerie et dé de dispersion ; portée de 12 à 48 ps, touches de Force 3 avec Coup Fatal pour le Lance-Ferraille Gnoblar)."
+        }
+      ],
+      "default_equipment": [
+        "Armour Save 5+"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "ogre_kingdoms_yhetees",
+      "name": "Yétis",
+      "name_en": "Yhetees",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 65,
+      "min_size": 3,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Yéti",
+          "M": "7",
+          "CC": "3",
+          "CT": "0",
+          "F": "5",
+          "E": "4",
+          "PV": "3",
+          "I": "4",
+          "A": "3",
+          "Cd": "7",
+          "Svg": "",
+          "Inv": "",
+          "PU": "3",
+          "Socle": "40x40"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Peur",
+          "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+        },
+        {
+          "name": "Aura de Givre",
+          "description": "Toute figurine au contact socle à socle avec des Yétis subit un malus de -1 à ses jets pour toucher, quelle que soit la cible de ses attaques."
+        },
+        {
+          "name": "Escalade",
+          "description": "Tous les terrains comptent comme terrains découverts ; les Yétis peuvent même escalader les terrains infranchissables, mais ne peuvent pas y terminer leur mouvement."
+        }
+      ],
+      "default_equipment": [
+        "Armes de Glace"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "greyback",
+              "name": "Dos-Gris",
+              "name_en": "Greyback",
+              "cost": 20,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [
+                {
+                  "name": "GreyBack",
+                  "M": "7",
+                  "CC": "3",
+                  "CT": "0",
+                  "F": "5",
+                  "E": "4",
+                  "PV": "3",
+                  "I": "4",
+                  "A": "4",
+                  "Cd": "7",
+                  "Svg": "",
+                  "Inv": "",
+                  "PU": "3",
+                  "Socle": "40x40"
+                }
+              ],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "ogre_kingdoms_gorger",
+      "name": "Cannibale",
+      "name_en": "Gorger",
+      "slot": "rare",
+      "slot_weights": {
+        "rare": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 75,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Cannibale",
+          "M": "6",
+          "CC": "3",
+          "CT": "0",
+          "F": "5",
+          "E": "5",
+          "PV": "4",
+          "I": "4",
+          "A": "4",
+          "Cd": "8",
+          "Svg": "",
+          "Inv": "",
+          "PU": "3",
+          "Socle": "40x40mm"
+        }
+      ],
+      "rules": [],
+      "default_equipment": [],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "gorger",
+              "name": "Cannibale",
+              "name_en": "Gorger",
+              "cost": 75,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [
+                {
+                  "name": "Cannibale",
+                  "M": "6",
+                  "CC": "3",
+                  "CT": "0",
+                  "F": "5",
+                  "E": "5",
+                  "PV": "4",
+                  "I": "2",
+                  "A": "4",
+                  "Cd": "8",
+                  "Svg": "",
+                  "Inv": "",
+                  "PU": "3",
+                  "Socle": "40x40"
+                }
+              ],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "ogre_kingdoms_slave_giant",
+      "name": "Géant Asservi",
+      "name_en": "Slave Giant",
+      "slot": "rare",
+      "slot_weights": {
+        "rare": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 175,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Géant Asservi",
+          "M": "6",
+          "CC": "3",
+          "CT": "3",
+          "F": "6",
+          "E": "5",
+          "PV": "6",
+          "I": "3",
+          "A": "Special",
+          "Cd": "10",
+          "Svg": "",
+          "Inv": "",
+          "PU": "6",
+          "Socle": "50x50"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Ignore la Panique des Petits",
+          "description": "Les Géants Asservis s'attendent à voir les créatures plus petites qu'eux fuir et n'effectuent aucun test de Panique lorsqu'elles prennent la fuite."
+        },
+        {
+          "name": "Brisé",
+          "description": "Contrairement aux autres Géants, les Géants Asservis ne sont pas Tenaces."
+        },
+        {
+          "name": "Grande Cible",
+          "description": "Les tireurs ennemis bénéficient d'un bonus de +1 pour toucher cette figurine au tir ; elle peut être vue et tirer par-dessus les figurines de taille normale."
+        },
+        {
+          "name": "Terreur",
+          "description": "Cette unité provoque la Terreur (et la Peur). Toute unité ennemie dans un rayon de 6 ps au début de son tour, chargée par la créature ou voulant la charger doit réussir un test de Commandement (une seule fois par bataille si le test est réussi) sous peine de fuir."
+        }
+      ],
+      "default_equipment": [
+        "Manacles, chains and bad Attitude"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "ogre_kingdoms_maneaters",
+      "name": "Mangeurs d'Hommes",
+      "name_en": "Maneaters",
+      "slot": "rare",
+      "slot_weights": {
+        "rare": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 80,
+      "min_size": 1,
+      "max_size": 8,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Mangeurs d'Hommes",
+          "M": "6",
+          "CC": "4",
+          "CT": "4",
+          "F": "5",
+          "E": "4",
+          "PV": "3",
+          "I": "3",
+          "A": "4",
+          "Cd": "8",
+          "Svg": "",
+          "Inv": "",
+          "PU": "3",
+          "Socle": "40x40"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Charge Buffle",
+          "description": "Toute unité comptant au moins trois figurines d'Ogres (Tyrans, Cognes, Désosseurs, Bouchers, Buffles, Ventres-Durs, Crache-Plomb ou Mangeurs d'Hommes) qui charge sur une distance de 6 ps ou plus inflige 1 touche d'impact à sa Force de base par Ogre au contact socle à socle (plus 1 touche supplémentaire si l'unité possède au moins un bonus de rang)."
+        },
+        {
+          "name": "Peur",
+          "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+        },
+        {
+          "name": "Immunisé à la Panique",
+          "description": "Cette unité n'effectue jamais de tests de Panique."
+        },
+        {
+          "name": "Tenace",
+          "description": "L'unité effectue toujours ses tests de moral sans tenir compte du modificateur de résultat de combat (Commandement non modifié)."
+        }
+      ],
+      "default_equipment": [
+        "Massue ogre",
+        "Armure légère"
+      ],
+      "option_groups": [
+        {
+          "name": "Sélection d'armes",
+          "max": 0,
+          "options": [
+            {
+              "id": "cathayan_longsword",
+              "name": "Épée longue de Cathay",
+              "name_en": "Cathayan Longsword",
+              "cost": 6,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "great_weapon",
+              "name": "Arme lourde",
+              "name_en": "Great Weapon",
+              "cost": 0,
+              "cost_per_model": 6,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "brace_of_handguns",
+              "name": "Paire d'Arquebuses",
+              "name_en": "Brace of Handguns",
+              "cost": 0,
+              "cost_per_model": 6,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armures",
+          "max": 1,
+          "options": [
+            {
+              "id": "heavy_armour",
+              "name": "Armure lourde",
+              "name_en": "Heavy Armour",
+              "cost": 0,
+              "cost_per_model": 4,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "ogre_kingdoms_greasus_goldtooth_overtyrant_of_the_ogre_kingdoms",
+      "name": "Greasus Dent d'Or, Surtyran des Royaumes Ogres",
+      "name_en": "Greasus Goldtooth, Overtyrant of the Ogre Kingdoms",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 2
+      },
+      "is_special_character": true,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 565,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Greasus",
+          "M": "4",
+          "CC": "6",
+          "CT": "3",
+          "F": "5(10)",
+          "E": "6",
+          "PV": "6",
+          "I": "1",
+          "A": "3",
+          "Cd": "9",
+          "Svg": "",
+          "Inv": "4",
+          "PU": "6",
+          "Socle": "50x100"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Peur",
+          "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+        },
+        {
+          "name": "Trop Riche pour Marcher",
+          "description": "Porté sur un trône de Gnoblars terrifiés, Greasus Dent d'Or peut toujours effectuer des marches forcées et compte comme accompagné de cinq Gnoblars-Épées. De plus, sa masse colossale fait qu'une Charge Buffle réussie inflige 1D6 touches d'impact au lieu d'une seule."
+        },
+        {
+          "name": "La Tribu Dent d'Or",
+          "description": "Une armée menée par Greasus Dent d'Or doit inclure au moins deux unités de Ventres-Durs."
+        },
+        {
+          "name": "Maître du Trésor",
+          "description": "Toutes les unités amies situées dans la ligne de vue de Greasus Dent d'Or bénéficient d'un bonus de +1 à leur résultat de combat."
+        },
+        {
+          "name": "Tout le Monde a son Prix...",
+          "description": "Au début de chaque tour adverse, le joueur Ogre peut désigner 1D3 unités ennemies dans la ligne de vue de Greasus Dent d'Or : elles deviennent sujettes à la Stupidité pour le reste du tour (sans effet sur les unités Immunisées à la Psychologie)."
+        }
+      ],
+      "default_equipment": [],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": true,
+      "can_be_bsb": true,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "ogre_kingdoms_skrag_the_slaughterer_prohet_of_the_great_maw",
+      "name": "Skrag le Désosseur, Prophète de la Grande Gueule",
+      "name_en": "Skrag the Slaughterer, Prohet of the Great Maw",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 1,
+        "special": 1
+      },
+      "is_special_character": true,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 400,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Skrag",
+          "M": "6",
+          "CC": "5",
+          "CT": "3",
+          "F": "5",
+          "E": "6",
+          "PV": "5",
+          "I": "3",
+          "A": "4+1",
+          "Cd": "9",
+          "Svg": "",
+          "Inv": "",
+          "PU": "6",
+          "Socle": "50x100"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Coup Fatal",
+          "description": "Tout jet pour blesser naturel de 6 au corps à corps tue instantanément un adversaire de taille humaine (infanterie ou cavalerie), quel que soit son nombre de Points de Vie, sans sauvegarde d'armure ni Régénération (les sauvegardes invulnérables s'appliquent toujours)."
+        },
+        {
+          "name": "Terreur",
+          "description": "Cette unité provoque la Terreur (et la Peur). Toute unité ennemie dans un rayon de 6 ps au début de son tour, chargée par la créature ou voulant la charger doit réussir un test de Commandement (une seule fois par bataille si le test est réussi) sous peine de fuir."
+        },
+        {
+          "name": "Frénésie",
+          "description": "Soumis à la Frénésie (+1 Attaque, Immunisé à la Psychologie, doit charger si un ennemi est à portée et poursuivre les unités en déroute ; perd la Frénésie en cas de défaite au corps à corps)."
+        },
+        {
+          "name": "Les Bénédictions de la Grande Gueule",
+          "description": "Skrag le Désosseur et ses Cannibales reçoivent des bonus cumulatifs immédiats selon le nombre de figurines tuées par Skrag au corps à corps (hors magie et poursuite) : 1+ : Skrag récupère tous ses PV et gagne Régénération, et tous les Cannibales en réserve arrivent au tour suivant ; 5+ : +1 Attaque pour Skrag et les Cannibales ; 10+ : relance des jets pour toucher ratés au corps à corps pour Skrag et les Cannibales ; 15+ : Skrag devient Indémoralisable et les Cannibales gagnent Régénération."
+        },
+        {
+          "name": "Élu de la Grande Gueule",
+          "description": "Skrag le Désosseur provoque la Terreur et est sujet à la Frénésie."
+        },
+        {
+          "name": "Armée du Désosseur",
+          "description": "Dans une armée menée par Skrag le Désosseur, les Cannibales deviennent un choix d'Unité Spéciale et peuvent être recrutés par paire pour chaque choix Spécial (au lieu d'un seul). Skrag doit être accompagné d'au moins 2 Cannibales (occupant 1 choix Spécial)."
+        }
+      ],
+      "default_equipment": [
+        "Deux armes de base"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "gorger",
+              "name": "Cannibale",
+              "name_en": "Gorger",
+              "cost": 75,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [
+                {
+                  "name": "Cannibale",
+                  "M": "6",
+                  "CC": "3",
+                  "CT": "0",
+                  "F": "5",
+                  "E": "5",
+                  "PV": "4",
+                  "I": "2",
+                  "A": "4",
+                  "Cd": "8",
+                  "Svg": "",
+                  "Inv": "",
+                  "PU": "3",
+                  "Socle": "40x40"
+                }
+              ],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": true,
+        "base_level": 4,
+        "max_level": 4,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 4,
+        "base_dispel_dice": 2
+      }
+    }
+  ],
+  "magic_items": [
+    {
+      "id": "ogre_kingdoms_arcane_skullmantle",
+      "name": "Manteau de Crânes",
+      "name_en": "Skullmantle",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Toute unité ennemie contrainte d'effectuer un test de Commandement (y compris les tests de Psychologie et de Moral) à cause du Boucher portant le Manteau de Crânes ou de l'unité qu'il a rejointe subit un malus de -1 en Commandement."
+    },
+    {
+      "id": "ogre_kingdoms_arcane_bangstick",
+      "name": "Bâton Boum",
+      "name_en": "Bangstick",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Objet de Sort (Niveau de Puissance 3). Peut être utilisé une fois par tour pour lancer un projectile magique d'une portée de 24 ps infligeant 1D6 touches de Force 4. La ligne de vue peut être tracée librement à travers les unités amies de Gnoblars non engagées au corps à corps, qui subissent alors elles aussi 1D6 touches de Force 4 exactement comme la cible."
+    },
+    {
+      "id": "ogre_kingdoms_arcane_halfling_cookbook",
+      "name": "Livre de Cuisine Halfling",
+      "name_en": "Halfling cookbook",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Un Boucher possédant le Livre de Cuisine Halfling peut relancer le dé pour blesser lorsqu'il risque de subir une blessure suite au lancement réussi des sorts Broyeur d'Os ou Casse-Dents, et ne subit une blessure du sort Tripes de Troll que sur un résultat de 4+."
+    },
+    {
+      "id": "ogre_kingdoms_arcane_grut_s_sickle",
+      "name": "Faucille de Grut",
+      "name_en": "Grut's sickle",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Une fois par phase de Magie, après avoir lancé les dés de Pouvoir pour un sort de Gastromancie, le Boucher peut choisir d'infliger 1 blessure à l'unité qu'il a rejointe afin de gagner un dé de Pouvoir supplémentaire (pouvant dépasser sa limite normale). Ce dé est immédiatement lancé et ajouté au total de lancement, pouvant provoquer un Pouvoir Irrésistible ou un Fiasco. Cette blessure ne peut être allouée à un personnage, ni sauvegardée ou régénérée d'aucune façon."
+    },
+    {
+      "id": "ogre_kingdoms_arcane_hellheart",
+      "name": "Cœur Infernal",
+      "name_en": "Hellheart",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 50,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Usage unique. Le Boucher peut activer cet objet au début de la phase de Magie adverse en subissant immédiatement une touche automatique de Force 3. Pour le reste de la phase, tout jet de lancement adverse comportant un double provoque un Fiasco (et non uniquement un double 1). Tout sorcier subissant un Fiasco doit effectuer son jet sur le Tableau des Fiascos de la Gastromancie (en comptant comme un Boucher). Si un sort est lancé avec un Pouvoir Irrésistible, résolvez le sort normalement puis effectuez un jet sur le Tableau des Fiascos de la Gastromancie."
+    },
+    {
+      "id": "ogre_kingdoms_armour_greedy_fist",
+      "name": "Poing Affamé",
+      "name_en": "Greedy Fist",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Confère une sauvegarde d'armure de 6+ pouvant être combinée avec toute autre armure. Chaque jet de sauvegarde réussi par le porteur dévore les propriétés magiques de l'arme utilisée contre lui, qui devient une arme ordinaire. De plus, tout sorcier touché au corps à corps par le porteur perd un niveau de magie par touche subie."
+    },
+    {
+      "id": "ogre_kingdoms_armour_gut_maw",
+      "name": "Gueule-Ventre",
+      "name_en": "Gut Maw",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Confère une sauvegarde d'armure de 6+ pouvant être combinée avec toute autre armure. Si le porteur tue un adversaire lors d'un défi, il récupère un nombre de Points de Vie perdus égal au nombre de Points de Vie initiaux de sa victime. Si le porteur possède déjà tous ses Points de Vie, il ajoute +1 Point de Vie à son total initial."
+    },
+    {
+      "id": "ogre_kingdoms_armour_bull_gut",
+      "name": "Panse de Buffle",
+      "name_en": "Bull Gut",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Confère une sauvegarde d'armure de 6+ pouvant être combinée avec toute autre armure. Lors du tour où le porteur charge, sa Force passe à 6 et toutes ses touches d'impact sont considérées comme perforantes (-1 supplémentaire à la sauvegarde d'armure)."
+    },
+    {
+      "id": "ogre_kingdoms_armour_greatskull",
+      "name": "Grand Crâne",
+      "name_en": "Greatskull",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Confère une sauvegarde d'armure de 6+ pouvant être combinée avec toute autre armure. De plus, tout sorcier ciblant le porteur ou l'unité qu'il accompagne subit un Fiasco sur un double 3 ou un double 2 en plus du double 1."
+    },
+    {
+      "id": "ogre_kingdoms_armour_mastodon_armour",
+      "name": "Armure de Mastodonte",
+      "name_en": "Mastodon Armour",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 50,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Compte comme une armure lourde (sauvegarde d'armure de 5+). Si le porteur est tué autrement qu'au corps à corps, lancez 1D6 : sur 2+, l'Ogre revient à la vie avec 1 Point de Vie à la fin de la phase."
+    },
+    {
+      "id": "ogre_kingdoms_banners_runemaw_banner",
+      "name": "Bannière de la Gueule Runique",
+      "name_en": "Runemaw Banner",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Sur un résultat de 2+ sur 1D6, tout sort lancé sur l'unité est dévié sur une autre unité amie située dans un rayon de 6 ps à la place, même si celle-ci n'est pas une cible normalement valide."
+    },
+    {
+      "id": "ogre_kingdoms_banners_bull_standard",
+      "name": "Étendard de Buffle",
+      "name_en": "Bull Standard",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Les Ogres de l'unité peuvent relancer leurs jets pour blesser ratés lors des touches d'impact de leur Charge Buffle."
+    },
+    {
+      "id": "ogre_kingdoms_banners_cannibal_totem",
+      "name": "Totem Cannibale",
+      "name_en": "Cannibal Totem",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Lorsqu'elle combat une unité ayant la même taille de socle, l'unité peut relancer ses jets pour toucher et pour blesser ratés lors du premier round de corps à corps, mais ne peut pas effectuer de charge irrésistible et doit obligatoirement poursuivre si l'ennemi fuit."
+    },
+    {
+      "id": "ogre_kingdoms_banners_ragbanner",
+      "name": "Bannière en Haillons",
+      "name_en": "Ragbanner",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Lorsque l'unité doit effectuer un test de Panique, lancez 3D6 et écartez un dé au choix pour déterminer le résultat du test de Commandement."
+    },
+    {
+      "id": "ogre_kingdoms_banners_dragonhide",
+      "name": "Peau de Dragon",
+      "name_en": "Dragonhide",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 60,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Lors du tour où ils chargent, les Ogres de l'unité portant la Peau de Dragon peuvent relancer tous les résultats de 1 pour toucher, pour blesser et pour leurs sauvegardes d'armure. De plus, les Ogres de l'unité sont immunisés à la Magie des Glaces."
+    },
+    {
+      "id": "ogre_kingdoms_big_names_mawseeker",
+      "name": "Cherche-Gueule",
+      "name_en": "Mawseeker",
+      "category": "big_names",
+      "category_fr": "Grands Noms",
+      "cost": 10,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Grand Nom. Le personnage gagne +1 en Endurance mais devient sujet à la Stupidité."
+    },
+    {
+      "id": "ogre_kingdoms_big_names_wallcrusher",
+      "name": "Brise-Mur",
+      "name_en": "Wallcrusher",
+      "category": "big_names",
+      "category_fr": "Grands Noms",
+      "cost": 15,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Grand Nom. Confère +1 touche d'impact lors d'une Charge Buffle. Les défenseurs retranchés derrière un mur ou un obstacle ne bénéficient d'aucun bonus défensif contre le personnage."
+    },
+    {
+      "id": "ogre_kingdoms_big_names_beastkiller",
+      "name": "Tueur de Bêtes",
+      "name_en": "Beastkiller",
+      "category": "big_names",
+      "category_fr": "Grands Noms",
+      "cost": 15,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Grand Nom (Tyrans et Chasseurs uniquement). Le personnage est Immunisé à la Psychologie. Lorsqu'il blesse une Grande Cible sans utiliser d'arme magique, chaque blessure non sauvegardée compte double."
+    },
+    {
+      "id": "ogre_kingdoms_big_names_deathcheater",
+      "name": "Trompe-la-Mort",
+      "name_en": "DeathCheater",
+      "category": "big_names",
+      "category_fr": "Grands Noms",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Grand Nom. Une fois par partie, une figurine ennemie au contact socle à socle (y compris sa monture) peut être contrainte de relancer tous ses jets pour blesser réussis contre le personnage."
+    },
+    {
+      "id": "ogre_kingdoms_big_names_giantbreaker",
+      "name": "Brise-Géants",
+      "name_en": "Giantbreaker",
+      "category": "big_names",
+      "category_fr": "Grands Noms",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Grand Nom. Confère +1 en Force. Le personnage et son unité ne peuvent jamais choisir Fuir comme réaction à une charge, et le personnage doit toujours accepter les défis. Votre armée doit obligatoirement inclure un Géant Asservi."
+    },
+    {
+      "id": "ogre_kingdoms_big_names_longstrider",
+      "name": "Longue-Foulée",
+      "name_en": "LongStrider",
+      "category": "big_names",
+      "category_fr": "Grands Noms",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Grand Nom. Confère +1 en Mouvement au personnage."
+    },
+    {
+      "id": "ogre_kingdoms_big_names_mountaineater",
+      "name": "Mange-Montagne",
+      "name_en": "Mountaineater",
+      "category": "big_names",
+      "category_fr": "Grands Noms",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Grand Nom. Le personnage ne peut jamais être blessé sur un résultat meilleur que 3+ (les blessures automatiques ne sont pas affectées)."
+    },
+    {
+      "id": "ogre_kingdoms_big_names_kineater",
+      "name": "Mange-Parent",
+      "name_en": "Kineater",
+      "category": "big_names",
+      "category_fr": "Grands Noms",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Grand Nom. Les unités amies situées dans un rayon de 6 ps autour du Mange-Parent peuvent relancer leurs tests de Panique ratés."
+    },
+    {
+      "id": "ogre_kingdoms_enchanted_fistful_of_laurels",
+      "name": "Poignée de Lauriers",
+      "name_en": "Fistful of laurels",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 15,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Usage unique. Une fois par partie, le porteur ou l'unité qu'il accompagne peut relancer un test de Moral raté, exactement comme si la Grande Bannière se trouvait dans un rayon de 12 ps."
+    },
+    {
+      "id": "ogre_kingdoms_enchanted_ogre_tooth",
+      "name": "Dent d'Ogre",
+      "name_en": "Ogre Tooth",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Usage unique. Au début de n'importe lequel de ses tours, le personnage peut choisir d'avaler cette dent. Lancez 1D6 : sur 1, le Gnoblar s'étouffe et meurt sur le coup ; sur 2+, le personnage et toute unité disposant d'au moins une figurine dans un rayon de 6 ps deviennent Immunisés à la Psychologie jusqu'au début du prochain tour Gnoblar."
+    },
+    {
+      "id": "ogre_kingdoms_enchanted_rock_eye",
+      "name": "Œil de Pierre",
+      "name_en": "Rock eye",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Au début de son tour, le joueur choisit une unité ennemie dans la ligne de vue du porteur. L'adversaire doit immédiatement révéler la présence de toute figurine cachée (Fanatiques, Assassins, etc.) ainsi que tous les objets magiques présents dans cette unité (sans avoir à préciser quelles figurines les portent)."
+    },
+    {
+      "id": "ogre_kingdoms_enchanted_funny_trinket",
+      "name": "Babioles Rigolotes",
+      "name_en": "Funny Trinket",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Le porteur peut relancer tous ses jets de sauvegarde d'armure et de sauvegarde invulnérable ratés. Notez que le second résultat s'applique toujours et qu'un dé ne peut jamais être relancé plus d'une fois."
+    },
+    {
+      "id": "ogre_kingdoms_enchanted_rhinox_horn",
+      "name": "Cor de Rhinox",
+      "name_en": "Rhinox Horn",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Usage unique. Peut être sonné une fois par bataille au début de n'importe quel tour Gnoblar. Jusqu'au début du tour Gnoblar suivant, tous les Peaux-Vertes (Gnoblars, Gobelins, Orques, etc.) présents sur le champ de bataille bénéficient d'un bonus de +2 en Commandement (jusqu'à un maximum de 10)."
+    },
+    {
+      "id": "ogre_kingdoms_enchanted_jade_lion",
+      "name": "Lion de Jade",
+      "name_en": "Jade lion",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Le porteur et toute unité qu'il accompagne peuvent relancer tous leurs tests de Psychologie ratés. Si l'unité fuit pour quelque raison que ce soit, cet effet est perdu pour le reste de la bataille."
+    },
+    {
+      "id": "ogre_kingdoms_enchanted_daemon_killer_scars",
+      "name": "Cicatrices de Tueur de Démons",
+      "name_en": "Daemon-killer scars",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Tyrans uniquement. Le Tyran cause la Terreur."
+    },
+    {
+      "id": "ogre_kingdoms_enchanted_greyback_pelt",
+      "name": "Peau de Dos-Gris",
+      "name_en": "Greyback pelt",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Tyrans et Chasseurs uniquement. Le porteur (ainsi que ses Crocs de Sabre) traite les terrains difficiles comme du terrain découvert. Les ennemis subissent un malus de -1 pour toucher le porteur au corps à corps. Si un personnage porte cet objet, l'armée ne peut inclure aucun Yéti."
+    },
+    {
+      "id": "ogre_kingdoms_enchanted_brahmir_statue",
+      "name": "Statue de Brahmir",
+      "name_en": "Brahmir statue",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Les figurines du Chaos et les Skavens subissent un malus de -3 à tous les tests de Psychologie (Panique, Peur, Terreur) provoqués par le porteur ou par l'unité qu'il a rejointe."
+    },
+    {
+      "id": "ogre_kingdoms_talismans_gnoblar_thiefstone",
+      "name": "Pierre de Voleur Gnoblar",
+      "name_en": "Gnoblar Thiefstone",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 15,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Confère au porteur et à l'unité qu'il accompagne la règle Résistance à la Magie (1). Un personnage peut en prendre jusqu'à trois (à 15 points chacune), chaque pierre supplémentaire ajoutant +1 à sa Résistance à la Magie. Contrairement aux autres objets magiques, plusieurs personnages de l'armée peuvent posséder une ou plusieurs Pierres de Voleur Gnoblar."
+    },
+    {
+      "id": "ogre_kingdoms_talismans_wardstone_necklace",
+      "name": "Collier de Pierres de Protection",
+      "name_en": "Wardstone necklace",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Confère au porteur une sauvegarde invulnérable de 5+. Lancez 1D6 après le déploiement : sur un résultat de 1, le porteur subit immédiatement 1 blessure sans aucune sauvegarde autorisée."
+    },
+    {
+      "id": "ogre_kingdoms_talismans_grubbi_s_dice_bag",
+      "name": "Sac à Dés de Grubbi",
+      "name_en": "Grubbi's Dice Bag",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Usage unique. Lorsque le porteur subit une blessure, lancez 1D6 : sur 2-6, cette blessure ainsi que toutes les blessures suivantes subies durant ce tour sont ignorées ; sur 1, le porteur est tué sur le coup quel que soit le nombre de blessures infligées."
+    },
+    {
+      "id": "ogre_kingdoms_talismans_cathayan_jet",
+      "name": "Jais de Cathay",
+      "name_en": "Cathayan Jet",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Le personnage bénéficie d'une sauvegarde invulnérable de 3+ contre toutes les blessures infligées par des sorts ou des objets de sort, à l'exception des sorts de Haute Magie, de Magie Noire et des blessures causées par la Gastromancie."
+    },
+    {
+      "id": "ogre_kingdoms_talismans_red_stone",
+      "name": "Pierre Rouge",
+      "name_en": "Red Stone",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Confère au porteur une sauvegarde invulnérable de 5+ et la règle Résistance à la Magie (1)."
+    },
+    {
+      "id": "ogre_kingdoms_talismans_spangleshard",
+      "name": "Éclat Chatoyant",
+      "name_en": "Spangleshard",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Pour chaque blessure individuelle subie par le porteur, lancez 1D6 : si ce résultat est strictement supérieur au jet pour blesser obtenu par l'adversaire, la blessure est annulée (par exemple, contre une touche de Force 10 ayant blessé sur un 3, il faut obtenir 4+ pour l'annuler). Ce jet s'effectue avant toute multiplication de blessures et n'affecte pas les blessures automatiques."
+    },
+    {
+      "id": "ogre_kingdoms_talismans_the_purple_rock",
+      "name": "Le Rocher Violet",
+      "name_en": "The Purple Rock",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 40,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Peut être utilisé une fois par phase de Magie ennemie. Lorsqu'un sort adverse est lancé avec succès (sauf Pouvoir Irrésistible), le joueur peut activer le Rocher Violet au lieu de tenter une dissipation normale. Lancez 1D6 : sur 4+, le sort est dissipé ; sur 1-3, le sort fait effet normalement et le porteur subit une touche de Force 3."
+    },
+    {
+      "id": "ogre_kingdoms_talismans_honcho_helm",
+      "name": "Casque du Chef",
+      "name_en": "Honcho Helm",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 45,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Confère au porteur une sauvegarde invulnérable de 4+."
+    },
+    {
+      "id": "ogre_kingdoms_weapons_bloodcleaver",
+      "name": "Hachoir Sanglant",
+      "name_en": "Bloodcleaver",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Bouchers uniquement. Chaque fois que le Boucher inflige une blessure non sauvegardée avec cette arme, il récupère immédiatement 1 Point de Vie perdu précédemment."
+    },
+    {
+      "id": "ogre_kingdoms_weapons_skullplucker",
+      "name": "Arrache-Crânes",
+      "name_en": "Skullplucker",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Confère la règle spéciale Coup Fatal aux attaques portées avec cette arme."
+    },
+    {
+      "id": "ogre_kingdoms_weapons_siegebreaker",
+      "name": "Brise-Siège",
+      "name_en": "Siegebreaker",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Arme à deux mains suivant les règles d'une arme lourde, mais conférant un bonus de +3 en Force au lieu de +2. Pour toucher, comparez la Capacité de Combat de l'Ogre à l'Initiative de son adversaire. Les cibles dépourvues d'Initiative sont touchées automatiquement et subissent 1D6 blessures au lieu d'une."
+    },
+    {
+      "id": "ogre_kingdoms_weapons_tenderiser",
+      "name": "Attendrisseur",
+      "name_en": "Tenderiser",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 50,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Arme à deux mains suivant les règles d'une arme lourde. Toute figurine blessée par l'Attendrisseur perd 1D3 Points de Vie au lieu d'un seul."
+    },
+    {
+      "id": "ogre_kingdoms_weapons_thundermace",
+      "name": "Masse Tonnerre",
+      "name_en": "Thundermace",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 55,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Arme à deux mains suivant les règles d'une arme lourde. Au lieu de porter ses attaques normales, le porteur peut effectuer une attaque spéciale : placez le petit gabarit rond au contact du socle du Tyran (sans le chevaucher). Toutes les figurines ennemies recouvertes sont touchées comme par une Catapulte (les unités amies ne sont pas affectées). En défi, cette attaque inflige une touche de Force 8 causant 1D6 blessures sans sauvegarde d'armure."
+    }
+  ]
+}

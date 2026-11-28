@@ -1,0 +1,3031 @@
+{
+  "id": "chaos_dwarfs",
+  "name": "Nains du Chaos",
+  "name_en": "Chaos Dwarfs",
+  "book": "Hordes Sauvages (2000) : Nains du Chaos",
+  "year": 2000,
+  "era_2003": true,
+  "accent": "#9e331c",
+  "emblem": "🔥",
+  "description": "Liste officielle Hordes Sauvages V6 : Guerriers Nains du Chaos, Tromblons, Centaures-Taureaux, esclaves Hobgobelins, Canon Trembleterre et Grand Taurus.",
+  "special_rules": [
+    "Liste officielle Hordes Sauvages (2000) — pleinement légale en V6 (2003).",
+    "Hobgobelins : soumis à l'Animosité ; pas plus d'unités que de Guerriers Nains du Chaos.",
+    "Balistes Hobgobelines : 2 pour 1 (Spécial). Grand Taurus & Lammasu : montures de Seigneur (sans choix Héros supplémentaire en Hordes Sauvages 2000)."
+  ],
+  "lore_access": [
+    "fire",
+    "metal",
+    "shadow",
+    "death"
+  ],
+  "units": [
+    {
+      "id": "chaos_dwarfs_bull_centaur_lord",
+      "name": "Seigneur Centaure-Taureau",
+      "name_en": "Bull Centaur Lord",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 170,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Seigneur Centaure-Taureau",
+          "M": "8",
+          "CC": "6",
+          "CT": "3",
+          "F": "6",
+          "E": "5",
+          "PV": "3",
+          "I": "5",
+          "A": "5",
+          "Cd": "9",
+          "Svg": "",
+          "Inv": "",
+          "PU": "2",
+          "Socle": "25x50"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Ignore la Panique des Orques et Gobelins",
+          "description": "Les Nains du Chaos et les Centaures-Taureaux ignorent les tests de Panique provoqués par la déroute ou la fuite de toute unité d'Orques et de Gobelins."
+        },
+        {
+          "name": "Ignore la Panique des Hobgobelins",
+          "description": "Toutes les troupes ignorent les tests de Panique provoqués par la déroute ou la fuite d'unités d'Hobgobelins, à l'exception des autres Hobgobelins."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [
+        {
+          "name": "Armes",
+          "max": 99,
+          "options": [
+            {
+              "id": "additional_hand_weapon",
+              "name": "Arme de base additionnelle",
+              "name_en": "Additional hand weapon",
+              "cost": 6,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "great_weapon",
+              "name": "Arme lourde",
+              "name_en": "Great Weapon",
+              "cost": 6,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armures",
+          "max": 1,
+          "options": [
+            {
+              "id": "heavy_armour",
+              "name": "Armure lourde",
+              "name_en": "Heavy Armour",
+              "cost": 6,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 3,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Bouclier & Protection",
+          "max": 99,
+          "options": [
+            {
+              "id": "shield",
+              "name": "Bouclier",
+              "name_en": "Shield",
+              "cost": 3,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 100,
+      "allowed_magic_categories": [
+        "armour",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_chaos_dwarf_lord",
+      "name": "Seigneur Nain du Chaos",
+      "name_en": "Chaos Dwarf Lord",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 120,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Seigneur Nain du Chaos",
+          "M": "3",
+          "CC": "7",
+          "CT": "4",
+          "F": "4",
+          "E": "5",
+          "PV": "3",
+          "I": "4",
+          "A": "4",
+          "Cd": "10",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Ignore la Panique des Orques et Gobelins",
+          "description": "Les Nains du Chaos et les Centaures-Taureaux ignorent les tests de Panique provoqués par la déroute ou la fuite de toute unité d'Orques et de Gobelins."
+        },
+        {
+          "name": "Ignore la Panique des Hobgobelins",
+          "description": "Toutes les troupes ignorent les tests de Panique provoqués par la déroute ou la fuite d'unités d'Hobgobelins, à l'exception des autres Hobgobelins."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [
+        {
+          "name": "Armes",
+          "max": 99,
+          "options": [
+            {
+              "id": "additional_hand_weapon",
+              "name": "Arme de base additionnelle",
+              "name_en": "Additional hand weapon",
+              "cost": 6,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "great_weapon",
+              "name": "Arme lourde",
+              "name_en": "Great Weapon",
+              "cost": 6,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armures",
+          "max": 1,
+          "options": [
+            {
+              "id": "heavy_armour",
+              "name": "Armure lourde",
+              "name_en": "Heavy Armour",
+              "cost": 6,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 3,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Bouclier & Protection",
+          "max": 99,
+          "options": [
+            {
+              "id": "shield",
+              "name": "Bouclier",
+              "name_en": "Shield",
+              "cost": 3,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "great_taurus",
+          "name": "Grand Taurus",
+          "name_en": "Great Taurus",
+          "cost": 230,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Grand Taurus",
+              "M": "6",
+              "CC": "5",
+              "CT": "0",
+              "F": "6",
+              "E": "5",
+              "PV": "4",
+              "I": "3",
+              "A": "4",
+              "Cd": "6",
+              "Svg": "4+",
+              "Inv": "",
+              "PU": "4",
+              "Socle": "50x50mm"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 100,
+      "allowed_magic_categories": [
+        "armour",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_chaos_dwarf_sorcerer_lord",
+      "name": "Seigneur Sorcier Nain du Chaos",
+      "name_en": "Chaos Dwarf Sorcerer Lord",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 190,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Seigneur Sorcier",
+          "M": "3",
+          "CC": "4",
+          "CT": "3",
+          "F": "4",
+          "E": "5",
+          "PV": "3",
+          "I": "1",
+          "A": "1",
+          "Cd": "10",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Ignore la Panique des Hobgobelins",
+          "description": "Toutes les troupes ignorent les tests de Panique provoqués par la déroute ou la fuite d'unités d'Hobgobelins, à l'exception des autres Hobgobelins."
+        },
+        {
+          "name": "Ignore la Panique des Orques et Gobelins",
+          "description": "Les Nains du Chaos et les Centaures-Taureaux ignorent les tests de Panique provoqués par la déroute ou la fuite de toute unité d'Orques et de Gobelins."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "lammasu",
+          "name": "Lammasu",
+          "name_en": "Lammasu",
+          "cost": 200,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Lammasu",
+              "M": "6",
+              "CC": "3",
+              "CT": "0",
+              "F": "5",
+              "E": "5",
+              "PV": "4",
+              "I": "2",
+              "A": "2",
+              "Cd": "8",
+              "Svg": "",
+              "Inv": "",
+              "PU": "4",
+              "Socle": "50x50mm"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 100,
+      "allowed_magic_categories": [
+        "arcane",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": true,
+        "base_level": 3,
+        "max_level": 4,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 3,
+        "base_dispel_dice": 2
+      }
+    },
+    {
+      "id": "chaos_dwarfs_bull_centaur_hero",
+      "name": "Héros Centaure-Taureau",
+      "name_en": "Bull Centaur Hero",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 100,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Héros Centaure-Taureau",
+          "M": "8",
+          "CC": "5",
+          "CT": "3",
+          "F": "4",
+          "E": "5",
+          "PV": "2",
+          "I": "4",
+          "A": "4",
+          "Cd": "9",
+          "Svg": "",
+          "Inv": "",
+          "PU": "2",
+          "Socle": "25x50"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Ignore la Panique des Orques et Gobelins",
+          "description": "Les Nains du Chaos et les Centaures-Taureaux ignorent les tests de Panique provoqués par la déroute ou la fuite de toute unité d'Orques et de Gobelins."
+        },
+        {
+          "name": "Ignore la Panique des Hobgobelins",
+          "description": "Toutes les troupes ignorent les tests de Panique provoqués par la déroute ou la fuite d'unités d'Hobgobelins, à l'exception des autres Hobgobelins."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [
+        {
+          "name": "Armes",
+          "max": 99,
+          "options": [
+            {
+              "id": "additional_hand_weapon",
+              "name": "Arme de base additionnelle",
+              "name_en": "Additional hand weapon",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "great_weapon",
+              "name": "Arme lourde",
+              "name_en": "Great Weapon",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armures",
+          "max": 1,
+          "options": [
+            {
+              "id": "heavy_armour",
+              "name": "Armure lourde",
+              "name_en": "Heavy Armour",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 2,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Bouclier & Protection",
+          "max": 99,
+          "options": [
+            {
+              "id": "shield",
+              "name": "Bouclier",
+              "name_en": "Shield",
+              "cost": 2,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": true,
+      "can_be_bsb": true,
+      "bsb_cost": 25,
+      "magic_allowance": 50,
+      "allowed_magic_categories": [
+        "armour",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_hobgoblin_hero",
+      "name": "Héros Hobgobelin",
+      "name_en": "Hobgoblin Hero",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 40,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Héros Hobgobelin",
+          "M": "4",
+          "CC": "5",
+          "CT": "3",
+          "F": "4",
+          "E": "4",
+          "PV": "2",
+          "I": "3",
+          "A": "3",
+          "Cd": "7",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [
+        {
+          "name": "Armes",
+          "max": 99,
+          "options": [
+            {
+              "id": "additional_hand_weapon",
+              "name": "Arme de base additionnelle",
+              "name_en": "Additional hand weapon",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "great_weapon",
+              "name": "Arme lourde",
+              "name_en": "Great Weapon",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armures",
+          "max": 1,
+          "options": [
+            {
+              "id": "heavy_armour",
+              "name": "Armure lourde",
+              "name_en": "Heavy Armour",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 2,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Bouclier & Protection",
+          "max": 99,
+          "options": [
+            {
+              "id": "shield",
+              "name": "Bouclier",
+              "name_en": "Shield",
+              "cost": 2,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "wolf",
+          "name": "Loup Géant",
+          "name_en": "Wolf",
+          "cost": 12,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Loup Géant",
+              "M": "9",
+              "CC": "3",
+              "CT": "0",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "3",
+              "A": "1",
+              "Cd": "3",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x50mm"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 50,
+      "allowed_magic_categories": [
+        "armour",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_chaos_dwarf_hero",
+      "name": "Héros Nain du Chaos",
+      "name_en": "Chaos Dwarf Hero",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 60,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Héros Nain du Chaos",
+          "M": "3",
+          "CC": "6",
+          "CT": "4",
+          "F": "4",
+          "E": "4",
+          "PV": "2",
+          "I": "3",
+          "A": "3",
+          "Cd": "10",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Ignore la Panique des Hobgobelins",
+          "description": "Toutes les troupes ignorent les tests de Panique provoqués par la déroute ou la fuite d'unités d'Hobgobelins, à l'exception des autres Hobgobelins."
+        },
+        {
+          "name": "Ignore la Panique des Orques et Gobelins",
+          "description": "Les Nains du Chaos et les Centaures-Taureaux ignorent les tests de Panique provoqués par la déroute ou la fuite de toute unité d'Orques et de Gobelins."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [
+        {
+          "name": "Armes",
+          "max": 99,
+          "options": [
+            {
+              "id": "additional_hand_weapon",
+              "name": "Arme de base additionnelle",
+              "name_en": "Additional hand weapon",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "great_weapon",
+              "name": "Arme lourde",
+              "name_en": "Great Weapon",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armures",
+          "max": 1,
+          "options": [
+            {
+              "id": "heavy_armour",
+              "name": "Armure lourde",
+              "name_en": "Heavy Armour",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 2,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Bouclier & Protection",
+          "max": 99,
+          "options": [
+            {
+              "id": "shield",
+              "name": "Bouclier",
+              "name_en": "Shield",
+              "cost": 2,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": true,
+      "can_be_bsb": true,
+      "bsb_cost": 25,
+      "magic_allowance": 50,
+      "allowed_magic_categories": [
+        "armour",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_chaos_dwarf_sorcerer",
+      "name": "Sorcier Nain du Chaos",
+      "name_en": "Chaos Dwarf Sorcerer",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 65,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Sorcier Nain du Chaos",
+          "M": "3",
+          "CC": "4",
+          "CT": "3",
+          "F": "3",
+          "E": "4",
+          "PV": "2",
+          "I": "2",
+          "A": "1",
+          "Cd": "9",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Ignore la Panique des Hobgobelins",
+          "description": "Toutes les troupes ignorent les tests de Panique provoqués par la déroute ou la fuite d'unités d'Hobgobelins, à l'exception des autres Hobgobelins."
+        },
+        {
+          "name": "Ignore la Panique des Orques et Gobelins",
+          "description": "Les Nains du Chaos et les Centaures-Taureaux ignorent les tests de Panique provoqués par la déroute ou la fuite de toute unité d'Orques et de Gobelins."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 50,
+      "allowed_magic_categories": [
+        "arcane",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": true,
+        "base_level": 1,
+        "max_level": 2,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 1,
+        "base_dispel_dice": 1
+      }
+    },
+    {
+      "id": "chaos_dwarfs_hobgoblin_wolfboyz",
+      "name": "Chevaucheurs de Loups Hobgobelins",
+      "name_en": "Hobgoblin Wolfboyz",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": false,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 11,
+      "min_size": 10,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Hobgobelin",
+          "M": "4",
+          "CC": "3",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "6",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Animosité",
+          "description": "L'unité est soumise aux règles d'Animosité au début de chaque tour (lancez 1D6 si l'unité compte au moins 5 figurines, n'est pas en fuite ni au corps à corps ; sur un 1, consultez le tableau d'Animosité)."
+        }
+      ],
+      "default_equipment": [
+        "Loup",
+        "Arme de base"
+      ],
+      "option_groups": [
+        {
+          "name": "Armes",
+          "max": 99,
+          "options": [
+            {
+              "id": "bow",
+              "name": "Arc",
+              "name_en": "Bow",
+              "cost": 0,
+              "cost_per_model": 3,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armures",
+          "max": 99,
+          "options": [
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Bouclier & Protection",
+          "max": 99,
+          "options": [
+            {
+              "id": "shield",
+              "name": "Bouclier",
+              "name_en": "Shield",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "boss",
+          "name": "Chef",
+          "name_en": "Boss",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Hobgoblin Champion",
+              "M": "4",
+              "CC": "3",
+              "CT": "3",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "2",
+              "A": "2",
+              "Cd": "6",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "-"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_chaos_dwarf_warriors",
+      "name": "Guerriers Nains du Chaos",
+      "name_en": "Chaos Dwarf Warriors",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 9,
+      "min_size": 10,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Nain du Chaos",
+          "M": "3",
+          "CC": "4",
+          "CT": "3",
+          "F": "3",
+          "E": "4",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "9",
+          "Svg": "5",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Ignore la Panique des Orques et Gobelins",
+          "description": "Les Nains du Chaos et les Centaures-Taureaux ignorent les tests de Panique provoqués par la déroute ou la fuite de toute unité d'Orques et de Gobelins."
+        },
+        {
+          "name": "Ignore la Panique des Hobgobelins",
+          "description": "Toutes les troupes ignorent les tests de Panique provoqués par la déroute ou la fuite d'unités d'Hobgobelins, à l'exception des autres Hobgobelins."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base",
+        "Bouclier",
+        "Armure lourde"
+      ],
+      "option_groups": [
+        {
+          "name": "Armes",
+          "max": 2,
+          "options": [
+            {
+              "id": "great_axe",
+              "name": "Grande Hache",
+              "name_en": "Great Axe",
+              "cost": 0,
+              "cost_per_model": 2,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "blunderbuss",
+              "name": "Blunderbuss",
+              "name_en": "Blunderbuss",
+              "cost": 0,
+              "cost_per_model": 3,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 50
+        },
+        {
+          "id": "champion",
+          "name": "Champion",
+          "name_en": "Champion",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Chaos Dwarf Warriors Champion",
+              "M": "3",
+              "CC": "4",
+              "CT": "3",
+              "F": "3",
+              "E": "4",
+              "PV": "1",
+              "I": "2",
+              "A": "2",
+              "Cd": "9",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": ""
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 50,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_hobgoblins",
+      "name": "Hobgobelins",
+      "name_en": "Hobgoblins",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": false,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 2,
+      "min_size": 10,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Hobgobelin",
+          "M": "4",
+          "CC": "3",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "6",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Animosité",
+          "description": "L'unité est soumise aux règles d'Animosité au début de chaque tour (lancez 1D6 si l'unité compte au moins 5 figurines, n'est pas en fuite ni au corps à corps ; sur un 1, consultez le tableau d'Animosité)."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [
+        {
+          "name": "Armes",
+          "max": 99,
+          "options": [
+            {
+              "id": "bows",
+              "name": "Arcs",
+              "name_en": "Bows",
+              "cost": 0,
+              "cost_per_model": 3,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armures",
+          "max": 99,
+          "options": [
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Bouclier & Protection",
+          "max": 99,
+          "options": [
+            {
+              "id": "shields",
+              "name": "Boucliers",
+              "name_en": "Shields",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "boss",
+          "name": "Chef",
+          "name_en": "Boss",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Hobgoblin Champion",
+              "M": "4",
+              "CC": "3",
+              "CT": "3",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "2",
+              "A": "2",
+              "Cd": "6",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": ""
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_orc_arrer_boyz",
+      "name": "Archers Orques",
+      "name_en": "Orc Arrer Boyz",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 7,
+      "min_size": 10,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Orques",
+          "M": "4",
+          "CC": "3",
+          "CT": "3",
+          "F": "3(4)",
+          "E": "4",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "7",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "25x25"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Ignore la Panique des Gobelins",
+          "description": "Les Orques n'effectuent aucun test de Panique lorsqu'une unité de Gobelins, une Nuée de Snotlings ou un Chariot à Pompe Snotling est détruit, rompt le combat ou fuit à proximité."
+        },
+        {
+          "name": "Animosité",
+          "description": "L'unité est soumise aux règles d'Animosité au début de chaque tour (lancez 1D6 si l'unité compte au moins 5 figurines, n'est pas en fuite ni au corps à corps ; sur un 1, consultez le tableau d'Animosité)."
+        },
+        {
+          "name": "Kikoup'",
+          "description": "Un guerrier orque à pied armé d'un seul kikoup' reçoit un bonus de +1 en Force lors du premier tour d'un corps à corps où il a chargé. Ce bonus ne s'applique pas s'il manie une arme dans chaque main, ni aux cavaliers sur sanglier, équipages de chars ou cavaliers de monstres."
+        },
+        {
+          "name": "Ignore la Panique des Hobgobelins",
+          "description": "Toutes les troupes ignorent les tests de Panique provoqués par la déroute ou la fuite d'unités d'Hobgobelins, à l'exception des autres Hobgobelins."
+        }
+      ],
+      "default_equipment": [
+        "Kikoup'",
+        "Arc"
+      ],
+      "option_groups": [
+        {
+          "name": "Armes et Armures",
+          "max": 99,
+          "options": [
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 5,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "boss",
+          "name": "Chef",
+          "name_en": "Boss",
+          "cost": 13,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Orc boss",
+              "M": "4",
+              "CC": "4",
+              "CT": "3",
+              "F": "4",
+              "E": "4",
+              "PV": "1",
+              "I": "2",
+              "A": "2",
+              "Cd": "7",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x25"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_hobgoblin_bolt_thrower",
+      "name": "Baliste Hobgobeline",
+      "name_en": "Hobgoblin Bolt Thrower",
+      "slot": "special",
+      "slot_weights": {
+        "special": 0.5
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": true,
+      "is_chariot": false,
+      "base_cost": 30,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Baliste Hobgobeline",
+          "M": "-",
+          "CC": "-",
+          "CT": "-",
+          "F": "-",
+          "E": "7",
+          "PV": "2",
+          "I": "-",
+          "A": "-",
+          "Cd": "-",
+          "Svg": "",
+          "Inv": "",
+          "PU": "2",
+          "Socle": ""
+        },
+        {
+          "name": "Servant Hobgobelin (x2)",
+          "M": "4",
+          "CC": "3",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "6",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20mm"
+        }
+      ],
+      "rules": [],
+      "default_equipment": [],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "bolt_thrower",
+              "name": "Baliste",
+              "name_en": "Bolt Thrower",
+              "cost": 30,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "bolt_thrower_additional",
+              "name": "Baliste (supplémentaire)",
+              "name_en": "Bolt Thrower (additional)",
+              "cost": 30,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_sneaky_gits",
+      "name": "Fourbes Hobgobelins",
+      "name_en": "Sneaky Gits",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 5,
+      "min_size": 5,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Hobgobelin",
+          "M": "4",
+          "CC": "3",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "6",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Animosité",
+          "description": "L'unité est soumise aux règles d'Animosité au début de chaque tour (lancez 1D6 si l'unité compte au moins 5 figurines, n'est pas en fuite ni au corps à corps ; sur un 1, consultez le tableau d'Animosité)."
+        },
+        {
+          "name": "Attaques Empoisonnées",
+          "description": "Tout jet pour toucher naturel de 6 blesse automatiquement la cible (les sauvegardes s'appliquent normalement)."
+        }
+      ],
+      "default_equipment": [],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "boss",
+          "name": "Chef",
+          "name_en": "Boss",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Hobgoblin Champion",
+              "M": "4",
+              "CC": "3",
+              "CT": "3",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "2",
+              "A": "2",
+              "Cd": "6",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": ""
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_goblins",
+      "name": "Gobelins",
+      "name_en": "Goblins",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 2,
+      "min_size": 20,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Gobelin",
+          "M": "4",
+          "CC": "2",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "6",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Animosité",
+          "description": "L'unité est soumise aux règles d'Animosité au début de chaque tour (lancez 1D6 si l'unité compte au moins 5 figurines, n'est pas en fuite ni au corps à corps ; sur un 1, consultez le tableau d'Animosité)."
+        },
+        {
+          "name": "Peur des Elfes",
+          "description": "Une unité de Gobelins craint toute unité d'Elfes qu'elle ne surpasse pas en nombre d'au moins deux contre un (en incluant les Orques, Squigs ou autres figurines présentes dans l'unité gobeline)."
+        },
+        {
+          "name": "Ignore la Panique des Hobgobelins",
+          "description": "Toutes les troupes ignorent les tests de Panique provoqués par la déroute ou la fuite d'unités d'Hobgobelins, à l'exception des autres Hobgobelins."
+        }
+      ],
+      "default_equipment": [
+        "Armes de base et Boucliers"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armes",
+          "max": 1,
+          "options": [
+            {
+              "id": "short_bows",
+              "name": "Arcs courts",
+              "name_en": "Short Bows",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "spears_and_shield",
+              "name": "Lances et Bouclier",
+              "name_en": "Spears and Shield",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 4,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 8,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "boss",
+          "name": "Chef",
+          "name_en": "Boss",
+          "cost": 8,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Goblin Boss",
+              "M": "4",
+              "CC": "2",
+              "CT": "3",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "2",
+              "A": "2",
+              "Cd": "6",
+              "Svg": "6",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "20x20"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_orc_boyz",
+      "name": "Guerriers Orques",
+      "name_en": "Orc Boyz",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 5,
+      "min_size": 10,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Orques",
+          "M": "4",
+          "CC": "3",
+          "CT": "3",
+          "F": "3(4)",
+          "E": "4",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "7",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "25x25"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Ignore la Panique des Gobelins",
+          "description": "Les Orques n'effectuent aucun test de Panique lorsqu'une unité de Gobelins, une Nuée de Snotlings ou un Chariot à Pompe Snotling est détruit, rompt le combat ou fuit à proximité."
+        },
+        {
+          "name": "Animosité",
+          "description": "L'unité est soumise aux règles d'Animosité au début de chaque tour (lancez 1D6 si l'unité compte au moins 5 figurines, n'est pas en fuite ni au corps à corps ; sur un 1, consultez le tableau d'Animosité)."
+        },
+        {
+          "name": "Kikoup'",
+          "description": "Un guerrier orque à pied armé d'un seul kikoup' reçoit un bonus de +1 en Force lors du premier tour d'un corps à corps où il a chargé. Ce bonus ne s'applique pas s'il manie une arme dans chaque main, ni aux cavaliers sur sanglier, équipages de chars ou cavaliers de monstres."
+        },
+        {
+          "name": "Ignore la Panique des Hobgobelins",
+          "description": "Toutes les troupes ignorent les tests de Panique provoqués par la déroute ou la fuite d'unités d'Hobgobelins, à l'exception des autres Hobgobelins."
+        }
+      ],
+      "default_equipment": [
+        "Kikoup'",
+        "Armure légère"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "shield",
+              "name": "Bouclier",
+              "name_en": "Shield",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armes",
+          "max": 1,
+          "options": [
+            {
+              "id": "additional_hand_weapon",
+              "name": "Arme de base additionnelle",
+              "name_en": "Additional Hand Weapon",
+              "cost": 0,
+              "cost_per_model": 2,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "spear",
+              "name": "Lance",
+              "name_en": "Spear",
+              "cost": 0,
+              "cost_per_model": 2,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 5,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "boss",
+          "name": "Chef",
+          "name_en": "Boss",
+          "cost": 13,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Orc boss",
+              "M": "4",
+              "CC": "4",
+              "CT": "3",
+              "F": "4",
+              "E": "4",
+              "PV": "1",
+              "I": "2",
+              "A": "2",
+              "Cd": "7",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x25"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_orc_big_uns",
+      "name": "Kostos Orques",
+      "name_en": "Orc Big'Uns",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 7,
+      "min_size": 10,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Kostos",
+          "M": "4",
+          "CC": "4",
+          "CT": "3",
+          "F": "4",
+          "E": "4",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "7",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "25x25"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Ignore la Panique des Gobelins",
+          "description": "Les Orques n'effectuent aucun test de Panique lorsqu'une unité de Gobelins, une Nuée de Snotlings ou un Chariot à Pompe Snotling est détruit, rompt le combat ou fuit à proximité."
+        },
+        {
+          "name": "Kikoup'",
+          "description": "Un guerrier orque à pied armé d'un seul kikoup' reçoit un bonus de +1 en Force lors du premier tour d'un corps à corps où il a chargé. Ce bonus ne s'applique pas s'il manie une arme dans chaque main, ni aux cavaliers sur sanglier, équipages de chars ou cavaliers de monstres."
+        },
+        {
+          "name": "Animosité",
+          "description": "L'unité est soumise aux règles d'Animosité au début de chaque tour (lancez 1D6 si l'unité compte au moins 5 figurines, n'est pas en fuite ni au corps à corps ; sur un 1, consultez le tableau d'Animosité)."
+        },
+        {
+          "name": "Ignore la Panique des Hobgobelins",
+          "description": "Toutes les troupes ignorent les tests de Panique provoqués par la déroute ou la fuite d'unités d'Hobgobelins, à l'exception des autres Hobgobelins."
+        }
+      ],
+      "default_equipment": [
+        "Kikoup'",
+        "Armure légère"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "shield",
+              "name": "Bouclier",
+              "name_en": "Shield",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armes",
+          "max": 1,
+          "options": [
+            {
+              "id": "additional_hand_weapon",
+              "name": "Arme de base additionnelle",
+              "name_en": "Additional Hand Weapon",
+              "cost": 0,
+              "cost_per_model": 2,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "spear",
+              "name": "Lance",
+              "name_en": "Spear",
+              "cost": 0,
+              "cost_per_model": 2,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 5,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "boss",
+          "name": "Chef",
+          "name_en": "Boss",
+          "cost": 13,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Orc boss",
+              "M": "4",
+              "CC": "4",
+              "CT": "3",
+              "F": "4",
+              "E": "4",
+              "PV": "1",
+              "I": "2",
+              "A": "2",
+              "Cd": "7",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x25"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_death_rocket",
+      "name": "Lance-Fusées",
+      "name_en": "Death Rocket",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": true,
+      "is_chariot": false,
+      "base_cost": 80,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Lance-Fusées",
+          "M": "-",
+          "CC": "-",
+          "CT": "-",
+          "F": "-",
+          "E": "7",
+          "PV": "3",
+          "I": "-",
+          "A": "-",
+          "Cd": "-",
+          "Svg": "",
+          "Inv": "",
+          "PU": "2 (one per crewman)",
+          "Socle": "50x50"
+        },
+        {
+          "name": "Nain du Chaos",
+          "M": "3",
+          "CC": "4",
+          "CT": "3",
+          "F": "3",
+          "E": "4",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "9",
+          "Svg": "5",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Ignore la Panique des Hobgobelins",
+          "description": "Toutes les troupes ignorent les tests de Panique provoqués par la déroute ou la fuite d'unités d'Hobgobelins, à l'exception des autres Hobgobelins."
+        },
+        {
+          "name": "Ignore la Panique des Orques et Gobelins",
+          "description": "Les Nains du Chaos et les Centaures-Taureaux ignorent les tests de Panique provoqués par la déroute ou la fuite de toute unité d'Orques et de Gobelins."
+        },
+        {
+          "name": "Roquette de Mort",
+          "description": "Suit les règles de la catapulte avec une portée maximale de 48 ps. Sur un incident de tir avec une flèche sur le dé de dispersion, utilisez le tableau d'incident de tir du canon. Sur un incident de tir avec un symbole de cible, la roquette touche le point visé puis repart dans une direction aléatoire sur 4D6 ps avant d'exploser."
+        }
+      ],
+      "default_equipment": [],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_0_1_black_orcs",
+      "name": "Orques Noirs (0-1)",
+      "name_en": "0-1 Black Orcs",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 10,
+      "min_size": 10,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Orques Noirs",
+          "M": "4",
+          "CC": "4",
+          "CT": "3",
+          "F": "4(5)",
+          "E": "4",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "8",
+          "Svg": "5",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "25x25"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Calmer l'Animosité",
+          "description": "Les Orques Noirs ne font pas de tests d'Animosité. De plus, toute unité ratant un test d'Animosité alors qu'elle est menée par un personnage Orque Noir ou située dans un rayon de 6 ps d'un personnage ou d'une unité d'Orques Noirs ignore le résultat et doit immédiatement relancer le dé (le second résultat s'applique)."
+        },
+        {
+          "name": "Ignore la Panique des Hobgobelins",
+          "description": "Toutes les troupes ignorent les tests de Panique provoqués par la déroute ou la fuite d'unités d'Hobgobelins, à l'exception des autres Hobgobelins."
+        },
+        {
+          "name": "Kikoup'",
+          "description": "Un guerrier orque à pied armé d'un seul kikoup' reçoit un bonus de +1 en Force lors du premier tour d'un corps à corps où il a chargé. Ce bonus ne s'applique pas s'il manie une arme dans chaque main, ni aux cavaliers sur sanglier, équipages de chars ou cavaliers de monstres."
+        },
+        {
+          "name": "Ignore la Panique des Peaux-Vertes",
+          "description": "Les figurines dotées de cette règle n'effectuent aucun test de Panique lorsqu'une unité d'Orques ou de Gobelins (de tout type), une Nuée de Snotlings ou un Chariot à Pompe Snotling est détruit, rompt le combat ou fuit à proximité."
+        }
+      ],
+      "default_equipment": [
+        "Armure lourde",
+        "Kikoup'"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "shield",
+              "name": "Bouclier",
+              "name_en": "Shield",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armes",
+          "max": 2,
+          "options": [
+            {
+              "id": "additional_hand_weapon",
+              "name": "Arme de base additionnelle",
+              "name_en": "Additional Hand Weapon",
+              "cost": 0,
+              "cost_per_model": 2,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "great_axe",
+              "name": "Grande Hache",
+              "name_en": "Great Axe",
+              "cost": 0,
+              "cost_per_model": 2,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 6,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 12,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "boss",
+          "name": "Chef",
+          "name_en": "Boss",
+          "cost": 15,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Black Orc Boss",
+              "M": "4",
+              "CC": "5",
+              "CT": "3",
+              "F": "5",
+              "E": "4",
+              "PV": "1",
+              "I": "2",
+              "A": "2",
+              "Cd": "8",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": ""
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_earthshaker",
+      "name": "Canon Trembleterre",
+      "name_en": "Earthshaker",
+      "slot": "rare",
+      "slot_weights": {
+        "rare": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": true,
+      "is_chariot": false,
+      "base_cost": 110,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Canon Trembleterre",
+          "M": "-",
+          "CC": "-",
+          "CT": "-",
+          "F": "-",
+          "E": "7",
+          "PV": "3",
+          "I": "-",
+          "A": "-",
+          "Cd": "-",
+          "Svg": "",
+          "Inv": "",
+          "PU": "3 (one per crewman)",
+          "Socle": "50x50"
+        },
+        {
+          "name": "Nain du Chaos",
+          "M": "3",
+          "CC": "4",
+          "CT": "3",
+          "F": "3",
+          "E": "4",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "9",
+          "Svg": "5",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Ignore la Panique des Hobgobelins",
+          "description": "Toutes les troupes ignorent les tests de Panique provoqués par la déroute ou la fuite d'unités d'Hobgobelins, à l'exception des autres Hobgobelins."
+        },
+        {
+          "name": "Ignore la Panique des Orques et Gobelins",
+          "description": "Les Nains du Chaos et les Centaures-Taureaux ignorent les tests de Panique provoqués par la déroute ou la fuite de toute unité d'Orques et de Gobelins."
+        },
+        {
+          "name": "Canon Trembleterre",
+          "description": "Suit les règles de la catapulte (portée de 12 à 48 ps, tableau d'incident de tir du canon). En plus des dégâts normaux, lancez 2D6 après avoir déterminé le point d'impact : toutes les unités situées dans ce rayon en ps voient leur Mouvement divisé par deux lors de leur prochain tour, ne peuvent pas charger et les machines de guerre dans cette zone ne peuvent tirer que sur un 4+."
+        }
+      ],
+      "default_equipment": [],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "chaos_dwarfs_bull_centaurs",
+      "name": "Centaures-Taureaux",
+      "name_en": "Bull Centaurs",
+      "slot": "rare",
+      "slot_weights": {
+        "rare": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 20,
+      "min_size": 5,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Centaure-Taureau",
+          "M": "8",
+          "CC": "4",
+          "CT": "3",
+          "F": "4",
+          "E": "4",
+          "PV": "1",
+          "I": "3",
+          "A": "2",
+          "Cd": "9",
+          "Svg": "",
+          "Inv": "",
+          "PU": "2",
+          "Socle": "25x50"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Ignore la Panique des Orques et Gobelins",
+          "description": "Les Nains du Chaos et les Centaures-Taureaux ignorent les tests de Panique provoqués par la déroute ou la fuite de toute unité d'Orques et de Gobelins."
+        },
+        {
+          "name": "Ignore la Panique des Hobgobelins",
+          "description": "Toutes les troupes ignorent les tests de Panique provoqués par la déroute ou la fuite d'unités d'Hobgobelins, à l'exception des autres Hobgobelins."
+        }
+      ],
+      "default_equipment": [
+        "Armure légère",
+        "Bouclier",
+        "Grande Hache",
+        "Armes de base additionnelles",
+        "Arme de base"
+      ],
+      "option_groups": [
+        {
+          "name": "Armures",
+          "max": 1,
+          "options": [
+            {
+              "id": "heavy_armour",
+              "name": "Armure lourde",
+              "name_en": "Heavy Armour",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 50
+        },
+        {
+          "id": "champion",
+          "name": "Champion",
+          "name_en": "Champion",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Bull Centaur Champion",
+              "M": "8",
+              "CC": "4",
+              "CT": "3",
+              "F": "4",
+              "E": "4",
+              "PV": "1",
+              "I": "3",
+              "A": "2",
+              "Cd": "9",
+              "Svg": "",
+              "Inv": "",
+              "PU": "2",
+              "Socle": ""
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 50,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    }
+  ],
+  "magic_items": [
+    {
+      "id": "chaos_dwarfs_arcane_chalice_of_darkness",
+      "name": "Calice des Ténèbres",
+      "name_en": "Chalice of Darkness",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 50,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Vous pouvez choisir de lancer 1D3 au début de la phase de Magie de n'importe quel joueur. Retirez ce nombre de dés des réserves de magie des deux joueurs (Dés de Pouvoir et Dés de Dissipation)."
+    },
+    {
+      "id": "chaos_dwarfs_armour_armour_of_gazrakh",
+      "name": "Armure de Gazrakh",
+      "name_en": "Armour of Gazrakh",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Confère au porteur une sauvegarde d'armure de 1+ qui ne peut être améliorée d'aucune façon."
+    },
+    {
+      "id": "chaos_dwarfs_armour_armour_of_furnace",
+      "name": "Armure de la Fournaise",
+      "name_en": "Armour of Furnace",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 45,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Confère une sauvegarde d'armure de 4+ ainsi qu'une sauvegarde invulnérable de 5+. De plus, le porteur (et sa monture) est immunisé aux attaques et sorts basés sur le feu."
+    },
+    {
+      "id": "chaos_dwarfs_banners_banner_of_slavery",
+      "name": "Bannière de l'Esclavage",
+      "name_en": "Banner of Slavery",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 50,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Les unités d'Orques, de Gobelins et d'Hobgobelins situées dans un rayon de 12 ps de la bannière peuvent relancer tous leurs tests de Psychologie ratés."
+    },
+    {
+      "id": "chaos_dwarfs_enchanted_gauntlets_of_bazhrakk_the_cruel",
+      "name": "Gantelets de Bazhrakk le Cruel",
+      "name_en": "Gauntlets of Bazhrakk the Cruel",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Confèrent +1 en Force. Si le porteur obtient un 1 pour toucher, ce coup frappe à la place une figurine amie choisie au hasard en contact socle à socle (qui peut être sa propre monture)."
+    },
+    {
+      "id": "chaos_dwarfs_enchanted_black_gem_of_gnar",
+      "name": "Gemme Noire de Gnar",
+      "name_en": "Black Gem of Gnar",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Une seule utilisation) Peut être activée au début de la phase de Corps à Corps de n'importe quel joueur, après que les défis ont été lancés et acceptés. Le porteur ainsi qu'une figurine ennemie en contact socle à socle (au choix du porteur) ne peuvent ni attaquer ni être attaqués durant toute cette phase (leurs montures ne peuvent pas attaquer non plus). Calculez le résultat de combat normalement."
+    },
+    {
+      "id": "chaos_dwarfs_talismans_talisman_of_obsidian",
+      "name": "Talisman d'Obsidienne",
+      "name_en": "Talisman of Obsidian",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 100,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Le porteur ne peut être affecté par aucun sort (même les sorts amis) et ne peut évidemment pas en lancer lui-même. Les Sorciers en contact socle à socle avec le porteur ne peuvent lancer aucun sort."
+    },
+    {
+      "id": "chaos_dwarfs_weapons_black_hammer_of_hashut",
+      "name": "Marteau Noir d'Hashut",
+      "name_en": "Black Hammer of Hashut",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 45,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Confère +2 en Force. Les cibles Inflammables sont automatiquement tuées si elles subissent ne serait-ce qu'une seule blessure non sauvegardée."
+    },
+    {
+      "id": "chaos_dwarfs_weapons_dark_mace_of_death",
+      "name": "Masse Noire de la Mort",
+      "name_en": "Dark Mace of Death",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 70,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "(Une seule utilisation) Au lieu de porter ses attaques normales au corps à corps, le porteur peut libérer la puissance de la masse : toutes les figurines en contact socle à socle avec lui subissent 1D3 blessures sans aucune sauvegarde d'armure autorisée. Précision FAQ : si une cible chevauche un monstre ou un char, le cavalier et le monstre (ou le char) subissent chacun 1D3 blessures sans sauvegarde d'armure."
+    },
+    {
+      "id": "chaos_dwarfs_weapons_obsidian_blade",
+      "name": "Lame d'Obsidienne",
+      "name_en": "Obsidian Blade",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 100,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Confère +2 en Force et n'autorise aucune sauvegarde d'armure. Si la cible subit une blessure non sauvegardée, son armure et son bouclier (y compris les armures et boucliers magiques) sont détruits."
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+import { escapeHtml } from './unit_editor.js';
+
+export function openModal(title, htmlContent, opts = {}) {
+    document.getElementById('modalTitle').textContent = title;
+    const body = document.getElementById('modalBody');
+    body.innerHTML = htmlContent;
+    body.scrollTop = 0;
+    const dlg = document.querySelector('#modalBackdrop .modal-dialog');
+    if (dlg) dlg.classList.toggle('modal-wide', !!opts.wide);
+    document.getElementById('modalBackdrop').classList.remove('hidden');
+}
+
+export function closeModal() {
+    document.getElementById('modalBackdrop').classList.add('hidden');
+}
+
+export function showToast(msg, isError = false) {
+    const container = document.getElementById('toastContainer');
+    const div = document.createElement('div');
+    div.className = 'toast' + (isError ? ' error' : '');
+    div.textContent = msg;
+    container.appendChild(div);
+    setTimeout(() => div.remove(), 3200);
+}
+
+export function openGrimoireModal(rules, armyLores, highlightLoreName = '') {
+    const allLores = rules?.lores_of_magic || [];
+    const armyLoreIds = new Set((armyLores || []).map(l => l.id));
+
+    const renderLores = (filterMode) => {
+        const list = allLores.filter(l => {
+            if (filterMode === 'army') return armyLoreIds.has(l.id);
+            if (filterMode === 'core') return l.core;
+            return true;
+        });
+        return `<div class="lore-grid">
+            ${list.map(lore => `
+                <div class="lore-card" style="${highlightLoreName && lore.name === highlightLoreName ? 'border-color:var(--gold);' : ''}">
+                    <h4>${escapeHtml(lore.name)} ${lore.core ? '<span class="mini-tag">Livre de Règles</span>' : '<span class="mini-tag slot-rare">Domaine d\'Armée</span>'}</h4>
+                    ${(lore.spells || []).map(sp => `
+                        <div class="spell-item">
+                            <strong>${escapeHtml(sp.name)}</strong>
+                            <span>${escapeHtml(sp.description || '')}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('')}
+        </div>`;
+    };
+
+    const initialTab = armyLoreIds.size > 0 ? 'army' : 'core';
+    openModal('📖 Grimoire des Domaines de Magie V6', `
+        <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm ${initialTab === 'army' ? 'btn-gold' : ''}" data-lore-tab="army">Domaines de mon armée (${armyLoreIds.size})</button>
+            <button type="button" class="btn btn-sm ${initialTab === 'core' ? 'btn-gold' : ''}" data-lore-tab="core">8 Domaines du Livre de Règles</button>
+            <button type="button" class="btn btn-sm" data-lore-tab="all">Tous les 21 Domaines V6</button>
+        </div>
+        <div id="grimoireContent">${renderLores(initialTab)}</div>
+    `, { wide: true });
+
+    document.querySelectorAll('[data-lore-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-lore-tab]').forEach(b => b.classList.remove('btn-gold'));
+            btn.classList.add('btn-gold');
+            document.getElementById('grimoireContent').innerHTML = renderLores(btn.dataset.loreTab);
+        });
+    });
+}
+
+export function openMagicLibraryModal(army, magicItems) {
+    const cats = [...new Set((magicItems || []).map(i => i.category))];
+    const renderList = (cat, q) => {
+        const filtered = (magicItems || []).filter(it => {
+            if (cat !== 'all' && it.category !== cat) return false;
+            if (q && !it.name.toLowerCase().includes(q) && !it.name_en.toLowerCase().includes(q) && !(it.description || '').toLowerCase().includes(q)) return false;
+            return true;
+        });
+        if (!filtered.length) return `<p style="color:var(--text-muted);text-align:center;">Aucun objet trouvé.</p>`;
+        return filtered.map(it => `
+            <div class="saved-roster-row" style="flex-direction:column;align-items:stretch;gap:4px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                    <div>
+                        <strong>${escapeHtml(it.name)}</strong>
+                        <span class="mini-tag" style="margin-left:6px;">${escapeHtml(it.category_fr)}</span>
+                        ${it.common ? '<span class="mini-tag">Commun V6</span>' : ''}
+                        ${it.multiple_allowed ? '<span class="mini-tag slot-core">Multiples autorisés</span>' : ''}
+                    </div>
+                    <strong style="color:var(--gold);white-space:nowrap;">${it.cost} pts</strong>
+                </div>
+                ${it.description ? `<div style="font-size:12px;color:var(--text-muted);">${escapeHtml(it.description)}</div>` : ''}
+            </div>
+        `).join('');
+    };
+
+    openModal(`✨ Objets Magiques — ${army?.name || ''}`, `
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+            <input type="text" id="mlSearch" placeholder="Rechercher un objet ou effet..." style="flex:1;min-width:200px;background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;">
+            <select id="mlCat" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;">
+                <option value="all">Toutes les catégories (${magicItems.length})</option>
+                ${cats.map(ck => {
+                    const label = magicItems.find(x => x.category === ck)?.category_fr || ck;
+                    return `<option value="${ck}">${escapeHtml(label)}</option>`;
+                }).join('')}
+            </select>
+        </div>
+        <div id="mlList">${renderList('all', '')}</div>
+    `);
+
+    const update = () => {
+        const q = (document.getElementById('mlSearch')?.value || '').toLowerCase();
+        const cat = document.getElementById('mlCat')?.value || 'all';
+        document.getElementById('mlList').innerHTML = renderList(cat, q);
+    };
+    document.getElementById('mlSearch').addEventListener('input', update);
+    document.getElementById('mlCat').addEventListener('change', update);
+}
+
+export function openSavedRostersModal(rosters, { onLoad, onDelete, onDuplicate, onImportJson, onImportShareCode }) {
+    openModal('📂 Mes Listes d\'Armée Sauvegardées', `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:12px;color:var(--text-muted);">Stockées côté serveur PHP dans <code>storage/rosters/</code></span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-gold" id="btnPasteShareCode">🔗 Importer Code Partage</button>
+                <label class="btn btn-sm btn-accent" style="cursor:pointer;">
+                    📥 Importer JSON
+                    <input type="file" id="importJsonFile" accept=".json" class="hidden">
+                </label>
+            </div>
+        </div>
+        <div id="shareCodeImportBox" class="share-import-box hidden">
+            <label for="shareCodeInput" style="font-size:11.5px;color:var(--gold);font-weight:700;">Collez votre code de partage War Creator V6 (<code>WCV6:...</code>) :</label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <input type="text" id="shareCodeInput" placeholder="WCV6:eyJhIjoi..." style="flex:1;min-width:220px;padding:6px 9px;font-size:12px;">
+                <button type="button" class="btn btn-sm btn-primary" id="btnConfirmShareCode">Charger</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="btnCancelShareCode">Annuler</button>
+            </div>
+        </div>
+        <div id="savedRostersList">
+            ${(!rosters || rosters.length === 0) ? `
+                <div class="empty-state">Aucune liste sauvegardée sur le serveur pour le moment. Cliquez sur <strong>💾 Sauvegarder</strong> pour enregistrer votre armée.</div>
+            ` : rosters.map(r => `
+                <div class="saved-roster-row">
+                    <div>
+                        <strong style="font-size:14px;">${escapeHtml(r.name)}</strong>
+                        <span class="mini-tag ${r.valid ? 'slot-core' : 'slot-lord'}" style="margin-left:6px;">${r.valid ? '✓ Valide V6' : '✗ Incomplète'}</span>
+                        <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
+                            ${escapeHtml(r.army_name)} • <strong>${r.total_points} / ${r.points_limit} pts</strong> • ${r.unit_count} unité(s) • ${new Date(r.updated_at).toLocaleString('fr-FR')}
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:6px;">
+                        <button type="button" class="btn btn-sm btn-gold btn-load-roster" data-id="${escapeHtml(r.id)}">Charger</button>
+                        ${onDuplicate ? `<button type="button" class="btn btn-sm btn-ghost btn-clone-roster" data-id="${escapeHtml(r.id)}" title="Dupliquer cette liste">⧉ Cloner</button>` : ''}
+                        <button type="button" class="btn btn-sm btn-danger-outline btn-del-roster" data-id="${escapeHtml(r.id)}">Suppr.</button>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+    `);
+
+    document.querySelectorAll('.btn-load-roster').forEach(btn => {
+        btn.addEventListener('click', () => {
+            onLoad(btn.dataset.id);
+            closeModal();
+        });
+    });
+    document.querySelectorAll('.btn-clone-roster').forEach(btn => {
+        btn.addEventListener('click', () => {
+            onDuplicate(btn.dataset.id);
+            closeModal();
+        });
+    });
+    document.querySelectorAll('.btn-del-roster').forEach(btn => {
+        btn.addEventListener('click', () => onDelete(btn.dataset.id));
+    });
+    document.getElementById('btnPasteShareCode')?.addEventListener('click', () => {
+        const box = document.getElementById('shareCodeImportBox');
+        box?.classList.toggle('hidden');
+        if (box && !box.classList.contains('hidden')) {
+            document.getElementById('shareCodeInput')?.focus();
+        }
+    });
+    document.getElementById('btnCancelShareCode')?.addEventListener('click', () => {
+        document.getElementById('shareCodeImportBox')?.classList.add('hidden');
+    });
+    document.getElementById('btnConfirmShareCode')?.addEventListener('click', () => {
+        const code = (document.getElementById('shareCodeInput')?.value || '').trim();
+        if (!code || !onImportShareCode) {
+            showToast('Veuillez coller un code de partage valide.', true);
+            return;
+        }
+        try {
+            onImportShareCode(code);
+            closeModal();
+        } catch {
+            showToast('Code de partage invalide ou corrompu.', true);
+        }
+    });
+    document.getElementById('importJsonFile').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            try {
+                const parsed = JSON.parse(reader.result);
+                onImportJson(parsed.roster || parsed);
+                closeModal();
+            } catch {
+                showToast('Fichier JSON invalide.', true);
+            }
+        };
+        reader.readAsText(file);
+    });
+}
+
+export async function openExportModal(roster, fetchExport, onPrint, encodeShareCodeFn = null) {
+    openModal('📤 Exporter & Partager la Liste d\'Armée V6', `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-gold" data-exp-fmt="text">Texte clair</button>
+                <button type="button" class="btn btn-sm" data-exp-fmt="bbcode">BBCode (Forum)</button>
+                <button type="button" class="btn btn-sm" data-exp-fmt="json">JSON</button>
+                ${encodeShareCodeFn ? `<button type="button" class="btn btn-sm" data-exp-fmt="sharecode">🔗 Code Partage</button>` : ''}
+            </div>
+            <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-sm btn-primary" id="btnCopyExport">📋 Copier</button>
+                <button type="button" class="btn btn-sm btn-accent" id="btnDownloadExport">⬇️ Télécharger</button>
+                <button type="button" class="btn btn-sm btn-gold" id="btnModalPrint">🖨️ Fiche PDF</button>
+            </div>
+        </div>
+        <textarea class="export-textarea" id="exportOutput" readonly>Génération en cours...</textarea>
+    `);
+
+    let currentFormat = 'text';
+    const loadFormat = async (fmt) => {
+        currentFormat = fmt;
+        const out = document.getElementById('exportOutput');
+        if (fmt === 'sharecode' && encodeShareCodeFn) {
+            out.value = encodeShareCodeFn(roster);
+            return;
+        }
+        out.value = 'Génération...';
+        const data = await fetchExport(fmt);
+        out.value = data.content || '';
+    };
+
+    document.querySelectorAll('[data-exp-fmt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-exp-fmt]').forEach(b => b.classList.remove('btn-gold'));
+            btn.classList.add('btn-gold');
+            loadFormat(btn.dataset.expFmt);
+        });
+    });
+
+    document.getElementById('btnCopyExport').addEventListener('click', async () => {
+        const text = document.getElementById('exportOutput').value;
+        try {
+            await navigator.clipboard.writeText(text);
+            showToast('Liste copiée dans le presse-papiers !');
+        } catch {
+            document.getElementById('exportOutput').select();
+            document.execCommand('copy');
+            showToast('Liste copiée !');
+        }
+    });
+
+    document.getElementById('btnDownloadExport').addEventListener('click', () => {
+        const text = document.getElementById('exportOutput').value;
+        const ext = currentFormat === 'json' ? 'json' : 'txt';
+        const slug = (roster.name || 'armee_v6').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${slug}.${ext}`;
+        a.click();
+        URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('btnModalPrint').addEventListener('click', () => {
+        closeModal();
+        onPrint();
+    });
+
+    await loadFormat('text');
+}

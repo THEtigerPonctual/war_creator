@@ -1,0 +1,3432 @@
+{
+    "id": "cult_of_slaanesh",
+    "name": "Culte de Slaanesh",
+    "name_en": "Cult of Slaanesh",
+    "book": "Tempête du Chaos (V6 — 2004) : Culte de Slaanesh",
+    "year": 2004,
+    "era_2003": false,
+    "is_special_army": true,
+    "allows_mercenaries": true,
+    "accent": "#9b2c8c",
+    "emblem": "💜",
+    "description": "Culte clandestin de Morathi mêlant Elfes Noirs dépravés, Oint Druchii, Dévotes de Slaanesh, Démonettes, Maraudeurs et Guerriers du Chaos voués au Prince du Plaisir.",
+    "lore_access": [
+        "slaanesh",
+        "dark_magic"
+    ],
+    "army_rules": [
+        "Le Général DOIT obligatoirement être une Grande Sorcière, une Sorcière (Marque de Slaanesh) ou Morathi.",
+        "Au moins 1 unité de Guerriers Elfes Noirs (1+) est OBLIGATOIRE.",
+        "Les Sorcières du Culte utilisent le Domaine de Slaanesh avec +1 pour lancer leurs sorts."
+    ],
+    "magic_items": [
+        {
+            "id": "dark_elves_arcane_tome_of_furion",
+            "name": "Tome de Furion",
+            "name_en": "Tome of Furion",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Permet au porteur de connaître un sort supplémentaire."
+        },
+        {
+            "id": "dark_elves_arcane_black_staff",
+            "name": "Bâton Noir",
+            "name_en": "Black Staff",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le porteur n'est soumis à aucune limite maximale de Dés de Pouvoir lorsqu'il lance un sort."
+        },
+        {
+            "id": "dark_elves_arcane_darkstar_cloak",
+            "name": "Cape de Sombre-Étoile",
+            "name_en": "Darkstar Cloak",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère +1 Dé de Pouvoir supplémentaire, utilisable uniquement par le Sorcier porteur de la cape."
+        },
+        {
+            "id": "dark_elves_arcane_soulstone",
+            "name": "Pierre d'Âme",
+            "name_en": "Soulstone",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le porteur est immunisé aux effets de son premier Fiasco de la partie (le sort échoue tout de même)."
+        },
+        {
+            "id": "dark_elves_armour_blood_armour",
+            "name": "Armure de Sang",
+            "name_en": "Blood Armour",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Compte comme une armure lourde (sauvegarde d'armure de 5+) pouvant être combinée normalement avec d'autres armures. Pour chaque blessure infligée par le porteur après les sauvegardes, sa sauvegarde d'armure s'améliore de +1, jusqu'à un maximum de 1+."
+        },
+        {
+            "id": "dark_elves_armour_armour_of_darkness",
+            "name": "Armure des Ténèbres",
+            "name_en": "Armour of Darkness",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Cette armure inclut un bouclier et confère une sauvegarde d'armure de 2+ qui ne peut être améliorée d'aucune manière."
+        },
+        {
+            "id": "dark_elves_armour_shield_of_ghrond",
+            "name": "Bouclier de Ghrond",
+            "name_en": "Shield of Ghrond",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Compte comme un bouclier ordinaire, mais la Force de tous les assaillants frappant le porteur est réduite de -1."
+        },
+        {
+            "id": "dark_elves_armour_armour_of_eternal_servitude",
+            "name": "Armure de Servitude Éternelle",
+            "name_en": "Armour of Eternal servitude",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 60,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Compte comme une armure légère (sauvegarde d'armure de 6+) pouvant être combinée normalement avec d'autres armures. De plus, le personnage bénéficie de la règle spéciale Régénération."
+        },
+        {
+            "id": "dark_elves_armour_armour_of_living_death",
+            "name": "Armure de la Mort Vivante",
+            "name_en": "Armour of Living Death",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 100,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Compte comme une armure lourde (sauvegarde d'armure de 5+) pouvant être combinée normalement avec d'autres armures. De plus, le porteur gagne +1 en Endurance et +1 Point de Vie."
+        },
+        {
+            "id": "dark_elves_banners_standard_of_slaughter",
+            "name": "Étendard du Massacre",
+            "name_en": "Standard of Slaughter",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Une seule utilisation) L'unité gagne un bonus de +1D3 à son résultat de combat la première fois qu'elle charge."
+        },
+        {
+            "id": "dark_elves_banners_banner_of_murder",
+            "name": "Bannière du Meurtre",
+            "name_en": "Banner of Murder",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "L'unité ajoute +1D6 ps à ses mouvements de charge. Déclarez d'abord les charges puis lancez le dé. Si la charge échoue, l'unité avance de sa distance normale de charge ratée."
+        },
+        {
+            "id": "dark_elves_banners_soul_shadows_standard",
+            "name": "Étendard des Ombres d'Âme",
+            "name_en": "Soul Shadows Standard",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "L'unité portant cet étendard peut choisir de fuir en réaction à une charge (même si elle est Immunisée à la Psychologie) et se rallie automatiquement au début de son tour suivant. Précision FAQ : une unité de Chevaliers sur Sang-Froid sujette à la Stupidité peut tout de même utiliser cet étendard pour fuir et se rallier automatiquement."
+        },
+        {
+            "id": "dark_elves_banners_dread_banner",
+            "name": "Bannière d'Effroi",
+            "name_en": "Dread Banner",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 75,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "L'unité portant cet étendard cause la Peur."
+        },
+        {
+            "id": "dark_elves_banners_hydra_banner",
+            "name": "Bannière de l'Hydre",
+            "name_en": "Hydra Banner",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 80,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Toutes les figurines de l'unité (y compris les montures) gagnent +1 Attaque lors du premier tour de tout corps à corps."
+        },
+        {
+            "id": "dark_elves_banners_banner_of_nagarythe",
+            "name": "Bannière de Nagarythe",
+            "name_en": "Banner of Nagarythe",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 150,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Cet étendard ajoute +1 au résultat de combat de toutes les unités amies d'Elfes Noirs situées dans un rayon de 6 ps, et l'unité qui porte la bannière est Indémoralisable."
+        },
+        {
+            "id": "dark_elves_enchanted_the_cloak_of_dark_souls",
+            "name": "Cape des Âmes Noires",
+            "name_en": "The Cloak of Dark Souls",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le personnage bénéficie de la règle spéciale Éclaireur s'il est à pied."
+        },
+        {
+            "id": "dark_elves_enchanted_crystal_of_midnight",
+            "name": "Cristal de Minuit",
+            "name_en": "Crystal of Midnight",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Une seule utilisation) Objet de sort, Niveau de puissance 4. Désignez un Sorcier n'importe où sur la table : ce Sorcier doit réussir un test de Commandement sur 3D6, sans quoi il oublie un sort déterminé au hasard pour le reste de la bataille."
+        },
+        {
+            "id": "dark_elves_enchanted_wand_of_kharaidon",
+            "name": "Baguette de Kharaidon",
+            "name_en": "Wand of Kharaidon",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Objet de sort, Niveau de puissance 4. Une fois par phase de Magie, le porteur peut lancer le sort Éclair Noir. Après chaque utilisation, lancez 1D6 : sur un 1, la baguette est épuisée et ne peut plus être utilisée."
+        },
+        {
+            "id": "dark_elves_enchanted_ring_of_darkness",
+            "name": "Anneau des Ténèbres",
+            "name_en": "Ring of Darkness",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Objet de sort, Niveau de puissance 3, Reste en jeu. Toutes les attaques portées au corps à corps contre le porteur nécessitent un 6 pour le toucher, quelles que soient les Capacités de Combat ou les modificateurs."
+        },
+        {
+            "id": "dark_elves_enchanted_rubric_of_dark_dimensions",
+            "name": "Rubrique des Sombres Dimensions",
+            "name_en": "Rubric of Dark Dimensions",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Une seule utilisation ; figurines à pied uniquement) Objet de sort, Niveau de puissance 5. Toutes les figurines ennemies en contact socle à socle avec le porteur doivent obtenir un résultat inférieur ou égal à leur Force sur 1D6 (un 6 est toujours un échec) ou être aspirées dans la dimension des Cauchemars Éternels (et retirées comme pertes)."
+        },
+        {
+            "id": "dark_elves_gifts_cry_of_war",
+            "name": "Cri de Guerre",
+            "name_en": "Cry of War",
+            "category": "gifts",
+            "category_fr": "Dons & Poisons de Khaine",
+            "cost": 10,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Don de Khaine. L'ennemi chargé doit réussir un test de Commandement ou subir un malus au moral."
+        },
+        {
+            "id": "dark_elves_gifts_dark_venom",
+            "name": "Venin Noir [Poison]",
+            "name_en": "Dark Venom",
+            "category": "gifts",
+            "category_fr": "Dons & Poisons de Khaine",
+            "cost": 10,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Poison interdit (Assassins). Confère des Attaques Empoisonnées au corps à corps et au tir."
+        },
+        {
+            "id": "dark_elves_gifts_witchbrew",
+            "name": "Brouet de Sorcière",
+            "name_en": "Witchbrew",
+            "category": "gifts",
+            "category_fr": "Dons & Poisons de Khaine",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Don de Khaine (Matriarches). Confère la Frénésie permanente et annule les bonus de flanc, dos et supériorité numérique ennemis."
+        },
+        {
+            "id": "dark_elves_gifts_manbane",
+            "name": "Fléau des Hommes [Poison]",
+            "name_en": "Manbane",
+            "category": "gifts",
+            "category_fr": "Dons & Poisons de Khaine",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Poison interdit (Assassins). La Force du porteur compte comme égale à l'Endurance de la cible +1 (maximum Force 6)."
+        },
+        {
+            "id": "dark_elves_gifts_black_lotus",
+            "name": "Lotus Noir [Poison]",
+            "name_en": "Black Lotus",
+            "category": "gifts",
+            "category_fr": "Dons & Poisons de Khaine",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Poison interdit (Assassins). Chaque blessure non sauvegardée inflige un malus permanent de -1 à toutes les caractéristiques (hors M)."
+        },
+        {
+            "id": "dark_elves_gifts_hand_of_khaine",
+            "name": "Main de Khaine",
+            "name_en": "Hand of Khaine",
+            "category": "gifts",
+            "category_fr": "Dons & Poisons de Khaine",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Don de Khaine. Une figurine ennemie en contact socle à socle perd 1 Attaque (minimum 1)."
+        },
+        {
+            "id": "dark_elves_gifts_rune_of_khaine",
+            "name": "Rune de Khaine",
+            "name_en": "Rune of Khaine",
+            "category": "gifts",
+            "category_fr": "Dons & Poisons de Khaine",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Don de Khaine. Confère +1 Attaque au corps à corps (le porteur doit toujours poursuivre les ennemis en fuite)."
+        },
+        {
+            "id": "dark_elves_gifts_dance_of_doom",
+            "name": "Danse de Mort",
+            "name_en": "Dance of Doom",
+            "category": "gifts",
+            "category_fr": "Dons & Poisons de Khaine",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Don de Khaine (à pied uniquement). Confère une sauvegarde invulnérable de 5+."
+        },
+        {
+            "id": "dark_elves_gifts_touch_of_death",
+            "name": "Toucher de Mort",
+            "name_en": "Touch of Death",
+            "category": "gifts",
+            "category_fr": "Dons & Poisons de Khaine",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Don de Khaine (à pied uniquement). Confère la règle spéciale Coup Fatal au corps à corps."
+        },
+        {
+            "id": "dark_elves_talismans_ring_of_hotek",
+            "name": "Anneau d'Hotek",
+            "name_en": "Ring of Hotek",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Tout lanceur de sorts (ami ou ennemi) tentant de lancer un sort dans un rayon de 6 ps du porteur subit un Fiasco sur n'importe quel double obtenu aux dés. S'il obtient un double 6, le sort est lancé avec Pouvoir Irrésistible, puis le lanceur subit un Fiasco."
+        },
+        {
+            "id": "dark_elves_talismans_seal_of_ghrond",
+            "name": "Sceau de Ghrond",
+            "name_en": "Seal of Ghrond",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Ajoute 1 Dé de Dissipation supplémentaire à votre réserve de Dissipation."
+        },
+        {
+            "id": "dark_elves_talismans_crown_of_black_iron",
+            "name": "Couronne de Fer Noir",
+            "name_en": "Crown of Black Iron",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère au personnage une sauvegarde invulnérable de 5+. De plus, le porteur est totalement immunisé aux effets des sorts du Domaine de la Lumière et de la Haute Magie. Notez qu'il ne s'agit pas d'une dissipation : les autres figurines (à l'exception de la monture du personnage) peuvent donc être affectées normalement."
+        },
+        {
+            "id": "dark_elves_talismans_mystic_shield_of_light",
+            "name": "Bouclier Mystique de Lumière",
+            "name_en": "Mystic Shield of Light",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère une sauvegarde invulnérable de 5+. De plus, si cette sauvegarde invulnérable est réussie contre une attaque de corps à corps, la figurine ennemie qui a porté le coup est étourdie et sa Capacité de Combat est réduite à 1 jusqu'à la fin de la phase de Corps à Corps."
+        },
+        {
+            "id": "dark_elves_talismans_heart_stone_of_darkness",
+            "name": "Cœur de Ténèbres",
+            "name_en": "Heart-Stone of Darkness",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère au porteur une sauvegarde invulnérable de 4+."
+        },
+        {
+            "id": "dark_elves_talismans_black_amulet",
+            "name": "Amulette Noire",
+            "name_en": "Black Amulet",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère une sauvegarde invulnérable de 5+ contre les touches de corps à corps. Si le porteur de l'Amulette Noire réussit sa sauvegarde invulnérable, la figurine attaquante subit 1 blessure en retour. Aucune sauvegarde n'est autorisée contre cette blessure renvoyée, pas même une sauvegarde invulnérable."
+        },
+        {
+            "id": "dark_elves_talismans_deathmask",
+            "name": "Masque de Mort",
+            "name_en": "Deathmask",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le porteur (et son unité) cause la Terreur. Les troupes confrontées à un ennemi causant la Terreur doivent effectuer un test de Commandement (une seule fois par partie ; une fois réussi, la créature ne cause plus que la Peur). Toute unité doit effectuer un test de Terreur si elle est chargée par un ennemi causant la Terreur, si elle souhaite le charger, ou au début de son tour si un tel ennemi se trouve dans un rayon de 6 ps. Une créature causant la Terreur cause automatiquement la Peur."
+        },
+        {
+            "id": "dark_elves_weapons_dark_sword",
+            "name": "Épée Noire",
+            "name_en": "Dark Sword",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Les figurines blessées par cette lame sont sujettes à la Stupidité pour le reste de la bataille."
+        },
+        {
+            "id": "dark_elves_weapons_heartseeker",
+            "name": "Cherche-Cœur",
+            "name_en": "Heartseeker",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Permet au porteur de relancer ses attaques ratées (jets pour toucher). Rappelez-vous qu'un dé ne peut jamais être relancé plus d'une fois."
+        },
+        {
+            "id": "dark_elves_weapons_chill_blade",
+            "name": "Lame Glacée",
+            "name_en": "Chill Blade",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Toute figurine blessée par cette lame (après sauvegardes, etc.) ne peut plus attaquer durant cette manche de corps à corps."
+        },
+        {
+            "id": "dark_elves_weapons_blade_of_spite",
+            "name": "Lame de Malice",
+            "name_en": "Blade of Spite",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Tout jet pour toucher naturel de 5 ou 6 blesse automatiquement, sans qu'il soit nécessaire de lancer de dé pour blesser."
+        },
+        {
+            "id": "dark_elves_weapons_web_of_shadows",
+            "name": "Toile d'Ombres",
+            "name_en": "Web of Shadows",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "(Une seule utilisation) Ne peut être utilisée qu'une seule fois par partie, à la place des attaques normales du personnage. Lorsqu'elle est utilisée, une figurine ennemie en contact socle à socle subit automatiquement 2D6 touches de Force 3. Le porteur peut prendre une arme non magique, mais pas une autre arme magique."
+        },
+        {
+            "id": "dark_elves_weapons_lifetaker",
+            "name": "Faucheuse de Vie",
+            "name_en": "Lifetaker",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Compte comme une arbalète à répétition, mais touche toujours sur 2+ quels que soient les modificateurs. Le porteur peut relancer ses jets pour blesser ratés."
+        },
+        {
+            "id": "dark_elves_weapons_crimson_death",
+            "name": "Mort Pourpre",
+            "name_en": "Crimson Death",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Arme à deux mains. Frappe toujours avec une Force de 6, qu'aucun autre modificateur ne peut altérer."
+        },
+        {
+            "id": "dark_elves_weapons_draich_of_dark_power",
+            "name": "Draïch de Sombre Puissance",
+            "name_en": "Draich of Dark Power",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Arme à deux mains. Confère +2 en Force et la règle spéciale Coup Fatal."
+        },
+        {
+            "id": "dark_elves_weapons_hydra_blade",
+            "name": "Lame Hydre",
+            "name_en": "Hydra Blade",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère +1D3 Attaques supplémentaires au porteur à chaque phase de Corps à Corps."
+        },
+        {
+            "id": "dark_elves_weapons_blade_of_ruin",
+            "name": "Lame de Ruine",
+            "name_en": "Blade of Ruin",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Aucune sauvegarde d'armure n'est autorisée contre les blessures infligées par cette lame. Les sauvegardes invulnérables s'appliquent normalement."
+        },
+        {
+            "id": "dark_elves_weapons_gauntlet_of_power",
+            "name": "Gantelet de Pouvoir",
+            "name_en": "Gauntlet of Power",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 60,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le personnage possède une Force de 8 et les figurines ennemies n'ont droit à aucune sauvegarde d'armure contre les coups portés par le Gantelet. Un personnage armé du Gantelet de Pouvoir frappe toujours en dernier."
+        },
+        {
+            "id": "dark_elves_weapons_venom_sword",
+            "name": "Épée Venimeuse",
+            "name_en": "Venom Sword",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 75,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Toute figurine qui subit une blessure non sauvegardée de l'Épée Venimeuse doit obtenir un résultat inférieur ou égal à son Endurance sur 2D6, sans quoi elle est immédiatement tuée."
+        },
+        {
+            "id": "dark_elves_weapons_executioner_s_axe",
+            "name": "Hache du Bourreau",
+            "name_en": "Executioner's Axe",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 80,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Arme à deux mains. Pour blesser et déterminer les modificateurs de sauvegarde d'armure, le porteur compte comme ayant une Force égale au double de l'Endurance de sa cible. Frappe toujours en dernier, sauf lors du tour où le porteur charge."
+        }
+    ],
+    "units": [
+        {
+            "id": "cult_of_slaanesh_high_sorceress",
+            "name": "Grande Sorcière de Slaanesh (0–1)",
+            "name_en": "High Soceress",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 215,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Grande Sorcière",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "3",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Haine des Hauts Elfes",
+                    "description": "Permet de relancer tous les jets pour toucher ratés lors du premier tour de chaque corps à corps contre des Hauts Elfes."
+                },
+                {
+                    "name": "Rivalité de Secte",
+                    "description": "Ne peut pas rejoindre une unité contenant un Assassin."
+                }
+            ],
+            "default_equipment": [
+                "La Magie Noire"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "dark_steed",
+                    "name": "Coursier noir",
+                    "name_en": "Dark Steed",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Coursier Noir",
+                            "M": "9",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "4",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "25x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "cold_one",
+                    "name": "Sang-Froid",
+                    "name_en": "Cold One",
+                    "cost": 26,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Sang-Froid",
+                            "M": "7",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "3",
+                            "A": "1",
+                            "Cd": "3",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "25x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "dark_pegasus",
+                    "name": "Pégase noir",
+                    "name_en": "Dark Pegasus",
+                    "cost": 55,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Pégase Noir",
+                            "M": "8",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "3",
+                            "I": "4",
+                            "A": "2",
+                            "Cd": "6",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "3",
+                            "Socle": "40x40"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "manticore",
+                    "name": "Manticore",
+                    "name_en": "Manticore",
+                    "cost": 190,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Manticore",
+                            "M": "6",
+                            "CC": "5",
+                            "CT": "0",
+                            "F": "5",
+                            "E": "5",
+                            "PV": "4",
+                            "I": "5",
+                            "A": "4",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "4",
+                            "Socle": "50x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "arcane",
+                "enchanted",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 3,
+                "max_level": 4,
+                "level_upgrade_cost": 40,
+                "base_casting_dice": 3,
+                "base_dispel_dice": 2
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_druchii_anointed",
+            "name": "Oint Druchii (Druchii Anointed)",
+            "name_en": "Druchii Anointed",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 225,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Oint Druchii",
+                    "M": "5",
+                    "CC": "8",
+                    "CT": "6",
+                    "F": "5",
+                    "E": "4",
+                    "PV": "3",
+                    "I": "8",
+                    "A": "5",
+                    "Cd": "9",
+                    "Svg": "4+",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Élu de Morathi",
+                    "description": "Peur, Haine Éternelle, Marque de Slaanesh (Immunisé à la Psychologie). Ne peut pas être Général (réservé à une Sorcière de Slaanesh)."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Armure du Chaos (4+)",
+                "Marque de Slaanesh"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "dark_steed",
+                    "name": "Coursier Noir",
+                    "name_en": "Dark Steed",
+                    "cost": 18,
+                    "profiles": [
+                        {
+                            "name": "Coursier Noir",
+                            "M": "9",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "4",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "2",
+                            "Socle": "25x50"
+                        }
+                    ]
+                },
+                {
+                    "id": "steed_of_slaanesh",
+                    "name": "Monture de Slaanesh",
+                    "name_en": "Steed of Slaanesh",
+                    "cost": 30,
+                    "profiles": [
+                        {
+                            "name": "Monture de Slaanesh",
+                            "M": "10",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "5",
+                            "A": "2",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "2",
+                            "Socle": "25x50"
+                        }
+                    ]
+                },
+                {
+                    "id": "cold_one",
+                    "name": "Sang-Froid",
+                    "name_en": "Cold One",
+                    "cost": 30,
+                    "profiles": [
+                        {
+                            "name": "Sang-Froid",
+                            "M": "7",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "1",
+                            "Cd": "3",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "2",
+                            "Socle": "25x50"
+                        }
+                    ]
+                }
+            ],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "weapons",
+                "armour",
+                "talismans",
+                "enchanted",
+                "arcane"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 2,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_keeper",
+            "name": "Démon Majeur : Gardien des Secrets",
+            "name_en": "Greater Demon: Keeper of Secrets",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1,
+                "hero": 1,
+                "rare": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": "daemon",
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 625,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Gardien des Secrets",
+                    "M": "8",
+                    "CC": "9",
+                    "CT": "0",
+                    "F": "6",
+                    "E": "6",
+                    "PV": "6",
+                    "I": "10",
+                    "A": "6",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "6",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Attaques Démoniaques",
+                    "description": "Manifestations physiques du Chaos, les attaques des Démons (y compris leurs attaques spéciales et à distance) comptent comme des attaques magiques capables de blesser les créatures éthérées."
+                },
+                {
+                    "name": "Terreur",
+                    "description": "Cette unité provoque la Terreur (et la Peur). Toute unité ennemie dans un rayon de 6 ps au début de son tour, chargée par la créature ou voulant la charger doit réussir un test de Commandement (une seule fois par bataille si le test est réussi) sous peine de fuir."
+                },
+                {
+                    "name": "Grande Cible",
+                    "description": "Les tireurs ennemis bénéficient d'un bonus de +1 pour toucher cette figurine au tir ; elle peut être vue et tirer par-dessus les figurines de taille normale."
+                }
+            ],
+            "default_equipment": [
+                "Aura de Slaanesh",
+                "Musc Soporifique"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "gifts"
+            ],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 4,
+                "max_level": 4,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 4,
+                "base_dispel_dice": 2
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_sorceress",
+            "name": "Sorcière de Slaanesh",
+            "name_en": "Sorceress",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 90,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Sorcière",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "2",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Haine des Hauts Elfes",
+                    "description": "Permet de relancer tous les jets pour toucher ratés lors du premier tour de chaque corps à corps contre des Hauts Elfes."
+                },
+                {
+                    "name": "Rivalité de Secte",
+                    "description": "Ne peut pas rejoindre une unité contenant un Assassin."
+                }
+            ],
+            "default_equipment": [
+                "La Magie Noire"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "dark_steed",
+                    "name": "Coursier noir",
+                    "name_en": "Dark Steed",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Coursier Noir",
+                            "M": "9",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "4",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "25x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "cold_one",
+                    "name": "Sang-Froid",
+                    "name_en": "Cold One",
+                    "cost": 26,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Sang-Froid",
+                            "M": "7",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "3",
+                            "A": "1",
+                            "Cd": "3",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "25x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "arcane",
+                "enchanted",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 1,
+                "max_level": 2,
+                "level_upgrade_cost": 40,
+                "base_casting_dice": 1,
+                "base_dispel_dice": 1
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_master",
+            "name": "Maître Druchii",
+            "name_en": "Noble",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 70,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Noble",
+                    "M": "5",
+                    "CC": "6",
+                    "CT": "6",
+                    "F": "4",
+                    "E": "3",
+                    "PV": "2",
+                    "I": "7",
+                    "A": "3",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "repeater_crossbow",
+                            "name": "Arbalète à répétition",
+                            "name_en": "Repeater Crossbow",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armures",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "light_amour",
+                            "name": "Armure légère",
+                            "name_en": "Light Amour",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "heavy_armour",
+                            "name": "Armure lourde",
+                            "name_en": "Heavy Armour",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Bouclier & Protection",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "sea_dragon_cloak",
+                            "name": "Cape en Peau de Dragon des Mers",
+                            "name_en": "Sea Dragon Cloak",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes de corps à corps",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "additional_hand_weapon",
+                            "name": "Arme de base additionnelle",
+                            "name_en": "Additional Hand Weapon",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "halberd",
+                            "name": "Hallebarde",
+                            "name_en": "Halberd",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "lance",
+                            "name": "Lance de cavalerie",
+                            "name_en": "Lance",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "cold_one",
+                    "name": "Sang-Froid",
+                    "name_en": "Cold One",
+                    "cost": 26,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Sang-Froid",
+                            "M": "7",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "3",
+                            "A": "1",
+                            "Cd": "3",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "25x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "dark_steed",
+                    "name": "Coursier noir",
+                    "name_en": "Dark Steed",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Coursier Noir",
+                            "M": "9",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "4",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "25x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "dark_pegasus",
+                    "name": "Pégase noir",
+                    "name_en": "Dark Pegasus",
+                    "cost": 55,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Pégase Noir",
+                            "M": "8",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "3",
+                            "I": "4",
+                            "A": "2",
+                            "Cd": "6",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "3",
+                            "Socle": "40x40"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "cold_one_chariot",
+                    "name": "Char à Sang-Froid",
+                    "name_en": "Cold One Chariot",
+                    "cost": 95,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Char à Sang-Froid",
+                            "M": "",
+                            "CC": "",
+                            "CT": "",
+                            "F": "5",
+                            "E": "5",
+                            "PV": "4",
+                            "I": "",
+                            "A": "D6",
+                            "Cd": "",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "4*",
+                            "Socle": "50x100"
+                        },
+                        {
+                            "name": "Sang-Froid",
+                            "M": "7",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "3",
+                            "A": "1",
+                            "Cd": "3",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "25x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": false,
+            "can_be_bsb": true,
+            "bsb_cost": 25,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "armour",
+                "enchanted",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_aspiring",
+            "name": "Champion Exalté de Slaanesh",
+            "name_en": "Aspiring Champion of Chaos",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": "mortal",
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 80,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Aspirant Champion",
+                    "M": "4",
+                    "CC": "6",
+                    "CT": "3",
+                    "F": "5",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "6",
+                    "A": "3",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base",
+                "Armure du Chaos",
+                "Marque du Chaos Universel"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Marques du Chaos",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "hero_of_khorne",
+                            "name": "Héros de Khorne",
+                            "name_en": "Hero of Khorne",
+                            "cost": 35,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 1,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "hero_of_nurgle",
+                            "name": "Héros de Nurgle",
+                            "name_en": "Hero of Nurgle",
+                            "cost": 40,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "hero_of_slaanesh",
+                            "name": "Héros de Slaanesh",
+                            "name_en": "Hero of Slaanesh",
+                            "cost": 20,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "hero_of_tzeentch",
+                            "name": "Héros de Tzeentch",
+                            "name_en": "Hero of Tzeentch",
+                            "cost": 70,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes additionnelles",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "two_hand_weapons",
+                            "name": "Deux armes de base",
+                            "name_en": "Two Hand Weapons",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "flail",
+                            "name": "Fléau",
+                            "name_en": "Flail",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "halberds",
+                            "name": "Hallebardes",
+                            "name_en": "Halberds",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "chaos_steed",
+                    "name": "Destrier du Chaos",
+                    "name_en": "Chaos Steed",
+                    "cost": 16,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Destrier du Chaos",
+                            "M": "8",
+                            "CC": "3",
+                            "CT": "-",
+                            "F": "4",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "3",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "chaos_chariot",
+                    "name": "Char du Chaos",
+                    "name_en": "Chaos Chariot",
+                    "cost": 120,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Destrier du Chaos",
+                            "M": "8",
+                            "CC": "3",
+                            "CT": "-",
+                            "F": "4",
+                            "E": "-",
+                            "PV": "-",
+                            "I": "3",
+                            "A": "1",
+                            "Cd": "-",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        },
+                        {
+                            "name": "Guerrier du Chaos (Aurige)",
+                            "M": "-",
+                            "CC": "5",
+                            "CT": "-",
+                            "F": "4",
+                            "E": "-",
+                            "PV": "-",
+                            "I": "5",
+                            "A": "1",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        },
+                        {
+                            "name": "Char du Chaos",
+                            "M": "-",
+                            "CC": "-",
+                            "CT": "-",
+                            "F": "5",
+                            "E": "5",
+                            "PV": "4",
+                            "I": "-",
+                            "A": "-",
+                            "Cd": "-",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "(4)",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": false,
+            "can_be_bsb": true,
+            "bsb_cost": 25,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "armour",
+                "enchanted",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_warriors",
+            "name": "Guerriers Elfes Noirs (1+)",
+            "name_en": "Dark Elf Warriors",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 7,
+            "min_size": 10,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Elfe Noir",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Haine des Hauts Elfes",
+                    "description": "Permet de relancer tous les jets pour toucher ratés lors du premier tour de chaque corps à corps contre des Hauts Elfes."
+                }
+            ],
+            "default_equipment": [
+                "Armure légère",
+                "Lances"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "repeater_crossbow",
+                            "name": "Arbalète à répétition",
+                            "name_en": "Repeater Crossbow",
+                            "cost": 0,
+                            "cost_per_model": 4,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 5,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "lordling",
+                    "name": "Nobilion",
+                    "name_en": "Lordling",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Nobilion",
+                            "M": "5",
+                            "CC": "4",
+                            "CT": "4",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "5",
+                            "A": "2",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_devoted",
+            "name": "Dévotes de Slaanesh",
+            "name_en": "Devoted of Slaanesh",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 12,
+            "min_size": 10,
+            "max_size": 30,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Dévote de Slaanesh",
+                    "M": "5",
+                    "CC": "5",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "6",
+                    "A": "2",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Dévotes du Culte",
+                    "description": "Haine Éternelle, Marque de Slaanesh (Immunisées à la Psychologie), Musc Soporifique."
+                }
+            ],
+            "default_equipment": [
+                "Deux armes de base",
+                "Marque de Slaanesh",
+                "Musc Soporifique"
+            ],
+            "option_groups": [],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicienne",
+                    "name_en": "Musician",
+                    "cost": 6,
+                    "profiles": []
+                },
+                {
+                    "id": "standard",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 12,
+                    "profiles": []
+                },
+                {
+                    "id": "mistress",
+                    "name": "Maîtresse",
+                    "name_en": "Mistress",
+                    "cost": 12,
+                    "profiles": [
+                        {
+                            "name": "Maîtresse",
+                            "M": "5",
+                            "CC": "5",
+                            "CT": "4",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "6",
+                            "A": "3",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "20x20"
+                        }
+                    ]
+                }
+            ],
+            "unit_banner_allowance": 50,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_shades",
+            "name": "Ombres",
+            "name_en": "Shades",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 14,
+            "min_size": 5,
+            "max_size": 15,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Elfe Noir de Base",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Haine des Hauts Elfes",
+                    "description": "Permet de relancer tous les jets pour toucher ratés lors du premier tour de chaque corps à corps contre des Hauts Elfes."
+                },
+                {
+                    "name": "Tirailleurs",
+                    "description": "L'unité combat en formation dispersée selon les règles de Tirailleurs (ligne de vue à 360°, reformations libres, malus de -1 pour être touchée au tir, aucun bonus de rang)."
+                },
+                {
+                    "name": "Éclaireurs",
+                    "description": "Déployés après les deux armées, n'importe où sur la table à plus de 10 ps de toute figurine ennemie (et hors de ligne de vue s'ils se déploient à moins de 12 ps de l'ennemi). Ils ne peuvent pas charger lors du premier tour si leur camp commence."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Arbalète à répétition"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "light_armour",
+                            "name": "Armure légère",
+                            "name_en": "Light Armour",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "bloodshade",
+                            "name": "Ombre Sanglante",
+                            "name_en": "Bloodshade",
+                            "cost": 12,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [
+                                {
+                                    "name": "Dark Elf champion BS",
+                                    "M": "5",
+                                    "CC": "4",
+                                    "CT": "5",
+                                    "F": "3",
+                                    "E": "3",
+                                    "PV": "1",
+                                    "I": "4",
+                                    "A": "1",
+                                    "Cd": "8",
+                                    "Svg": "",
+                                    "Inv": "",
+                                    "PU": "1",
+                                    "Socle": "20x20"
+                                }
+                            ],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_marauders",
+            "name": "Maraudeurs de Slaanesh",
+            "name_en": "Marauders Of Chaos",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": "mortal",
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 5,
+            "min_size": 10,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Maraudeur",
+                    "M": "4",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "7",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "light_armour",
+                            "name": "Armure légère",
+                            "name_en": "Light Armour",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Sélection d'armes",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "flail",
+                            "name": "Fléau",
+                            "name_en": "Flail",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 0,
+                            "cost_per_model": 2,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 5,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "chieftan",
+                    "name": "Chef de Tribu",
+                    "name_en": "Chieftan",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Chef Skaven",
+                            "M": "4",
+                            "CC": "4",
+                            "CT": "3",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "4",
+                            "A": "2",
+                            "Cd": "7",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_daemonettes",
+            "name": "Démonettes de Slaanesh",
+            "name_en": "Daemonettes",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": "daemon",
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 15,
+            "min_size": 10,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Démonettes",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "0",
+                    "F": "4",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "5",
+                    "A": "2",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "5",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Attaques Démoniaques",
+                    "description": "Manifestations physiques du Chaos, les attaques des Démons (y compris leurs attaques spéciales et à distance) comptent comme des attaques magiques capables de blesser les créatures éthérées."
+                },
+                {
+                    "name": "Aura de Slaanesh",
+                    "description": "Toute figurine au contact socle à socle avec une ou plusieurs figurines dotées de cette aura subit un malus de -1 en Commandement (jusqu'à un minimum de 2)."
+                }
+            ],
+            "default_equipment": [],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_dark_riders",
+            "name": "Cavaliers Noirs",
+            "name_en": "Dark Riders",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 18,
+            "min_size": 5,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Cavaliers Noirs",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "5",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Haine des Hauts Elfes",
+                    "description": "Permet de relancer tous les jets pour toucher ratés lors du premier tour de chaque corps à corps contre des Hauts Elfes."
+                },
+                {
+                    "name": "Cavalerie Légère",
+                    "description": "Suit les règles de la Cavalerie Légère : reformations gratuites durant le mouvement, tir possible après une marche forcée ou un ralliement, mouvement normal après ralliement d'une fuite volontaire, et aucun bonus de rang au corps à corps."
+                }
+            ],
+            "default_equipment": [
+                "Armure légère",
+                "Lances",
+                "Dark steed"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "repeater_crossbow",
+                            "name": "Arbalète à répétition",
+                            "name_en": "Repeater Crossbow",
+                            "cost": 0,
+                            "cost_per_model": 6,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 7,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 14,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "herald",
+                    "name": "Héraut",
+                    "name_en": "Herald",
+                    "cost": 14,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Héraut",
+                            "M": "5",
+                            "CC": "4",
+                            "CT": "5",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "5",
+                            "A": "1",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_cold_one_knights",
+            "name": "Chevaliers sur Sang-Froid",
+            "name_en": "Cold One Knights",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 29,
+            "min_size": 5,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Chevalier sur Sang-Froid",
+                    "M": "5",
+                    "CC": "5",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "2",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Haine des Hauts Elfes",
+                    "description": "Permet de relancer tous les jets pour toucher ratés lors du premier tour de chaque corps à corps contre des Hauts Elfes."
+                },
+                {
+                    "name": "Stupidité",
+                    "description": "Soumis aux règles de Stupidité : au début de chaque tour (si non engagé au corps à corps), l'unité doit réussir un test de Commandement sous peine d'avancer tout droit de la moitié de son Mouvement sans pouvoir charger, tirer ni lancer de sorts."
+                },
+                {
+                    "name": "Peur",
+                    "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+                },
+                {
+                    "name": "Peau Épaisse",
+                    "description": "La peau écailleuse d'un Sang-Froid agit comme une armure et confère au cavalier un bonus de +2 à sa sauvegarde d'armure au lieu du +1 habituel pour être monté."
+                }
+            ],
+            "default_equipment": [
+                "Armure lourde",
+                "Bouclier",
+                "Lance de cavalerie",
+                "Cold one"
+            ],
+            "option_groups": [],
+            "command_group": [
+                {
+                    "id": "dread_knight",
+                    "name": "Chevalier de l'Effroi",
+                    "name_en": "Dread Knight",
+                    "cost": 18,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Chevalier de l'Effroi",
+                            "M": "5",
+                            "CC": "5",
+                            "CT": "4",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "5",
+                            "A": "2",
+                            "Cd": "9",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 9,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 18,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 50
+                }
+            ],
+            "unit_banner_allowance": 50,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_mounted_daemonettes",
+            "name": "Veneuses de Slaanesh",
+            "name_en": "Mounted Daemonettes",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": "daemon",
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 30,
+            "min_size": 5,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Démonettes",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "0",
+                    "F": "4",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "5",
+                    "A": "2",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "5",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Attaques Démoniaques",
+                    "description": "Manifestations physiques du Chaos, les attaques des Démons (y compris leurs attaques spéciales et à distance) comptent comme des attaques magiques capables de blesser les créatures éthérées."
+                },
+                {
+                    "name": "Aura de Slaanesh",
+                    "description": "Toute figurine au contact socle à socle avec une ou plusieurs figurines dotées de cette aura subit un malus de -1 en Commandement (jusqu'à un minimum de 2)."
+                },
+                {
+                    "name": "Cavalerie Légère",
+                    "description": "Suit les règles de la Cavalerie Légère : reformations gratuites durant le mouvement, tir possible après une marche forcée ou un ralliement, mouvement normal après ralliement d'une fuite volontaire, et aucun bonus de rang au corps à corps."
+                }
+            ],
+            "default_equipment": [
+                "Mount of Slaanesh"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_chaos_warriors",
+            "name": "Guerriers du Chaos de Slaanesh",
+            "name_en": "Warriors of Chaos",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": "mortal",
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 14,
+            "min_size": 10,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Guerrier",
+                    "M": "4",
+                    "CC": "5",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Marque du Chaos Universel",
+                "Arme de base",
+                "Armure lourde"
+            ],
+            "option_groups": [
+                {
+                    "name": "Marques du Chaos",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "regiment_of_tzeentch",
+                            "name": "Régiment de Tzeentch",
+                            "name_en": "Regiment of Tzeentch",
+                            "cost": 20,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 1,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "regiment_of_khorne",
+                            "name": "Régiment de Khorne",
+                            "name_en": "Regiment of Khorne",
+                            "cost": 45,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 1,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "regiment_of_nurgle",
+                            "name": "Régiment de Nurgle",
+                            "name_en": "Regiment of Nurgle",
+                            "cost": 50,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "regiment_of_slaanesh",
+                            "name": "Régiment de Slaanesh",
+                            "name_en": "Regiment of Slaanesh",
+                            "cost": 20,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "chosen",
+                            "name": "Élus du Chaos",
+                            "name_en": "Chosen",
+                            "cost": 0,
+                            "cost_per_model": 6,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armes",
+                    "max": 2,
+                    "options": [
+                        {
+                            "id": "halberds",
+                            "name": "Hallebardes",
+                            "name_en": "Halberds",
+                            "cost": 0,
+                            "cost_per_model": 2,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "two_hand_weapons",
+                            "name": "Deux armes de base",
+                            "name_en": "Two Hand Weapons",
+                            "cost": 0,
+                            "cost_per_model": 3,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 0,
+                            "cost_per_model": 2,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Bouclier & Protection",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 50
+                },
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 6,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "champion",
+                    "name": "Champion",
+                    "name_en": "Champion",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Champion",
+                            "M": "4",
+                            "CC": "5",
+                            "CT": "3",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "5",
+                            "A": "2",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 50,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_spawn",
+            "name": "Enfant de Slaanesh",
+            "name_en": "Spawn of Chaos",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": "mortal",
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 60,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Enfant du Chaos",
+                    "M": "2D6",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "2",
+                    "A": "D6+1",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "3",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Mouvement Aléatoire",
+                    "description": "Un Enfant du Chaos se déplace de 2D6 ps en ligne droite durant la phase de Mouvements Obligatoires du Chaos. Le joueur désigne sa direction avant de lancer les dés ; s'il atteint une unité ennemie, il compte comme l'ayant chargée."
+                },
+                {
+                    "name": "Attaques Aléatoires",
+                    "description": "Un Enfant du Chaos dispose d'un nombre aléatoire d'Attaques, déterminé au début de chaque phase de Corps à Corps. Les jets pour toucher et pour blesser se font normalement."
+                },
+                {
+                    "name": "Indémoralisable",
+                    "description": "Ces troupes ne rompent jamais au corps à corps (elles ne font jamais de test de moral) et sont Immunisées à la Psychologie (Panique, Peur, Terreur, etc.)."
+                },
+                {
+                    "name": "Puissance d'Unité 3",
+                    "description": "Cette figurine possède une Puissance d'Unité de 3."
+                },
+                {
+                    "name": "Peur",
+                    "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+                }
+            ],
+            "default_equipment": [],
+            "option_groups": [
+                {
+                    "name": "Affinité du Chaos",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "beast_of_nurgle",
+                            "name": "Bête de Nurgle",
+                            "name_en": "Beast of Nurgle",
+                            "cost": 15,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "bloodbeast_of_khorne",
+                            "name": "Bête de Sang de Khorne",
+                            "name_en": "Bloodbeast of Khorne",
+                            "cost": 15,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "fiend_of_slaanesh",
+                            "name": "Fiélon de Slaanesh",
+                            "name_en": "Fiend of Slaanesh",
+                            "cost": 15,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "fyrwrym_of_tzeentch",
+                            "name": "Wyrm de Feu de Tzeentch",
+                            "name_en": "Fyrwrym Of Tzeentch",
+                            "cost": 15,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_rbt",
+            "name": "Baliste à Répétition",
+            "name_en": "Reaper Bolt Thrower",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 0.5
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 100,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Baliste à Répétition",
+                    "M": "-",
+                    "CC": "-",
+                    "CT": "-",
+                    "F": "-",
+                    "E": "7",
+                    "PV": "2",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "-",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "2",
+                    "Socle": ""
+                },
+                {
+                    "name": "Servant Elfe Noir (x2)",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "6+",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20mm"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Haine des Hauts Elfes",
+                    "description": "Permet de relancer tous les jets pour toucher ratés lors du premier tour de chaque corps à corps contre des Hauts Elfes."
+                }
+            ],
+            "default_equipment": [],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_chaos_knights",
+            "name": "Chevaliers du Chaos de Slaanesh (0–1)",
+            "name_en": "Knights of Chaos",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": "mortal",
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 33,
+            "min_size": 4,
+            "max_size": 60,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Chevalier",
+                    "M": "4",
+                    "CC": "5",
+                    "CT": "3",
+                    "F": "5",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "25x50"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Marque du Chaos Universel",
+                "Destrier du Chaos",
+                "Armure lourde",
+                "Bouclier",
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Marques du Chaos",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "regiment_of_tzeentch",
+                            "name": "Régiment de Tzeentch",
+                            "name_en": "Regiment of Tzeentch",
+                            "cost": 20,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 1,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "regiment_of_khorne",
+                            "name": "Régiment de Khorne",
+                            "name_en": "Regiment of Khorne",
+                            "cost": 45,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 1,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "regiment_of_nurgle",
+                            "name": "Régiment de Nurgle",
+                            "name_en": "Regiment of Nurgle",
+                            "cost": 50,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "regiment_of_slaanesh",
+                            "name": "Régiment de Slaanesh",
+                            "name_en": "Regiment of Slaanesh",
+                            "cost": 20,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "chosen",
+                            "name": "Élus du Chaos",
+                            "name_en": "Chosen",
+                            "cost": 0,
+                            "cost_per_model": 12,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 20,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 50
+                },
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "champion",
+                    "name": "Champion",
+                    "name_en": "Champion",
+                    "cost": 20,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Champion",
+                            "M": "4",
+                            "CC": "5",
+                            "CT": "3",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "5",
+                            "A": "2",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 50,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "cult_of_slaanesh_morathi",
+            "name": "Morathi, la Reine Sorcière",
+            "name_en": "Morathi, the Hag Sorceress",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 415,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Morathi",
+                    "M": "5",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "3",
+                    "I": "5",
+                    "A": "1",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "4",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Fendeur de Cœur (Arme Magique)",
+                "Mille et Une Sombres Bénédictions"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "dark_pegasus",
+                    "name": "Pégase noir",
+                    "name_en": "Dark Pegasus",
+                    "cost": 55,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Pégase Noir",
+                            "M": "8",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "3",
+                            "I": "4",
+                            "A": "2",
+                            "Cd": "6",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "3",
+                            "Socle": "40x40"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 4,
+                "max_level": 4,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 4,
+                "base_dispel_dice": 2
+            }
+        }
+    ]
+}

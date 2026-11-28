@@ -1,0 +1,2520 @@
+{
+  "id": "tomb_kings",
+  "name": "Rois des Tombes",
+  "name_en": "Tomb Kings",
+  "book": "Livre d'Armée : Rois des Tombes de Khemri (V6 — 2003)",
+  "year": 2003,
+  "era_2003": true,
+  "accent": "#c9a227",
+  "emblem": "🏺",
+  "description": "Dynasties immortelles de Nehekhara : chars squelettes en Base, Ushabtis, Scorpions des Tombes, Géants d'Os et Incantations infaillibles des Prêtres Liches.",
+  "special_rules": [
+    "Général + Hiérophante OBLIGATOIRES : un Roi ou Prince des Tombes (Général) ET au moins un Prêtre Liche ou Grand Prêtre Liche (Hiérophante).",
+    "Chars Squelettes (LA 2003) : unité Spéciale par défaut ; passent en Base si l'armée inclut un Roi des Tombes (ou Settra).",
+    "Magie de Khemri : Incantations automatiques sans Dés de Pouvoir. Nuées des Tombes (0-1) hors minimum de Base. Arche des Âmes Damnées (0-1 Rare)."
+  ],
+  "lore_access": [
+    "nehekhara"
+  ],
+  "units": [
+    {
+      "id": "tomb_kings_liche_high_priest",
+      "name": "Grand Prêtre Liche",
+      "name_en": "Liche High Priest",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 245,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Grand Prêtre Liche",
+          "M": "4",
+          "CC": "3",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "3",
+          "I": "2",
+          "A": "1",
+          "Cd": "9",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Morts-Vivants",
+          "description": "Suit les règles des Morts-Vivants : provoquent la Peur, Immunisés à la Psychologie, Indémoralisables, ne peuvent pas faire de marche forcée, ne peuvent ni fuir ni poursuivre en réaction à une charge, perdent 1 PV par point de défaite au résultat de combat et s'effritent si le Hiérophante ou le Général mort-vivant est détruit."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "skeletal_steed",
+          "name": "Coursier squelette",
+          "name_en": "Skeletal Steed",
+          "cost": 12,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Coursier Squelette",
+              "M": "8",
+              "CC": "2",
+              "CT": "0",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "2",
+              "A": "1",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x50"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 100,
+      "allowed_magic_categories": [
+        "arcane",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": true,
+        "base_level": 3,
+        "max_level": 3,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 2
+      }
+    },
+    {
+      "id": "tomb_kings_tomb_king",
+      "name": "Roi des Tombes",
+      "name_en": "Tomb King",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 170,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Roi des Tombes",
+          "M": "4",
+          "CC": "6",
+          "CT": "4",
+          "F": "5",
+          "E": "5",
+          "PV": "4",
+          "I": "3",
+          "A": "4",
+          "Cd": "10",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Morts-Vivants",
+          "description": "Suit les règles des Morts-Vivants : provoquent la Peur, Immunisés à la Psychologie, Indémoralisables, ne peuvent pas faire de marche forcée, ne peuvent ni fuir ni poursuivre en réaction à une charge, perdent 1 PV par point de défaite au résultat de combat et s'effritent si le Hiérophante ou le Général mort-vivant est détruit."
+        },
+        {
+          "name": "Inflammable",
+          "description": "Toute créature Inflammable touchée par une arme enflammée ou un sort de feu subit le double de blessures (chaque blessure non sauvegardée est doublée ; effectuez les sauvegardes avant de multiplier)."
+        },
+        {
+          "name": "La Malédiction",
+          "description": "La figurine responsable de la mort d'un Roi des Tombes ou d'un Prince des Tombes doit immédiatement réussir un test de Commandement sous peine de subir 1D6 blessures sans aucune sauvegarde. Si la mort est due à une unité, répartissez les blessures comme au tir ; dans un combat multiple, toutes les unités impliquées doivent tester."
+        },
+        {
+          "name": "Que ma Volonté Soit Faite",
+          "description": "Un Roi des Tombes lance deux incantations de niveau de puissance 1D6 et un Prince des Tombes en lance une de niveau de puissance 1D6 : Incantation de Célérité de Mankara ou Incantation de Juste Châtiment d'Horekhah (le Roi peut lancer deux fois la même)."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 3,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "shield",
+              "name": "Bouclier",
+              "name_en": "Shield",
+              "cost": 3,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armes additionnelles",
+          "max": 1,
+          "options": [
+            {
+              "id": "great_weapon",
+              "name": "Arme lourde",
+              "name_en": "Great Weapon",
+              "cost": 6,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "flail",
+              "name": "Fléau",
+              "name_en": "Flail",
+              "cost": 3,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "chariot",
+          "name": "Char Squelette",
+          "name_en": "Chariot",
+          "cost": 45,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Char",
+              "M": "",
+              "CC": "",
+              "CT": "",
+              "F": "4",
+              "E": "4",
+              "PV": "3",
+              "I": "",
+              "A": "",
+              "Cd": "",
+              "Svg": "",
+              "Inv": "",
+              "PU": "(3)",
+              "Socle": "50x100"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 100,
+      "allowed_magic_categories": [
+        "armour",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "tomb_kings_icon_bearer",
+      "name": "Porte-Enseigne",
+      "name_en": "Icon Bearer",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 65,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Porte-Enseigne",
+          "M": "4",
+          "CC": "4",
+          "CT": "3",
+          "F": "4",
+          "E": "4",
+          "PV": "2",
+          "I": "3",
+          "A": "2",
+          "Cd": "8",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Morts-Vivants",
+          "description": "Suit les règles des Morts-Vivants : provoquent la Peur, Immunisés à la Psychologie, Indémoralisables, ne peuvent pas faire de marche forcée, ne peuvent ni fuir ni poursuivre en réaction à une charge, perdent 1 PV par point de défaite au résultat de combat et s'effritent si le Hiérophante ou le Général mort-vivant est détruit."
+        },
+        {
+          "name": "Inflammable",
+          "description": "Toute créature Inflammable touchée par une arme enflammée ou un sort de feu subit le double de blessures (chaque blessure non sauvegardée est doublée ; effectuez les sauvegardes avant de multiplier)."
+        },
+        {
+          "name": "Lames Sépulcrales",
+          "description": "Toute arme ordinaire portée par un Gardien des Tombes, un Gardien de l'Arche ou un Porte-Enseigne compte comme une arme magique dotée de la règle Coup Fatal (ne s'applique pas aux armes magiques choisies dans la liste d'objets magiques)."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 2,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "chariot",
+          "name": "Char Squelette",
+          "name_en": "Chariot",
+          "cost": 45,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Char",
+              "M": "",
+              "CC": "",
+              "CT": "",
+              "F": "4",
+              "E": "4",
+              "PV": "3",
+              "I": "",
+              "A": "",
+              "Cd": "",
+              "Svg": "",
+              "Inv": "",
+              "PU": "(3)",
+              "Socle": "50x100"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "skeletal_steed",
+          "name": "Coursier squelette",
+          "name_en": "Skeletal Steed",
+          "cost": 8,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Coursier Squelette",
+              "M": "8",
+              "CC": "2",
+              "CT": "0",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "2",
+              "A": "1",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x50"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": false,
+      "can_be_bsb": true,
+      "bsb_cost": 0,
+      "magic_allowance": 50,
+      "allowed_magic_categories": [
+        "armour",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "tomb_kings_tomb_prince",
+      "name": "Prince des Tombes",
+      "name_en": "Tomb Prince",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 100,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Prince des Tombes",
+          "M": "4",
+          "CC": "5",
+          "CT": "4",
+          "F": "4",
+          "E": "5",
+          "PV": "3",
+          "I": "3",
+          "A": "3",
+          "Cd": "9",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Morts-Vivants",
+          "description": "Suit les règles des Morts-Vivants : provoquent la Peur, Immunisés à la Psychologie, Indémoralisables, ne peuvent pas faire de marche forcée, ne peuvent ni fuir ni poursuivre en réaction à une charge, perdent 1 PV par point de défaite au résultat de combat et s'effritent si le Hiérophante ou le Général mort-vivant est détruit."
+        },
+        {
+          "name": "Inflammable",
+          "description": "Toute créature Inflammable touchée par une arme enflammée ou un sort de feu subit le double de blessures (chaque blessure non sauvegardée est doublée ; effectuez les sauvegardes avant de multiplier)."
+        },
+        {
+          "name": "La Malédiction",
+          "description": "La figurine responsable de la mort d'un Roi des Tombes ou d'un Prince des Tombes doit immédiatement réussir un test de Commandement sous peine de subir 1D6 blessures sans aucune sauvegarde. Si la mort est due à une unité, répartissez les blessures comme au tir ; dans un combat multiple, toutes les unités impliquées doivent tester."
+        },
+        {
+          "name": "Que ma Volonté Soit Faite",
+          "description": "Un Roi des Tombes lance deux incantations de niveau de puissance 1D6 et un Prince des Tombes en lance une de niveau de puissance 1D6 : Incantation de Célérité de Mankara ou Incantation de Juste Châtiment d'Horekhah (le Roi peut lancer deux fois la même)."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 2,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "shield",
+              "name": "Bouclier",
+              "name_en": "Shield",
+              "cost": 2,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armes additionnelles",
+          "max": 1,
+          "options": [
+            {
+              "id": "great_weapon",
+              "name": "Arme lourde",
+              "name_en": "Great Weapon",
+              "cost": 4,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "flail",
+              "name": "Fléau",
+              "name_en": "Flail",
+              "cost": 2,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "chariot",
+          "name": "Char Squelette",
+          "name_en": "Chariot",
+          "cost": 45,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Char",
+              "M": "",
+              "CC": "",
+              "CT": "",
+              "F": "4",
+              "E": "4",
+              "PV": "3",
+              "I": "",
+              "A": "",
+              "Cd": "",
+              "Svg": "",
+              "Inv": "",
+              "PU": "(3)",
+              "Socle": "50x100"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 50,
+      "allowed_magic_categories": [
+        "armour",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "tomb_kings_liche_priest",
+      "name": "Prêtre Liche",
+      "name_en": "Liche Priest",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 115,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Prêtre Liche",
+          "M": "4",
+          "CC": "3",
+          "CT": "3",
+          "F": "3",
+          "E": "3",
+          "PV": "2",
+          "I": "2",
+          "A": "1",
+          "Cd": "8",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Morts-Vivants",
+          "description": "Suit les règles des Morts-Vivants : provoquent la Peur, Immunisés à la Psychologie, Indémoralisables, ne peuvent pas faire de marche forcée, ne peuvent ni fuir ni poursuivre en réaction à une charge, perdent 1 PV par point de défaite au résultat de combat et s'effritent si le Hiérophante ou le Général mort-vivant est détruit."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [
+        {
+          "id": "skeletal_steed",
+          "name": "Coursier squelette",
+          "name_en": "Skeletal Steed",
+          "cost": 8,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Coursier Squelette",
+              "M": "8",
+              "CC": "2",
+              "CT": "0",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "2",
+              "A": "1",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "25x50"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 50,
+      "allowed_magic_categories": [
+        "arcane",
+        "enchanted",
+        "talismans",
+        "weapons"
+      ],
+      "magic": {
+        "is_wizard": true,
+        "base_level": 1,
+        "max_level": 1,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 1
+      }
+    },
+    {
+      "id": "tomb_kings_skeleton_heavy_horsemen",
+      "name": "Cavaliers Squelettes Lourds",
+      "name_en": "Skeleton Heavy Horsemen",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 16,
+      "min_size": 5,
+      "max_size": 16,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Cavalier Squelette Lourd",
+          "M": "4",
+          "CC": "2",
+          "CT": "2",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "-"
+        },
+        {
+          "name": "Coursier Squelette",
+          "M": "8",
+          "CC": "2",
+          "CT": "0",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "25x50"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Morts-Vivants",
+          "description": "Suit les règles des Morts-Vivants : provoquent la Peur, Immunisés à la Psychologie, Indémoralisables, ne peuvent pas faire de marche forcée, ne peuvent ni fuir ni poursuivre en réaction à une charge, perdent 1 PV par point de défaite au résultat de combat et s'effritent si le Hiérophante ou le Général mort-vivant est détruit."
+        }
+      ],
+      "default_equipment": [
+        "Lance (monté)",
+        "Arme de base",
+        "Armure légère",
+        "Bouclier"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard bearer",
+          "cost": 14,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 50
+        },
+        {
+          "id": "champion",
+          "name": "Champion",
+          "name_en": "Champion",
+          "cost": 14,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Skeleton Heavy Horsemen Champion",
+              "M": "4",
+              "CC": "2",
+              "CT": "2",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "2",
+              "A": "2",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": ""
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 7,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 50,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "tomb_kings_skeleton_light_horsemen",
+      "name": "Cavaliers Squelettes Légers",
+      "name_en": "Skeleton Light Horsemen",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 14,
+      "min_size": 5,
+      "max_size": 16,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Cavalier Squelette Léger",
+          "M": "4",
+          "CC": "2",
+          "CT": "2",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "-"
+        },
+        {
+          "name": "Coursier Squelette",
+          "M": "8",
+          "CC": "2",
+          "CT": "0",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "25x50"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Morts-Vivants",
+          "description": "Suit les règles des Morts-Vivants : provoquent la Peur, Immunisés à la Psychologie, Indémoralisables, ne peuvent pas faire de marche forcée, ne peuvent ni fuir ni poursuivre en réaction à une charge, perdent 1 PV par point de défaite au résultat de combat et s'effritent si le Hiérophante ou le Général mort-vivant est détruit."
+        },
+        {
+          "name": "Cavalerie Légère",
+          "description": "Suit les règles de la Cavalerie Légère : reformations gratuites durant le mouvement, tir possible après une marche forcée ou un ralliement, mouvement normal après ralliement d'une fuite volontaire, et aucun bonus de rang au corps à corps."
+        }
+      ],
+      "default_equipment": [
+        "Arme de base",
+        "Arc"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard bearer",
+          "cost": 14,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 7,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "champion",
+          "name": "Champion",
+          "name_en": "Champion",
+          "cost": 14,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Skeleton Light Horsemen Champion",
+              "M": "4",
+              "CC": "2",
+              "CT": "2",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "2",
+              "A": "2",
+              "Cd": "5",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "-"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "tomb_kings_skeleton_warriors",
+      "name": "Guerriers Squelettes",
+      "name_en": "Skeleton Warriors",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 8,
+      "min_size": 10,
+      "max_size": 40,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Guerriers Squelettes",
+          "M": "4",
+          "CC": "2",
+          "CT": "2",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "3",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Morts-Vivants",
+          "description": "Suit les règles des Morts-Vivants : provoquent la Peur, Immunisés à la Psychologie, Indémoralisables, ne peuvent pas faire de marche forcée, ne peuvent ni fuir ni poursuivre en réaction à une charge, perdent 1 PV par point de défaite au résultat de combat et s'effritent si le Hiérophante ou le Général mort-vivant est détruit."
+        }
+      ],
+      "default_equipment": [
+        "Arc",
+        "Bouclier",
+        "Arme de base"
+      ],
+      "option_groups": [
+        {
+          "name": "Arcs ou Lances et Boucliers",
+          "max": 1,
+          "options": [
+            {
+              "id": "spear_and_shield",
+              "name": "Lance et Bouclier",
+              "name_en": "Spear and Shield",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        },
+        {
+          "name": "Armes et Armures",
+          "max": 99,
+          "options": [
+            {
+              "id": "light_armour",
+              "name": "Armure légère",
+              "name_en": "Light Armour",
+              "cost": 0,
+              "cost_per_model": 1,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 25
+        },
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 5,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "champion",
+          "name": "Champion",
+          "name_en": "Champion",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Skeleton Warriors Champion",
+              "M": "4",
+              "CC": "2",
+              "CT": "2",
+              "F": "3",
+              "E": "3",
+              "PV": "1",
+              "I": "2",
+              "A": "2",
+              "Cd": "3",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "20x20"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 25,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "tomb_kings_tomb_swarm",
+      "name": "Nuées des Tombes",
+      "name_en": "Tomb Swarm",
+      "slot": "core",
+      "slot_weights": {
+        "core": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": false,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 45,
+      "min_size": 1,
+      "max_size": 5,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Nuée des Tombes",
+          "M": "4",
+          "CC": "3",
+          "CT": "0",
+          "F": "2",
+          "E": "2",
+          "PV": "5",
+          "I": "1",
+          "A": "5",
+          "Cd": "10",
+          "Svg": "",
+          "Inv": "",
+          "PU": "3",
+          "Socle": "40x40"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Morts-Vivants",
+          "description": "Suit les règles des Morts-Vivants : provoquent la Peur, Immunisés à la Psychologie, Indémoralisables, ne peuvent pas faire de marche forcée, ne peuvent ni fuir ni poursuivre en réaction à une charge, perdent 1 PV par point de défaite au résultat de combat et s'effritent si le Hiérophante ou le Général mort-vivant est détruit."
+        },
+        {
+          "name": "Surgi des Sables",
+          "description": "Après le déploiement, placez un marqueur n'importe où sur la table pour chaque unité enfouie. À partir du tour 2, lancez 1D6 : elle émerge sur 4+ au tour 2, 3+ au tour 3, 2+ au tour 4 et automatiquement au tour 5. Déplacez le marqueur avec un dé de dispersion et un dé d'artillerie : si elle surgit sous un ennemi, elle compte comme chargeant ; sinon elle se déplace et charge normalement (un incident de tir suit le tableau d'incident d'enfouissement)."
+        },
+        {
+          "name": "Nuée",
+          "description": "Regroupées sur des socles de 40 x 40 mm, chaque socle est traité comme une figurine unique dotée de plusieurs Points de Vie et Attaques, combattant à plein potentiel jusqu'à sa destruction. Les Nuées sont Indémoralisables et ne peuvent être rejointes par aucun personnage."
+        },
+        {
+          "name": "Tirailleurs",
+          "description": "L'unité combat en formation dispersée selon les règles de Tirailleurs (ligne de vue à 360°, reformations libres, malus de -1 pour être touchée au tir, aucun bonus de rang)."
+        },
+        {
+          "name": "Attaques Empoisonnées",
+          "description": "Tout jet pour toucher naturel de 6 blesse automatiquement la cible (les sauvegardes s'appliquent normalement)."
+        }
+      ],
+      "default_equipment": [],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "tomb_kings_carrion",
+      "name": "Charognards",
+      "name_en": "Carrion",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 24,
+      "min_size": 3,
+      "max_size": 10,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Charognard",
+          "M": "2",
+          "CC": "3",
+          "CT": "0",
+          "F": "3",
+          "E": "4",
+          "PV": "2",
+          "I": "3",
+          "A": "2",
+          "Cd": "4",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "40x40"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Unité Volante",
+          "description": "Suit les règles des unités de créatures volantes (Tirailleurs, Puissance d'Unité de 1 par figurine ou socle, mouvement de vol de 20 ps ; réduit à 10 ps pour les Nuées de Chauves-Souris)."
+        }
+      ],
+      "default_equipment": [
+        "Viscious beak"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "tomb_kings_chariots",
+      "name": "Chars Squelettes",
+      "name_en": "Chariots",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": true,
+      "base_cost": 0,
+      "model_cost": 40,
+      "min_size": 3,
+      "max_size": 12,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Char Squelette",
+          "M": "-",
+          "CC": "-",
+          "CT": "-",
+          "F": "4",
+          "E": "4",
+          "PV": "3",
+          "I": "-",
+          "A": "-",
+          "Cd": "-",
+          "Svg": "5+",
+          "Inv": "",
+          "PU": "3",
+          "Socle": "50x100mm"
+        },
+        {
+          "name": "Aurige Squelette (x2)",
+          "M": "-",
+          "CC": "2",
+          "CT": "2",
+          "F": "3",
+          "E": "-",
+          "PV": "-",
+          "I": "2",
+          "A": "1",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "",
+          "Socle": ""
+        },
+        {
+          "name": "Coursier Squelette (x2)",
+          "M": "8",
+          "CC": "2",
+          "CT": "0",
+          "F": "3",
+          "E": "-",
+          "PV": "-",
+          "I": "2",
+          "A": "1",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "",
+          "Socle": ""
+        }
+      ],
+      "rules": [
+        {
+          "name": "Chars Légers",
+          "description": "Suivent les règles des chars avec les exceptions suivantes : peuvent former des unités de chars, infligent 1D3 touches d'impact chacun, possèdent une Puissance d'Unité de 3, et les tirs contre un char monté par un personnage touchent le personnage sur 5+."
+        },
+        {
+          "name": "Morts-Vivants",
+          "description": "Suit les règles des Morts-Vivants : provoquent la Peur, Immunisés à la Psychologie, Indémoralisables, ne peuvent pas faire de marche forcée, ne peuvent ni fuir ni poursuivre en réaction à une charge, perdent 1 PV par point de défaite au résultat de combat et s'effritent si le Hiérophante ou le Général mort-vivant est détruit."
+        }
+      ],
+      "default_equipment": [
+        "Armour Save 5+"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 20,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 50
+        },
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 10,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "champion",
+          "name": "Champion",
+          "name_en": "Champion",
+          "cost": 20,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Chariot Skeleton Crew Champion",
+              "M": "",
+              "CC": "2",
+              "CT": "2",
+              "F": "3",
+              "E": "",
+              "PV": "",
+              "I": "2",
+              "A": "2",
+              "Cd": "3",
+              "Svg": "",
+              "Inv": "",
+              "PU": "-",
+              "Socle": "-"
+            }
+          ],
+          "banner_allowance": 0
+        }
+      ],
+      "unit_banner_allowance": 50,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "tomb_kings_tomb_guard",
+      "name": "Gardiens des Tombes",
+      "name_en": "Tomb Guard",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 12,
+      "min_size": 10,
+      "max_size": 25,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Gardien des Tombes",
+          "M": "4",
+          "CC": "3",
+          "CT": "3",
+          "F": "4",
+          "E": "4",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "8",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Lames Sépulcrales",
+          "description": "Toute arme ordinaire portée par un Gardien des Tombes, un Gardien de l'Arche ou un Porte-Enseigne compte comme une arme magique dotée de la règle Coup Fatal (ne s'applique pas aux armes magiques choisies dans la liste d'objets magiques)."
+        },
+        {
+          "name": "Morts-Vivants",
+          "description": "Suit les règles des Morts-Vivants : provoquent la Peur, Immunisés à la Psychologie, Indémoralisables, ne peuvent pas faire de marche forcée, ne peuvent ni fuir ni poursuivre en réaction à une charge, perdent 1 PV par point de défaite au résultat de combat et s'effritent si le Hiérophante ou le Général mort-vivant est détruit."
+        }
+      ],
+      "default_equipment": [
+        "Bouclier",
+        "Arme de base",
+        "Armure légère"
+      ],
+      "option_groups": [],
+      "command_group": [
+        {
+          "id": "champion",
+          "name": "Champion",
+          "name_en": "Champion",
+          "cost": 12,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [
+            {
+              "name": "Tomb Guard Champion",
+              "M": "4",
+              "CC": "3",
+              "CT": "3",
+              "F": "4",
+              "E": "4",
+              "PV": "1",
+              "I": "3",
+              "A": "2",
+              "Cd": "8",
+              "Svg": "",
+              "Inv": "",
+              "PU": "1",
+              "Socle": "20x20"
+            }
+          ],
+          "banner_allowance": 0
+        },
+        {
+          "id": "musician",
+          "name": "Musicien",
+          "name_en": "Musician",
+          "cost": 6,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 0
+        },
+        {
+          "id": "standard_bearer",
+          "name": "Porte-Étendard",
+          "name_en": "Standard Bearer",
+          "cost": 12,
+          "cost_per_model": 0,
+          "included": false,
+          "casting_dice": 0,
+          "dispel_dice": 0,
+          "profiles": [],
+          "banner_allowance": 50
+        }
+      ],
+      "unit_banner_allowance": 50,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "tomb_kings_tomb_scorpion",
+      "name": "Scorpion des Tombes",
+      "name_en": "Tomb Scorpion",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 85,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Scorpion des Tombes",
+          "M": "7",
+          "CC": "4",
+          "CT": "0",
+          "F": "5",
+          "E": "5",
+          "PV": "4",
+          "I": "3",
+          "A": "4",
+          "Cd": "8",
+          "Svg": "",
+          "Inv": "",
+          "PU": "4",
+          "Socle": "50x50"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Amalgames Morts-Vivants",
+          "description": "Subissent toujours 1 blessure de moins que la normale due au résultat de combat (minimum 0) et disposent d'une sauvegarde d'armure de 5+."
+        },
+        {
+          "name": "Surgi des Sables",
+          "description": "Après le déploiement, placez un marqueur n'importe où sur la table pour chaque unité enfouie. À partir du tour 2, lancez 1D6 : elle émerge sur 4+ au tour 2, 3+ au tour 3, 2+ au tour 4 et automatiquement au tour 5. Déplacez le marqueur avec un dé de dispersion et un dé d'artillerie : si elle surgit sous un ennemi, elle compte comme chargeant ; sinon elle se déplace et charge normalement (un incident de tir suit le tableau d'incident d'enfouissement)."
+        },
+        {
+          "name": "Attaques Empoisonnées",
+          "description": "Tout jet pour toucher naturel de 6 blesse automatiquement la cible (les sauvegardes s'appliquent normalement)."
+        },
+        {
+          "name": "Coup Fatal",
+          "description": "Tout jet pour blesser naturel de 6 au corps à corps tue instantanément un adversaire de taille humaine (infanterie ou cavalerie), quel que soit son nombre de Points de Vie, sans sauvegarde d'armure ni Régénération (les sauvegardes invulnérables s'appliquent toujours)."
+        },
+        {
+          "name": "Résistance à la Magie (1)",
+          "description": "Confère 1 dé de dissipation supplémentaire contre chaque sort visant cette unité."
+        }
+      ],
+      "default_equipment": [],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "tomb_kings_ushabti",
+      "name": "Ushabtis",
+      "name_en": "Ushabti",
+      "slot": "special",
+      "slot_weights": {
+        "special": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 0,
+      "model_cost": 65,
+      "min_size": 3,
+      "max_size": 60,
+      "variable_size": true,
+      "profiles": [
+        {
+          "name": "Ushabti",
+          "M": "5",
+          "CC": "4",
+          "CT": "0",
+          "F": "6",
+          "E": "4",
+          "PV": "3",
+          "I": "3",
+          "A": "3",
+          "Cd": "10",
+          "Svg": "",
+          "Inv": "",
+          "PU": "3",
+          "Socle": "40x40"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Amalgames Morts-Vivants",
+          "description": "Subissent toujours 1 blessure de moins que la normale due au résultat de combat (minimum 0) et disposent d'une sauvegarde d'armure de 5+."
+        }
+      ],
+      "default_equipment": [],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "tomb_kings_casket_of_souls",
+      "name": "Arche des Âmes Damnées (0-1)",
+      "name_en": "Casket Of Souls",
+      "slot": "rare",
+      "slot_weights": {
+        "rare": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "base_cost": 165,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "counts_toward_core": false,
+      "max_per_army": 1,
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 0,
+      "is_war_machine": true,
+      "is_chariot": false,
+      "magic_allowance": 0,
+      "unit_banner_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      },
+      "default_equipment": [
+        "2 Gardiens de l'Arche (Arme lourde, Armure légère)"
+      ],
+      "profiles": [
+        {
+          "name": "Arche des Âmes Damnées",
+          "M": "-",
+          "CC": "-",
+          "CT": "-",
+          "F": "-",
+          "E": "10",
+          "PV": "3",
+          "I": "-",
+          "A": "-",
+          "Cd": "-",
+          "Svg": "",
+          "Inv": "",
+          "PU": "3",
+          "Socle": ""
+        },
+        {
+          "name": "Gardien de l'Arche (x2)",
+          "M": "4",
+          "CC": "3",
+          "CT": "2",
+          "F": "4",
+          "E": "4",
+          "PV": "1",
+          "I": "3",
+          "A": "1",
+          "Cd": "8",
+          "Svg": "6+",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20mm"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Terreur",
+          "description": "L'Arche des Âmes Damnées cause la Terreur."
+        },
+        {
+          "name": "Lumière de Mort",
+          "description": "Incantation (2D6) affectant toutes les unités ennemies ayant une ligne de vue sur l'Arche : chaque unité subit (3D6 - Cd) blessures sans sauvegarde d'armure."
+        },
+        {
+          "name": "Gardien Prêtre Liche",
+          "description": "Un Prêtre Liche ou Grand Prêtre Liche de l'armée doit être assigné comme Gardien de l'Arche (ne peut plus quitter l'Arche)."
+        }
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "mounts": []
+    },
+    {
+      "id": "tomb_kings_screaming_skull_catapult",
+      "name": "Catapulte à Crânes Hurlants",
+      "name_en": "Screaming Skull Catapult",
+      "slot": "rare",
+      "slot_weights": {
+        "rare": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": true,
+      "is_chariot": false,
+      "base_cost": 90,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Catapulte à Crânes Hurlants",
+          "M": "-",
+          "CC": "-",
+          "CT": "-",
+          "F": "-",
+          "E": "7",
+          "PV": "3",
+          "I": "-",
+          "A": "-",
+          "Cd": "-",
+          "Svg": "",
+          "Inv": "",
+          "PU": "3",
+          "Socle": ""
+        },
+        {
+          "name": "Servant Squelette (x3)",
+          "M": "4",
+          "CC": "2",
+          "CT": "2",
+          "F": "3",
+          "E": "3",
+          "PV": "1",
+          "I": "2",
+          "A": "1",
+          "Cd": "5",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20mm"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Crânes Hurlants",
+          "description": "Toute unité subissant au moins une blessure d'une Catapulte à Crânes Hurlants doit immédiatement effectuer un test de Panique."
+        },
+        {
+          "name": "Morts-Vivants",
+          "description": "Suit les règles des Morts-Vivants : provoquent la Peur, Immunisés à la Psychologie, Indémoralisables, ne peuvent pas faire de marche forcée, ne peuvent ni fuir ni poursuivre en réaction à une charge, perdent 1 PV par point de défaite au résultat de combat et s'effritent si le Hiérophante ou le Général mort-vivant est détruit."
+        },
+        {
+          "name": "Crânes de l'Ennemi",
+          "description": "Toute unité effectuant un test de Panique provoqué par une Catapulte à Crânes Hurlants équipée de Crânes de l'Ennemi subit un malus de -1 en Commandement pour ce test."
+        }
+      ],
+      "default_equipment": [],
+      "option_groups": [
+        {
+          "name": "Équipement",
+          "max": 99,
+          "options": [
+            {
+              "id": "skull_of_the_foe",
+              "name": "Crâne de l'Ennemi",
+              "name_en": "Skull of the Foe",
+              "cost": 20,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "tomb_kings_bone_giant",
+      "name": "Géant d'Os",
+      "name_en": "Bone Giant",
+      "slot": "rare",
+      "slot_weights": {
+        "rare": 1
+      },
+      "is_special_character": false,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": null,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 220,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Géant d'Os",
+          "M": "6",
+          "CC": "3",
+          "CT": "2",
+          "F": "6",
+          "E": "5",
+          "PV": "6",
+          "I": "1",
+          "A": "4",
+          "Cd": "8",
+          "Svg": "3",
+          "Inv": "",
+          "PU": "6",
+          "Socle": "50x50"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Amalgames Morts-Vivants",
+          "description": "Subissent toujours 1 blessure de moins que la normale due au résultat de combat (minimum 0) et disposent d'une sauvegarde d'armure de 5+."
+        },
+        {
+          "name": "Grande Cible",
+          "description": "Les tireurs ennemis bénéficient d'un bonus de +1 pour toucher cette figurine au tir ; elle peut être vue et tirer par-dessus les figurines de taille normale."
+        },
+        {
+          "name": "Terreur",
+          "description": "Cette unité provoque la Terreur (et la Peur). Toute unité ennemie dans un rayon de 6 ps au début de son tour, chargée par la créature ou voulant la charger doit réussir un test de Commandement (une seule fois par bataille si le test est réussi) sous peine de fuir."
+        },
+        {
+          "name": "Assaut Implacable",
+          "description": "Pour chaque touche blessante infligée par le Géant d'Os lors du tour où il charge (avant les sauvegardes), il obtient immédiatement une Attaque supplémentaire."
+        }
+      ],
+      "default_equipment": [
+        "Armure lourde"
+      ],
+      "option_groups": [
+        {
+          "name": "Armes",
+          "max": 99,
+          "options": [
+            {
+              "id": "giant_bow",
+              "name": "Arc géant",
+              "name_en": "Giant bow",
+              "cost": 30,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "two_hand_weapons",
+              "name": "Deux armes de base",
+              "name_en": "Two Hand Weapons",
+              "cost": 10,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "great_weapon",
+              "name": "Arme lourde",
+              "name_en": "Great Weapon",
+              "cost": 15,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            },
+            {
+              "id": "shield",
+              "name": "Bouclier",
+              "name_en": "Shield",
+              "cost": 30,
+              "cost_per_model": 0,
+              "included": false,
+              "casting_dice": 0,
+              "dispel_dice": 0,
+              "profiles": [],
+              "banner_allowance": 0
+            }
+          ]
+        }
+      ],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": false,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "tomb_kings_settra_the_imperishable",
+      "name": "Settra l'Impérissable",
+      "name_en": "Settra the Imperishable",
+      "slot": "lord",
+      "slot_weights": {
+        "lord": 2
+      },
+      "is_special_character": true,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 625,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Settra",
+          "M": "4",
+          "CC": "7",
+          "CT": "4",
+          "F": "5",
+          "E": "5",
+          "PV": "4",
+          "I": "4",
+          "A": "5",
+          "Cd": "10",
+          "Svg": "2",
+          "Inv": "4",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [],
+      "default_equipment": [
+        "Char des Dieux"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    },
+    {
+      "id": "tomb_kings_khalida_neferher",
+      "name": "Khalida Neferher",
+      "name_en": "Khalida Neferher",
+      "slot": "hero",
+      "slot_weights": {
+        "hero": 1
+      },
+      "is_special_character": true,
+      "chaos_faction": null,
+      "counts_toward_core": true,
+      "max_per_army": 1,
+      "is_war_machine": false,
+      "is_chariot": false,
+      "base_cost": 420,
+      "model_cost": 0,
+      "min_size": 1,
+      "max_size": 1,
+      "variable_size": false,
+      "profiles": [
+        {
+          "name": "Khalida Neferher",
+          "M": "6",
+          "CC": "6",
+          "CT": "4",
+          "F": "4",
+          "E": "5",
+          "PV": "3",
+          "I": "9",
+          "A": "5",
+          "Cd": "10",
+          "Svg": "",
+          "Inv": "",
+          "PU": "1",
+          "Socle": "20x20"
+        }
+      ],
+      "rules": [],
+      "default_equipment": [
+        "Arme de base"
+      ],
+      "option_groups": [],
+      "command_group": [],
+      "unit_banner_allowance": 0,
+      "mounts": [],
+      "can_be_general": true,
+      "can_be_bsb": false,
+      "bsb_cost": 25,
+      "magic_allowance": 0,
+      "allowed_magic_categories": [
+        "enchanted"
+      ],
+      "magic": {
+        "is_wizard": false,
+        "base_level": 0,
+        "max_level": 0,
+        "level_upgrade_cost": 35,
+        "base_casting_dice": 0,
+        "base_dispel_dice": 0
+      }
+    }
+  ],
+  "magic_items": [
+    {
+      "id": "tomb_kings_arcane_enkhil_s_kanopi",
+      "name": "Canope d'Enkhil",
+      "name_en": "Enkhil's Kanopi",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Objet de Sort (Niveau de Puissance 4). Si le sort est lancé avec succès, tous les sorts « Reste en jeu » actuellement actifs sur le champ de bataille sont automatiquement dissipés."
+    },
+    {
+      "id": "tomb_kings_arcane_hieratic_jar",
+      "name": "Jarre Hiératique",
+      "name_en": "Hieratic Jar",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Usage unique. Une fois par partie, durant n'importe quelle phase de Magie des Rois des Tombes, immédiatement après que le Prêtre Liche a lancé son incantation normale, il peut briser la jarre pour lancer aussitôt une incantation supplémentaire durant cette phase."
+    },
+    {
+      "id": "tomb_kings_arcane_neferra_s_plaques_of_mighty_incantations",
+      "name": "Plaques d'Incantations Puissantes de Neferra",
+      "name_en": "Neferra's Plaques of Mighty Incantations",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 30,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Le Prêtre Liche peut choisir de relancer l'ensemble des dés lancés pour déterminer le Niveau de Puissance de n'importe laquelle de ses incantations (tous les dés de ce jet doivent être relancés, et le second résultat s'applique)."
+    },
+    {
+      "id": "tomb_kings_arcane_staff_of_mastery",
+      "name": "Bâton de Maîtrise",
+      "name_en": "Staff of Mastery",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 40,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Le porteur ajoute +1 au total obtenu aux dés pour déterminer le Niveau de Puissance de ses incantations."
+    },
+    {
+      "id": "tomb_kings_arcane_staff_of_ravening",
+      "name": "Bâton de Dévoration",
+      "name_en": "Staff of Ravening",
+      "category": "arcane",
+      "category_fr": "Objets Cabalistiques",
+      "cost": 45,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Objet de Sort (Niveau de Puissance 4). Ce sort est un projectile magique d'une portée de 18 ps qui inflige 3D6 touches de Force 2 à l'unité ennemie ciblée."
+    },
+    {
+      "id": "tomb_kings_armour_armour_of_the_ages",
+      "name": "Armure des Âges",
+      "name_en": "Armour of the Ages",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Compte comme une armure lourde (sauvegarde d'armure de 5+). Le porteur gagne +1 Point de Vie."
+    },
+    {
+      "id": "tomb_kings_armour_scorpion_armour",
+      "name": "Armure du Scorpion",
+      "name_en": "Scorpion Armour",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 40,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Compte comme une armure lourde (sauvegarde d'armure de 5+). Le personnage ne peut jamais subir plus d'une blessure due à la résolution de combat (après les modificateurs tels que la Grande Bannière à 12 ps). S'il accompagne une unité, au plus la moitié des blessures dues au résultat de combat peuvent lui être allouées (et une seule au maximum lui est infligée)."
+    },
+    {
+      "id": "tomb_kings_armour_armour_of_eternity",
+      "name": "Armure d'Éternité",
+      "name_en": "Armour of Eternity",
+      "category": "armour",
+      "category_fr": "Armures Magiques",
+      "cost": 70,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Compte comme une armure légère (sauvegarde d'armure de 6+). Les figurines ennemies doivent relancer tous leurs jets pour blesser réussis contre le personnage."
+    },
+    {
+      "id": "tomb_kings_banners_banner_of_the_undying_legion",
+      "name": "Bannière des Légions Immortelles",
+      "name_en": "Banner of the Undying Legion",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Objet de Sort (Niveau de Puissance 3). Lance l'Incantation d'Invocation de Djedra. Ne peut être lancée que sur l'unité portant cette bannière."
+    },
+    {
+      "id": "tomb_kings_banners_standard_of_the_cursing_word",
+      "name": "Étendard de la Parole Maudite",
+      "name_en": "Standard of the Cursing Word",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Chaque figurine ennemie au contact socle à socle avec le Porte-Étendard au début de la phase de Magie des Rois des Tombes doit réussir un test de Commandement (sur sa propre valeur non modifiée) ou perdre 1 Point de Vie sans sauvegarde d'armure autorisée."
+    },
+    {
+      "id": "tomb_kings_banners_icon_of_rakaph",
+      "name": "Icône de Rakaph",
+      "name_en": "Icon of Rakaph",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 40,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Gardiens des Tombes ou Guerriers Squelettes uniquement. L'unité portant cette bannière peut effectuer une reformation gratuite au début de sa phase de Mouvement, avant les déclarations de charges (elle peut donc charger lors du tour où elle se reforme)."
+    },
+    {
+      "id": "tomb_kings_banners_mirage_standard",
+      "name": "Étendard des Mirages",
+      "name_en": "Mirage Standard",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 40,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Toutes les armes de tir effectuant un jet pour toucher doivent relancer tous leurs jets pour toucher réussis contre l'unité portant cet étendard. Contre les armes de tir ne nécessitant pas de jet pour toucher (telles que les canons et catapultes), toutes les figurines de l'unité bénéficient d'une sauvegarde invulnérable de 5+."
+    },
+    {
+      "id": "tomb_kings_banners_icon_of_the_sacred_eye",
+      "name": "Icône de l'Œil Sacré",
+      "name_en": "Icon of the Sacred Eye",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 50,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Lors du premier round de chaque corps à corps, toutes les figurines de l'unité (montures incluses) bénéficient d'un bonus de +1 pour toucher."
+    },
+    {
+      "id": "tomb_kings_banners_banner_of_the_hidden_dead",
+      "name": "Bannière des Morts Ensevelis",
+      "name_en": "Banner of the Hidden Dead",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 60,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Usage unique. Au début de la partie, désignez une unité de Base de votre armée coûtant au maximum 100 points, qui n'est pas déployée. La bannière peut être activée durant la sous-phase des Autres Mouvements de n'importe quelle phase de Mouvement des Rois des Tombes pour faire surgir l'unité entière dans un rayon de 18 ps autour de la bannière et à plus de 1 ps de toute figurine ennemie. Elle peut se déplacer normalement lors du tour où elle apparaît."
+    },
+    {
+      "id": "tomb_kings_banners_standard_of_the_sands",
+      "name": "Étendard des Sables",
+      "name_en": "Standard of the Sands",
+      "category": "banners",
+      "category_fr": "Bannières Magiques",
+      "cost": 75,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Usage unique. Peut être activé au début de n'importe quel tour adverse. L'adversaire ne peut effectuer aucune marche forcée durant sa phase de Mouvement de ce tour (même les Nains !), bien que les Tirailleurs et les figurines individuelles à pied de taille humaine se déplacent normalement. De plus, toutes les unités adverses tentant de se rallier subissent un malus de -1 en Commandement pour ce tour uniquement."
+    },
+    {
+      "id": "tomb_kings_enchanted_vambraces_of_the_sun",
+      "name": "Bracelets du Soleil",
+      "name_en": "Vambraces of the Sun",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 15,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Une figurine ennemie au contact socle à socle choisie par le porteur perd 1 Attaque (pour une figurine montée, choisissez la monture ou le cavalier ; si elle possède plusieurs types d'attaques, choisissez laquelle est perdue). Sans effet sur les ennemis n'utilisant pas leur valeur d'Attaques, comme les Géants."
+    },
+    {
+      "id": "tomb_kings_enchanted_cloak_of_the_dunes",
+      "name": "Cape des Dunes",
+      "name_en": "Cloak of the Dunes",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Personnage à pied uniquement. Le porteur de cette cape peut voler."
+    },
+    {
+      "id": "tomb_kings_enchanted_icon_of_rulership",
+      "name": "Icône de Souveraineté",
+      "name_en": "Icon of Rulership",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 20,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Personnage sur char uniquement. Peut être choisie en plus d'un autre Objet Enchanté. Le char du personnage bénéficie de +1 en Puissance d'Unité (pour un total de 5)."
+    },
+    {
+      "id": "tomb_kings_enchanted_brooch_of_the_great_desert",
+      "name": "Broche du Grand Désert",
+      "name_en": "Brooch of the Great Desert",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Usage unique. Dès qu'un sort ennemi est lancé, la Broche du Grand Désert peut être utilisée pour le dissiper automatiquement, exactement comme un Parchemin de Dissipation (ne fonctionne pas contre un sort lancé avec un Pouvoir Irrésistible)."
+    },
+    {
+      "id": "tomb_kings_enchanted_chariot_of_fire",
+      "name": "Char de Feu",
+      "name_en": "Chariot of Fire",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Personnage sur char uniquement. Le char du personnage inflige 1D6+1 touches d'impact au lieu de 1D3. Ces touches d'impact comptent à la fois comme des attaques magiques et des attaques enflammées."
+    },
+    {
+      "id": "tomb_kings_enchanted_death_mask_of_kharnut",
+      "name": "Masque Mortuaire de Kharnut",
+      "name_en": "Death Mask of Kharnut",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Le porteur cause la Terreur."
+    },
+    {
+      "id": "tomb_kings_enchanted_blue_khepra",
+      "name": "Khépra Bleu",
+      "name_en": "Blue Khepra",
+      "category": "enchanted",
+      "category_fr": "Objets Enchantés",
+      "cost": 40,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Le porteur et l'unité qu'il accompagne bénéficient de la règle Résistance à la Magie (2), générant 2 dés de Dissipation supplémentaires contre tout sort ennemi qui les cible."
+    },
+    {
+      "id": "tomb_kings_talismans_collar_of_shapesh",
+      "name": "Collier de Shapesh",
+      "name_en": "Collar of Shapesh",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Pour chaque blessure subie par le porteur (après sauvegardes, mais avant toute multiplication de blessures), lancez 1D6 : sur 4+, la blessure est transférée sur n'importe quelle figurine amie située dans un rayon de 4 ps au choix du porteur (qui ne peut effectuer ni sauvegarde d'armure ni sauvegarde invulnérable). Les blessures transférées au corps à corps comptent toujours dans le résultat de combat. Sans effet si aucune figurine amie n'est à portée."
+    },
+    {
+      "id": "tomb_kings_talismans_golden_eye_of_rah_nutt",
+      "name": "Œil d'Or de Rah-Nutt",
+      "name_en": "Golden Eye of Rah-Nutt",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Personnage sur char uniquement. Le char lui-même bénéficie d'une sauvegarde invulnérable de 5+ contre les touches qui le frappent (sans s'appliquer au personnage). De plus, les touches de Force 7 ou plus qui détruisent normalement un char sur le coup n'infligent que leurs dégâts normaux."
+    },
+    {
+      "id": "tomb_kings_talismans_crown_of_kings",
+      "name": "Couronne des Rois",
+      "name_en": "Crown of Kings",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 40,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Roi des Tombes uniquement. Permet au Roi des Tombes de lancer 2D6 pour ses incantations « Que Ma Volonté Soit Faite ! » et de conserver le meilleur résultat."
+    },
+    {
+      "id": "tomb_kings_talismans_golden_ankhra",
+      "name": "Ankhra Doré",
+      "name_en": "Golden Ankhra",
+      "category": "talismans",
+      "category_fr": "Talismans",
+      "cost": 45,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Confère au porteur une sauvegarde invulnérable de 4+."
+    },
+    {
+      "id": "tomb_kings_weapons_serpent_staff",
+      "name": "Bâton Serpent",
+      "name_en": "Serpent Staff",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 25,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Grands Prêtres Liches et Prêtres Liches uniquement. Les attaques portées avec le Bâton Serpent comptent comme des Attaques Empoisonnées. De plus, le porteur peut relancer tous ses jets pour toucher ratés au corps à corps."
+    },
+    {
+      "id": "tomb_kings_weapons_spear_of_antarhak",
+      "name": "Lance d'Antarhak",
+      "name_en": "Spear of Antarhak",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 35,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Suit toutes les règles normales d'une lance. De plus, pour chaque blessure non sauvegardée infligée par la Lance d'Antarhak, le personnage, son char ou l'unité qu'il accompagne récupère immédiatement 1 Point de Vie comme sous l'effet de l'Incantation d'Invocation de Djedra (les blessures infligées par l'ennemi puis soignées comptent tout de même dans le résultat de combat)."
+    },
+    {
+      "id": "tomb_kings_weapons_flail_of_skulls",
+      "name": "Fléau des Crânes",
+      "name_en": "Flail of Skulls",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 45,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Compte comme un fléau (+2 en Force au premier round de corps à corps, nécessite les deux mains). Chaque blessure non sauvegardée est multipliée en 2 Points de Vie perdus."
+    },
+    {
+      "id": "tomb_kings_weapons_crook_and_flail_of_radiance",
+      "name": "Crosse et Fléau de Splendeur",
+      "name_en": "Crook and Flail of Radiance",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 50,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Roi des Tombes ou Prince des Tombes uniquement. Nécessite les deux mains. Confère +1 Attaque et la règle Frappe toujours en premier (si un autre personnage possède également cette règle, résolvez les attaques par ordre d'Initiative)."
+    },
+    {
+      "id": "tomb_kings_weapons_blade_of_setep",
+      "name": "Lame de Setep",
+      "name_en": "Blade of Setep",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 50,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Les armures ordinaires ne confèrent aucune sauvegarde d'armure contre la Lame de Setep. Si une figurine ennemie touchée porte une armure magique, la première touche est automatiquement annulée (ne lancez pas pour blesser), mais son armure magique est détruite pour le reste de la bataille ; les touches suivantes sont résolues normalement."
+    },
+    {
+      "id": "tomb_kings_weapons_the_blade_of_mourning",
+      "name": "Lame du Deuil",
+      "name_en": "The Blade of Mourning",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 50,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Si une unité ennemie subit au moins une blessure de cette lame et perd le corps à corps, tous les malus de Commandement appliqués à son test de Moral sont doublés."
+    },
+    {
+      "id": "tomb_kings_weapons_destroyer_of_eternities",
+      "name": "Destructeur d'Éternités",
+      "name_en": "Destroyer of Eternities",
+      "category": "weapons",
+      "category_fr": "Armes Magiques",
+      "cost": 70,
+      "common": false,
+      "multiple_allowed": false,
+      "description": "Roi des Tombes à pied uniquement. Compte comme une arme lourde et confère la règle spéciale Coup Fatal. Le joueur peut attaquer normalement ou effectuer une attaque spéciale : toutes les figurines ennemies au contact socle à socle avec le Roi des Tombes subissent 2 touches automatiques bénéficiant des règles d'arme lourde et de Coup Fatal (contre un monstre ou un char monté, le cavalier et la monture/le char subissent chacun 2 touches automatiques ; en défi, seul l'adversaire du défi est considéré au contact)."
+    }
+  ]
+}

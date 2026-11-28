@@ -1,0 +1,3906 @@
+{
+    "id": "vampire_counts",
+    "name": "Comtes Vampires",
+    "name_en": "Vampire Counts",
+    "book": "Livre d'Armée : Comtes Vampires (V6 — 2001)",
+    "year": 2001,
+    "era_2003": true,
+    "accent": "#8f1d2c",
+    "emblem": "🦇",
+    "description": "Légions de Morts-Vivants menées par les cinq lignées vampiriques (Von Carstein, Dragons de Sang, Lahmianes, Nécrarques, Strigoï) et leurs Nécromanciens.",
+    "special_rules": [
+        "Général Obligatoire : le Général doit être un Vampire ou un Nécromancien (jamais un Roi Revenant ni un Spectre).",
+        "Lignées Vampiriques : tous les Vampires de l'armée doivent appartenir à la même lignée.",
+        "Seigneur Vampire (0-1) : occupe 1 choix Seigneur + 1 choix Héros (le Comte Vampire n'occupe qu'1 choix Seigneur).",
+        "Loups Funestes et Nuées de Chauves-Souris : ne comptent pas pour le minimum d'unités de Base."
+    ],
+    "lore_access": [
+        "necromancy",
+        "death",
+        "shadow"
+    ],
+    "units": [
+        {
+            "id": "vampire_counts_vampire_count",
+            "name": "Comte Vampire",
+            "name_en": "Vampire Count",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 205,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Comte Vampire",
+                    "M": "6",
+                    "CC": "7",
+                    "CT": "5",
+                    "F": "5",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "7",
+                    "A": "4",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes et Armures",
+                    "max": 2,
+                    "options": [
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "lance",
+                            "name": "Lance de cavalerie",
+                            "name_en": "Lance",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "two_hand_weapons",
+                            "name": "Deux armes de base",
+                            "name_en": "Two Hand Weapons",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armures",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "light_armour",
+                            "name": "Armure légère",
+                            "name_en": "Light Armour",
+                            "cost": 3,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "heavy_armour",
+                            "name": "Armure lourde (Von Carstein / Dragon de Sang)",
+                            "name_en": "Heavy Armour",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "full_plate_armour",
+                            "name": "Armure de plates complète (Dragon de Sang)",
+                            "name_en": "Full Plate Armour",
+                            "cost": 12,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Bouclier & Protection",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier (Dragon de Sang)",
+                            "name_en": "Shield",
+                            "cost": 3,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "winged_nightmare",
+                    "name": "Cauchemar Ailé",
+                    "name_en": "Winged Nightmare",
+                    "cost": 175,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar Ailé",
+                            "M": "6",
+                            "CC": "4",
+                            "CT": "0",
+                            "F": "5",
+                            "E": "5",
+                            "PV": "4",
+                            "I": "2",
+                            "A": "3",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "4",
+                            "Socle": "50x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "nightmare",
+                    "name": "Cauchemar",
+                    "name_en": "Nightmare",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar",
+                            "M": "8",
+                            "CC": "2",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "nightmare_barded",
+                    "name": "Cauchemar caparaçonné",
+                    "name_en": "Nightmare (Barded)",
+                    "cost": 18,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar caparaçonné",
+                            "M": "7",
+                            "CC": "2",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "25x50mm"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "arcane",
+                "armour",
+                "bloodlines",
+                "enchanted",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 1,
+                "max_level": 2,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 1,
+                "base_dispel_dice": 1
+            }
+        },
+        {
+            "id": "vampire_counts_master_necromancer",
+            "name": "Maître Nécromancien",
+            "name_en": "Master Necromancer",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 185,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Maître Nécromancien",
+                    "M": "4",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "3",
+                    "I": "3",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "nightmare",
+                    "name": "Cauchemar",
+                    "name_en": "Nightmare",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar",
+                            "M": "8",
+                            "CC": "2",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "nightmare_barded",
+                    "name": "Cauchemar caparaçonné",
+                    "name_en": "Nightmare (Barded)",
+                    "cost": 18,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar",
+                            "M": "8",
+                            "CC": "2",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "winged_nightmare",
+                    "name": "Cauchemar Ailé",
+                    "name_en": "Winged Nightmare",
+                    "cost": 175,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar Ailé",
+                            "M": "6",
+                            "CC": "4",
+                            "CT": "0",
+                            "F": "5",
+                            "E": "5",
+                            "PV": "4",
+                            "I": "2",
+                            "A": "3",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "4",
+                            "Socle": "50x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "zombie_dragon",
+                    "name": "Dragon Zombie",
+                    "name_en": "Zombie Dragon",
+                    "cost": 300,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Dragon Zombie",
+                            "M": "6",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "6",
+                            "E": "6",
+                            "PV": "6",
+                            "I": "1",
+                            "A": "4",
+                            "Cd": "4",
+                            "Svg": "5",
+                            "Inv": "",
+                            "PU": "6",
+                            "Socle": "50x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "arcane",
+                "enchanted",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 3,
+                "max_level": 4,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 3,
+                "base_dispel_dice": 2
+            }
+        },
+        {
+            "id": "vampire_counts_0_1_vampire_lord",
+            "name": "Seigneur Vampire (0-1)",
+            "name_en": "0-1 Vampire Lord",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1,
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 285,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Seigneur Vampire",
+                    "M": "6",
+                    "CC": "8",
+                    "CT": "6",
+                    "F": "5",
+                    "E": "5",
+                    "PV": "4",
+                    "I": "8",
+                    "A": "5",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes et Armures",
+                    "max": 2,
+                    "options": [
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "lance",
+                            "name": "Lance de cavalerie",
+                            "name_en": "Lance",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "two_hand_weapons",
+                            "name": "Deux armes de base",
+                            "name_en": "Two Hand Weapons",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armures",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "light_armour",
+                            "name": "Armure légère",
+                            "name_en": "Light Armour",
+                            "cost": 3,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "heavy_armour",
+                            "name": "Armure lourde (Von Carstein / Dragon de Sang)",
+                            "name_en": "Heavy Armour",
+                            "cost": 6,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "full_plate_armour",
+                            "name": "Armure de plates complète (Dragon de Sang)",
+                            "name_en": "Full Plate Armour",
+                            "cost": 12,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Bouclier & Protection",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier (Dragon de Sang)",
+                            "name_en": "Shield",
+                            "cost": 3,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "winged_nightmare",
+                    "name": "Cauchemar Ailé",
+                    "name_en": "Winged Nightmare",
+                    "cost": 175,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar Ailé",
+                            "M": "6",
+                            "CC": "4",
+                            "CT": "0",
+                            "F": "5",
+                            "E": "5",
+                            "PV": "4",
+                            "I": "2",
+                            "A": "3",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "4",
+                            "Socle": "50x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "nightmare",
+                    "name": "Cauchemar",
+                    "name_en": "Nightmare",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar",
+                            "M": "8",
+                            "CC": "2",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "zombie_dragon",
+                    "name": "Dragon Zombie",
+                    "name_en": "Zombie Dragon",
+                    "cost": 300,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Dragon Zombie",
+                            "M": "6",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "6",
+                            "E": "6",
+                            "PV": "6",
+                            "I": "1",
+                            "A": "4",
+                            "Cd": "4",
+                            "Svg": "5",
+                            "Inv": "",
+                            "PU": "6",
+                            "Socle": "50x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "nightmare_barded",
+                    "name": "Cauchemar caparaçonné",
+                    "name_en": "Nightmare (Barded)",
+                    "cost": 18,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar caparaçonné",
+                            "M": "7",
+                            "CC": "2",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "25x50mm"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 100,
+            "allowed_magic_categories": [
+                "arcane",
+                "armour",
+                "bloodlines",
+                "enchanted",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 2,
+                "max_level": 3,
+                "level_upgrade_cost": 50,
+                "base_casting_dice": 2,
+                "base_dispel_dice": 1
+            }
+        },
+        {
+            "id": "vampire_counts_vampire_thrall",
+            "name": "Nouveau-Né Vampire",
+            "name_en": "Vampire Thrall",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 80,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Nouveau-Né Vampire",
+                    "M": "6",
+                    "CC": "6",
+                    "CT": "4",
+                    "F": "5",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "6",
+                    "A": "3",
+                    "Cd": "7",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "two_hand_weapons",
+                            "name": "Deux armes de base",
+                            "name_en": "Two Hand Weapons",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "lance",
+                            "name": "Lance de cavalerie",
+                            "name_en": "Lance",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "nightmare",
+                    "name": "Cauchemar",
+                    "name_en": "Nightmare",
+                    "cost": 8,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar",
+                            "M": "8",
+                            "CC": "2",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "nightmare_barded",
+                    "name": "Cauchemar caparaçonné",
+                    "name_en": "Nightmare (Barded)",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar",
+                            "M": "8",
+                            "CC": "2",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": true,
+            "bsb_cost": 25,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "arcane",
+                "armour",
+                "bloodlines",
+                "enchanted",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 1,
+                "max_level": 1,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 1,
+                "base_dispel_dice": 1
+            }
+        },
+        {
+            "id": "vampire_counts_necromancer",
+            "name": "Nécromancien",
+            "name_en": "Necromancer",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 65,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Nécromancien",
+                    "M": "4",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "2",
+                    "I": "3",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "nightmare",
+                    "name": "Cauchemar",
+                    "name_en": "Nightmare",
+                    "cost": 8,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar",
+                            "M": "8",
+                            "CC": "2",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "nightmare_with_barding",
+                    "name": "Cauchemar caparaçonné",
+                    "name_en": "Nightmare with Barding",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar",
+                            "M": "8",
+                            "CC": "2",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "arcane",
+                "enchanted",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 1,
+                "max_level": 2,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 1,
+                "base_dispel_dice": 1
+            }
+        },
+        {
+            "id": "vampire_counts_wight_lord",
+            "name": "Roi Revenant",
+            "name_en": "Wight Lord",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 60,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Roi Revenant",
+                    "M": "4",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "4",
+                    "A": "3",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Lames de Revenant",
+                    "description": "Toute arme ordinaire portée par un Revenant compte comme une arme magique dotée de la règle Coup Fatal (les autres règles de l'arme restent applicables). Ne s'applique pas aux armes magiques achetées par un Seigneur Revenant."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes",
+                    "max": 2,
+                    "options": [
+                        {
+                            "id": "halberds",
+                            "name": "Hallebardes",
+                            "name_en": "Halberds",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "great_weapon",
+                            "name": "Arme lourde",
+                            "name_en": "Great Weapon",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "lance",
+                            "name": "Lance de cavalerie",
+                            "name_en": "Lance",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Armures",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "heavy_armour",
+                            "name": "Armure lourde",
+                            "name_en": "Heavy Armour",
+                            "cost": 4,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "light_armour",
+                            "name": "Armure légère",
+                            "name_en": "Light Armour",
+                            "cost": 2,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "nightmare",
+                    "name": "Cauchemar",
+                    "name_en": "Nightmare",
+                    "cost": 8,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar",
+                            "M": "8",
+                            "CC": "2",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "nightmare_barded",
+                    "name": "Cauchemar caparaçonné",
+                    "name_en": "Nightmare (Barded)",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar",
+                            "M": "8",
+                            "CC": "2",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": false,
+            "can_be_bsb": true,
+            "bsb_cost": 25,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "armour",
+                "enchanted",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "vampire_counts_wraith",
+            "name": "Spectre",
+            "name_en": "Wraith",
+            "slot": "hero",
+            "slot_weights": {
+                "hero": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 90,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Spectre",
+                    "M": "6",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "2",
+                    "I": "2",
+                    "A": "2",
+                    "Cd": "7",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Éthéré",
+                    "description": "Créature immatérielle ne subissant aucune pénalité de mouvement en terrain difficile, sur les obstacles ou face aux effets réduisant le mouvement (comme la Rune d'Eau ou l'Abîme de Noirceur), pouvant traverser les bâtiments (mais pas les autres figurines) et ne pouvant être blessée que par des attaques magiques."
+                },
+                {
+                    "name": "Terreur",
+                    "description": "Cette unité provoque la Terreur (et la Peur). Toute unité ennemie dans un rayon de 6 ps au début de son tour, chargée par la créature ou voulant la charger doit réussir un test de Commandement (une seule fois par bataille si le test est réussi) sous peine de fuir."
+                }
+            ],
+            "default_equipment": [
+                "Arme lourde"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "nightmare",
+                    "name": "Cauchemar",
+                    "name_en": "Nightmare",
+                    "cost": 8,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar",
+                            "M": "8",
+                            "CC": "2",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "nightmare_barded",
+                    "name": "Cauchemar caparaçonné",
+                    "name_en": "Nightmare (Barded)",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Cauchemar",
+                            "M": "8",
+                            "CC": "2",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "enchanted",
+                "talismans",
+                "weapons"
+            ],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "vampire_counts_ghouls",
+            "name": "Goules",
+            "name_en": "Ghouls",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 8,
+            "min_size": 5,
+            "max_size": 20,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Goule",
+                    "M": "4",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "3",
+                    "A": "2",
+                    "Cd": "6",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Vivants !",
+                    "description": "Ces créatures ne sont pas des Morts-Vivants et suivent les règles normales de Psychologie."
+                },
+                {
+                    "name": "Charognards",
+                    "description": "Les Goules combattent en bandes indisciplinées et sont traitées en tout point comme des Tirailleurs."
+                },
+                {
+                    "name": "Peur",
+                    "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+                },
+                {
+                    "name": "Attaques Empoisonnées",
+                    "description": "Tout jet pour toucher naturel de 6 blesse automatiquement la cible (les sauvegardes s'appliquent normalement)."
+                }
+            ],
+            "default_equipment": [
+                "Deux armes de base"
+            ],
+            "option_groups": [],
+            "command_group": [
+                {
+                    "id": "ghast",
+                    "name": "Nécrophage",
+                    "name_en": "Ghast",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Nécrophage",
+                            "M": "4",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "3",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "3",
+                            "A": "3",
+                            "Cd": "6",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "vampire_counts_skeletons",
+            "name": "Guerriers Squelettes",
+            "name_en": "Skeletons",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 8,
+            "min_size": 10,
+            "max_size": 40,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Squelette",
+                    "M": "4",
+                    "CC": "2",
+                    "CT": "2",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "3",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Morts-Vivants",
+                    "description": "Suit les règles des Morts-Vivants : provoquent la Peur, Immunisés à la Psychologie, Indémoralisables, ne peuvent pas faire de marche forcée, ne peuvent ni fuir ni poursuivre en réaction à une charge, perdent 1 PV par point de défaite au résultat de combat et s'effritent si le Hiérophante ou le Général mort-vivant est détruit."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Lance de cavalerie",
+                "Armure légère",
+                "Bouclier"
+            ],
+            "option_groups": [],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 5,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "skeleton_captain",
+                    "name": "Capitaine Squelette",
+                    "name_en": "Skeleton Captain",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Capitaine Squelette",
+                            "M": "4",
+                            "CC": "2",
+                            "CT": "2",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "2",
+                            "A": "2",
+                            "Cd": "3",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "vampire_counts_dire_wolves",
+            "name": "Loups Funestes",
+            "name_en": "Dire Wolves",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 10,
+            "min_size": 5,
+            "max_size": 20,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Loup Funeste",
+                    "M": "9",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "3",
+                    "A": "1",
+                    "Cd": "6",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "2",
+                    "Socle": "25x50"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Charge Baveuse",
+                    "description": "Confère un bonus de +1 en Force lors du tour où l'unité charge."
+                },
+                {
+                    "name": "Cavalerie Légère",
+                    "description": "Suit les règles de la Cavalerie Légère : reformations gratuites durant le mouvement, tir possible après une marche forcée ou un ralliement, mouvement normal après ralliement d'une fuite volontaire, et aucun bonus de rang au corps à corps."
+                }
+            ],
+            "default_equipment": [],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "doom_wolf",
+                            "name": "Loup de Sang",
+                            "name_en": "Doom Wolf",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [
+                                {
+                                    "name": "Loup de Sang",
+                                    "M": "9",
+                                    "CC": "3",
+                                    "CT": "0",
+                                    "F": "3",
+                                    "E": "3",
+                                    "PV": "1",
+                                    "I": "3",
+                                    "A": "2",
+                                    "Cd": "6",
+                                    "Svg": "",
+                                    "Inv": "",
+                                    "PU": "2",
+                                    "Socle": "25x50"
+                                }
+                            ],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "vampire_counts_0_1_bat_swarm",
+            "name": "Nuées de Chauves-Souris (0-1)",
+            "name_en": "0-1 Bat Swarm",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 60,
+            "min_size": 1,
+            "max_size": 5,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Nuée de Chauves-Souris",
+                    "M": "1",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "2",
+                    "E": "2",
+                    "PV": "5",
+                    "I": "1",
+                    "A": "5",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "40x40"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Vivants !",
+                    "description": "Ces créatures ne sont pas des Morts-Vivants et suivent les règles normales de Psychologie."
+                },
+                {
+                    "name": "Unité Volante",
+                    "description": "Suit les règles des unités de créatures volantes (Tirailleurs, Puissance d'Unité de 1 par figurine ou socle, mouvement de vol de 20 ps ; réduit à 10 ps pour les Nuées de Chauves-Souris)."
+                },
+                {
+                    "name": "Peur",
+                    "description": "Cette unité provoque la Peur (selon les règles de Psychologie du livre de règles)."
+                }
+            ],
+            "default_equipment": [],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "vampire_counts_zombies",
+            "name": "Zombies",
+            "name_en": "Zombies",
+            "slot": "core",
+            "slot_weights": {
+                "core": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 6,
+            "min_size": 10,
+            "max_size": 40,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Zombie",
+                    "M": "4",
+                    "CC": "2",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "0",
+                    "A": "1",
+                    "Cd": "2",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Écervelés",
+                    "description": "Frappent toujours en dernier au corps à corps."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base"
+            ],
+            "option_groups": [],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 5,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "vampire_counts_fell_bats",
+            "name": "Chauves-Souris Vampires",
+            "name_en": "Fell Bats",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 20,
+            "min_size": 3,
+            "max_size": 10,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Chauve-Souris Vampire",
+                    "M": "1",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "2",
+                    "I": "3",
+                    "A": "2",
+                    "Cd": "6",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "40x40"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Vol",
+                    "description": "Cette figurine ou unité peut voler (mouvement de vol de 20 ps au-dessus des terrains et des unités, selon les règles des créatures volantes)."
+                }
+            ],
+            "default_equipment": [],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "vampire_counts_black_knights",
+            "name": "Chevaliers Noirs",
+            "name_en": "Black Knights",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 23,
+            "min_size": 5,
+            "max_size": 20,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Chevalier Noir",
+                    "M": "4",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "3",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1(2)",
+                    "Socle": "25x50"
+                },
+                {
+                    "name": "Cauchemar",
+                    "M": "8",
+                    "CC": "2",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Lames de Revenant",
+                    "description": "Toute arme ordinaire portée par un Revenant compte comme une arme magique dotée de la règle Coup Fatal (les autres règles de l'arme restent applicables). Ne s'applique pas aux armes magiques achetées par un Seigneur Revenant."
+                }
+            ],
+            "default_equipment": [
+                "Armure lourde",
+                "Bouclier",
+                "Arme de base",
+                "Lance de cavalerie"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "barding",
+                            "name": "Caparaçon",
+                            "name_en": "Barding",
+                            "cost": 0,
+                            "cost_per_model": 2,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 8,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 16,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 50
+                },
+                {
+                    "id": "hell_knight",
+                    "name": "Chevalier Infernal",
+                    "name_en": "Hell knight",
+                    "cost": 16,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Chevalier Infernal",
+                            "M": "4",
+                            "CC": "3",
+                            "CT": "3",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "3",
+                            "A": "2",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 50,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "vampire_counts_grave_guard",
+            "name": "Gardes des Cryptes",
+            "name_en": "Grave Guard",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 12,
+            "min_size": 10,
+            "max_size": 30,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Garde des Cryptes",
+                    "M": "4",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "3",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Lames de Revenant",
+                    "description": "Toute arme ordinaire portée par un Revenant compte comme une arme magique dotée de la règle Coup Fatal (les autres règles de l'arme restent applicables). Ne s'applique pas aux armes magiques achetées par un Seigneur Revenant."
+                }
+            ],
+            "default_equipment": [
+                "Armure lourde",
+                "Arme de base"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes et Armures",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "halberd",
+                            "name": "Hallebarde",
+                            "name_en": "Halberd",
+                            "cost": 0,
+                            "cost_per_model": 2,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "Bouclier & Protection",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "shield",
+                            "name": "Bouclier",
+                            "name_en": "Shield",
+                            "cost": 0,
+                            "cost_per_model": 1,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 6,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 50
+                },
+                {
+                    "id": "crypt_keeper",
+                    "name": "Gardien des Cryptes",
+                    "name_en": "Crypt Keeper",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Gardien des Cryptes",
+                            "M": "4",
+                            "CC": "3",
+                            "CT": "3",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "3",
+                            "A": "2",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": ""
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 50,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "vampire_counts_0_1_spirit_host",
+            "name": "Nuées d'Esprits (0-1)",
+            "name_en": "0-1 Spirit Host",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 65,
+            "min_size": 1,
+            "max_size": 5,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Nuée d'Esprits",
+                    "M": "6",
+                    "CC": "2",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "4",
+                    "I": "1",
+                    "A": "4",
+                    "Cd": "6",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "3",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Nuée",
+                    "description": "Regroupées sur des socles de 40 x 40 mm, chaque socle est traité comme une figurine unique dotée de plusieurs Points de Vie et Attaques, combattant à plein potentiel jusqu'à sa destruction. Les Nuées sont Indémoralisables et ne peuvent être rejointes par aucun personnage."
+                },
+                {
+                    "name": "Éthéré",
+                    "description": "Créature immatérielle ne subissant aucune pénalité de mouvement en terrain difficile, sur les obstacles ou face aux effets réduisant le mouvement (comme la Rune d'Eau ou l'Abîme de Noirceur), pouvant traverser les bâtiments (mais pas les autres figurines) et ne pouvant être blessée que par des attaques magiques."
+                }
+            ],
+            "default_equipment": [],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "vampire_counts_banshee",
+            "name": "Banshee",
+            "name_en": "Banshee",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 90,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Banshee",
+                    "M": "6",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "2",
+                    "I": "4",
+                    "A": "2",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Éthéré",
+                    "description": "Créature immatérielle ne subissant aucune pénalité de mouvement en terrain difficile, sur les obstacles ou face aux effets réduisant le mouvement (comme la Rune d'Eau ou l'Abîme de Noirceur), pouvant traverser les bâtiments (mais pas les autres figurines) et ne pouvant être blessée que par des attaques magiques."
+                },
+                {
+                    "name": "Cri Funèbre",
+                    "description": "Utilisable en phase de Tir (même si la Banshee a fait une marche forcée ou est engagée au corps à corps), avec une portée de 8 ps : lancez 2D6+2 et soustrayez le Commandement de la cible pour déterminer le nombre de blessures infligées sans sauvegarde d'armure (sans effet sur les cibles Immunisées à la Psychologie)."
+                },
+                {
+                    "name": "Figurine Individuelle",
+                    "description": "Une Banshee est traitée comme un personnage à pied pour le mouvement et les tirs ennemis ; elle possède une Puissance d'Unité de 1 et ne peut rejoindre ni unité ni personnage."
+                }
+            ],
+            "default_equipment": [],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "vampire_counts_0_1_black_coach",
+            "name": "Carrosse Noir (0-1)",
+            "name_en": "0-1 Black Coach",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": true,
+            "base_cost": 200,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Carrosse Noir",
+                    "M": "-",
+                    "CC": "-",
+                    "CT": "-",
+                    "F": "5",
+                    "E": "6",
+                    "PV": "4",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "-",
+                    "Svg": "3+",
+                    "Inv": "5+",
+                    "PU": "4",
+                    "Socle": "50x100mm"
+                },
+                {
+                    "name": "Spectre Cocher",
+                    "M": "-",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "-",
+                    "PV": "-",
+                    "I": "2",
+                    "A": "2",
+                    "Cd": "7",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": ""
+                },
+                {
+                    "name": "Cauchemar (x2)",
+                    "M": "8",
+                    "CC": "2",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "-",
+                    "PV": "-",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "",
+                    "Socle": ""
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Nightmares",
+                "Wraith"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "vampire_counts_konrad_von_carstein",
+            "name": "Konrad von Carstein",
+            "name_en": "Konrad von Carstein",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1,
+                "hero": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 440,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Konrad",
+                    "M": "6",
+                    "CC": "9",
+                    "CT": "6",
+                    "F": "5",
+                    "E": "5",
+                    "PV": "4",
+                    "I": "8",
+                    "A": "6",
+                    "Cd": "9",
+                    "Svg": "",
+                    "Inv": "5",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Accès de Rage",
+                    "description": "Konrad von Carstein doit effectuer un test de Commandement au début de chacun de ses tours : en cas d'échec, il devient sujet à la Frénésie jusqu'au début de son tour suivant."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Arme lourde"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "ring_of_the_night",
+                            "name": "Anneau de la Nuit",
+                            "name_en": "Ring of the Night",
+                            "cost": 30,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 1,
+                "max_level": 1,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 1,
+                "base_dispel_dice": 1
+            }
+        },
+        {
+            "id": "vampire_counts_manfred_von_carstein",
+            "name": "Mannfred von Carstein",
+            "name_en": "Manfred von Carstein",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1,
+                "hero": 2
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 690,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Mannfred von Carstein",
+                    "M": "6",
+                    "CC": "7",
+                    "CT": "5",
+                    "F": "5",
+                    "E": "5",
+                    "PV": "4",
+                    "I": "8",
+                    "A": "5",
+                    "Cd": "10",
+                    "Svg": "5",
+                    "Inv": "3",
+                    "PU": "1",
+                    "Socle": ""
+                },
+                {
+                    "name": "Cauchemar",
+                    "M": "8",
+                    "CC": "2",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Aura de Majesté Sombre",
+                "Appel des Loups",
+                "Appel de la Tempête",
+                "Bâton d'Ébène",
+                "Cape des Ténèbres"
+            ],
+            "option_groups": [
+                {
+                    "name": "Équipement",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "sword_of_unholy_power",
+                            "name": "Épée de Pouvoir Impie",
+                            "name_en": "Sword of Unholy Power",
+                            "cost": 40,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 4,
+                "max_level": 4,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 4,
+                "base_dispel_dice": 2
+            }
+        },
+        {
+            "id": "vampire_counts_neferata_the_queen_of_mysteries",
+            "name": "Neferata, la Reine des Mystères",
+            "name_en": "Neferata, the Queen of Mysteries",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1,
+                "hero": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 715,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Neferata, la Reine des Mystères",
+                    "M": "6",
+                    "CC": "7",
+                    "CT": "6",
+                    "F": "5",
+                    "E": "5",
+                    "PV": "4",
+                    "I": "10",
+                    "A": "5",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Baiser de Sang",
+                    "description": "Si Neferata tue un personnage ennemi au corps à corps, elle peut lui accorder le Baiser de Sang : le personnage devient un Vampire Nouveau-Né (profil standard) sous le contrôle du joueur Mort-Vivant, conservant ses objets magiques (sa monture éventuelle se transforme en Cauchemar)."
+                },
+                {
+                    "name": "Créature Céleste",
+                    "description": "Les figurines ennemies au contact socle à socle avec Neferata subissent un malus de -2 en Commandement au lieu du -1 habituel des autres Vampires Lahmianes."
+                }
+            ],
+            "default_equipment": [
+                "Séduction, Domination, Transfixion et Charme"
+            ],
+            "option_groups": [
+                {
+                    "name": "Pouvoirs de Lignée",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "beguile",
+                            "name": "Charme",
+                            "name_en": "Beguile",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "seduction",
+                            "name": "Séduction",
+                            "name_en": "Seduction",
+                            "cost": 55,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "domination",
+                            "name": "Domination",
+                            "name_en": "Domination",
+                            "cost": 40,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "quickblood",
+                            "name": "Rapidité Vampirique",
+                            "name_en": "Quickblood",
+                            "cost": 30,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "innocence_lost",
+                            "name": "Innocence Perdue",
+                            "name_en": "Innocence Lost",
+                            "cost": 25,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "transfix",
+                            "name": "Transfixion",
+                            "name_en": "Transfix",
+                            "cost": 20,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 3,
+                "max_level": 3,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 3,
+                "base_dispel_dice": 2
+            }
+        },
+        {
+            "id": "vampire_counts_sethep_the_merciless",
+            "name": "Sethep le Sans-Pitié",
+            "name_en": "Sethep, the Merciless",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1,
+                "hero": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 485,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Sethep",
+                    "M": "6",
+                    "CC": "6",
+                    "CT": "6",
+                    "F": "5",
+                    "E": "5",
+                    "PV": "4",
+                    "I": "8",
+                    "A": "5",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Accès de Rage",
+                    "description": "Konrad von Carstein doit effectuer un test de Commandement au début de chacun de ses tours : en cas d'échec, il devient sujet à la Frénésie jusqu'au début de son tour suivant."
+                }
+            ],
+            "default_equipment": [
+                "Arme de base",
+                "Bâton de Raukhamon"
+            ],
+            "option_groups": [
+                {
+                    "name": "Pouvoirs de Lignée",
+                    "max": 99,
+                    "options": [
+                        {
+                            "id": "forbidden_lore",
+                            "name": "Savoir Interdit",
+                            "name_en": "Forbidden Lore",
+                            "cost": 15,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "nehekhara_s_noble_blood",
+                            "name": "Sang Noble de Nehekhara",
+                            "name_en": "Nehekhara’s Noble Blood",
+                            "cost": 45,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 4,
+                "max_level": 4,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 4,
+                "base_dispel_dice": 2
+            }
+        },
+        {
+            "id": "vampire_counts_vlad_isabella_von_carstein",
+            "name": "Vlad et Isabella von Carstein",
+            "name_en": "Vlad & Isabella von Carstein",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1,
+                "hero": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 580,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Isabella",
+                    "M": "6",
+                    "CC": "6",
+                    "CT": "4",
+                    "F": "5",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "6",
+                    "A": "3",
+                    "Cd": "8",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": ""
+                },
+                {
+                    "name": "Vlad",
+                    "M": "6",
+                    "CC": "9",
+                    "CT": "6",
+                    "F": "5",
+                    "E": "5",
+                    "PV": "4",
+                    "I": "8",
+                    "A": "5",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": ""
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Amour Éternel",
+                    "description": "Vlad et Isabella doivent être pris ensemble (490 + 90 = 580 pts, 1 choix Seigneur + 1 choix Héros). Si l'un est tué, l'autre devient sujet à la Haine et à la Frénésie pour le reste de la bataille."
+                },
+                {
+                    "name": "Anneau des Carstein",
+                    "description": "Confère une Sauvegarde Invulnérable de 4+ à Vlad et le ressuscite sur 2+ à la fin de la phase avec tous ses PV."
+                },
+                {
+                    "name": "Lignée Von Carstein",
+                    "description": "Vlad (Sorcier Niv. 3) et Isabella (Sorcier Niv. 1) utilisent la Nécromancie et doivent diriger une armée Von Carstein."
+                }
+            ],
+            "default_equipment": [
+                "Armure lourde",
+                "Anneau des Carstein",
+                "Lame Gémissante",
+                "Calice de Sang d'Isabella"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 3,
+                "max_level": 3,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 4,
+                "base_dispel_dice": 3
+            }
+        },
+        {
+            "id": "vampire_counts_zacharias_the_everliving",
+            "name": "Zacharias l'Éternel",
+            "name_en": "Zacharias the Everliving",
+            "slot": "lord",
+            "slot_weights": {
+                "lord": 1,
+                "hero": 1
+            },
+            "is_special_character": true,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 715,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Zacharias l'Éternel",
+                    "M": "6",
+                    "CC": "6",
+                    "CT": "6",
+                    "F": "5",
+                    "E": "5",
+                    "PV": "4",
+                    "I": "8",
+                    "A": "5",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "4",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [],
+            "default_equipment": [
+                "Arme de base",
+                "Diadème de Rathek (Talisman)",
+                "Livre de Nagash (Objet Cabalistique)",
+                "Parchemins de Semhtep (Objet Cabalistique)",
+                "Bâton de Kaphamon (Objet Enchanté)"
+            ],
+            "option_groups": [
+                {
+                    "name": "Pouvoirs de Lignée (Nécrarque)",
+                    "max": 6,
+                    "options": [
+                        {
+                            "id": "dark_acolyte",
+                            "name": "Acolyte Noir",
+                            "name_en": "Dark Acolyte",
+                            "cost": 25,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 1,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "forbidden_lore",
+                            "name": "Savoir Interdit",
+                            "name_en": "Forbidden Lore",
+                            "cost": 15,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "master_of_the_black_arts",
+                            "name": "Maître des Arts Noirs",
+                            "name_en": "Master of the Black Arts",
+                            "cost": 20,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "the_awakening",
+                            "name": "L'Éveil",
+                            "name_en": "The Awakening",
+                            "cost": 25,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "unholy_cynosure",
+                            "name": "Cynosure Impie",
+                            "name_en": "Unholy Cynosure",
+                            "cost": 20,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "nehekhara_s_noble_blood",
+                            "name": "Sang Noble de Nehekhara",
+                            "name_en": "Nehekhara’s Noble Blood",
+                            "cost": 45,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [
+                {
+                    "id": "zombie_dragon",
+                    "name": "Dragon Zombie",
+                    "name_en": "Zombie Dragon",
+                    "cost": 300,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Dragon Zombie",
+                            "M": "6",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "6",
+                            "E": "6",
+                            "PV": "6",
+                            "I": "1",
+                            "A": "4",
+                            "Cd": "4",
+                            "Svg": "5",
+                            "Inv": "",
+                            "PU": "6",
+                            "Socle": "50x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 4,
+                "max_level": 4,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 4,
+                "base_dispel_dice": 2
+            }
+        }
+    ],
+    "magic_items": [
+        {
+            "id": "vampire_counts_arcane_spell_familiar",
+            "name": "Familier de Sort",
+            "name_en": "Spell Familiar",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le porteur connaît un sort de plus que la normale pour son niveau de magie. Cela n'augmente pas son niveau de sorcier."
+        },
+        {
+            "id": "vampire_counts_arcane_black_periapt",
+            "name": "Périapte Noir",
+            "name_en": "Black Periapt",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "À la fin de n'importe quelle phase de Magie, le porteur peut conserver un dé de Pouvoir ou de Dissipation inutilisé (issu de sa propre réserve ou de celle de son adversaire) afin de l'ajouter à sa réserve de dés de Pouvoir ou de Dissipation lors de la phase de Magie suivante."
+        },
+        {
+            "id": "vampire_counts_arcane_book_of_arkhan",
+            "name": "Livre d'Arkhan",
+            "name_en": "Book of Arkhan",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Objet de Sort (Niveau de Puissance 3). Le porteur peut lancer le sort Danse Macabre de Vanhel une fois par phase de Magie sans utiliser de dés de Pouvoir. Lancez 1D6 après chaque utilisation : sur un 1, son énergie est épuisée et le Livre ne peut plus être utilisé pour le reste de la bataille."
+        },
+        {
+            "id": "vampire_counts_arcane_warrior_familiar",
+            "name": "Familier Guerrier",
+            "name_en": "Warrior Familiar",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Interdit aux Vampires Dragons de Sang. Au début de chaque phase de Corps à Corps, avant que les coups ne soient portés, le Familier inflige une touche automatique de Force 5 à une figurine ennemie au choix du sorcier parmi celles au contact socle à socle avec lui."
+        },
+        {
+            "id": "vampire_counts_arcane_staff_of_damnation",
+            "name": "Bâton de Damnation",
+            "name_en": "Staff of Damnation",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Objet de Sort (Niveau de Puissance 4). Une fois par phase de Magie amie, le porteur peut libérer le pouvoir du bâton : toutes les unités Mort-Vivantes situées dans un rayon de 12 ps sont affectées par le sort Vigueur Infernale. Lancez 1D6 après chaque utilisation : sur un 1, le bâton est épuisé et ne peut plus être utilisé pour le reste de la bataille."
+        },
+        {
+            "id": "vampire_counts_arcane_power_familiar",
+            "name": "Familier de Pouvoir",
+            "name_en": "Power Familiar",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Interdit aux Vampires Dragons de Sang. Le familier ajoute +1 dé à la réserve de dés de Pouvoir ainsi que +1 dé à la réserve de dés de Dissipation du camp du porteur."
+        },
+        {
+            "id": "vampire_counts_armour_the_cursed_shield_of_mousillon",
+            "name": "Bouclier Maudit de Moussillon",
+            "name_en": "The Cursed Shield of Mousillon",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Interdit aux Vampires Nécrarques et Lahmianes. Confère une sauvegarde d'armure de 6+ pouvant être combinée normalement avec d'autres équipements. Une figurine ennemie au contact socle à socle (au choix du porteur) perd 1 Attaque. Tous les Chevaliers et personnages bretonniens sont sujets à la Haine envers le porteur de ce bouclier."
+        },
+        {
+            "id": "vampire_counts_armour_the_flayed_hauberk",
+            "name": "Haubert de l'Écorché",
+            "name_en": "The Flayed Hauberk",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Interdit aux Vampires Nécrarques et Lahmianes. Cette armure rouge sombre évoquant un corps écorché confère une sauvegarde d'armure de 1+ qui ne peut être améliorée par aucun moyen."
+        },
+        {
+            "id": "vampire_counts_armour_armour_of_bone",
+            "name": "Armure d'Os",
+            "name_en": "Armour of Bone",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère une sauvegarde d'armure de 5+ pouvant être combinée avec d'autres équipements. Un Sorcier peut porter cette armure sans perdre sa capacité à lancer des sorts. Lorsque le porteur rate sa première sauvegarde d'armure (ou est blessé par une attaque n'autorisant aucune sauvegarde d'armure), l'armure tombe en poussière et est détruite, mais la blessure est ignorée."
+        },
+        {
+            "id": "vampire_counts_armour_wailing_helm",
+            "name": "Heaume Hurlant",
+            "name_en": "Wailing Helm",
+            "category": "armour",
+            "category_fr": "Armures Magiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère une sauvegarde d'armure de 6+ pouvant être combinée normalement avec d'autres armures. De plus, le porteur cause la Terreur."
+        },
+        {
+            "id": "vampire_counts_banners_banner_of_the_dead_legion",
+            "name": "Bannière des Légions Mortes",
+            "name_en": "Banner of the Dead Legion",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Double la Puissance d'Unité pour déterminer la Peur et le résultat de combat."
+        },
+        {
+            "id": "vampire_counts_banners_standard_of_hellish_vigour",
+            "name": "Étendard de Vigueur Infernale",
+            "name_en": "Standard of Hellish Vigour",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "L'unité peut effectuer des marches forcées même hors de portée du Général."
+        },
+        {
+            "id": "vampire_counts_banners_screaming_banner",
+            "name": "Bannière Hurlante",
+            "name_en": "Screaming Banner",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Les ennemis ratant un test de Peur lancent 3D6 et gardent les 2 plus hauts."
+        },
+        {
+            "id": "vampire_counts_banners_banner_of_the_barrows",
+            "name": "Bannière des Tertres",
+            "name_en": "Banner of the Barrows",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "+1 pour toucher au corps à corps pour les Revenants."
+        },
+        {
+            "id": "vampire_counts_banners_drakenhof_banner",
+            "name": "Bannière de Drakenhof",
+            "name_en": "Drakenhof Banner",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Bannière Magique (LA 2001) : améliore la Régénération de l'unité et renforce sa résistance aux blessures."
+        },
+        {
+            "id": "vampire_counts_banners_banner_of_doom",
+            "name": "Bannière de Malédiction",
+            "name_en": "Banner of Doom",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Toutes les unités à 12 ps reçoivent une sauvegarde invulnérable de 5+ contre les tirs."
+        },
+        {
+            "id": "vampire_counts_banners_hell_banner",
+            "name": "Bannière Infernale",
+            "name_en": "Hell Banner",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 65,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "L'unité portant cette bannière provoque la Terreur."
+        },
+        {
+            "id": "vampire_counts_bloodlines_beguile",
+            "name": "Charme [Lahmiane]",
+            "name_en": "Beguile",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 10,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Un personnage ennemi au contact subit -2 en CC contre la Vampire."
+        },
+        {
+            "id": "vampire_counts_bloodlines_honour_or_death",
+            "name": "Honneur ou Mort [Dragon de Sang]",
+            "name_en": "Honour or Death",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 10,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Si le Vampire tue un personnage ennemi en défi, toutes les unités ennemies dans 12 ps effectuent un test de Panique."
+        },
+        {
+            "id": "vampire_counts_bloodlines_earthbind",
+            "name": "Lien à la Terre [Von Carstein]",
+            "name_en": "Earthbind",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 10,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Réduit de 1 la perte de PV due à l'instabilité mort-vivante pour le Vampire et son unité."
+        },
+        {
+            "id": "vampire_counts_bloodlines_wolf_lord",
+            "name": "Seigneur des Loups [Von Carstein]",
+            "name_en": "Wolf Lord",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 10,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le Vampire peut rejoindre des unités de Loups Funestes et leur permet d'effectuer des marches forcées."
+        },
+        {
+            "id": "vampire_counts_bloodlines_strength_of_steel",
+            "name": "Force Surnaturelle [Dragon de Sang]",
+            "name_en": "Strength of Steel",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "+1 en Force lors du tour où le Vampire charge."
+        },
+        {
+            "id": "vampire_counts_bloodlines_forbidden_lore",
+            "name": "Savoir Interdit [Nécrarque]",
+            "name_en": "Forbidden Lore",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le Vampire choisit ses sorts de Nécromancie au lieu de les tirer au hasard."
+        },
+        {
+            "id": "vampire_counts_bloodlines_unholy_cynosure",
+            "name": "Cynosure Impie [Nécrarque]",
+            "name_en": "Unholy Cynosure",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Les Morts-Vivants à 12 ps réduisent de 1 leurs pertes dues à l'instabilité de combat."
+        },
+        {
+            "id": "vampire_counts_bloodlines_wolf_form",
+            "name": "Forme de Loup [Von Carstein]",
+            "name_en": "Wolf Form",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le Mouvement du Vampire à pied passe à 9 ps."
+        },
+        {
+            "id": "vampire_counts_bloodlines_master_of_the_black_arts",
+            "name": "Maître des Arts Noirs [Nécrarque]",
+            "name_en": "Master of the Black Arts",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Ajoute +1 Dé de Pouvoir gratuit à chaque phase de magie."
+        },
+        {
+            "id": "vampire_counts_bloodlines_iron_sinews",
+            "name": "Muscles d'Acier [Strigoï]",
+            "name_en": "Iron Sinews",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "+1 en Force au corps à corps."
+        },
+        {
+            "id": "vampire_counts_bloodlines_transfix",
+            "name": "Transfixion [Lahmiane]",
+            "name_en": "Transfix",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Force une figurine ennemie au contact à relancer ses jets pour toucher réussis."
+        },
+        {
+            "id": "vampire_counts_bloodlines_dark_acolyte",
+            "name": "Acolyte Noir [Nécrarque]",
+            "name_en": "Dark Acolyte",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "+1 Niveau de Magie (et +1 sort connu, +1 Dé de Pouvoir)."
+        },
+        {
+            "id": "vampire_counts_bloodlines_summon_wolves",
+            "name": "Appel des Loups [Von Carstein]",
+            "name_en": "Summon Wolves",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique : invoque une unité de 1D6+4 Loups Funestes dans un rayon de 12 ps."
+        },
+        {
+            "id": "vampire_counts_bloodlines_aura_of_dark_majesty",
+            "name": "Aura de Majesté Sombre [Von Carstein]",
+            "name_en": "Aura of Dark Majesty",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Toute unité ennemie dans un rayon de 6 ps subit -1 en Commandement."
+        },
+        {
+            "id": "vampire_counts_bloodlines_master_strike",
+            "name": "Coup de Maître [Dragon de Sang]",
+            "name_en": "Master Strike",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le Vampire bénéficie de la règle Coup Fatal."
+        },
+        {
+            "id": "vampire_counts_bloodlines_innocence_lost",
+            "name": "Innocence Perdue [Lahmiane]",
+            "name_en": "Innocence Lost",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "La Vampire frappe toujours en premier au corps à corps."
+        },
+        {
+            "id": "vampire_counts_bloodlines_summon_ghouls",
+            "name": "Invocation des Goules [Strigoï]",
+            "name_en": "Summon Ghouls",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique : invoque 1D6+4 Goules sur le champ de bataille."
+        },
+        {
+            "id": "vampire_counts_bloodlines_the_awakening",
+            "name": "L'Éveil [Nécrarque]",
+            "name_en": "The Awakening",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Ajoute +1 figurine supplémentaire relevée lors de toute Invocation de Nehek."
+        },
+        {
+            "id": "vampire_counts_bloodlines_heart_piercing",
+            "name": "Transperce-Cœur [Dragon de Sang]",
+            "name_en": "Heart Piercing",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le Vampire relance ses jets pour blesser ratés lors de son premier tour de corps à corps."
+        },
+        {
+            "id": "vampire_counts_bloodlines_red_fury",
+            "name": "Fureur Rouge [Dragon de Sang]",
+            "name_en": "Red Fury",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Pour chaque blessure non sauvegardée infligée au corps à corps, le Vampire effectue immédiatement une attaque supplémentaire."
+        },
+        {
+            "id": "vampire_counts_bloodlines_infinite_hatred",
+            "name": "Haine Infinie [Strigoï]",
+            "name_en": "Infinite Hatred",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le Vampire est sujet à la Haine envers tous les ennemis."
+        },
+        {
+            "id": "vampire_counts_bloodlines_blademaster",
+            "name": "Maître d'Armes [Dragon de Sang]",
+            "name_en": "Blademaster",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le Vampire relance tous ses jets pour toucher ratés au corps à corps."
+        },
+        {
+            "id": "vampire_counts_bloodlines_quickblood",
+            "name": "Rapidité Vampirique [Lahmiane]",
+            "name_en": "Quickblood",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Ajoute +1 Attaque et +2 en Initiative."
+        },
+        {
+            "id": "vampire_counts_bloodlines_walking_death",
+            "name": "Mort Ambulante [Von Carstein]",
+            "name_en": "Walking Death",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Ajoute +1 au résultat de combat du Vampire et de son unité."
+        },
+        {
+            "id": "vampire_counts_bloodlines_spectral_attendants",
+            "name": "Suivants Spectraux [Von Carstein]",
+            "name_en": "Spectral Attendants",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le Vampire est accompagné d'esprits qui attaquent au corps à corps (2 Attaques F3, armes magiques)."
+        },
+        {
+            "id": "vampire_counts_bloodlines_domination",
+            "name": "Domination [Lahmiane]",
+            "name_en": "Domination",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Toute figurine ennemie en défi contre la Vampire doit réussir un test de Cd à -2 ou perdre toutes ses attaques."
+        },
+        {
+            "id": "vampire_counts_bloodlines_bat_form",
+            "name": "Forme de Chauve-Souris [Strigoï]",
+            "name_en": "Bat Form",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le Vampire peut voler (Mouvement 20 ps)."
+        },
+        {
+            "id": "vampire_counts_bloodlines_nehekhara_s_noble_blood",
+            "name": "Sang Noble de Nehekhara [Nécrarque]",
+            "name_en": "Nehekhara's Noble Blood",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Gagne +1 à tous ses jets de lancement de sorts."
+        },
+        {
+            "id": "vampire_counts_bloodlines_massive_monstrosity",
+            "name": "Monstruosité Massive [Strigoï]",
+            "name_en": "Massive Monstrosity",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "+1 Point de Vie et +1 en Force."
+        },
+        {
+            "id": "vampire_counts_bloodlines_call_winds",
+            "name": "Appel de la Tempête [Von Carstein]",
+            "name_en": "Call Winds",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 55,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique : déclenche une tempête empêchant les créatures volantes et les tirs ennemis pendant 1 tour."
+        },
+        {
+            "id": "vampire_counts_bloodlines_curse_of_the_revenant",
+            "name": "Malédiction du Revenant [Strigoï]",
+            "name_en": "Curse of the Revenant",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 55,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le Vampire gagne +1 Point de Vie et la Régénération."
+        },
+        {
+            "id": "vampire_counts_bloodlines_seduction",
+            "name": "Séduction [Lahmiane]",
+            "name_en": "Seduction",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 55,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Une figurine ennemie au contact doit réussir un test de Cd ou ne pas attaquer le Vampire."
+        },
+        {
+            "id": "vampire_counts_bloodlines_summon_bats",
+            "name": "Appel des Chauves-Souris [Von Carstein]",
+            "name_en": "Summon Bats",
+            "category": "bloodlines",
+            "category_fr": "Pouvoirs de Lignée",
+            "cost": 65,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique : invoque une unité de 1D3+2 Chauves-Souris Vampires."
+        },
+        {
+            "id": "vampire_counts_enchanted_casket_of_ages",
+            "name": "Coffret des Âges",
+            "name_en": "Casket of Ages",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Objet de Sort (Niveau de Puissance 3). Usage unique. Peut être lancé une fois par bataille sans utiliser de dés de Pouvoir. Une figurine ennemie au contact socle à socle (au choix du porteur) subit 1 blessure sans sauvegarde d'armure autorisée. Si la blessure n'est pas sauvegardée, la victime doit en outre réussir un test d'Endurance ou mourir instantanément, sans aucune sauvegarde d'aucune sorte (pas même une sauvegarde invulnérable)."
+        },
+        {
+            "id": "vampire_counts_enchanted_talon_of_death",
+            "name": "Serre de la Mort",
+            "name_en": "Talon of Death",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Toutes les figurines ennemies au contact socle à socle avec le porteur subissent automatiquement 1 touche de Force 5 à la fin de chacune des phases de Mouvement du porteur. Si un personnage monté sur un monstre ou un char est au contact, le cavalier ainsi que sa monture ou son char subissent chacun 1 touche de Force 5."
+        },
+        {
+            "id": "vampire_counts_enchanted_cloak_of_mist_and_shadows",
+            "name": "Cape de Brumes et d'Ombres",
+            "name_en": "Cloak of Mist and Shadows",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Figurine à pied uniquement. Le porteur est Éthéré pour toute la durée de la bataille. Il peut lancer des sorts sous cette forme, mais ne peut ni utiliser d'armes de tir ni porter de coups au corps à corps, sauf contre d'autres créatures Éthérées."
+        },
+        {
+            "id": "vampire_counts_enchanted_rod_of_flaming_death",
+            "name": "Baguette de Mort Ardente",
+            "name_en": "Rod of Flaming Death",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Objet de Sort (Niveau de Puissance 4). Peut être lancée une fois par phase de Magie amie sans utiliser de dés de Pouvoir. Projette un projectile magique enflammé d'une portée de 24 ps infligeant 1D3 touches de Force 4. Toute unité subissant au moins une perte doit effectuer un test de Panique."
+        },
+        {
+            "id": "vampire_counts_enchanted_cursed_book",
+            "name": "Livre Maudit",
+            "name_en": "Cursed Book",
+            "category": "enchanted",
+            "category_fr": "Objets Enchantés",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Toutes les figurines ennemies situées dans un rayon de 6 ps autour du porteur subissent un malus de -1 à leurs jets pour toucher au corps à corps."
+        },
+        {
+            "id": "vampire_counts_talismans_the_gem_of_blood_one_use_only",
+            "name": "Gemme de Sang",
+            "name_en": "The Gem of Blood (one use only)",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Usage unique. Lorsque le porteur subit sa première blessure au corps à corps, lancez 1D6 (traité comme une sauvegarde invulnérable) : sur 2+, la blessure est annulée et renvoyée sur la figurine ennemie qui l'a infligée (1 blessure sans sauvegarde d'armure) ; sur 1, la blessure n'est pas sauvegardée et le porteur subit en outre 1 blessure supplémentaire sans sauvegarde d'armure."
+        },
+        {
+            "id": "vampire_counts_talismans_ring_of_the_night",
+            "name": "Anneau de la Nuit",
+            "name_en": "Ring of the Night",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère au porteur une sauvegarde invulnérable de 5+."
+        },
+        {
+            "id": "vampire_counts_talismans_wristbands_of_black_gold",
+            "name": "Bracelets d'Or Noir",
+            "name_en": "Wristbands of Black Gold",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confèrent au porteur uniquement (et non à sa monture) une sauvegarde invulnérable de 3+ contre tous les tirs, machines de guerre et projectiles magiques."
+        },
+        {
+            "id": "vampire_counts_talismans_crown_of_the_damned",
+            "name": "Couronne des Damnés",
+            "name_en": "Crown of the Damned",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère au porteur une sauvegarde invulnérable de 4+. Le porteur devient toutefois sujet à la Stupidité (même s'il est normalement Immunisé à la Psychologie)."
+        },
+        {
+            "id": "vampire_counts_talismans_obsidian_amulet",
+            "name": "Amulette d'Obsidienne",
+            "name_en": "Obsidian Amulet",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 45,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère au porteur et à son unité la règle Résistance à la Magie (1) (générant 1 dé de Dissipation supplémentaire contre tout sort qui les cible), ainsi qu'une sauvegarde invulnérable de 4+ au porteur contre les armes magiques, les sorts et toute autre attaque magique."
+        },
+        {
+            "id": "vampire_counts_talismans_the_carstein_ring",
+            "name": "Anneau des Carstein [Von Carstein]",
+            "name_en": "The Carstein Ring",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 100,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Réservé aux Vampires Von Carstein. Usage unique : lorsque le porteur perd son dernier PV, sur 2+ il ressuscite immédiatement avec 1 PV à 1 ps de sa position."
+        },
+        {
+            "id": "vampire_counts_weapons_sword_of_the_kings",
+            "name": "Épée des Rois",
+            "name_en": "Sword of the Kings",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Seigneurs Revenants uniquement. Cette lame maudite inflige un Coup Fatal sur un jet pour blesser de 5 ou 6."
+        },
+        {
+            "id": "vampire_counts_weapons_asp_bow",
+            "name": "Arc Aspic [Lahmiane]",
+            "name_en": "Asp Bow",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Réservé aux Vampires Lahmianes. Arc portée 24 ps, Force 4, Attaques Empoisonnées ; peut cibler un personnage/champion malgré Attention Messire! (-1 pour toucher)."
+        },
+        {
+            "id": "vampire_counts_weapons_tomb_blade",
+            "name": "Lame Sépulcrale",
+            "name_en": "Tomb Blade",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 35,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Les pleins pouvoirs de cette épée ne fonctionnent que lorsque le porteur accompagne une unité de Squelettes ou de Zombies (sinon elle compte comme une simple arme magique). Chaque figurine possédant 1 seul Point de Vie sur son profil initial tuée par cette lame crée immédiatement 1 Squelette ou 1 Zombie (équipé comme le reste du régiment) ajouté à l'unité du porteur, sans modifier la valeur en Points de Victoire de l'unité."
+        },
+        {
+            "id": "vampire_counts_weapons_sword_of_unholy_power",
+            "name": "Épée de Pouvoir Impie",
+            "name_en": "Sword of Unholy Power",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 40,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Pour chaque blessure non sauvegardée infligée par cette lame, le joueur gagne immédiatement un dé magique, ajouté à sa réserve de dés de Pouvoir ou de Dissipation lors de la phase de Magie suivante (selon qu'il s'agit de son tour ou de celui de son adversaire)."
+        },
+        {
+            "id": "vampire_counts_weapons_blood_drinker",
+            "name": "Buveuse de Sang",
+            "name_en": "Blood Drinker",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Vampires uniquement. Pour chaque figurine vivante tuée au corps à corps par le porteur de cette épée, celui-ci régénère immédiatement 1 Point de Vie perdu (sans jamais pouvoir dépasser sa valeur initiale de Points de Vie)."
+        },
+        {
+            "id": "vampire_counts_weapons_black_axe_of_krell",
+            "name": "Hache Noire de Krell",
+            "name_en": "Black Axe of Krell",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 50,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Interdite aux Vampires Nécrarques et Lahmianes. Compte comme une arme lourde et en suit toutes les règles. De plus, toute figurine ayant subi au moins une blessure de cette hache doit lancer 1D6 au début de chaque phase de Magie (amie et ennemie) jusqu'à la fin de la partie : sur 1 ou 2, elle subit 1 blessure supplémentaire sans sauvegarde d'armure (sauvegarde invulnérable autorisée)."
+        },
+        {
+            "id": "vampire_counts_weapons_frostblade",
+            "name": "Lame de Givre",
+            "name_en": "Frostblade",
+            "category": "weapons",
+            "category_fr": "Armes Magiques",
+            "cost": 100,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Aucune sauvegarde d'armure n'est autorisée (les sauvegardes invulnérables s'appliquent normalement). Pour chaque blessure non sauvegardée subie, la victime doit réussir un test d'Endurance sur 1D6 sous peine d'être tuée sur le coup."
+        }
+    ]
+}
