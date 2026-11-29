@@ -2,11 +2,12 @@
 
 Créateur de listes d'armée en **PHP 8 + JavaScript** basé sur les règles officielles et les Livres d'Armée complets de **Warhammer Fantasy Battles 6e édition (V6 — 2000 à 2006)**, incluant la période **2003** ainsi que les sorties de fin d'édition (Bretonnie 2004, Royaumes Ogres et Elfes Sylvains 2005, Nains révisé 2006).
 
-## Armées officielles incluses (17 armées — 470 unités)
+## Armées officielles incluses (25 armées : 17 Livres d'Armée + 8 Armées Spéciales & Campagnes V6)
 
 - **Livres d'Armée 2000–2003** : L'Empire (2000), Orques & Gobelins (2000), Nains LA 2001 (2001), Comtes Vampires (2001), Elfes Noirs (2001), Hauts Elfes (2002), Skavens (2002), Hordes & Bêtes du Chaos (2002–2003), Rois des Tombes (2003), Hommes-Lézards (2003).
-- **Listes officielles Hordes Sauvages / Recueil / White Dwarf 2000–2003** : Nains du Chaos (2000), Mercenaires / Chiens de Guerre (2002), Kislev (2003).
+- **Listes officielles Hordes Sauvages / Recueil / Chroniques / White Dwarf 2000–2004** : Nains du Chaos (2000), Mercenaires / Chiens de Guerre & Régiments de Renom (2002–2004, incluant Géants d'Albion, Amazones d'Anakonda, Faucheuse de Malakai Makaisson, Asarnil, Gotrek & Félix), Kislev (2003).
 - **Livres d'Armée V6 2004–2006** : Bretonnie (2004), Royaumes Ogres (2005), Elfes Sylvains (2005), Nains LA révisé (2006).
+- **Armées Spéciales & Campagnes V6** : Hommes-Lézards des Terres du Sud (LA p. 74–75), Culte de Sotek (Lustrie 2005), Clan Pestilens (Lustrie 2005), Armée Tueuse de Karak Kadrin, Culte de Slaanesh, Armée du Middenland, Armée de Sylvanie et Patrouille Maritime des Hauts Elfes (Tempête du Chaos 2004).
 
 ## Fonctionnalités
 

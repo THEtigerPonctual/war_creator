@@ -2533,7 +2533,7 @@
                     "banner_allowance": 0
                 }
             ],
-            "unit_banner_allowance": 50,
+            "unit_banner_allowance": 0,
             "mounts": [],
             "can_be_general": false,
             "can_be_bsb": false,
@@ -3171,7 +3171,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Implacable & Obstinés",
+                    "description": "Marche forcée autorisée même à moins de 8 ps d'un ennemi ; fuit et poursuit de 2D6-1 ps ; Haine des Peaux-Vertes."
+                }
+            ],
             "default_equipment": [
                 "Hache Runique d'Alrik",
                 "Armure Runique de Karak Hirn",
@@ -3232,7 +3237,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Implacable & Obstinés",
+                    "description": "Marche forcée autorisée même à moins de 8 ps d'un ennemi ; fuit et poursuit de 2D6-1 ps ; Haine des Peaux-Vertes."
+                }
+            ],
             "default_equipment": [
                 "Armure du Roi de Karak Azul (Armure Runique)",
                 "Marteau de Karak Azul (Arme Runique)",
@@ -3293,7 +3303,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Implacable & Obstinés",
+                    "description": "Marche forcée autorisée même à moins de 8 ps d'un ennemi ; fuit et poursuit de 2D6-1 ps ; Haine des Peaux-Vertes."
+                }
+            ],
             "default_equipment": [
                 "Bâton Runique de Kragg",
                 "Marteau de Kragg",

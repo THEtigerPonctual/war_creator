@@ -1763,7 +1763,12 @@
                     "Socle": "20x20mm"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Baliste à Répétition",
+                    "description": "2 pour 1 choix. Peut tirer un trait unique (F6, sans Svg, 1D3 PV, traverse les rangs) ou une salve de 6 traits (F4, -2 Svg)."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [],
             "command_group": [],
@@ -1836,7 +1841,12 @@
                     "Socle": "20x20mm"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Baliste à Répétition",
+                    "description": "2 pour 1 choix. Peut tirer un trait unique (F6, sans Svg, 1D3 PV, traverse les rangs) ou une salve de 6 traits (F4, -2 Svg)."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [],
             "command_group": [],

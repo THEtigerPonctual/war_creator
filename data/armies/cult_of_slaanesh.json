@@ -1142,7 +1142,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Haine des Hauts Elfes",
+                    "description": "Relance les jets pour toucher ratés au premier tour de corps à corps contre les Hauts Elfes."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -1472,7 +1477,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Marque de Slaanesh",
+                    "description": "Immunisé à la Psychologie (sauf tests de Moral) et Volonté du Chaos."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Armure du Chaos",
@@ -2138,7 +2148,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Marque de Slaanesh",
+                    "description": "Immunisé à la Psychologie (sauf tests de Moral) et Volonté du Chaos."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -2324,7 +2339,61 @@
             ],
             "default_equipment": [],
             "option_groups": [],
-            "command_group": [],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 7,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 14,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "alluress",
+                    "name": "Tentatrice (Champion)",
+                    "name_en": "Alluress",
+                    "cost": 14,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Tentatrice",
+                            "M": "5",
+                            "CC": "4",
+                            "CT": "0",
+                            "F": "4",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "5",
+                            "A": "3",
+                            "Cd": "9",
+                            "Svg": "",
+                            "Inv": "5+",
+                            "PU": "1",
+                            "Socle": "25x25"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
             "unit_banner_allowance": 0,
             "mounts": [],
             "can_be_general": false,
@@ -2376,6 +2445,22 @@
                     "Inv": "",
                     "PU": "1",
                     "Socle": ""
+                },
+                {
+                    "name": "Coursier Noir",
+                    "M": "9",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "25x50"
                 }
             ],
             "rules": [
@@ -2519,6 +2604,22 @@
                     "Inv": "",
                     "PU": "1",
                     "Socle": ""
+                },
+                {
+                    "name": "Sang-Froid",
+                    "M": "7",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "3",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "25x50"
                 }
             ],
             "rules": [
@@ -2726,7 +2827,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Marque de Slaanesh",
+                    "description": "Immunisé à la Psychologie (sauf tests de Moral) et Volonté du Chaos."
+                }
+            ],
             "default_equipment": [
                 "Marque du Chaos Universel",
                 "Arme de base",
@@ -3183,9 +3289,30 @@
                     "Inv": "",
                     "PU": "1",
                     "Socle": "25x50"
+                },
+                {
+                    "name": "Destrier du Chaos Caparaçonné",
+                    "M": "7",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "3",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "25x50"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Marque de Slaanesh",
+                    "description": "Immunisé à la Psychologie (sauf tests de Moral) et Volonté du Chaos."
+                }
+            ],
             "default_equipment": [
                 "Marque du Chaos Universel",
                 "Destrier du Chaos",
@@ -3375,7 +3502,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Haine des Hauts Elfes",
+                    "description": "Relance les jets pour toucher ratés au premier tour de corps à corps contre les Hauts Elfes."
+                }
+            ],
             "default_equipment": [
                 "Fendeur de Cœur (Arme Magique)",
                 "Mille et Une Sombres Bénédictions"

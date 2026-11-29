@@ -801,7 +801,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "L'Union fait la Force",
+                    "description": "Ajoute le bonus de rangs (jusqu'à +3) à son Commandement pour tous les tests de Cd."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],

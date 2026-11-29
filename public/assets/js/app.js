@@ -613,7 +613,14 @@ function renderCatalog() {
         return;
     }
 
-    listEl.innerHTML = units.map(u => {
+    const mercBannerHtml = (filter === 'rare' && (state.mercenaries || []).length > 0)
+        ? `<div class="merc-shortcut-banner">
+            <span>💰 <strong>${state.mercenaries.length} unités Mercenaires</strong> (Chiens de Guerre & Régiments de Renom) sont aussi recrutables en choix Rare V6.</span>
+            <button type="button" class="btn btn-sm btn-gold" id="btnJumpMercTab">Voir les Mercenaires →</button>
+        </div>`
+        : '';
+
+    listEl.innerHTML = mercBannerHtml + units.map(u => {
         const effSlot = effectiveCatalogSlot(u);
         const costStr = u.variable_size
             ? `${u.model_cost} pts/fig (${u.min_size}+)`
@@ -654,6 +661,10 @@ function renderCatalog() {
     listEl.querySelectorAll('[data-add-unit]').forEach(btn => {
         btn.addEventListener('click', () => addUnitToRoster(btn.dataset.addUnit));
     });
+    document.getElementById('btnJumpMercTab')?.addEventListener('click', () => {
+        const tab = document.getElementById('tabMercenaries');
+        if (tab) tab.click();
+    });
 }
 
 function addUnitToRoster(unitId) {
@@ -666,13 +677,15 @@ function addUnitToRoster(unitId) {
     const hasGeneral = state.roster.entries.some(e => e.is_general);
     const autoGeneral = !hasGeneral && def.can_be_general && ['lord', 'hero'].includes(def.slot);
 
+    const includedCmds = (def.command_group || []).filter(c => c.included).map(c => c.id);
+
     const newEntry = {
         uid,
         unit_id: def.id,
         custom_name: '',
         size: def.min_size || 1,
         options: [],
-        command: [],
+        command: includedCmds,
         mount: null,
         wizard_level: def.magic?.is_wizard ? def.magic.base_level : 0,
         lore: (def.magic?.is_wizard && state.lores.length === 1) ? state.lores[0].name : '',
@@ -795,7 +808,7 @@ function renderRibbon() {
         if (status) el.classList.add(status);
     };
 
-    const hasEntries = ev.unit_count > 0;
+    const hasEntries = (ev.entry_count ?? ev.entries?.length ?? 0) > 0;
     setSlot('slotChars', `${slots.characters_total} / ${lim.max_characters}`,
         !hasEntries ? '' : (slots.characters_total >= 1 && slots.characters_total <= lim.max_characters ? 'ok' : 'err'));
     setSlot('slotLords', `${slots.lords} / ${lim.max_lords}`,
@@ -836,7 +849,10 @@ function renderRoster() {
 
     if (!ev) return;
 
-    statsEl.innerHTML = `<span class="mini-tag">${ev.unit_count} unité(s)</span>`;
+    const charCnt = ev.character_count ?? 0;
+    const unitCnt = ev.unit_count ?? 0;
+    const hasEntries = (ev.entry_count ?? ev.entries?.length ?? 0) > 0;
+    statsEl.innerHTML = `<span class="mini-tag" title="Personnages (Seigneurs et Héros)">${charCnt} perso.</span> <span class="mini-tag" title="Unités hors personnages (Base, Spécial, Rare)">${unitCnt} unité${unitCnt > 1 ? 's' : ''}</span>`;
 
     let valHtml = '';
     if (ev.errors?.length > 0) {
@@ -845,13 +861,13 @@ function renderRoster() {
             <ul>${ev.errors.map(e => `<li>${escapeHtml(e)}</li>`).join('')}</ul>
         </div>`;
     }
-    if (ev.warnings?.length > 0 && ev.unit_count > 0) {
+    if (ev.warnings?.length > 0 && hasEntries) {
         valHtml += `<div class="val-box warn">
             <strong>💡 Rappels tactiques V6 :</strong>
             <ul>${ev.warnings.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul>
         </div>`;
     }
-    if (ev.valid && ev.unit_count > 0) {
+    if (ev.valid && hasEntries) {
         valHtml += `<div class="val-box ok"><strong>✓ Votre liste respecte intégralement les règles officielles Warhammer Battle V6 !</strong></div>`;
     }
     valPanel.innerHTML = valHtml;

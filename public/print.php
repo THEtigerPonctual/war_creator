@@ -5,19 +5,27 @@ require_once dirname(__DIR__) . '/src/Repository.php';
 require_once dirname(__DIR__) . '/src/CostCalculator.php';
 require_once dirname(__DIR__) . '/src/V6Validator.php';
 require_once dirname(__DIR__) . '/src/RosterStore.php';
+require_once dirname(__DIR__) . '/src/Analytics.php';
 
 use WarCreator\Repository;
 use WarCreator\CostCalculator;
 use WarCreator\V6Validator;
 use WarCreator\RosterStore;
+use WarCreator\Analytics;
 
 $repo = new Repository();
 $calculator = new CostCalculator($repo);
 $validator = new V6Validator($repo, $calculator);
 $store = new RosterStore();
+$analyticsEngine = new Analytics();
 
 $roster = null;
 $error = null;
+$army = null;
+$eval = null;
+$analytics = null;
+$usedLores = [];
+$armyRules = [];
 
 try {
     if (!empty($_POST['payload'])) {
@@ -35,26 +43,60 @@ try {
 
     $army = $repo->getArmy((string)($roster['army_id'] ?? ''));
     $eval = $validator->validate($army, $roster);
-    $loresById = [];
+    $analytics = $analyticsEngine->analyze($army, $eval);
+
+    $armyRules = !empty($army['special_rules']) ? $army['special_rules'] : ($army['army_rules'] ?? []);
+
+    $loresByName = [];
     foreach ($repo->getRules()['lores_of_magic'] ?? [] as $l) {
-        $loresById[$l['id']] = $l;
-        $loresById[$l['name']] = $l;
+        $loresByName[$l['name']] = $l;
+    }
+    foreach ($eval['entries'] as $e) {
+        if (!empty($e['lore']) && isset($loresByName[$e['lore']])) {
+            $usedLores[$e['lore']] = $loresByName[$e['lore']];
+        }
     }
 } catch (\Throwable $e) {
     $error = $e->getMessage();
 }
 
 $slotOrder = [
-    'lord' => 'Seigneurs',
-    'hero' => 'Héros',
-    'core' => 'Unités de Base',
-    'special' => 'Unités Spéciales',
-    'rare' => 'Unités Rares',
+    'lord' => ['label' => 'Seigneurs', 'is_char' => true, 'color' => '#9e2121'],
+    'hero' => ['label' => 'Héros', 'is_char' => true, 'color' => '#b05e1a'],
+    'core' => ['label' => 'Unités de Base', 'is_char' => false, 'color' => '#1f6b3a'],
+    'special' => ['label' => 'Unités Spéciales', 'is_char' => false, 'color' => '#1f568c'],
+    'rare' => ['label' => 'Unités Rares', 'is_char' => false, 'color' => '#66308a'],
 ];
 
 function h(?string $s): string
 {
     return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+}
+
+function formatSlotWeightTag(string $slot, array $weights): string
+{
+    $keys = array_keys(array_filter($weights, fn($v) => (float)$v > 0));
+    if (count($keys) === 0 && in_array($slot, ['lord', 'hero'], true)) {
+        return 'Hors quota Perso.';
+    }
+    $lords = (float)($weights['lord'] ?? 0);
+    $heroes = (float)($weights['hero'] ?? 0);
+    $special = (float)($weights['special'] ?? 0);
+    $rare = (float)($weights['rare'] ?? 0);
+    $is2for1 = in_array(0.5, array_map('floatval', $weights), true);
+    if ($is2for1) {
+        return '2 pour 1 choix';
+    }
+    $hasExtra = count($keys) > 1 || $lords > 1 || $heroes > 1 || $rare > 1 || $special > 1;
+    if (!$hasExtra) {
+        return '';
+    }
+    $parts = [];
+    if ($lords > 0) $parts[] = $lords . ' Seign.';
+    if ($heroes > 0) $parts[] = $heroes . ' Héros';
+    if ($special > 0) $parts[] = $special . ' Spé.';
+    if ($rare > 0) $parts[] = $rare . ' Rare';
+    return implode(' + ', $parts);
 }
 ?>
 <!DOCTYPE html>
@@ -65,11 +107,12 @@ function h(?string $s): string
     <title><?= $error ? 'Erreur' : h(($roster['name'] ?? 'Liste') . ' — Fiche d\'Armée Warhammer V6') ?></title>
     <style>
         :root {
-            --ink: #1e1915;
-            --muted: #5a4f43;
+            --ink: #1a1612;
+            --muted: #52473c;
             --gold: #8c6620;
-            --border: #c5b69a;
-            --parchment: #faf6ed;
+            --border: #c9bca5;
+            --border-light: #e5dccb;
+            --parchment: #f8f4ea;
             --paper: #ffffff;
             --danger: #9e2121;
             --ok: #1f6b3a;
@@ -77,52 +120,70 @@ function h(?string $s): string
         * { box-sizing: border-box; }
         body {
             margin: 0;
-            padding: 24px;
-            background: #2b2622;
+            padding: 20px;
+            background: #24201c;
             color: var(--ink);
-            font-family: 'Georgia', 'Times New Roman', serif;
-            font-size: 13px;
-            line-height: 1.45;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-size: 12.5px;
+            line-height: 1.42;
         }
         .no-print {
-            max-width: 920px;
-            margin: 0 auto 16px;
+            max-width: 960px;
+            margin: 0 auto 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #1c1815;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #171411;
             color: #efe6d5;
-            padding: 12px 18px;
+            padding: 11px 16px;
             border-radius: 8px;
-            border: 1px solid #4a3d2d;
-            font-family: system-ui, sans-serif;
+            border: 1px solid #4d3f2e;
         }
+        .toolbar-toggles {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            font-size: 12px;
+        }
+        .toolbar-toggles label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .toolbar-toggles input { accent-color: #d4a84f; cursor: pointer; }
         .no-print button {
-            background: #c89d3c;
+            background: #d4a84f;
             color: #1a140e;
             border: none;
-            padding: 8px 16px;
+            padding: 7px 14px;
             border-radius: 6px;
             font-weight: 700;
+            font-size: 12.5px;
             cursor: pointer;
-            margin-left: 8px;
+            margin-left: 6px;
         }
         .no-print button.secondary {
-            background: #3a3129;
+            background: #362e26;
             color: #efe6d5;
         }
+
         .sheet {
-            max-width: 920px;
+            max-width: 960px;
             margin: 0 auto;
             background: var(--paper);
-            padding: 28px 34px;
+            padding: 24px 30px;
             border: 2px solid var(--gold);
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
         }
         .sheet-header {
             border-bottom: 3px double var(--gold);
-            padding-bottom: 14px;
-            margin-bottom: 18px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
@@ -130,131 +191,326 @@ function h(?string $s): string
         }
         .sheet-header h1 {
             margin: 0 0 4px;
-            font-size: 24px;
-            letter-spacing: 0.5px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 22px;
+            letter-spacing: 0.4px;
             text-transform: uppercase;
+            color: #16120e;
         }
-        .sheet-meta { color: var(--muted); font-size: 12.5px; }
+        .sheet-meta { color: var(--muted); font-size: 12px; }
         .sheet-totals {
             text-align: right;
             background: var(--parchment);
             border: 1px solid var(--border);
-            padding: 10px 14px;
+            border-right: 4px solid var(--gold);
+            padding: 9px 14px;
             border-radius: 4px;
-            min-width: 230px;
+            min-width: 260px;
         }
-        .sheet-totals .pts { font-size: 22px; font-weight: bold; color: var(--ink); }
-        .badge-ok { color: var(--ok); font-weight: bold; }
-        .badge-err { color: var(--danger); font-weight: bold; }
+        .sheet-totals .pts {
+            font-family: 'Georgia', serif;
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.15;
+        }
+        .sheet-totals .counts {
+            margin-top: 3px;
+            font-size: 11.5px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+        .badge-ok { color: var(--ok); font-weight: 700; font-size: 12px; margin-top: 3px; }
+        .badge-err { color: var(--danger); font-weight: 700; font-size: 12px; margin-top: 3px; }
+
         .summary-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 10px;
-            margin-bottom: 18px;
+            gap: 9px;
+            margin-bottom: 14px;
         }
         .summary-box {
             background: var(--parchment);
             border: 1px solid var(--border);
-            padding: 8px 10px;
+            padding: 7px 10px;
             border-radius: 4px;
-            font-family: system-ui, sans-serif;
-            font-size: 11.5px;
-            word-break: break-word;
+            font-size: 11px;
+            color: var(--muted);
         }
-        .summary-box strong { display: block; font-size: 13.5px; color: var(--ink); margin-top: 2px; }
-        @media (max-width: 720px) {
-            .sheet { padding: 16px; }
-            .sheet-header { flex-direction: column; }
-            .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .summary-box strong {
+            display: block;
+            font-size: 12.5px;
+            color: var(--ink);
+            margin-top: 2px;
+        }
+
+        .army-rules-panel {
+            background: #f5f0e2;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--gold);
+            padding: 8px 12px;
+            margin-bottom: 14px;
+            border-radius: 3px;
+            page-break-inside: avoid;
+        }
+        .army-rules-panel .panel-title {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #5e4211;
+            margin-bottom: 4px;
+        }
+        .army-rules-panel ul {
+            margin: 0;
+            padding-left: 17px;
+            font-size: 11.5px;
+            color: #2c241d;
+        }
+        .army-rules-panel li { margin: 2px 0; }
+
+        .notes-panel {
+            background: #fdfaf2;
+            border: 1px solid var(--border);
+            border-left: 4px solid #3c5d82;
+            padding: 8px 12px;
+            margin-bottom: 14px;
+            font-size: 11.5px;
+            border-radius: 3px;
+            page-break-inside: avoid;
         }
         .errors-box {
             background: #fdf0f0;
             border: 1px solid #d98c8c;
+            border-left: 4px solid var(--danger);
             color: var(--danger);
-            padding: 10px 14px;
-            margin-bottom: 16px;
-            font-family: system-ui, sans-serif;
-            font-size: 12px;
+            padding: 9px 13px;
+            margin-bottom: 14px;
+            font-size: 11.5px;
+            border-radius: 3px;
         }
+
         .section-title {
             background: #231d18;
-            color: #f4e4bc;
+            color: #f6e7c3;
             padding: 6px 12px;
+            font-family: 'Georgia', serif;
             font-size: 13px;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin: 18px 0 10px;
+            letter-spacing: 0.9px;
+            margin: 16px 0 8px;
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--gold);
+            page-break-after: avoid;
         }
+        .section-title small {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            opacity: 0.88;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
         .unit-card {
             border: 1px solid var(--border);
-            margin-bottom: 12px;
-            padding: 10px 14px;
+            border-left: 4px solid var(--gold);
+            border-radius: 3px;
+            margin-bottom: 10px;
+            padding: 9px 12px;
             page-break-inside: avoid;
-            background: #fffdf9;
+            break-inside: avoid;
+            background: #ffffff;
         }
         .unit-head {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            border-bottom: 1px solid #e6dcc8;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-light);
             padding-bottom: 5px;
             margin-bottom: 7px;
         }
-        .unit-name { font-size: 15px; font-weight: bold; }
+        .unit-title-wrap {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .unit-name {
+            font-family: 'Georgia', serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #16120e;
+        }
         .unit-tag {
             display: inline-block;
-            font-family: system-ui, sans-serif;
-            font-size: 10.5px;
+            font-size: 10px;
             padding: 1px 6px;
             border-radius: 3px;
-            margin-left: 6px;
-            background: #efe3c6;
+            background: #f2e8cf;
             border: 1px solid #c9ab6b;
             color: #4d3710;
-            font-weight: 600;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
         }
-        .unit-pts { font-size: 15px; font-weight: bold; white-space: nowrap; }
+        .unit-tag.tag-gen { background: #231d18; color: #f6d57a; border-color: #8c6620; }
+        .unit-tag.tag-bsb { background: #fbe9e9; color: #8c1c1c; border-color: #cc7a7a; }
+        .unit-tag.tag-wiz { background: #e8f0fa; color: #1d4b82; border-color: #8bb0dc; }
+        .unit-tag.tag-merc { background: #fbf2dc; color: #7a4f0a; border-color: #d4a84f; }
+        .unit-pts {
+            font-family: 'Georgia', serif;
+            font-size: 15px;
+            font-weight: 700;
+            white-space: nowrap;
+            color: #1a1612;
+        }
+
         table.stat-table {
             width: 100%;
             border-collapse: collapse;
-            margin: 6px 0 8px;
-            font-family: system-ui, sans-serif;
+            margin: 0 0 8px;
             font-size: 11.5px;
         }
         table.stat-table th, table.stat-table td {
-            border: 1px solid #d6cab4;
-            padding: 3px 6px;
+            border: 1px solid #cfc3ae;
+            padding: 3px 5px;
             text-align: center;
         }
         table.stat-table th {
-            background: #efe6d5;
+            background: #eee5d3;
             font-weight: 700;
+            color: #2b231b;
+            font-size: 10.5px;
+            text-transform: uppercase;
+        }
+        table.stat-table tbody tr:nth-child(even) td {
+            background: #faf7f0;
         }
         table.stat-table td:first-child, table.stat-table th:first-child {
             text-align: left;
+            padding-left: 7px;
             width: 34%;
         }
-        .unit-details {
-            font-family: system-ui, sans-serif;
+
+        .unit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 16px;
             font-size: 11.5px;
-            color: #362e27;
+            color: #2a231c;
         }
-        .unit-details div { margin: 2px 0; }
-        .magic-item-desc { color: var(--muted); font-style: italic; }
-        .footer-note {
-            margin-top: 22px;
-            border-top: 1px solid var(--border);
-            padding-top: 8px;
-            font-family: system-ui, sans-serif;
+        .unit-grid.single-col {
+            grid-template-columns: 1fr;
+        }
+        .detail-line {
+            margin: 2px 0;
+        }
+        .detail-label {
+            font-weight: 700;
+            color: #4b3d2c;
+        }
+        .cmd-pill {
+            display: inline-block;
+            background: #f0ebe0;
+            border: 1px solid #cfc2ab;
+            border-radius: 3px;
+            padding: 0 5px;
+            margin: 1px 3px 1px 0;
             font-size: 11px;
+            font-weight: 600;
+        }
+        .rule-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 2px;
+        }
+        .rule-pill {
+            display: inline-block;
+            background: #edf4f1;
+            border: 1px solid #9ec2b3;
+            color: #174936;
+            border-radius: 3px;
+            padding: 1px 6px;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+        .rule-details-list {
+            margin: 5px 0 0;
+            padding: 5px 8px;
+            background: #faf8f2;
+            border: 1px dashed #d8ccb8;
+            border-radius: 3px;
+            font-size: 10.5px;
+            color: #463c32;
+        }
+        .rule-details-list div { margin: 2px 0; }
+        .magic-item-box {
+            background: #fcf8ec;
+            border: 1px solid #dec996;
+            border-radius: 3px;
+            padding: 5px 8px;
+            margin-bottom: 5px;
+        }
+        .magic-item-entry { margin: 2px 0; }
+        .magic-item-desc { color: var(--muted); font-style: italic; font-size: 11px; }
+
+        .lores-section {
+            margin-top: 16px;
+            page-break-inside: avoid;
+        }
+        .lore-box {
+            border: 1px solid var(--border);
+            background: #fcfaf5;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border-radius: 3px;
+            page-break-inside: avoid;
+        }
+        .lore-box h4 {
+            margin: 0 0 5px;
+            font-family: 'Georgia', serif;
+            font-size: 12.5px;
+            color: #231d18;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 3px;
+        }
+        .lore-spell {
+            font-size: 11px;
+            margin: 2px 0;
+        }
+
+        .footer-note {
+            margin-top: 18px;
+            border-top: 1px solid var(--border);
+            padding-top: 7px;
+            font-size: 10.5px;
             color: var(--muted);
             display: flex;
             justify-content: space-between;
         }
+
+        /* Toggle states */
+        body.hide-rule-details .rule-details-list { display: none; }
+        body.hide-lores .lores-section { display: none; }
+        body.compact-mode .unit-card { padding: 6px 10px; margin-bottom: 7px; }
+        body.compact-mode table.stat-table th, body.compact-mode table.stat-table td { padding: 2px 4px; font-size: 10.5px; }
+        body.compact-mode .unit-name { font-size: 13.5px; }
+        body.compact-mode .unit-grid { font-size: 10.5px; }
+
+        @media (max-width: 720px) {
+            .sheet { padding: 14px; }
+            .sheet-header { flex-direction: column; }
+            .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .unit-grid { grid-template-columns: 1fr; }
+        }
         @media print {
-            body { background: #fff; padding: 0; }
+            body { background: #fff; padding: 0; font-size: 11.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .no-print { display: none !important; }
             .sheet { border: none; box-shadow: none; padding: 0; max-width: none; }
         }
@@ -268,7 +524,14 @@ function h(?string $s): string
     </div>
 <?php else: ?>
     <div class="no-print">
-        <span>Fiche d'armée prête — utilisez <strong>Imprimer / Enregistrer en PDF</strong> depuis votre navigateur.</span>
+        <div class="toolbar-toggles">
+            <strong>Options de la fiche :</strong>
+            <label><input type="checkbox" id="chkRuleDetails" checked> Détail des règles spéciales</label>
+            <?php if (!empty($usedLores)): ?>
+                <label><input type="checkbox" id="chkShowLores" checked> Sorts des Domaines utilisés</label>
+            <?php endif; ?>
+            <label><input type="checkbox" id="chkCompact"> Mode compact</label>
+        </div>
         <div>
             <button type="button" class="secondary" onclick="window.close()">Fermer</button>
             <button type="button" onclick="window.print()">🖨️ Imprimer / Enregistrer PDF</button>
@@ -280,37 +543,54 @@ function h(?string $s): string
             <div>
                 <h1><?= h(trim((string)($roster['name'] ?? '')) ?: ('Armée ' . $army['name'])) ?></h1>
                 <div class="sheet-meta">
-                    <strong><?= h($army['name']) ?></strong> — <?= h($army['book']) ?><br>
+                    <strong><?= h(($army['emblem'] ?? '') . ' ' . $army['name']) ?></strong> — <?= h($army['book']) ?><br>
                     Format : <?= h($eval['limits']['label']) ?> • Warhammer Fantasy Battles 6<sup>e</sup> édition (V6)
                 </div>
             </div>
             <div class="sheet-totals">
                 <div class="pts"><?= (int)$eval['total_points'] ?> / <?= (int)$eval['limits']['points_limit'] ?> pts</div>
-                <div><?= (int)$eval['total_models'] ?> figurines • <?= (int)$eval['unit_count'] ?> unité(s)</div>
+                <div class="counts">
+                    <?= (int)$eval['character_count'] ?> personnage(s) • <?= (int)$eval['unit_count'] ?> unité(s) • <?= (int)$eval['total_models'] ?> fig(s)
+                </div>
                 <div class="<?= $eval['valid'] ? 'badge-ok' : 'badge-err' ?>">
-                    <?= $eval['valid'] ? '✓ Liste Conforme V6' : '✗ ' . count($eval['errors']) . ' erreur(s) V6' ?>
+                    <?= $eval['valid'] ? '✓ Liste Conforme aux Règles V6' : '✗ ' . count($eval['errors']) . ' erreur(s) V6' ?>
                 </div>
             </div>
         </div>
 
         <div class="summary-grid">
             <div class="summary-box">
-                Personnages / Seigneurs
-                <strong><?= (int)$eval['slots']['characters_total'] ?> / <?= (int)$eval['limits']['max_characters'] ?> (Seign. <?= (int)$eval['slots']['lords'] ?>/<?= (int)$eval['limits']['max_lords'] ?>)</strong>
+                Personnages (Seigneurs + Héros)
+                <strong><?= (int)$eval['slots']['characters_total'] ?> / <?= (int)$eval['limits']['max_characters'] ?> (dont Seign. <?= (int)$eval['slots']['lords'] ?>/<?= (int)$eval['limits']['max_lords'] ?>)</strong>
             </div>
             <div class="summary-box">
-                Troupes (Base / Spé. / Rare)
+                Unités de Troupes (hors Perso.)
                 <strong>Base <?= (int)$eval['slots']['core_counted'] ?>/<?= (int)$eval['limits']['min_core'] ?>+ • Spé <?= (int)$eval['slots']['special'] ?>/<?= (int)$eval['limits']['max_special'] ?> • Rare <?= (int)$eval['slots']['rare'] ?>/<?= (int)$eval['limits']['max_rare'] ?></strong>
             </div>
             <div class="summary-box">
-                Dés de Pouvoir
-                <strong><?= !empty($eval['magic_summary']['is_khemri_incantations']) ? 'Incantations (auto)' : ((int)$eval['magic_summary']['total_casting_dice'] . ' Dés') ?></strong>
+                Phase de Magie V6
+                <strong>
+                    <?= !empty($eval['magic_summary']['is_khemri_incantations'])
+                        ? ('Incantations (auto) • ' . (int)$eval['magic_summary']['total_dispel_dice'] . 'D Dissip.')
+                        : ((int)$eval['magic_summary']['total_casting_dice'] . 'D Pouvoir • ' . (int)$eval['magic_summary']['total_dispel_dice'] . 'D Dissip.') ?>
+                </strong>
             </div>
             <div class="summary-box">
-                Dés de Dissipation
-                <strong><?= (int)$eval['magic_summary']['total_dispel_dice'] ?> Dés</strong>
+                Puissance d'Unité & Déploiement
+                <strong>PU totale : <?= (int)($analytics['total_unit_strength'] ?? 0) ?> • <?= (int)($analytics['deployment_drops'] ?? 0) ?> pose(s)</strong>
             </div>
         </div>
+
+        <?php if (!empty($armyRules)): ?>
+            <div class="army-rules-panel">
+                <div class="panel-title">📜 Règles Spéciales de l'Armée — <?= h($army['name']) ?></div>
+                <ul>
+                    <?php foreach ($armyRules as $ar): ?>
+                        <li><?= h($ar) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
 
         <?php if (!empty($eval['errors'])): ?>
             <div class="errors-box">
@@ -324,8 +604,8 @@ function h(?string $s): string
         <?php endif; ?>
 
         <?php if (!empty(trim((string)($roster['notes'] ?? '')))): ?>
-            <div style="background:#faf6ed;border:1px solid #c5b69a;border-left:4px solid #8c6620;padding:8px 12px;margin-bottom:14px;font-family:system-ui,sans-serif;font-size:12px;">
-                <strong>Notes tactiques & Plan de déploiement :</strong><br>
+            <div class="notes-panel">
+                <strong>📝 Notes tactiques & Plan de déploiement :</strong><br>
                 <?= nl2br(h(trim((string)$roster['notes']))) ?>
             </div>
         <?php endif; ?>
@@ -337,43 +617,52 @@ function h(?string $s): string
         }
         ?>
 
-        <?php foreach ($slotOrder as $slotKey => $slotLabel): ?>
+        <?php foreach ($slotOrder as $slotKey => $slotMeta): ?>
             <?php if (empty($bySlot[$slotKey])) continue; ?>
-            <div class="section-title">
-                <span><?= h($slotLabel) ?></span>
+            <?php $cnt = count($bySlot[$slotKey]); ?>
+            <div class="section-title" style="border-left-color: <?= h($slotMeta['color']) ?>;">
+                <span>
+                    <?= h($slotMeta['label']) ?>
+                    <small>(<?= $cnt ?> <?= $slotMeta['is_char'] ? ($cnt > 1 ? 'personnages' : 'personnage') : ($cnt > 1 ? 'unités' : 'unité') ?>)</small>
+                </span>
                 <span><?= (int)($eval['category_points'][$slotKey] ?? 0) ?> pts</span>
             </div>
 
             <?php foreach ($bySlot[$slotKey] as $e): ?>
-                <div class="unit-card">
+                <?php
+                $weightTag = formatSlotWeightTag($e['slot'], $e['slot_weights'] ?? []);
+                $allProfiles = $e['profiles'] ?? [];
+                foreach ($e['resolved_command'] ?? [] as $cmd) {
+                    foreach ($cmd['profiles'] ?? [] as $cp) {
+                        $allProfiles[] = $cp;
+                    }
+                }
+                if (!empty($e['resolved_mount']['profiles'])) {
+                    foreach ($e['resolved_mount']['profiles'] as $mp) {
+                        $allProfiles[] = $mp;
+                    }
+                }
+                $hasLeftCol = !empty($e['default_equipment']) || !empty($e['resolved_options']) || !empty($e['resolved_command']) || !empty($e['resolved_mount']);
+                $hasRightCol = !empty($e['resolved_magic_items']) || !empty($e['rules']);
+                ?>
+                <div class="unit-card" style="border-left-color: <?= h($slotMeta['color']) ?>;">
                     <div class="unit-head">
-                        <div>
+                        <div class="unit-title-wrap">
                             <span class="unit-name">
                                 <?= $e['variable_size'] ? ((int)$e['size'] . '× ') : '' ?>
                                 <?= h($e['custom_name'] !== '' ? "{$e['custom_name']} ({$e['name']})" : $e['name']) ?>
                             </span>
-                            <?php if ($e['is_general']): ?><span class="unit-tag">GÉNÉRAL</span><?php endif; ?>
-                            <?php if ($e['is_bsb']): ?><span class="unit-tag">GRANDE BANNIÈRE</span><?php endif; ?>
+                            <?php if ($e['is_general']): ?><span class="unit-tag tag-gen">👑 Général</span><?php endif; ?>
+                            <?php if ($e['is_bsb']): ?><span class="unit-tag tag-bsb">🚩 Grande Bannière</span><?php endif; ?>
                             <?php if ($e['wizard_level'] > 0): ?>
-                                <span class="unit-tag">Sorcier Niv. <?= (int)$e['wizard_level'] ?><?= $e['lore'] !== '' ? ' • ' . h($e['lore']) : '' ?></span>
+                                <span class="unit-tag tag-wiz">✨ Sorcier Niv. <?= (int)$e['wizard_level'] ?><?= $e['lore'] !== '' ? ' • ' . h($e['lore']) : '' ?></span>
                             <?php endif; ?>
+                            <?php if (!empty($e['is_mercenary'])): ?><span class="unit-tag tag-merc">💰 Mercenaire</span><?php endif; ?>
+                            <?php if ($weightTag !== ''): ?><span class="unit-tag"><?= h($weightTag) ?></span><?php endif; ?>
                         </div>
                         <div class="unit-pts"><?= (int)$e['costs']['total'] ?> pts</div>
                     </div>
 
-                    <?php
-                    $allProfiles = $e['profiles'] ?? [];
-                    foreach ($e['resolved_command'] ?? [] as $cmd) {
-                        foreach ($cmd['profiles'] ?? [] as $cp) {
-                            $allProfiles[] = $cp;
-                        }
-                    }
-                    if (!empty($e['resolved_mount']['profiles'])) {
-                        foreach ($e['resolved_mount']['profiles'] as $mp) {
-                            $allProfiles[] = $mp;
-                        }
-                    }
-                    ?>
                     <?php if (!empty($allProfiles)): ?>
                         <table class="stat-table">
                             <thead>
@@ -394,48 +683,112 @@ function h(?string $s): string
                                         <td><?= h($p['I'] ?? '-') ?></td>
                                         <td><?= h($p['A'] ?? '-') ?></td>
                                         <td><?= h($p['Cd'] ?? '-') ?></td>
-                                        <td><?= h(($p['Svg'] ?: '-') . ($p['Inv'] ? ' / ' . $p['Inv'] . 'i' : '')) ?></td>
+                                        <td><?= h(($p['Svg'] ?: '-') . (!empty($p['Inv']) ? ' / ' . $p['Inv'] . (str_ends_with((string)$p['Inv'], '+') ? ' Inv' : '+ Inv') : '')) ?></td>
                                     </tr>
                                 <?php endforeach; ?>
                             </tbody>
                         </table>
                     <?php endif; ?>
 
-                    <div class="unit-details">
-                        <?php if (!empty($e['default_equipment'])): ?>
-                            <div><strong>Équipement de base :</strong> <?= h(implode(', ', $e['default_equipment'])) ?></div>
-                        <?php endif; ?>
-                        <?php if (!empty($e['resolved_options'])): ?>
-                            <div><strong>Options :</strong> <?= h(implode(', ', array_map(fn($o) => "{$o['name']} (+{$o['cost']} pts)", $e['resolved_options']))) ?></div>
-                        <?php endif; ?>
-                        <?php if (!empty($e['resolved_command'])): ?>
-                            <div><strong>État-major :</strong> <?= h(implode(', ', array_map(fn($c) => "{$c['name']} (+{$c['cost']} pts)", $e['resolved_command']))) ?></div>
-                        <?php endif; ?>
-                        <?php if (!empty($e['resolved_mount'])): ?>
-                            <div><strong>Monture :</strong> <?= h($e['resolved_mount']['name']) ?> (+<?= (int)$e['resolved_mount']['cost'] ?> pts)</div>
-                        <?php endif; ?>
-                        <?php if (!empty($e['resolved_magic_items'])): ?>
-                            <div>
-                                <strong>Objets Magiques :</strong>
-                                <?php foreach ($e['resolved_magic_items'] as $idx => $mi): ?>
-                                    <?= $idx > 0 ? ' ; ' : '' ?>
-                                    <strong><?= h($mi['name']) ?></strong> (<?= (int)$mi['cost'] ?> pts)<?php if (!empty($mi['description'])): ?> <span class="magic-item-desc">— <?= h(mb_strimwidth($mi['description'], 0, 140, '…')) ?></span><?php endif; ?>
-                                <?php endforeach; ?>
-                            </div>
-                        <?php endif; ?>
-                        <?php if (!empty($e['rules'])): ?>
-                            <div><strong>Règles spéciales :</strong> <?= h(implode(', ', array_map(fn($r) => $r['name'], array_slice($e['rules'], 0, 8)))) ?></div>
-                        <?php endif; ?>
-                    </div>
+                    <?php if ($hasLeftCol || $hasRightCol): ?>
+                        <div class="unit-grid <?= ($hasLeftCol && $hasRightCol) ? '' : 'single-col' ?>">
+                            <?php if ($hasLeftCol): ?>
+                                <div>
+                                    <?php if (!empty($e['default_equipment'])): ?>
+                                        <div class="detail-line"><span class="detail-label">Équipement de base :</span> <?= h(implode(', ', $e['default_equipment'])) ?></div>
+                                    <?php endif; ?>
+                                    <?php if (!empty($e['resolved_options'])): ?>
+                                        <div class="detail-line"><span class="detail-label">Options :</span> <?= h(implode(', ', array_map(fn($o) => $o['cost'] > 0 ? "{$o['name']} (+{$o['cost']} pts)" : $o['name'], $e['resolved_options']))) ?></div>
+                                    <?php endif; ?>
+                                    <?php if (!empty($e['resolved_command'])): ?>
+                                        <div class="detail-line">
+                                            <span class="detail-label">État-major :</span>
+                                            <?php foreach ($e['resolved_command'] as $c): ?>
+                                                <span class="cmd-pill"><?= h($c['name']) ?><?= $c['cost'] > 0 ? ' (+' . (int)$c['cost'] . ' pts)' : ' (inclus)' ?></span>
+                                            <?php endforeach; ?>
+                                        </div>
+                                    <?php endif; ?>
+                                    <?php if (!empty($e['resolved_mount'])): ?>
+                                        <div class="detail-line"><span class="detail-label">Monture :</span> <strong><?= h($e['resolved_mount']['name']) ?></strong> (+<?= (int)$e['resolved_mount']['cost'] ?> pts)</div>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
+
+                            <?php if ($hasRightCol): ?>
+                                <div>
+                                    <?php if (!empty($e['resolved_magic_items'])): ?>
+                                        <div class="magic-item-box">
+                                            <div class="detail-label" style="margin-bottom:2px;">✨ Objets Magiques / Runes / Pouvoirs :</div>
+                                            <?php foreach ($e['resolved_magic_items'] as $mi): ?>
+                                                <div class="magic-item-entry">
+                                                    <strong><?= h($mi['name']) ?></strong> (<?= (int)$mi['cost'] ?> pts)<?php if (!empty($mi['description'])): ?> <span class="magic-item-desc">— <?= h($mi['description']) ?></span><?php endif; ?>
+                                                </div>
+                                            <?php endforeach; ?>
+                                        </div>
+                                    <?php endif; ?>
+
+                                    <?php if (!empty($e['rules'])): ?>
+                                        <div class="detail-line">
+                                            <span class="detail-label">Règles spéciales :</span>
+                                            <div class="rule-badges">
+                                                <?php foreach ($e['rules'] as $r): ?>
+                                                    <span class="rule-pill"><?= h($r['name']) ?></span>
+                                                <?php endforeach; ?>
+                                            </div>
+                                            <?php
+                                            $describedRules = array_values(array_filter($e['rules'], fn($r) => !empty(trim((string)($r['description'] ?? '')))));
+                                            ?>
+                                            <?php if (!empty($describedRules)): ?>
+                                                <div class="rule-details-list">
+                                                    <?php foreach ($describedRules as $r): ?>
+                                                        <div><strong><?= h($r['name']) ?> :</strong> <?= h($r['description']) ?></div>
+                                                    <?php endforeach; ?>
+                                                </div>
+                                            <?php endif; ?>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
                 </div>
             <?php endforeach; ?>
         <?php endforeach; ?>
+
+        <?php if (!empty($usedLores)): ?>
+            <div class="lores-section">
+                <div class="section-title" style="border-left-color: #1f568c;">
+                    <span>📖 Aide-Mémoire — Domaines de Magie Utilisés</span>
+                    <small><?= count($usedLores) ?> domaine(s)</small>
+                </div>
+                <?php foreach ($usedLores as $lore): ?>
+                    <div class="lore-box">
+                        <h4><?= h($lore['name']) ?></h4>
+                        <?php foreach ($lore['spells'] ?? [] as $sp): ?>
+                            <div class="lore-spell"><strong><?= h($sp['name']) ?> :</strong> <?= h($sp['description'] ?? '') ?></div>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
 
         <div class="footer-note">
             <span>Généré par War Creator — Warhammer Fantasy Battles 6e édition (2000–2006)</span>
             <span>Date : <?= date('d/m/Y H:i') ?></span>
         </div>
     </div>
+
+    <script>
+        document.getElementById('chkRuleDetails')?.addEventListener('change', e => {
+            document.body.classList.toggle('hide-rule-details', !e.target.checked);
+        });
+        document.getElementById('chkShowLores')?.addEventListener('change', e => {
+            document.body.classList.toggle('hide-lores', !e.target.checked);
+        });
+        document.getElementById('chkCompact')?.addEventListener('change', e => {
+            document.body.classList.toggle('compact-mode', e.target.checked);
+        });
+    </script>
 <?php endif; ?>
 </body>
 </html>

@@ -1409,6 +1409,22 @@
                     "Inv": "",
                     "PU": "1",
                     "Socle": "20x20"
+                },
+                {
+                    "name": "Coursier Elfique",
+                    "M": "9",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "25x50"
                 }
             ],
             "rules": [
@@ -1728,7 +1744,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Char de Tiranoc",
+                    "description": "PU 4, Touches d'Impact (1D6 F5), Sauvegarde d'armure 5+ ; 2 pour 1 choix Spécial."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [],
             "command_group": [],
@@ -1845,7 +1866,37 @@
                     ]
                 }
             ],
-            "command_group": [],
+            "command_group": [
+                {
+                    "id": "shadow_walker",
+                    "name": "Maître des Ombres (Champion)",
+                    "name_en": "Shadow-walker",
+                    "cost": 14,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Maître des Ombres",
+                            "M": "5",
+                            "CC": "5",
+                            "CT": "5",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "5",
+                            "A": "2",
+                            "Cd": "8",
+                            "Svg": "6+",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "20x20"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
             "unit_banner_allowance": 0,
             "mounts": [],
             "can_be_general": false,
@@ -2336,7 +2387,12 @@
                     "Socle": "20x20mm"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Baliste à Répétition",
+                    "description": "2 pour 1 choix. Peut tirer un trait unique (F6, sans Svg, 1D3 PV, traverse les rangs) ou une salve de 6 traits (F4, -2 Svg)."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [],
             "command_group": [],
@@ -2460,7 +2516,7 @@
                     "banner_allowance": 0
                 }
             ],
-            "unit_banner_allowance": 0,
+            "unit_banner_allowance": 50,
             "mounts": [],
             "can_be_general": false,
             "can_be_bsb": false,
@@ -3024,7 +3080,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Stoïques & Intrigue à la Cour",
+                    "description": "Règle Hauts Elfes V6 : relance les tests de Panique causés par les Elfes Noirs."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Parchemin de Hoeth (Objet Cabalistique)",
@@ -3107,7 +3168,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Stoïques & Intrigue à la Cour",
+                    "description": "Règle Hauts Elfes V6 : relance les tests de Panique causés par les Elfes Noirs."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Croc du Soleil (Arme Magique)",

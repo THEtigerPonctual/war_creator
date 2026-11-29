@@ -273,7 +273,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Comte Électeur",
+                    "description": "Débloque les Joueurs d'Épée (0-1) et l'accès à une Bannière Magique (50 pts) sur une unité régulière."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -675,7 +680,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Collèges de Magie",
+                    "description": "Choisit ses sorts dans l'un des 8 Domaines du Livre de Règles."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -828,7 +838,12 @@
                     "Socle": "20x20mm"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Commandant Impérial",
+                    "description": "Personnage de l'Empire (règles standard V6)."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -1530,7 +1545,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Collèges de Magie",
+                    "description": "Choisit ses sorts dans l'un des 8 Domaines du Livre de Règles."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -1654,7 +1674,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Détachements (L'Empire)",
+                    "description": "Peut servir d'Unité Régimentaire ou de Détachement (contre-charge, tir de soutien, pas de panique transmise)."
+                }
+            ],
             "default_equipment": [
                 "Arbalète",
                 "Arme de base"
@@ -1863,7 +1888,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Détachements (L'Empire)",
+                    "description": "Peut servir d'Unité Régimentaire ou de Détachement (contre-charge, tir de soutien, pas de panique transmise)."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Arquebuse impériale"
@@ -2074,9 +2104,30 @@
                     "Inv": "",
                     "PU": "1",
                     "Socle": "20x20"
+                },
+                {
+                    "name": "Destrier Caparaçonné",
+                    "M": "7",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "3",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "25x50"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Ordre de Chevalerie",
+                    "description": "Armure de plates complète (4+), Destrier caparaçonné (+2), Bouclier (+1 si équipé) = Svg 1+."
+                }
+            ],
             "default_equipment": [
                 "Destrier impérial",
                 "Order of the Gold Lion",
@@ -2343,7 +2394,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Détachements (L'Empire)",
+                    "description": "Peut servir d'Unité Régimentaire ou de Détachement (contre-charge, tir de soutien, pas de panique transmise)."
+                }
+            ],
             "default_equipment": [
                 "Deux armes de base"
             ],
@@ -2475,7 +2531,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Détachements (L'Empire)",
+                    "description": "Peut servir d'Unité Régimentaire ou de Détachement (contre-charge, tir de soutien, pas de panique transmise)."
+                }
+            ],
             "default_equipment": [
                 "Hallebardes",
                 "Arme de base",
@@ -2609,7 +2670,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Détachements (L'Empire)",
+                    "description": "Peut servir d'Unité Régimentaire ou de Détachement (contre-charge, tir de soutien, pas de panique transmise)."
+                }
+            ],
             "default_equipment": [
                 "Lance de cavalerie",
                 "Arme de base",
@@ -2743,7 +2809,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Détachements (L'Empire)",
+                    "description": "Peut servir d'Unité Régimentaire ou de Détachement (contre-charge, tir de soutien, pas de panique transmise)."
+                }
+            ],
             "default_equipment": [
                 "Bouclier",
                 "Arme de base",
@@ -2996,7 +3067,12 @@
                     "Socle": "20x20mm"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Machine de Guerre Impériale",
+                    "description": "3 servants. Déployée simultanément avec toutes les autres machines de guerre en un seul choix."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [],
             "command_group": [],
@@ -3189,7 +3265,12 @@
                     "Socle": "20x20mm"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Machine de Guerre Impériale",
+                    "description": "3 servants. Déployée simultanément avec toutes les autres machines de guerre en un seul choix."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [],
             "command_group": [],
@@ -3378,7 +3459,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Canon à Répétition Feu d'Enfer",
+                    "description": "Portée 24 ps, 3 dés d'artillerie en touches automatiques (F5 à 12 ps, F4 au-delà, -3/-2 Svg), 3 servants."
+                }
+            ],
             "default_equipment": [
                 "3 Crew"
             ],
@@ -3483,7 +3569,37 @@
                     ]
                 }
             ],
-            "command_group": [],
+            "command_group": [
+                {
+                    "id": "prophet_of_doom",
+                    "name": "Prophète de Malheur (Champion)",
+                    "name_en": "Prophet of Doom",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Prophète de Malheur",
+                            "M": "4",
+                            "CC": "3",
+                            "CT": "2",
+                            "F": "3",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "3",
+                            "A": "3",
+                            "Cd": "10",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "20x20"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
             "unit_banner_allowance": 0,
             "mounts": [],
             "can_be_general": false,
@@ -3702,7 +3818,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Comte Électeur",
+                    "description": "Débloque les Joueurs d'Épée (0-1) et l'accès à une Bannière Magique (50 pts) sur une unité régulière."
+                }
+            ],
             "default_equipment": [
                 "Le Faucon",
                 "Arme de base",
@@ -3886,7 +4007,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Comte Électeur",
+                    "description": "Débloque les Joueurs d'Épée (0-1) et l'accès à une Bannière Magique (50 pts) sur une unité régulière."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Armure de plates complète",
@@ -3996,7 +4122,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Comte Électeur",
+                    "description": "Débloque les Joueurs d'Épée (0-1) et l'accès à une Bannière Magique (50 pts) sur une unité régulière."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Armure de plates complète"
@@ -4531,7 +4662,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Ferveur de Sigmar",
+                    "description": "Haine, Prières de Sigmar (objets de sort) et +1/+2 Dés de Dissipation."
+                }
+            ],
             "default_equipment": [
                 "Armure lourde",
                 "Arme lourde",
@@ -5287,7 +5423,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Ferveur de Sigmar",
+                    "description": "Haine, Prières de Sigmar (objets de sort) et +1/+2 Dés de Dissipation."
+                }
+            ],
             "default_equipment": [
                 "Bénédictions de Sigmar"
             ],
@@ -5377,7 +5518,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Champion de l'Empereur",
+                    "description": "Porteur de la Grande Bannière de l'Empereur, Coup Fatal, doit relever les défis."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Armure de plates complète"

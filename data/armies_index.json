@@ -318,15 +318,15 @@
         "accent": "#b5892a",
         "emblem": "💰",
         "description": "Compagnies franches de Tilée et Régiments de Renom légendaires : Piquiers, Duellistes, Arbalétriers, Canons Tractés et Trésorier-Payeur.",
-        "unit_count": 54,
+        "unit_count": 57,
         "magic_item_count": 9,
         "counts": {
             "lord": 2,
             "hero": 3,
             "core": 5,
-            "special": 24,
-            "rare": 12,
-            "special_char": 8
+            "special": 25,
+            "rare": 15,
+            "special_char": 7
         }
     },
     {

@@ -249,7 +249,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
                         <input type="checkbox" class="ed-cmd-check" value="${escapeHtml(cmd.id)}" ${selectedCmdIds.has(cmd.id) ? 'checked' : ''}>
                         <span>${escapeHtml(cmd.name)}</span>
                     </label>
-                    <span class="opt-cost">+${cmd.cost} pts</span>
+                    <span class="opt-cost">${cmd.cost > 0 ? `+${cmd.cost} pts` : 'Inclus'}</span>
                 </div>
             `).join('')}
         </div>`;

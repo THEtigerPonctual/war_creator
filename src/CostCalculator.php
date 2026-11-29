@@ -109,7 +109,7 @@ class CostCalculator
                         'cost' => $c,
                         'profiles' => $cmd['profiles'] ?? [],
                     ];
-                    $nmLow = strtolower(($cmd['name_en'] ?? '') . ' ' . ($cmd['name'] ?? ''));
+                    $nmLow = mb_strtolower(($cmd['name_en'] ?? '') . ' ' . ($cmd['name'] ?? ''), 'UTF-8');
                     if (str_contains($nmLow, 'standard') || str_contains($nmLow, 'étendard') || str_contains($nmLow, 'banner') || str_contains($nmLow, 'porte-enseigne')) {
                         $hasStandardBearer = true;
                     }
@@ -312,11 +312,23 @@ class CostCalculator
         $coreUsed = (int)ceil($slotSums['core_counted']);
         $coreTotal = (int)ceil($slotSums['core']);
 
+        $characterCount = 0;
+        $troopUnitCount = 0;
+        foreach ($evaluatedEntries as $ee) {
+            if (in_array($ee['slot'], ['lord', 'hero'], true)) {
+                $characterCount++;
+            } else {
+                $troopUnitCount++;
+            }
+        }
+
         return [
             'entries' => $evaluatedEntries,
             'total_points' => $totalPoints,
             'total_models' => $totalModels,
-            'unit_count' => count($evaluatedEntries),
+            'entry_count' => count($evaluatedEntries),
+            'character_count' => $characterCount,
+            'unit_count' => $troopUnitCount,
             'chaos_general_faction' => $chaosGeneralFaction,
             'category_points' => $categoryPoints,
             'slots' => [

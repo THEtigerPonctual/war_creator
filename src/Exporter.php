@@ -82,7 +82,9 @@ class Exporter
         $ms = $eval['magic_summary'];
         $s = $eval['slots'];
         $lines[] = "--- RÉSUMÉ TACTIQUE V6 ---";
-        $lines[] = "Total : {$eval['total_points']} / {$eval['limits']['points_limit']} pts | Figurines : {$eval['total_models']} | Unités : {$eval['unit_count']}";
+        $charCnt = (int)($eval['character_count'] ?? 0);
+        $unitCnt = (int)($eval['unit_count'] ?? 0);
+        $lines[] = "Total : {$eval['total_points']} / {$eval['limits']['points_limit']} pts | Figurines : {$eval['total_models']} | Personnages : {$charCnt} | Unités : {$unitCnt}";
         $lines[] = "Schéma : Personnages {$s['characters_total']}/{$eval['limits']['max_characters']} (Seigneurs {$s['lords']}/{$eval['limits']['max_lords']}) | Base {$s['core_counted']}/{$eval['limits']['min_core']}+ | Spécial {$s['special']}/{$eval['limits']['max_special']} | Rare {$s['rare']}/{$eval['limits']['max_rare']}";
         if (!empty($ms['is_khemri_incantations'])) {
             $lines[] = "Magie  : Incantations de Nehekhara (auto) | Dés de Dissipation : {$ms['total_dispel_dice']}";
@@ -138,7 +140,9 @@ class Exporter
         }
 
         $ms = $eval['magic_summary'];
-        $out[] = "[b]Total : {$eval['total_points']} pts[/b] | Figurines : {$eval['total_models']} | Pouvoir : {$ms['total_casting_dice']}D | Dissipation : {$ms['total_dispel_dice']}D";
+        $charCnt = (int)($eval['character_count'] ?? 0);
+        $unitCnt = (int)($eval['unit_count'] ?? 0);
+        $out[] = "[b]Total : {$eval['total_points']} pts[/b] | Figurines : {$eval['total_models']} | Personnages : {$charCnt} | Unités : {$unitCnt} | Pouvoir : {$ms['total_casting_dice']}D | Dissipation : {$ms['total_dispel_dice']}D";
         return implode("\n", $out);
     }
 }

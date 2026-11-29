@@ -63,8 +63,12 @@
             ],
             "rules": [
                 {
-                    "name": "Flegme",
-                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
+                },
+                {
+                    "name": "Peau Écailleuse (5+)",
+                    "description": "Sauvegarde d'armure naturelle de 5+ (cumulable avec Armure légère et Bouclier)."
                 }
             ],
             "default_equipment": [
@@ -385,8 +389,8 @@
             ],
             "rules": [
                 {
-                    "name": "Flegme",
-                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
                 },
                 {
                     "name": "Grande Cible",
@@ -475,8 +479,7 @@
                 "arcane",
                 "enchanted",
                 "plaques",
-                "talismans",
-                "weapons"
+                "talismans"
             ],
             "magic": {
                 "is_wizard": true,
@@ -530,8 +533,8 @@
                     "description": "Les Skinks traversent les marais, rivières, lacs et autres étendues d'eau sans pénalité de Mouvement et bénéficient d'un couvert léger tant qu'ils s'y trouvent."
                 },
                 {
-                    "name": "Flegme",
-                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
                 },
                 {
                     "name": "Attaques Empoisonnées",
@@ -778,8 +781,12 @@
             ],
             "rules": [
                 {
-                    "name": "Flegme",
-                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
+                },
+                {
+                    "name": "Peau Écailleuse (5+)",
+                    "description": "Sauvegarde d'armure naturelle de 5+ (cumulable avec Armure légère et Bouclier)."
                 }
             ],
             "default_equipment": [
@@ -1071,8 +1078,8 @@
             ],
             "rules": [
                 {
-                    "name": "Flegme",
-                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
                 },
                 {
                     "name": "Aquatique",
@@ -1223,8 +1230,8 @@
             ],
             "rules": [
                 {
-                    "name": "Flegme",
-                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
                 },
                 {
                     "name": "Peau Écailleuse (5+)",
@@ -1370,12 +1377,16 @@
             ],
             "rules": [
                 {
-                    "name": "Flegme",
-                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
                 },
                 {
                     "name": "Prédateurs",
                     "description": "Les Guerriers Saurus combattent avec une férocité instinctive à l'aide de leurs armes, crocs, griffes et boucliers. Ce style de combat ne pouvant s'exprimer pleinement à distance, les Saurus armés de lances ne peuvent effectuer qu'une seule attaque chacun depuis le second rang (au lieu de deux)."
+                },
+                {
+                    "name": "Peau Écailleuse (6+)",
+                    "description": "Sauvegarde d'armure naturelle de 6+ (5+ avec Bouclier, 4+ au corps à corps avec Arme de base et Bouclier)."
                 }
             ],
             "default_equipment": [
@@ -1603,6 +1614,10 @@
             ],
             "rules": [
                 {
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
+                },
+                {
                     "name": "Nuée",
                     "description": "Regroupées sur des socles de 40 x 40 mm, chaque socle est traité comme une figurine unique dotée de plusieurs Points de Vie et Attaques, combattant à plein potentiel jusqu'à sa destruction. Les Nuées sont Indémoralisables et ne peuvent être rejointes par aucun personnage."
                 },
@@ -1681,8 +1696,8 @@
                     "description": "Les Skinks traversent les marais, rivières, lacs et autres étendues d'eau sans pénalité de Mouvement et bénéficient d'un couvert léger tant qu'ils s'y trouvent."
                 },
                 {
-                    "name": "Flegme",
-                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
                 },
                 {
                     "name": "Écran de Tirailleurs",
@@ -1691,6 +1706,10 @@
                 {
                     "name": "Tirailleurs",
                     "description": "L'unité combat en formation dispersée selon les règles de Tirailleurs (ligne de vue à 360°, reformations libres, malus de -1 pour être touchée au tir, aucun bonus de rang)."
+                },
+                {
+                    "name": "Attaques Empoisonnées",
+                    "description": "Les tirs de Sarbacane et de Javelot des Skinks sont Empoisonnés (6 naturel pour toucher blesse automatiquement)."
                 }
             ],
             "default_equipment": [
@@ -1703,35 +1722,6 @@
                     "name": "Équipement",
                     "max": 99,
                     "options": [
-                        {
-                            "id": "skink_brave",
-                            "name": "Brave Skink",
-                            "name_en": "Skink Brave",
-                            "cost": 5,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [
-                                {
-                                    "name": "Skink Skirmisher Brave",
-                                    "M": "6",
-                                    "CC": "2",
-                                    "CT": "4",
-                                    "F": "3",
-                                    "E": "2",
-                                    "PV": "1",
-                                    "I": "4",
-                                    "A": "1",
-                                    "Cd": "5",
-                                    "Svg": "",
-                                    "Inv": "",
-                                    "PU": "1",
-                                    "Socle": "20x20"
-                                }
-                            ],
-                            "banner_allowance": 0
-                        },
                         {
                             "id": "scouts",
                             "name": "Éclaireurs",
@@ -1747,7 +1737,37 @@
                     ]
                 }
             ],
-            "command_group": [],
+            "command_group": [
+                {
+                    "id": "skink_brave",
+                    "name": "Brave Skink",
+                    "name_en": "Skink Brave",
+                    "cost": 5,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Skink Skirmisher Brave",
+                            "M": "6",
+                            "CC": "2",
+                            "CT": "4",
+                            "F": "3",
+                            "E": "2",
+                            "PV": "1",
+                            "I": "4",
+                            "A": "1",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "20x20"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
             "unit_banner_allowance": 0,
             "mounts": [],
             "can_be_general": false,
@@ -1799,12 +1819,40 @@
                     "Inv": "",
                     "PU": "1",
                     "Socle": "25x50"
+                },
+                {
+                    "name": "Sang-Froid",
+                    "M": "7",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "3",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "25x50"
                 }
             ],
             "rules": [
                 {
-                    "name": "Flegme",
-                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
+                },
+                {
+                    "name": "Peau Écailleuse (6+) & Peau Épaisse",
+                    "description": "Le Saurus possède une Peau Écailleuse (6+), améliorée par son Bouclier (+1) et la peau épaisse du Sang-Froid (+2 en monture) pour une sauvegarde d'armure de 3+ (2+ avec Marque de Quetzl)."
+                },
+                {
+                    "name": "Peur",
+                    "description": "Les Sang-Froid provoquent la Peur."
+                },
+                {
+                    "name": "Stupidité",
+                    "description": "Les Sang-Froid sont sujets à la Stupidité (testée avec Flegme sur le Cd de l'unité)."
                 }
             ],
             "default_equipment": [
@@ -1929,8 +1977,8 @@
                     "description": "Les Skinks traversent les marais, rivières, lacs et autres étendues d'eau sans pénalité de Mouvement et bénéficient d'un couvert léger tant qu'ils s'y trouvent."
                 },
                 {
-                    "name": "Flegme",
-                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
                 },
                 {
                     "name": "Peur",
@@ -1939,50 +1987,48 @@
                 {
                     "name": "Écran de Tirailleurs",
                     "description": "Les Kroxigors peuvent voir et charger à travers les unités de Skinks amies (y compris les Skinks Caméléons) non en fuite. Une unité de Skinks traversée par une charge de Kroxigors doit réussir un test de Commandement ou ne pourra pas se déplacer volontairement ce tour-ci. Les ennemis ne peuvent ni voir ni charger les Kroxigors à travers l'écran de Skinks."
+                },
+                {
+                    "name": "Peau Écailleuse (4+)",
+                    "description": "Sauvegarde d'armure naturelle de 4+."
                 }
             ],
             "default_equipment": [
                 "Peau Écailleuse (4+)",
                 "Arme lourde"
             ],
-            "option_groups": [
+            "option_groups": [],
+            "command_group": [
                 {
-                    "name": "Équipement",
-                    "max": 99,
-                    "options": [
+                    "id": "ancient_kroxigor",
+                    "name": "Ancien Kroxigor (Champion)",
+                    "name_en": "Kroxigor Ancient",
+                    "cost": 20,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
                         {
-                            "id": "champion",
-                            "name": "Champion",
-                            "name_en": "Champion",
-                            "cost": 20,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [
-                                {
-                                    "name": "Kroxigor Ancient",
-                                    "M": "6",
-                                    "CC": "3",
-                                    "CT": "0",
-                                    "F": "5",
-                                    "E": "4",
-                                    "PV": "3",
-                                    "I": "1",
-                                    "A": "4",
-                                    "Cd": "7",
-                                    "Svg": "",
-                                    "Inv": "",
-                                    "PU": "3",
-                                    "Socle": "40x40"
-                                }
-                            ],
-                            "banner_allowance": 0
+                            "name": "Kroxigor Ancient",
+                            "M": "6",
+                            "CC": "3",
+                            "CT": "0",
+                            "F": "5",
+                            "E": "4",
+                            "PV": "3",
+                            "I": "1",
+                            "A": "4",
+                            "Cd": "7",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "3",
+                            "Socle": "40x40"
                         }
-                    ]
+                    ],
+                    "banner_allowance": 0
                 }
             ],
-            "command_group": [],
             "unit_banner_allowance": 0,
             "mounts": [],
             "can_be_general": false,
@@ -2036,7 +2082,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Sarbacane"
@@ -2134,8 +2185,8 @@
             ],
             "rules": [
                 {
-                    "name": "Flegme",
-                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
                 },
                 {
                     "name": "Montés",
@@ -2155,44 +2206,38 @@
                 }
             ],
             "default_equipment": [],
-            "option_groups": [
+            "option_groups": [],
+            "command_group": [
                 {
-                    "name": "Équipement",
-                    "max": 99,
-                    "options": [
+                    "id": "terradon_brave",
+                    "name": "Brave sur Téradon (Champion)",
+                    "name_en": "Terradon Brave",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
                         {
-                            "id": "terradon_brave",
                             "name": "Téradon et Brave",
-                            "name_en": "Terradon & Brave",
-                            "cost": 10,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [
-                                {
-                                    "name": "Téradon et Brave",
-                                    "M": "2",
-                                    "CC": "3",
-                                    "CT": "3",
-                                    "F": "4",
-                                    "E": "3",
-                                    "PV": "2",
-                                    "I": "4",
-                                    "A": "4",
-                                    "Cd": "5",
-                                    "Svg": "",
-                                    "Inv": "",
-                                    "PU": "1",
-                                    "Socle": "40x40"
-                                }
-                            ],
-                            "banner_allowance": 0
+                            "M": "2",
+                            "CC": "3",
+                            "CT": "3",
+                            "F": "4",
+                            "E": "3",
+                            "PV": "2",
+                            "I": "4",
+                            "A": "4",
+                            "Cd": "5",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "40x40"
                         }
-                    ]
+                    ],
+                    "banner_allowance": 0
                 }
             ],
-            "command_group": [],
             "unit_banner_allowance": 0,
             "mounts": [],
             "can_be_general": false,
@@ -2244,12 +2289,28 @@
                     "Inv": "",
                     "PU": "3",
                     "Socle": "40x40"
+                },
+                {
+                    "name": "Coureurs Skinks (×3)",
+                    "M": "6",
+                    "CC": "2",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "2",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
                 }
             ],
             "rules": [
                 {
-                    "name": "Flegme",
-                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
                 },
                 {
                     "name": "Peau Écailleuse (5+)",
@@ -2278,7 +2339,7 @@
             ],
             "default_equipment": [
                 "Peau Écailleuse (5+)",
-                "Goad or Prod (Hand Weapon)"
+                "Aiguillon (Arme de base)"
             ],
             "option_groups": [],
             "command_group": [],
@@ -2333,9 +2394,50 @@
                     "Inv": "",
                     "PU": "8",
                     "Socle": "50x100"
+                },
+                {
+                    "name": "Équipage Skink (×5)",
+                    "M": "6",
+                    "CC": "2",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "2",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
+                },
+                {
+                    "name": "Grande Cible & Terreur",
+                    "description": "Provoque la Terreur et compte comme Grande Cible (+1 pour être touché au tir)."
+                },
+                {
+                    "name": "Peau Écailleuse (4+)",
+                    "description": "Le Stégadon bénéficie d'une sauvegarde d'armure de 4+."
+                },
+                {
+                    "name": "Touches d'Impact (1D6+1)",
+                    "description": "Inflige 1D6+1 touches d'impact automatiques de Force 5 lorsqu'il charge."
+                },
+                {
+                    "name": "Tenace",
+                    "description": "Le Stégadon et son équipage Skink sont Tenaces."
+                },
+                {
+                    "name": "Arc Géant",
+                    "description": "Portée 36 ps, Force 5, blesse en traversant les rangs comme un trait de baliste (1D3 PV)."
+                }
+            ],
             "default_equipment": [
                 "Peau Écailleuse (4+)"
             ],
@@ -2411,7 +2513,20 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
+                },
+                {
+                    "name": "Peau Écailleuse (4+)",
+                    "description": "Sauvegarde naturelle de 4+ pour Kroq-Gar (et 4+ pour Grymloq)."
+                },
+                {
+                    "name": "Carnosaure Grymloq",
+                    "description": "Terreur, Grande Cible, Frénésie Sanglante (F6, inflige 1D3 PV par blessure)."
+                }
+            ],
             "default_equipment": [
                 "Armure légère"
             ],
@@ -2472,7 +2587,28 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
+                },
+                {
+                    "name": "Grande Cible & Terreur",
+                    "description": "Provoque la Terreur et compte comme Grande Cible."
+                },
+                {
+                    "name": "Indémoralisable",
+                    "description": "Le Vénérable Seigneur Kroak est Indémoralisable."
+                },
+                {
+                    "name": "Bouclier des Anciens (4+ Inv)",
+                    "description": "Sauvegarde invulnérable de 4+ et Puissance d'Unité 5."
+                },
+                {
+                    "name": "Délivrance d'Itza",
+                    "description": "Sort exclusif de Kroak infligeant 2D6 touches F4 (F5 contre Démons/Morts-Vivants) dans 12/18/24 ps."
+                }
+            ],
             "default_equipment": [
                 "Première Génération"
             ],
@@ -2534,8 +2670,8 @@
             ],
             "rules": [
                 {
-                    "name": "Flegme",
-                    "description": "Pour tous leurs tests de Commandement, les unités d'Hommes-Lézards lancent 3D6 et choisissent les deux résultats les plus bas."
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
                 },
                 {
                     "name": "Grande Cible",
@@ -2641,7 +2777,32 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
+                },
+                {
+                    "name": "Grande Cible & Terreur",
+                    "description": "Provoque la Terreur et compte comme Grande Cible."
+                },
+                {
+                    "name": "Indémoralisable",
+                    "description": "Le Vénérable Seigneur Kroak est Indémoralisable."
+                },
+                {
+                    "name": "Bouclier des Anciens (4+ Inv)",
+                    "description": "Sauvegarde invulnérable de 4+ et Puissance d'Unité 5."
+                },
+                {
+                    "name": "Délivrance d'Itza",
+                    "description": "Sort exclusif de Kroak infligeant 2D6 touches F4 (F5 contre Démons/Morts-Vivants) dans 12/18/24 ps."
+                },
+                {
+                    "name": "Aquatique & Vol (Téradon)",
+                    "description": "Chevauche un Téradon (Vol 20 ps) et sert de relais télépathique au Seigneur Kroak."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -2701,6 +2862,10 @@
                 }
             ],
             "rules": [
+                {
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
+                },
                 {
                     "name": "Prophète de Sotek",
                     "description": "Sorcier de Niveau 3 (Domaine des Bêtes). Indémoralisable, Attaques Empoisonnées, Immunisé au Poison, Flegme, Aquatique. Tous les Skinks de l'armée haïssent les Skavens."
@@ -2801,6 +2966,10 @@
                 }
             ],
             "rules": [
+                {
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
+                },
                 {
                     "name": "Caméléon & Éclaireur",
                     "description": "Tirailleur, Éclaireur, Aquatique, Flegme. Inflige un malus supplémentaire de -1 pour être touché au tir."

@@ -4307,7 +4307,7 @@
                     "banner_allowance": 0
                 }
             ],
-            "unit_banner_allowance": 0,
+            "unit_banner_allowance": 50,
             "mounts": [],
             "can_be_general": false,
             "can_be_bsb": false,
@@ -4856,7 +4856,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Char Gobelin (2 pour 1)",
+                    "description": "PU 4, Touches d'Impact (1D6 F5), Sauvegarde d'armure 5+ ; 1 à 2 chars par choix Spécial."
+                }
+            ],
             "default_equipment": [
                 "Scythed wheels"
             ],
@@ -4962,7 +4967,20 @@
                     "Socle": "25x50"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Animosité",
+                    "description": "Teste l'Animosité sur 1D6 au début du tour (sur 1, se chamaille)."
+                },
+                {
+                    "name": "Frénésie & Peintures de Guerre (6+ Inv)",
+                    "description": "Frénétique (+1 A) et sauvegarde invulnérable de 6+."
+                },
+                {
+                    "name": "Kikoup' & Kostos",
+                    "description": "+1 en Force au premier round de corps à corps ; +1 CC et +1 F de base."
+                }
+            ],
             "default_equipment": [
                 "Armes de base et Boucliers"
             ],
@@ -5849,7 +5867,12 @@
                     "Socle": "20x20mm"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Kikoup' & Waaagh!",
+                    "description": "Les Orques gagnent +1 en Force au premier tour de corps à corps avec leurs Kikoup'."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [
                 {
@@ -6113,7 +6136,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Chariot à Pompe Snotling",
+                    "description": "Mouvement aléatoire 2D6 ps, Indémoralisable, 1D6 touches d'impact F4, 2 pour 1 choix Rare."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [],
             "command_group": [],
@@ -6352,7 +6380,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Kikoup' & Waaagh!",
+                    "description": "Les Orques gagnent +1 en Force au premier tour de corps à corps avec leurs Kikoup'."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [],
             "command_group": [],
@@ -6540,7 +6573,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Kikoup' & Waaagh!",
+                    "description": "Les Orques gagnent +1 en Force au premier tour de corps à corps avec leurs Kikoup'."
+                }
+            ],
             "default_equipment": [
                 "Kikoup'",
                 "Sleenrippa (Sanglier)",

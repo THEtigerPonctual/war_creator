@@ -243,7 +243,7 @@ export function openVictoryPointsModal(state) {
 
         <div id="vpVerdictBox" class="sim-result-box" style="margin-bottom:12px;"></div>
 
-        <h4 style="color:var(--gold-bright);margin:0 0 8px;">État de vos unités en fin de partie (${entries.length})</h4>
+        <h4 style="color:var(--gold-bright);margin:0 0 8px;">État de votre armée en fin de partie (${ev?.character_count ?? 0} perso. • ${ev?.unit_count ?? 0} unité(s))</h4>
         <div class="table-wrap" style="max-height:240px;overflow:auto;">
             ${entries.length === 0 ? `<div class="empty-state">Ajoutez des unités à votre liste pour suivre leurs pertes automatiquement.</div>` : `
                 <table class="stat-table">

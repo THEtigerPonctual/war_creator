@@ -290,6 +290,7 @@ foreach ($index as $meta) {
             $isRestrictedCat = in_array($meta['id'], ['dwarfs_2001', 'dwarfs_2006', 'slayer_army'], true)
                 || str_contains($rnL, 'branchwraith')
                 || str_contains($rnL, 'treeman ancient')
+                || str_contains($rnL, 'slann')
                 || (in_array($meta['id'], ['forces_of_chaos', 'cult_of_slaanesh'], true) && (str_contains($rnL, 'daemon') || str_contains($rnL, 'demon')))
                 || ($meta['id'] === 'dark_elves' && str_contains($rnL, 'assassin'))
                 || ($meta['id'] === 'skaven' && str_contains($rnL, 'vermin lord'));
@@ -1389,6 +1390,122 @@ assertTrue(
     count(array_filter($evSlaanBadGen['errors'], fn($e) => str_contains($e, 'Sorcière'))) > 0 &&
     count(array_filter($evPestBad['errors'], fn($e) => str_contains($e, 'Moines de la Peste'))) > 0,
     "Armées Spéciales V6 (Sylvanie, Patrouille Maritime, Culte de Slaanesh, Clan Pestilens) : toutes règles officielles validées"
+);
+
+// 30. Retours utilisateurs V6 : compte d'unités hors personnages, étendards/bannières, profils montures (Sang-Froid), Flegme (Sang Froid) partout, Mercenaires manquants, Contemplation Slann & Itzl
+// 30a. Compte d'unités exclut les personnages
+assertTrue(
+    $ev['character_count'] === 2 && $ev['unit_count'] === 4 && $ev['entry_count'] === 6,
+    "Compte d'unités hors personnages : Empire = 2 personnages, 4 unités de troupes (6 entrées)"
+);
+
+// 30b. Profils de montures & équipages présents (Cavaliers sur Sang-Froid, Stégadon, Salamandres, Bretonnie, Empire, Chaos, EN, HE, Skavens)
+$lizAllUnits = $repo->getUnitsById($liz);
+$focAllUnits = $repo->getUnitsById($chaos);
+$bretAllUnits = $repo->getUnitsById($bret);
+$deAllUnits = $repo->getUnitsById($de);
+$heAllUnits = $repo->getUnitsById($he);
+$hasExactProf = static fn(array $u, string $exact): bool => count(array_filter($u['profiles'] ?? [], fn($p) => mb_strtolower(trim($p['name'] ?? ''), 'UTF-8') === mb_strtolower($exact, 'UTF-8'))) > 0;
+$hasProf = static fn(array $u, string $kw): bool => count(array_filter($u['profiles'] ?? [], fn($p) => str_contains(mb_strtolower($p['name'] ?? '', 'UTF-8'), mb_strtolower($kw, 'UTF-8')))) > 0;
+assertTrue(
+    $hasExactProf($lizAllUnits['lizardmen_saurus_cavalry'], 'Sang-Froid') &&
+    $hasProf($lizAllUnits['lizardmen_stegadon'], 'skink') &&
+    $hasProf($lizAllUnits['lizardmen_salamander_hunting_packs'], 'skink') &&
+    $hasExactProf($deAllUnits['dark_elves_cold_one_knights'], 'Sang-Froid') &&
+    $hasProf($bretAllUnits['bretonnia_knights_of_the_realm'], 'destrier') &&
+    $hasExactProf($bretAllUnits['bretonnia_pegasus_knights'], 'Pégase') &&
+    $hasProf($heAllUnits['high_elves_silver_helms'], 'coursier') &&
+    $hasProf($focAllUnits['forces_of_chaos_knights_of_chaos'], 'destrier') &&
+    $hasProf($focAllUnits['forces_of_chaos_marauder_horsemen'], 'destrier'),
+    "Profils de montures & équipages complets (Sang-Froid HL/EN, Skinks Stégadon/Salamandres, Destriers/Pégase/Coursier)"
+);
+
+// 30c. Flegme (Sang Froid) présent sur TOUTES les unités Hommes-Lézards + 0 unité sans règle sur les 25 armées
+$missingCb = 0;
+foreach (['lizardmen', 'lizardmen_southlands', 'cult_of_sotek'] as $laid) {
+    $la = $repo->getArmy($laid);
+    foreach ($la['units'] as $u) {
+        $foundCb = count(array_filter($u['rules'] ?? [], fn($r) => str_contains(mb_strtolower($r['name'] ?? '', 'UTF-8'), 'sang froid'))) > 0;
+        if (!$foundCb) $missingCb++;
+    }
+}
+$zeroRulesGlobal = 0;
+foreach ($index as $meta) {
+    $a = $repo->getArmy($meta['id']);
+    foreach ($a['units'] as $u) {
+        if (empty($u['rules'])) $zeroRulesGlobal++;
+    }
+}
+assertTrue(
+    $missingCb === 0 && $zeroRulesGlobal === 0,
+    "Règles spéciales complètes : Flegme (Sang Froid) sur 100 % des unités Hommes-Lézards & 0 unité sans règle sur les 25 armées"
+);
+
+// 30d. Étendards, états-majors & bannières magiques officiels V6
+$hasCmd = static fn(array $u, string $kw): bool => count(array_filter($u['command_group'] ?? [], fn($c) => str_contains(mb_strtolower(($c['name_en'] ?? '') . ' ' . ($c['name'] ?? ''), 'UTF-8'), $kw))) > 0;
+$southUnits = $repo->getUnitsById($south);
+assertTrue(
+    $hasCmd($focAllUnits['forces_of_chaos_marauder_horsemen'], 'standard') &&
+    $hasCmd($focAllUnits['forces_of_chaos_daemonettes'], 'standard') &&
+    $hasCmd($focAllUnits['forces_of_chaos_plaguebearers'], 'standard') &&
+    $hasCmd($focAllUnits['forces_of_chaos_minotaurs'], 'standard') &&
+    $hasCmd($southUnits['lizardmen_southlands_skink_cohorts'], 'standard') &&
+    !$hasCmd($skUnits['skaven_clanrat_slaves'], 'standard') &&
+    !$hasCmd($ogreUnits['ogre_kingdoms_leadbelchers'], 'standard') &&
+    $ogUnits['orcs_and_goblins_savage_orc_big_uns']['unit_banner_allowance'] === 50 &&
+    $bretAllUnits['bretonnia_pegasus_knights']['unit_banner_allowance'] === 0 &&
+    $deAllUnits['dark_elves_corsairs']['unit_banner_allowance'] === 25 &&
+    $deAllUnits['dark_elves_black_guard']['unit_banner_allowance'] === 50,
+    "Étendards & Bannières V6 : Chaos (Cavaliers/Démonettes/Portepestes/Minotaures), Cohortes Skinks, Kostos Sauvages (50), Esclaves/Crache-Plomb sans étendard"
+);
+
+// 30e. Nouveaux Mercenaires V6 (Géants d'Albion 450 pts 2 Rares DoW seul, Amazones d'Anakonda 125 pts, Faucheuse de Malakai 130 pts, Asarnil visible)
+$dowAll = $repo->getUnitsById($dow);
+$lizMercs2 = $repo->getMercenaryUnitsForArmy($liz);
+$heMercs2 = $repo->getMercenaryUnitsForArmy($he);
+$empMercs2 = $repo->getMercenaryUnitsForArmy($empire);
+$hasMercNamed = static fn(array $list, string $kw): bool => count(array_filter($list, fn($m) => str_contains(strtolower($m['name_en'] ?? ''), $kw))) > 0;
+$evDowGiants = $validator->validate($dow, [
+    'army_id' => 'dogs_of_war', 'points_limit' => 2000,
+    'entries' => [
+        ['uid' => 'g1', 'unit_id' => 'dogs_of_war_mercenary_general', 'size' => 1, 'is_general' => true],
+        ['uid' => 'g2', 'unit_id' => 'dogs_of_war_paymaster', 'size' => 1, 'is_bsb' => true],
+        ['uid' => 'g3', 'unit_id' => 'dogs_of_war_pikemen', 'size' => 15],
+        ['uid' => 'g4', 'unit_id' => 'dogs_of_war_pikemen', 'size' => 15],
+        ['uid' => 'g5', 'unit_id' => 'dogs_of_war_crossbowmen', 'size' => 10],
+        ['uid' => 'g6', 'unit_id' => 'dogs_of_war_giants_of_albion', 'size' => 3],
+        ['uid' => 'g7', 'unit_id' => 'dogs_of_war_anakonda_s_amazons', 'size' => 5],
+    ]
+]);
+assertTrue(
+    isset($dowAll['dogs_of_war_giants_of_albion']) &&
+    isset($dowAll['dogs_of_war_anakonda_s_amazons']) &&
+    isset($dowAll['dogs_of_war_malakai_makaisson_s_goblin_hewer']) &&
+    $dowAll['dogs_of_war_asarnil_the_dragonlord']['is_special_character'] === false &&
+    $evDowGiants['valid'] === true &&
+    $evDowGiants['slots']['rare'] === 2 &&
+    $evDowGiants['entries'][5]['costs']['total'] === 450 &&
+    $evDowGiants['entries'][6]['costs']['total'] === 125 &&
+    !$hasMercNamed($empMercs2, 'giants of albion') &&
+    $hasMercNamed($lizMercs2, 'anakonda') &&
+    $hasMercNamed($empMercs2, 'malakai') &&
+    !$hasMercNamed($heMercs2, 'mengil'),
+    "Mercenaires V6 complets : Géants d'Albion (450 pts, 2 Rares, DoW seul), Amazones d'Anakonda (125 pts, alliées HL), Faucheuse de Malakai (Empire), Mengil interdit HE"
+);
+
+// 30f. Hommes-Lézards V6 strict : Contemplation Slann (interdit Arme Magique) & Marque d'Itzl obligatoire pour Carnosaure / Sang-Froid
+$evSlannSword = $validator->validate($liz, [
+    'army_id' => 'lizardmen', 'points_limit' => 2000,
+    'entries' => [['uid' => 'sw', 'unit_id' => 'lizardmen_slann_mage_priest', 'size' => 1, 'is_general' => true, 'lore' => 'Domaine des Cieux', 'magic_items' => ['common_sword_of_might']]]
+]);
+$evCarnoNoItzl = $validator->validate($liz, [
+    'army_id' => 'lizardmen', 'points_limit' => 2000,
+    'entries' => [['uid' => 'ci', 'unit_id' => 'lizardmen_saurus_oldblood', 'size' => 1, 'is_general' => true, 'mount' => 'carnosaur']]
+]);
+assertTrue(
+    count(array_filter($evSlannSword['errors'], fn($e) => str_contains($e, 'Contemplation'))) > 0 &&
+    count(array_filter($evCarnoNoItzl['errors'], fn($e) => str_contains($e, "Marque Sacrée d'Itzl"))) > 0,
+    "Hommes-Lézards V6 : Contemplation interdit Arme Magique au Slann & Marque d'Itzl requise pour Carnosaure/Sang-Froid"
 );
 
 echo "\n====================================\n";

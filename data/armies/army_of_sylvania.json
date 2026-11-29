@@ -807,7 +807,16 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Morts-Vivants",
+                    "description": "Provoque la Peur, Immunisé à la Psychologie, Indémoralisable (Instabilité Mort-Vivante)."
+                },
+                {
+                    "name": "Vampire",
+                    "description": "Sorcier (Nécromancie) ; permet aux unités Mort-Vivantes dans 12 ps d'effectuer des marches forcées."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -1093,7 +1102,16 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Morts-Vivants",
+                    "description": "Provoque la Peur, Immunisé à la Psychologie, Indémoralisable (Instabilité Mort-Vivante)."
+                },
+                {
+                    "name": "Vampire",
+                    "description": "Sorcier (Nécromancie) ; permet aux unités Mort-Vivantes dans 12 ps d'effectuer des marches forcées."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -1350,7 +1368,16 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Morts-Vivants",
+                    "description": "Provoque la Peur, Immunisé à la Psychologie, Indémoralisable (Instabilité Mort-Vivante)."
+                },
+                {
+                    "name": "Vampire",
+                    "description": "Sorcier (Nécromancie) ; permet aux unités Mort-Vivantes dans 12 ps d'effectuer des marches forcées."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -1719,7 +1746,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Morts-Vivants",
+                    "description": "Provoque la Peur, Immunisé à la Psychologie, Indémoralisable (Instabilité Mort-Vivante)."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -2642,7 +2674,16 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Morts-Vivants & Terreur",
+                    "description": "Provoque la Terreur, Indémoralisable, Instabilité Mort-Vivante."
+                },
+                {
+                    "name": "Carrosse Noir",
+                    "description": "Char (PU 4, Touches d'Impact 1D6+1 F5), Sauvegarde d'armure 3+, Invulnérable 5+, absorbe les PV ennemis pour se régénérer."
+                }
+            ],
             "default_equipment": [
                 "Nightmares",
                 "Wraith"
@@ -2789,7 +2830,16 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Morts-Vivants",
+                    "description": "Provoque la Peur, Immunisé à la Psychologie, Indémoralisable (Instabilité Mort-Vivante)."
+                },
+                {
+                    "name": "Vampire",
+                    "description": "Sorcier (Nécromancie) ; permet aux unités Mort-Vivantes dans 12 ps d'effectuer des marches forcées."
+                }
+            ],
             "default_equipment": [
                 "Aura de Majesté Sombre",
                 "Appel des Loups",

@@ -471,6 +471,22 @@ html, body {
     border-color: var(--gold);
     color: var(--gold-bright);
 }
+#tabMercenaries {
+    border-color: rgba(212, 168, 79, 0.45);
+    color: var(--gold);
+}
+.merc-shortcut-banner {
+    background: rgba(212, 168, 79, 0.1);
+    border: 1px dashed var(--border-gold);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+}
 
 .catalog-list {
     flex: 1;

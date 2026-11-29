@@ -60,7 +60,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Mercenaire",
+                    "description": "Personnage de l'armée Mercenaire (Chiens de Guerre — Recueil 2002)."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -393,7 +398,12 @@
                     "Socle": "20x20mm"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Mercenaire",
+                    "description": "Personnage de l'armée Mercenaire (Chiens de Guerre — Recueil 2002)."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -545,7 +555,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Mercenaire",
+                    "description": "Personnage de l'armée Mercenaire (Chiens de Guerre — Recueil 2002)."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -878,7 +893,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Mercenaire",
+                    "description": "Personnage de l'armée Mercenaire (Chiens de Guerre — Recueil 2002)."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -1310,7 +1330,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Mercenaires (Chiens de Guerre)",
+                    "description": "Troupe mercenaire recrutable en choix Rare dans la plupart des armées V6."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Arbalète"
@@ -1422,9 +1447,30 @@
                     "Inv": "",
                     "PU": "1",
                     "Socle": ""
+                },
+                {
+                    "name": "Destrier",
+                    "M": "8",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "3",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "25x50"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Mercenaires (Chiens de Guerre)",
+                    "description": "Troupe mercenaire recrutable en choix Rare dans la plupart des armées V6."
+                }
+            ],
             "default_equipment": [
                 "Lance de cavalerie",
                 "Arme de base",
@@ -1539,6 +1585,22 @@
                     "Inv": "",
                     "PU": "1",
                     "Socle": "-"
+                },
+                {
+                    "name": "Destrier",
+                    "M": "8",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "3",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "25x50"
                 }
             ],
             "rules": [
@@ -1888,7 +1950,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Piques",
+                    "description": "Combattent sur 4 rangs, frappent toujours en premier face à une charge de front, +1 F contre cavalerie/chars/monstres en charge."
+                }
+            ],
             "default_equipment": [
                 "Armure légère",
                 "Piques",
@@ -2022,7 +2089,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Pavois & Arbalètes",
+                    "description": "Sauvegarde d'armure de 3+ contre les tirs de front (5+ au CàC) grâce aux pavois."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Arbalète",
@@ -2187,7 +2259,61 @@
                 "Arc"
             ],
             "option_groups": [],
-            "command_group": [],
+            "command_group": [
+                {
+                    "id": "oglah_khan",
+                    "name": "Oglah Khan (Champion)",
+                    "name_en": "Oglah Khan",
+                    "cost": 0,
+                    "cost_per_model": 0,
+                    "included": true,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Oglah Khan",
+                            "M": "4",
+                            "CC": "5",
+                            "CT": "4",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "2",
+                            "I": "4",
+                            "A": "3",
+                            "Cd": "8",
+                            "Svg": "5+",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "25x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 0,
+                    "cost_per_model": 0,
+                    "included": true,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 0,
+                    "cost_per_model": 0,
+                    "included": true,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                }
+            ],
             "unit_banner_allowance": 0,
             "mounts": [],
             "can_be_general": false,
@@ -2259,6 +2385,10 @@
             ],
             "rules": [
                 {
+                    "name": "Flegme (Sang Froid)",
+                    "description": "Règle raciale Hommes-Lézards V6 : lance 3D6 et conserve les 2 résultats les plus bas pour tous les tests de Commandement (Panique, Peur, Terreur, Ralliement, Moral, Stupidité)."
+                },
+                {
                     "name": "Peau Écailleuse (6+)",
                     "description": "Confère une sauvegarde d'armure de 6+."
                 },
@@ -2281,6 +2411,10 @@
                 {
                     "name": "Bénis des Anciens",
                     "description": "Les ennemis au corps à corps ne poursuivent jamais les Chevaucheurs de Tichi-Huichi s'ils les battent en combat."
+                },
+                {
+                    "name": "Peur & Stupidité",
+                    "description": "Les Sang-Froid provoquent la Peur et sont sujets à la Stupidité (testée avec Flegme)."
                 }
             ],
             "default_equipment": [
@@ -3236,7 +3370,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Piques",
+                    "description": "Combattent sur 4 rangs, frappent toujours en premier face à une charge de front, +1 F contre cavalerie/chars/monstres en charge."
+                }
+            ],
             "default_equipment": [
                 "Armure lourde",
                 "Arbalète",
@@ -3609,7 +3748,37 @@
                 "Arme de base"
             ],
             "option_groups": [],
-            "command_group": [],
+            "command_group": [
+                {
+                    "id": "daddallo",
+                    "name": "Daddallo (Champion)",
+                    "name_en": "Daddallo",
+                    "cost": 0,
+                    "cost_per_model": 0,
+                    "included": true,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Daddallo",
+                            "M": "4",
+                            "CC": "4",
+                            "CT": "4",
+                            "F": "4",
+                            "E": "3",
+                            "PV": "2",
+                            "I": "4",
+                            "A": "2",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "40x40"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
             "unit_banner_allowance": 0,
             "mounts": [],
             "can_be_general": false,
@@ -4283,7 +4452,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Tireurs d'Élite",
+                    "description": "CT 4 et Arbalètes de précision de Miragliano."
+                }
+            ],
             "default_equipment": [
                 "Armure légère",
                 "Arbalète",
@@ -4718,9 +4892,9 @@
                     "id": "ruglud",
                     "name": "Ruglud",
                     "name_en": "Ruglud",
-                    "cost": 12,
+                    "cost": 0,
                     "cost_per_model": 0,
-                    "included": false,
+                    "included": true,
                     "casting_dice": 0,
                     "dispel_dice": 0,
                     "profiles": [
@@ -4747,9 +4921,9 @@
                     "id": "maggot_sb",
                     "name": "Asticot (Porte-Étendard)",
                     "name_en": "Maggot (SB)",
-                    "cost": 12,
+                    "cost": 0,
                     "cost_per_model": 0,
-                    "included": false,
+                    "included": true,
                     "casting_dice": 0,
                     "dispel_dice": 0,
                     "profiles": [
@@ -4965,7 +5139,12 @@
                     "Socle": "25x50"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Cavalerie Lourde Mercenaire",
+                    "description": "Lances de cavalerie, Armure lourde, Bouclier et Destriers caparaçonnés (Svg 2+)."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Lance de cavalerie",
@@ -5411,7 +5590,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Machine de Guerre",
+                    "description": "Canon Mercenaire (portée 48 ps, F10, 1D6 PV, 3 servants)."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [],
             "command_group": [],
@@ -5500,7 +5684,12 @@
                     "Socle": "20x20mm"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Canons Tractés",
+                    "description": "Cavalerie légère tractant des canons légers mobiles (portée 36 ps, F7, 1D3 PV)."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [
                 {
@@ -5719,7 +5908,12 @@
                     "Socle": "40x40"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Cavalerie Monstrueuse & Touches d'Impact",
+                    "description": "Peur, Touches d'Impact (1D3 F5/F6), PU 5 par figurine."
+                }
+            ],
             "default_equipment": [
                 "Massue ogre",
                 "Armure légère"
@@ -5963,18 +6157,6 @@
                     "banner_allowance": 0
                 },
                 {
-                    "id": "standard_bearer",
-                    "name": "Porte-Étendard",
-                    "name_en": "Standard Bearer",
-                    "cost": 20,
-                    "cost_per_model": 0,
-                    "included": false,
-                    "casting_dice": 0,
-                    "dispel_dice": 0,
-                    "profiles": [],
-                    "banner_allowance": 0
-                },
-                {
                     "id": "bellower",
                     "name": "Beugleur",
                     "name_en": "Bellower",
@@ -6040,7 +6222,12 @@
                     "Socle": "50x50"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Géant Mercenaire",
+                    "description": "Terreur, Grande Cible, Tenace, Attaques spéciales de Géant, Chute."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -6099,7 +6286,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Géants des Marais",
+                    "description": "Peur, Sauvegarde Invulnérable 5+, Traversée des marais ; exige un Oracle ou un Émissaire Noir."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [],
             "command_group": [],
@@ -6933,7 +7125,7 @@
                 "rare": 1,
                 "hero": 1
             },
-            "is_special_character": true,
+            "is_special_character": false,
             "chaos_faction": null,
             "counts_toward_core": true,
             "max_per_army": 1,
@@ -7157,6 +7349,385 @@
             "can_be_general": true,
             "can_be_bsb": false,
             "bsb_cost": 25,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dogs_of_war_giants_of_albion",
+            "name": "Les Géants d'Albion (Hengus, Bologs & Cachtorr)",
+            "name_en": "Giants of Albion",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 2
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 450,
+            "model_cost": 0,
+            "min_size": 3,
+            "max_size": 3,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Hengus le Druide",
+                    "M": "4",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "2",
+                    "I": "3",
+                    "A": "1",
+                    "Cd": "7",
+                    "Svg": "",
+                    "Inv": "4+",
+                    "PU": "1",
+                    "Socle": "20x20"
+                },
+                {
+                    "name": "Bologs (Géant)",
+                    "M": "6",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "6",
+                    "E": "5",
+                    "PV": "5",
+                    "I": "3",
+                    "A": "Spé.",
+                    "Cd": "6",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "6",
+                    "Socle": "50x50"
+                },
+                {
+                    "name": "Cachtorr (Géant)",
+                    "M": "6",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "6",
+                    "E": "5",
+                    "PV": "5",
+                    "I": "3",
+                    "A": "Spé.",
+                    "Cd": "6",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "6",
+                    "Socle": "50x50"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Régiment de Renom (2 choix Rares)",
+                    "description": "Chroniques 2004 : réservé exclusivement à une armée de Mercenaires (occupe 2 choix Rares)."
+                },
+                {
+                    "name": "Hengus le Druide (Niv. 1 — Bêtes)",
+                    "description": "Sorcier Niveau 1 du Domaine des Bêtes. Porte le Bâton d'Oggum (Invulnérable 4+ ; les Géants dans 6 ps utilisent son Cd 7)."
+                },
+                {
+                    "name": "Figurines Indépendantes",
+                    "description": "Hengus, Bologs et Cachtorr agissent séparément sur la table et ne peuvent rejoindre aucune unité."
+                },
+                {
+                    "name": "Géants (Terreur, Grande Cible, Tenace)",
+                    "description": "Bologs et Cachtorr provoquent la Terreur, sont Grandes Cibles et suivent les règles des Géants V6."
+                }
+            ],
+            "default_equipment": [
+                "Bâton d'Oggum (4+ Inv)",
+                "Massues de Géants"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 1,
+                "max_level": 1,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 1,
+                "base_dispel_dice": 1
+            }
+        },
+        {
+            "id": "dogs_of_war_anakonda_s_amazons",
+            "name": "Les Amazones d'Anakonda",
+            "name_en": "Anakonda's Amazons",
+            "slot": "special",
+            "slot_weights": {
+                "special": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 70,
+            "model_cost": 11,
+            "min_size": 5,
+            "max_size": 20,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Amazone",
+                    "M": "4",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "7",
+                    "Svg": "6+",
+                    "Inv": "6+",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Régiment de Renom (Lustrie / WD 308)",
+                    "description": "Choix Spécial en Mercenaires, choix Rare chez les Hommes-Lézards, Empire, Hauts Elfes, Elfes Sylvains, Nains, Kislev et Royaumes Ogres."
+                },
+                {
+                    "name": "Tirailleurs",
+                    "description": "Combattent en formation de Tirailleurs (-1 pour être touchées au tir, vue à 360°)."
+                },
+                {
+                    "name": "Lames des Anciens",
+                    "description": "+1 en Force au corps à corps, sauvegarde invulnérable de 6+, et tir magique à 12 ps (Force 3, sans malus de mouvement ni de portée)."
+                },
+                {
+                    "name": "Indigènes de Lustrie",
+                    "description": "Traversent la jungle sans pénalité et sont immunisées aux dangers de la jungle."
+                }
+            ],
+            "default_equipment": [
+                "Lames des Anciens",
+                "Peau de Skink (Armure légère)"
+            ],
+            "option_groups": [],
+            "command_group": [
+                {
+                    "id": "anakonda",
+                    "name": "Anakonda (Champion)",
+                    "name_en": "Anakonda",
+                    "cost": 0,
+                    "cost_per_model": 0,
+                    "included": true,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Anakonda",
+                            "M": "4",
+                            "CC": "5",
+                            "CT": "5",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "2",
+                            "I": "5",
+                            "A": "3",
+                            "Cd": "8",
+                            "Svg": "6+",
+                            "Inv": "6+",
+                            "PU": "1",
+                            "Socle": "20x20"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "humming_bird",
+                    "name": "Colibri (Porte-Étendard)",
+                    "name_en": "Humming Bird (Standard Bearer)",
+                    "cost": 0,
+                    "cost_per_model": 0,
+                    "included": true,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Colibri",
+                            "M": "4",
+                            "CC": "4",
+                            "CT": "4",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "5",
+                            "A": "1",
+                            "Cd": "7",
+                            "Svg": "6+",
+                            "Inv": "6+",
+                            "PU": "1",
+                            "Socle": "20x20"
+                        }
+                    ],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "pirrana",
+                    "name": "Pirrana (Musicienne)",
+                    "name_en": "Pirrana (Musician)",
+                    "cost": 0,
+                    "cost_per_model": 0,
+                    "included": true,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Pirrana",
+                            "M": "4",
+                            "CC": "4",
+                            "CT": "4",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "5",
+                            "A": "1",
+                            "Cd": "7",
+                            "Svg": "6+",
+                            "Inv": "6+",
+                            "PU": "1",
+                            "Socle": "20x20"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 35,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            }
+        },
+        {
+            "id": "dogs_of_war_malakai_makaisson_s_goblin_hewer",
+            "name": "Faucheuse de Gobelins de Malakai Makaisson",
+            "name_en": "Malakai Makaisson's Goblin Hewer",
+            "slot": "rare",
+            "slot_weights": {
+                "rare": 1
+            },
+            "is_special_character": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": 1,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 130,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Faucheuse de Gobelins",
+                    "M": "-",
+                    "CC": "-",
+                    "CT": "-",
+                    "F": "-",
+                    "E": "7",
+                    "PV": "3",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "-",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "3",
+                    "Socle": "50x50"
+                },
+                {
+                    "name": "Malakai Makaisson",
+                    "M": "3",
+                    "CC": "5",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "3",
+                    "A": "3",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                },
+                {
+                    "name": "Servants Tueurs (×2)",
+                    "M": "3",
+                    "CC": "4",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "10",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "20x20"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Régiment de Renom (Tempête du Chaos 2004)",
+                    "description": "Choix Rare pour Mercenaires, Nains, Empire, Middenland et Kislev."
+                },
+                {
+                    "name": "Faucheuse de Gobelins",
+                    "description": "Portée 48 ps : dé d'artillerie × nombre de rangs de la cible en touches de Force 4 (-2 Svg)."
+                },
+                {
+                    "name": "Tueurs & Indémoralisables",
+                    "description": "Malakai et ses servants sont Indémoralisables et suivent la règle Tueurs (F minimale = E adverse)."
+                }
+            ],
+            "default_equipment": [
+                "Haches de Tueurs",
+                "Fusil à répétition nain (Malakai)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "unit_banner_allowance": 0,
+            "mounts": [],
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
             "magic": {

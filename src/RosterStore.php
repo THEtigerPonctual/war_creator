@@ -38,7 +38,8 @@ class RosterStore
                 'points_limit' => (int)($data['points_limit'] ?? 2000),
                 'total_points' => (int)($data['total_points'] ?? 0),
                 'mode' => $data['mode'] ?? 'standard',
-                'unit_count' => count($data['entries'] ?? []),
+                'character_count' => isset($data['character_count']) ? (int)$data['character_count'] : null,
+                'unit_count' => isset($data['unit_count']) ? (int)$data['unit_count'] : count($data['entries'] ?? []),
                 'valid' => (bool)($data['valid'] ?? false),
                 'updated_at' => $data['updated_at'] ?? date('c', filemtime($file) ?: time()),
             ];
@@ -76,6 +77,8 @@ class RosterStore
             'allow_special_characters' => !empty($payload['allow_special_characters']),
             'chaos_general_faction' => $evaluation['chaos_general_faction'] ?? null,
             'total_points' => $evaluation['total_points'],
+            'character_count' => $evaluation['character_count'] ?? 0,
+            'unit_count' => $evaluation['unit_count'] ?? 0,
             'valid' => $evaluation['valid'],
             'notes' => (string)($payload['notes'] ?? ''),
             'entries' => $payload['entries'] ?? [],

@@ -144,7 +144,7 @@ export function openSavedRostersModal(rosters, { onLoad, onDelete, onDuplicate, 
                         <strong style="font-size:14px;">${escapeHtml(r.name)}</strong>
                         <span class="mini-tag ${r.valid ? 'slot-core' : 'slot-lord'}" style="margin-left:6px;">${r.valid ? '✓ Valide V6' : '✗ Incomplète'}</span>
                         <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
-                            ${escapeHtml(r.army_name)} • <strong>${r.total_points} / ${r.points_limit} pts</strong> • ${r.unit_count} unité(s) • ${new Date(r.updated_at).toLocaleString('fr-FR')}
+                            ${escapeHtml(r.army_name)} • <strong>${r.total_points} / ${r.points_limit} pts</strong> • ${r.character_count !== null && r.character_count !== undefined ? `${r.character_count} perso. • ` : ''}${r.unit_count} unité(s) • ${new Date(r.updated_at).toLocaleString('fr-FR')}
                         </div>
                     </div>
                     <div style="display:flex;gap:6px;">

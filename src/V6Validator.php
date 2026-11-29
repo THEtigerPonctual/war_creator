@@ -333,6 +333,11 @@ class V6Validator
                     $errors[] = "Hommes-Lézards (LA V6) : la Plaque Sacrée « {$mi['name']} » est réservée exclusivement aux Prêtres-Mages Slann.";
                 }
 
+                // Règle V6 Hommes-Lézards (LA 2003 p. 49 — Contemplation) : un Prêtre-Mage Slann ne peut jamais choisir d'Arme Magique ni d'Armure Magique
+                if ($isChar && in_array($armyId, ['lizardmen', 'lizardmen_southlands'], true) && str_contains($rnLow, 'slann') && in_array($cat, ['weapons', 'armour'], true)) {
+                    $errors[] = "Hommes-Lézards (LA V6 — Contemplation) : un Prêtre-Mage Slann ne peut jamais porter d'Arme Magique ni d'Armure Magique (« {$mi['name']} »).";
+                }
+
                 // Règle V6 Hordes du Chaos : les Démons ne peuvent porter que des Dons Démoniaques
                 if ($isChar && $armyId === 'forces_of_chaos' && (str_contains($rnLow, 'daemon') || str_contains($rnLow, 'demon')) && $cat !== 'gifts') {
                     $errors[] = "Hordes du Chaos (LA V6) : « {$e['name']} » (Démon) ne peut recevoir que des Dons Démoniaques, jamais « {$mi['name']} ».";
@@ -722,6 +727,18 @@ class V6Validator
             if ($templeGuard > $slanns) {
                 $errors[] = "Hommes-Lézards (LA V6) : les Gardes du Temple sont limités à 0–1 unité par Prêtre-Mage Slann ({$templeGuard} unité(s) pour {$slanns} Slann).";
             }
+            // LA Hommes-Lézards 2003 p. 56 : un personnage Saurus doit porter la Marque Sacrée d'Itzl pour chevaucher un Sang-Froid ou un Carnosaure
+            foreach ($entries as $e) {
+                if (!empty($e['resolved_mount'])) {
+                    $mid = strtolower((string)($e['resolved_mount']['id'] ?? ''));
+                    if (in_array($mid, ['cold_one', 'carnosaur'], true)) {
+                        $hasItzl = count(array_filter($e['resolved_options'], fn($o) => str_contains(strtolower(($o['id'] ?? '') . ' ' . ($o['name_en'] ?? '')), 'itzl'))) > 0;
+                        if (!$hasItzl) {
+                            $errors[] = "Hommes-Lézards (LA V6 p. 56) : « {$e['name']} » doit posséder la Marque Sacrée d'Itzl (+5 pts) pour chevaucher « {$e['resolved_mount']['name']} ».";
+                        }
+                    }
+                }
+            }
         }
 
         // 5c. ELFES NOIRS (LA 2001) : Garde Noire 0-1 (sauf Malekith) & incompatibilité Morathi / Hellebron
@@ -1038,6 +1055,8 @@ class V6Validator
             'total_points' => $eval['total_points'],
             'points_remaining' => $limits['points_limit'] - $eval['total_points'],
             'total_models' => $eval['total_models'],
+            'entry_count' => $eval['entry_count'],
+            'character_count' => $eval['character_count'],
             'unit_count' => $eval['unit_count'],
             'chaos_general_faction' => $eval['chaos_general_faction'],
             'category_points' => $eval['category_points'],

@@ -53,7 +53,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Implacable & Obstinés",
+                    "description": "Marche forcée autorisée même à moins de 8 ps d'un ennemi ; fuit et poursuit de 2D6-1 ps ; Haine des Peaux-Vertes."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -237,7 +242,12 @@
                     "Socle": "20x20mm"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Implacable & Obstinés",
+                    "description": "Marche forcée autorisée même à moins de 8 ps d'un ennemi ; fuit et poursuit de 2D6-1 ps ; Haine des Peaux-Vertes."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -708,7 +718,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Implacable & Obstinés",
+                    "description": "Marche forcée autorisée même à moins de 8 ps d'un ennemi ; fuit et poursuit de 2D6-1 ps ; Haine des Peaux-Vertes."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -844,7 +859,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Implacable & Obstinés",
+                    "description": "Marche forcée autorisée même à moins de 8 ps d'un ennemi ; fuit et poursuit de 2D6-1 ps ; Haine des Peaux-Vertes."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -1134,7 +1154,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Implacable & Obstinés",
+                    "description": "Marche forcée autorisée même à moins de 8 ps d'un ennemi ; fuit et poursuit de 2D6-1 ps ; Haine des Peaux-Vertes."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Armure légère",
@@ -1268,7 +1293,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Implacable & Obstinés",
+                    "description": "Marche forcée autorisée même à moins de 8 ps d'un ennemi ; fuit et poursuit de 2D6-1 ps ; Haine des Peaux-Vertes."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Armure légère",
@@ -1402,7 +1432,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Implacable & Obstinés",
+                    "description": "Marche forcée autorisée même à moins de 8 ps d'un ennemi ; fuit et poursuit de 2D6-1 ps ; Haine des Peaux-Vertes."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Armure légère"
@@ -1869,7 +1904,12 @@
                     "Socle": "20x20mm"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Machine de Guerre Naine",
+                    "description": "Servants Nains (Obstinés, fuite/poursuite 2D6-1 ps) ; peut recevoir jusqu'à 3 Runes d'Ingénierie."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [],
             "command_group": [],
@@ -1928,7 +1968,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Implacable & Obstinés",
+                    "description": "Marche forcée autorisée même à moins de 8 ps d'un ennemi ; fuit et poursuit de 2D6-1 ps ; Haine des Peaux-Vertes."
+                }
+            ],
             "default_equipment": [
                 "Bouclier",
                 "Armure de Gromril",
@@ -2059,7 +2104,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Machine de Guerre Naine",
+                    "description": "Servants Nains (Obstinés, fuite/poursuite 2D6-1 ps) ; peut recevoir jusqu'à 3 Runes d'Ingénierie."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Armure légère"
@@ -2137,7 +2187,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Machine de Guerre Naine",
+                    "description": "Servants Nains (Obstinés, fuite/poursuite 2D6-1 ps) ; peut recevoir jusqu'à 3 Runes d'Ingénierie."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Armure légère"
@@ -2647,7 +2702,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Machine de Guerre Naine",
+                    "description": "Servants Nains (Obstinés, fuite/poursuite 2D6-1 ps) ; peut recevoir jusqu'à 3 Runes d'Ingénierie."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Armure légère"
@@ -2725,7 +2785,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Machine de Guerre Naine",
+                    "description": "Servants Nains (Obstinés, fuite/poursuite 2D6-1 ps) ; peut recevoir jusqu'à 3 Runes d'Ingénierie."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Armure légère"
@@ -2963,7 +3028,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Implacable & Obstinés",
+                    "description": "Marche forcée autorisée même à moins de 8 ps d'un ennemi ; fuit et poursuit de 2D6-1 ps ; Haine des Peaux-Vertes."
+                }
+            ],
             "default_equipment": [
                 "Armure de Skaldour (Armure Magique)",
                 "Trône de Pouvoir (Objet Enchanté)",
@@ -3027,7 +3097,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Implacable & Obstinés",
+                    "description": "Marche forcée autorisée même à moins de 8 ps d'un ennemi ; fuit et poursuit de 2D6-1 ps ; Haine des Peaux-Vertes."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [],
             "command_group": [],
@@ -3085,7 +3160,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Implacable & Obstinés",
+                    "description": "Marche forcée autorisée même à moins de 8 ps d'un ennemi ; fuit et poursuit de 2D6-1 ps ; Haine des Peaux-Vertes."
+                }
+            ],
             "default_equipment": [
                 "Kraggi"
             ],

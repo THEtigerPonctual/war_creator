@@ -95,7 +95,7 @@ class Repository
             'mercenary general', 'wizard lord', 'mercenary captain', 'hireling wizard',
             'paymaster', '0-1 paymasters bodyguard', 'paymasters bodyguard',
             'borgio', 'ghazak khan', 'lorenzo lupo', 'lucrezzia belladonna',
-            'marco colombo', 'amazon serpent priestess',
+            'marco colombo', 'amazon serpent priestess', 'giants of albion',
         ];
 
         $genericMultiAllowed = [
@@ -165,6 +165,21 @@ class Repository
                 }
             } elseif (str_contains($en, 'lumpin croop') || str_contains($en, 'halfling')) {
                 if (in_array($armyId, array_merge($evilFactions, $undeadFactions, ['orcs_and_goblins']), true)) {
+                    continue;
+                }
+            } elseif (str_contains($en, 'mengil')) {
+                // Officiel WD 318 / Chroniques : Mengil Manhide interdit aux Hauts Elfes, Elfes Sylvains, Nains et Bretonnie
+                if (in_array($armyId, array_merge($dwarfFactions, $elfFactions), true)) {
+                    continue;
+                }
+            } elseif (str_contains($en, 'anakonda')) {
+                // Officiel Lustrie / WD 308 : Amazones d'Anakonda recrutables par Hommes-Lézards, Ordre et Ogres (jamais Chaos/EN/Skavens/MV/O&G)
+                if (in_array($armyId, array_merge($evilFactions, $undeadFactions, ['orcs_and_goblins']), true)) {
+                    continue;
+                }
+            } elseif (str_contains($en, 'goblin hewer') || str_contains($en, 'malakai')) {
+                // Officiel Tempête du Chaos 2004 : Faucheuse de Malakai recrutable par Empire, Middenland, Kislev (déjà présente nativement chez Nains / Tueurs)
+                if (!in_array($armyId, ['empire', 'army_of_middenland', 'kislev'], true)) {
                     continue;
                 }
             }

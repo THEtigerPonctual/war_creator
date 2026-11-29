@@ -11,7 +11,7 @@ $armies = $repo->getArmiesIndex();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>War Creator — Warhammer Battle V6 (2000–2006)</title>
-    <link rel="stylesheet" href="assets/css/style.css?v=6.3">
+    <link rel="stylesheet" href="assets/css/style.css?v=6.4">
 </head>
 <body>
 <div class="app-shell">
@@ -289,6 +289,6 @@ $armies = $repo->getArmiesIndex();
     <input type="hidden" name="payload" id="printPayloadInput">
 </form>
 
-<script type="module" src="assets/js/app.js?v=6.3"></script>
+<script type="module" src="assets/js/app.js?v=6.4"></script>
 </body>
 </html>

@@ -571,7 +571,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Volonté du Chaos",
+                    "description": "Les Mortels du Chaos peuvent relancer leurs tests de Panique ratés."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Armure du Chaos",
@@ -1578,7 +1583,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Volonté du Chaos",
+                    "description": "Les Mortels du Chaos peuvent relancer leurs tests de Panique ratés."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Armure du Chaos",
@@ -2036,7 +2046,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Volonté du Chaos",
+                    "description": "Les Mortels du Chaos peuvent relancer leurs tests de Panique ratés."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Armure du Chaos",
@@ -2456,7 +2471,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Volonté du Chaos",
+                    "description": "Les Mortels du Chaos peuvent relancer leurs tests de Panique ratés."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Armure du Chaos",
@@ -3048,7 +3068,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Volonté du Chaos",
+                    "description": "Les Mortels du Chaos peuvent relancer leurs tests de Panique ratés."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Armure du Chaos",
@@ -3500,9 +3525,30 @@
                     "Inv": "",
                     "PU": "1",
                     "Socle": ""
+                },
+                {
+                    "name": "Destrier",
+                    "M": "8",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "3",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "25x50"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Cavalerie Légère",
+                    "description": "Mouvement de cavalerie légère, reformation gratuite, tir à 360°."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -3521,59 +3567,6 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
-                        },
-                        {
-                            "id": "musician",
-                            "name": "Musicien",
-                            "name_en": "Musician",
-                            "cost": 6,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        },
-                        {
-                            "id": "standard_bearer",
-                            "name": "Porte-Étendard",
-                            "name_en": "Standard Bearer",
-                            "cost": 12,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        },
-                        {
-                            "id": "chieftan",
-                            "name": "Chef de Tribu",
-                            "name_en": "Chieftan",
-                            "cost": 12,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [
-                                {
-                                    "name": "Chef Skaven",
-                                    "M": "4",
-                                    "CC": "4",
-                                    "CT": "3",
-                                    "F": "3",
-                                    "E": "3",
-                                    "PV": "1",
-                                    "I": "4",
-                                    "A": "2",
-                                    "Cd": "7",
-                                    "Svg": "",
-                                    "Inv": "",
-                                    "PU": "1",
-                                    "Socle": ""
-                                }
-                            ],
                             "banner_allowance": 0
                         }
                     ]
@@ -3639,7 +3632,61 @@
                     ]
                 }
             ],
-            "command_group": [],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 6,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "horsemaster",
+                    "name": "Maître Cavalier",
+                    "name_en": "Horsemaster",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Maître Cavalier",
+                            "M": "4",
+                            "CC": "4",
+                            "CT": "3",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "4",
+                            "A": "2",
+                            "Cd": "7",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "25x50"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
             "unit_banner_allowance": 0,
             "mounts": [],
             "can_be_general": false,
@@ -3725,7 +3772,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Char du Chaos",
+                    "description": "PU 4, Touches d'Impact (1D6+1 F5), Sauvegarde d'armure 3+."
+                }
+            ],
             "default_equipment": [
                 "Marque du Chaos Universel",
                 "Two Chaos Warrior Crew",
@@ -3839,9 +3891,30 @@
                     "Inv": "",
                     "PU": "1",
                     "Socle": "25x50"
+                },
+                {
+                    "name": "Destrier du Chaos Caparaçonné",
+                    "M": "7",
+                    "CC": "3",
+                    "CT": "0",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "3",
+                    "A": "1",
+                    "Cd": "5",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "Socle": "25x50"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Volonté du Chaos",
+                    "description": "Les Mortels du Chaos peuvent relancer leurs tests de Panique ratés."
+                }
+            ],
             "default_equipment": [
                 "Marque du Chaos Universel",
                 "Destrier du Chaos",
@@ -4095,7 +4168,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Volonté du Chaos",
+                    "description": "Les Mortels du Chaos peuvent relancer leurs tests de Panique ratés."
+                }
+            ],
             "default_equipment": [
                 "Marque du Chaos Universel",
                 "Arme de base",
@@ -4343,7 +4421,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Volonté du Chaos",
+                    "description": "Les Mortels du Chaos peuvent relancer leurs tests de Panique ratés."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -4533,7 +4616,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Harde & Embuscade",
+                    "description": "Règle Bêtes du Chaos : Embuscade Homme-Bête et Indiscipline."
+                }
+            ],
             "default_equipment": [
                 "Lance (monté)",
                 "Armure légère",
@@ -4860,7 +4948,61 @@
             ],
             "default_equipment": [],
             "option_groups": [],
-            "command_group": [],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 7,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 14,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "alluress",
+                    "name": "Tentatrice (Champion)",
+                    "name_en": "Alluress",
+                    "cost": 14,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Tentatrice",
+                            "M": "5",
+                            "CC": "4",
+                            "CT": "0",
+                            "F": "4",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "5",
+                            "A": "3",
+                            "Cd": "9",
+                            "Svg": "",
+                            "Inv": "5+",
+                            "PU": "1",
+                            "Socle": "25x25"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
             "unit_banner_allowance": 0,
             "mounts": [],
             "can_be_general": false,
@@ -5173,7 +5315,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Harde des Hommes-Bêtes",
+                    "description": "Peut utiliser l'Embuscade Homme-Bête si le Général est un Homme-Bête ; ne peut dépasser le nombre de Hardes d'Hommes-Bêtes."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Arme lourde",
@@ -5429,7 +5576,16 @@
                     "Socle": "40x40mm"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Démons de Tzeentch",
+                    "description": "Peur, Instabilité Démoniaque, Sauvegarde Invulnérable 5+ (Démoniaque)."
+                },
+                {
+                    "name": "Vol & Attaque au Passage",
+                    "description": "Unité volante infligeant 1 touche F3 (ou F5 contre chars/machines) par Hurleur survolant une unité."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [
                 {
@@ -5520,22 +5676,6 @@
                     "Inv": "",
                     "PU": "3",
                     "Socle": ""
-                },
-                {
-                    "name": "Encorneur",
-                    "M": "6",
-                    "CC": "4",
-                    "CT": "3",
-                    "F": "4",
-                    "E": "4",
-                    "PV": "3",
-                    "I": "4",
-                    "A": "4",
-                    "Cd": "8",
-                    "Svg": "",
-                    "Inv": "",
-                    "PU": "3",
-                    "Socle": ""
                 }
             ],
             "rules": [
@@ -5563,30 +5703,6 @@
                             "name_en": "Light Armour",
                             "cost": 0,
                             "cost_per_model": 3,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        },
-                        {
-                            "id": "bloodkine",
-                            "name": "Encorneur",
-                            "name_en": "Bloodkine",
-                            "cost": 20,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        },
-                        {
-                            "id": "standard_bearer",
-                            "name": "Porte-Étendard",
-                            "name_en": "Standard Bearer",
-                            "cost": 20,
-                            "cost_per_model": 0,
                             "included": false,
                             "casting_dice": 0,
                             "dispel_dice": 0,
@@ -5680,7 +5796,61 @@
                     ]
                 }
             ],
-            "command_group": [],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 10,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 20,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "bloodkine",
+                    "name": "Encorneur (Champion)",
+                    "name_en": "Bloodkine",
+                    "cost": 20,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Encorneur",
+                            "M": "6",
+                            "CC": "4",
+                            "CT": "3",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "3",
+                            "I": "4",
+                            "A": "4",
+                            "Cd": "8",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "3",
+                            "Socle": "40x40"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
             "unit_banner_allowance": 0,
             "mounts": [],
             "can_be_general": false,
@@ -6002,7 +6172,61 @@
             ],
             "default_equipment": [],
             "option_groups": [],
-            "command_group": [],
+            "command_group": [
+                {
+                    "id": "musician",
+                    "name": "Musicien",
+                    "name_en": "Musician",
+                    "cost": 7,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "standard_bearer",
+                    "name": "Porte-Étendard",
+                    "name_en": "Standard Bearer",
+                    "cost": 14,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [],
+                    "banner_allowance": 0
+                },
+                {
+                    "id": "plagueridden",
+                    "name": "Pestiféré (Champion)",
+                    "name_en": "Plagueridden",
+                    "cost": 14,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Pestiféré",
+                            "M": "4",
+                            "CC": "4",
+                            "CT": "0",
+                            "F": "4",
+                            "E": "4",
+                            "PV": "1",
+                            "I": "3",
+                            "A": "2",
+                            "Cd": "9",
+                            "Svg": "",
+                            "Inv": "5+",
+                            "PU": "1",
+                            "Socle": "25x25"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
             "unit_banner_allowance": 0,
             "mounts": [],
             "can_be_general": false,
@@ -6345,7 +6569,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Monstre & Machine de Guerre",
+                    "description": "Indémoralisable, Terreur, Grande Cible, Gabarit 5 ps F5 (F10 au centre, test de Panique à -1 Cd) ; test de Rage Démoniaque."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [],
             "command_group": [],
@@ -7218,7 +7447,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Volonté du Chaos",
+                    "description": "Les Mortels du Chaos peuvent relancer leurs tests de Panique ratés."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Marque du Chaos Universel"
@@ -7279,7 +7513,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Volonté du Chaos",
+                    "description": "Les Mortels du Chaos peuvent relancer leurs tests de Panique ratés."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Marque du Chaos Universel"
@@ -7340,7 +7579,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "Volonté du Chaos",
+                    "description": "Les Mortels du Chaos peuvent relancer leurs tests de Panique ratés."
+                }
+            ],
             "default_equipment": [
                 "Armure du Chaos",
                 "Arme de base",

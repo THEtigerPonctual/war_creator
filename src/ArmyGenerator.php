@@ -246,7 +246,8 @@ class ArmyGenerator
                 }
                 $targetSize = $this->idealRegimentSize($u, $pointsLimit);
                 $ce = $makeEntry($u, $targetSize);
-                $this->addBasicCommand($ce, $u, $i < 2);
+                $isPureShooter = (bool)preg_match('/bow|archer|crossbow|handgun|thunderer|quarreller|skink|glade guard/i', strtolower($u['name_en'] ?? ''));
+                $this->addBasicCommand($ce, $u, !$isPureShooter);
                 $entries[] = $ce;
             }
         }
@@ -545,13 +546,16 @@ class ArmyGenerator
     private function addBasicCommand(array &$entry, array $def, bool $includeStandard): void
     {
         foreach ($def['command_group'] ?? [] as $cmd) {
-            $nl = strtolower(($cmd['name_en'] ?? '') . ' ' . $cmd['name']);
-            if (str_contains($nl, 'musician') || str_contains($nl, 'musicien')) {
+            $nl = mb_strtolower(($cmd['name_en'] ?? '') . ' ' . $cmd['name'], 'UTF-8');
+            if (!empty($cmd['included'])) {
+                $entry['command'][] = $cmd['id'];
+            } elseif (str_contains($nl, 'musician') || str_contains($nl, 'musicien')) {
                 $entry['command'][] = $cmd['id'];
             } elseif ($includeStandard && (str_contains($nl, 'standard') || str_contains($nl, 'étendard'))) {
                 $entry['command'][] = $cmd['id'];
             }
         }
+        $entry['command'] = array_values(array_unique($entry['command']));
     }
 
     private function equipCharacter(array &$entry, array $def, array $magicItems, array &$usedUniqueItems, bool $preferMagic, int $pointsLimit): void

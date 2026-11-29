@@ -54,7 +54,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "L'Union fait la Force",
+                    "description": "Ajoute le bonus de rangs (jusqu'à +3) à son Commandement pour tous les tests de Cd."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -148,7 +153,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "L'Union fait la Force",
+                    "description": "Ajoute le bonus de rangs (jusqu'à +3) à son Commandement pour tous les tests de Cd."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -505,7 +515,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "L'Union fait la Force",
+                    "description": "Ajoute le bonus de rangs (jusqu'à +3) à son Commandement pour tous les tests de Cd."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -889,7 +904,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "L'Union fait la Force",
+                    "description": "Ajoute le bonus de rangs (jusqu'à +3) à son Commandement pour tous les tests de Cd."
+                }
+            ],
             "default_equipment": [
                 "Arme de base"
             ],
@@ -1239,18 +1259,6 @@
                     "name": "Musicien",
                     "name_en": "Musician",
                     "cost": 4,
-                    "cost_per_model": 0,
-                    "included": false,
-                    "casting_dice": 0,
-                    "dispel_dice": 0,
-                    "profiles": [],
-                    "banner_allowance": 0
-                },
-                {
-                    "id": "standard_bearer",
-                    "name": "Porte-Étendard",
-                    "name_en": "Standard Bearer",
-                    "cost": 10,
                     "cost_per_model": 0,
                     "included": false,
                     "casting_dice": 0,
@@ -1774,7 +1782,12 @@
                     "Socle": "20x20"
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "L'Union fait la Force",
+                    "description": "Ajoute le bonus de rangs (jusqu'à +3) à son Commandement pour tous les tests de Cd."
+                }
+            ],
             "default_equipment": [
                 "Hallebardes",
                 "Arme de base",
@@ -2054,7 +2067,37 @@
                     ]
                 }
             ],
-            "command_group": [],
+            "command_group": [
+                {
+                    "id": "deathrunner",
+                    "name": "Assassin-Éclaireur (Champion)",
+                    "name_en": "Deathrunner",
+                    "cost": 12,
+                    "cost_per_model": 0,
+                    "included": false,
+                    "casting_dice": 0,
+                    "dispel_dice": 0,
+                    "profiles": [
+                        {
+                            "name": "Assassin-Éclaireur",
+                            "M": "6",
+                            "CC": "4",
+                            "CT": "4",
+                            "F": "3",
+                            "E": "3",
+                            "PV": "1",
+                            "I": "5",
+                            "A": "2",
+                            "Cd": "7",
+                            "Svg": "",
+                            "Inv": "",
+                            "PU": "1",
+                            "Socle": "20x20"
+                        }
+                    ],
+                    "banner_allowance": 0
+                }
+            ],
             "unit_banner_allowance": 0,
             "mounts": [],
             "can_be_general": false,
@@ -2846,7 +2889,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "L'Union fait la Force",
+                    "description": "Ajoute le bonus de rangs (jusqu'à +3) à son Commandement pour tous les tests de Cd."
+                }
+            ],
             "default_equipment": [
                 "Arme de base",
                 "Vorax (Rat-Ogre Garde du Corps)"
@@ -3014,7 +3062,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "L'Union fait la Force",
+                    "description": "Ajoute le bonus de rangs (jusqu'à +3) à son Commandement pour tous les tests de Cd."
+                }
+            ],
             "default_equipment": [],
             "option_groups": [
                 {
@@ -3139,7 +3192,12 @@
                     "Socle": ""
                 }
             ],
-            "rules": [],
+            "rules": [
+                {
+                    "name": "L'Union fait la Force",
+                    "description": "Ajoute le bonus de rangs (jusqu'à +3) à son Commandement pour tous les tests de Cd."
+                }
+            ],
             "default_equipment": [
                 "Deux armes de base",
                 "Fouet",
