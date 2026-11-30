@@ -1,0 +1,63 @@
+name: Deploy War Creator to alwaysdata
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-alwaysdata
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Déploiement SSH vers alwaysdata
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required secrets
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          if [ -z "$SSH_HOST" ] || [ -z "$SSH_USER" ] || [ -z "$SSH_PRIVATE_KEY" ]; then
+            echo "::error::Secrets manquants. Configure SSH_HOST, SSH_USER et SSH_PRIVATE_KEY dans Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Configure SSH
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Deploy files via rsync over SSH
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          REMOTE_DIR: www/war_creator
+        run: |
+          ssh -o BatchMode=yes "${SSH_USER}@${SSH_HOST}" "mkdir -p ~/${REMOTE_DIR}/storage/rosters"
+
+          rsync -avz --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.gitignore' \
+            --exclude='tests/' \
+            --exclude='start.bat' \
+            --exclude='README.md' \
+            --exclude='storage/rosters/*.json' \
+            ./ "${SSH_USER}@${SSH_HOST}:${REMOTE_DIR}/"
+
+          ssh -o BatchMode=yes "${SSH_USER}@${SSH_HOST}" "chmod 755 ~/${REMOTE_DIR} && chmod 775 ~/${REMOTE_DIR}/storage ~/${REMOTE_DIR}/storage/rosters"
