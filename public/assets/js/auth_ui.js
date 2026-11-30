@@ -1,0 +1,317 @@
+import { escapeHtml } from './unit_editor.js';
+import { openModal, closeModal, showToast } from './modals.js';
+
+export function openAuthModal({
+    initialTab = 'login',
+    allowRegistration = true,
+    reasonMessage = '',
+    onLogin,
+    onRegister
+}) {
+    const startTab = (initialTab === 'register' && allowRegistration) ? 'register' : 'login';
+
+    openModal('👤 Compte War Creator', `
+        ${reasonMessage ? `<div class="auth-info-banner">${escapeHtml(reasonMessage)}</div>` : ''}
+        <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab ${startTab === 'login' ? 'active' : ''}" data-auth-tab="login">Connexion</button>
+            ${allowRegistration ? `<button type="button" class="auth-tab ${startTab === 'register' ? 'active' : ''}" data-auth-tab="register">Créer un compte</button>` : ''}
+        </div>
+
+        <div id="authErrorBox" class="auth-error hidden"></div>
+
+        <form id="formLogin" class="auth-form ${startTab === 'login' ? '' : 'hidden'}" novalidate>
+            <div class="auth-field">
+                <label for="loginIdentifier">Pseudo ou adresse e-mail</label>
+                <input type="text" id="loginIdentifier" autocomplete="username" placeholder="Ex : KarlFranz ou joueur@exemple.fr" required>
+            </div>
+            <div class="auth-field">
+                <label for="loginPassword">Mot de passe</label>
+                <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Votre mot de passe" required>
+            </div>
+            <div class="auth-actions">
+                <button type="submit" class="btn btn-gold" id="btnSubmitLogin">Se connecter</button>
+            </div>
+        </form>
+
+        ${allowRegistration ? `
+        <form id="formRegister" class="auth-form ${startTab === 'register' ? '' : 'hidden'}" novalidate>
+            <div class="auth-field">
+                <label for="regUsername">Pseudo (affiché sur vos listes)</label>
+                <input type="text" id="regUsername" autocomplete="username" minlength="3" maxlength="32" placeholder="3 à 32 caractères" required>
+            </div>
+            <div class="auth-field">
+                <label for="regEmail">Adresse e-mail</label>
+                <input type="email" id="regEmail" autocomplete="email" placeholder="vous@exemple.fr" required>
+            </div>
+            <div class="auth-field">
+                <label for="regPassword">Mot de passe</label>
+                <input type="password" id="regPassword" autocomplete="new-password" minlength="8" placeholder="8 caractères minimum" required>
+            </div>
+            <div class="auth-field">
+                <label for="regPasswordConfirm">Confirmer le mot de passe</label>
+                <input type="password" id="regPasswordConfirm" autocomplete="new-password" minlength="8" placeholder="Répétez le mot de passe" required>
+            </div>
+            <div class="auth-actions">
+                <button type="submit" class="btn btn-gold" id="btnSubmitRegister">Créer mon compte</button>
+            </div>
+        </form>
+        ` : ''}
+    `);
+
+    const errBox = document.getElementById('authErrorBox');
+    const showErr = (msg) => {
+        errBox.textContent = msg;
+        errBox.classList.remove('hidden');
+    };
+    const clearErr = () => {
+        errBox.textContent = '';
+        errBox.classList.add('hidden');
+    };
+
+    document.querySelectorAll('[data-auth-tab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+            clearErr();
+            const target = tab.dataset.authTab;
+            document.querySelectorAll('[data-auth-tab]').forEach(t => t.classList.toggle('active', t === tab));
+            document.getElementById('formLogin')?.classList.toggle('hidden', target !== 'login');
+            document.getElementById('formRegister')?.classList.toggle('hidden', target !== 'register');
+            if (target === 'login') document.getElementById('loginIdentifier')?.focus();
+            else document.getElementById('regUsername')?.focus();
+        });
+    });
+
+    if (startTab === 'login') document.getElementById('loginIdentifier')?.focus();
+    else document.getElementById('regUsername')?.focus();
+
+    document.getElementById('formLogin')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        clearErr();
+        const identifier = (document.getElementById('loginIdentifier')?.value || '').trim();
+        const password = document.getElementById('loginPassword')?.value || '';
+        if (!identifier || !password) {
+            showErr('Veuillez remplir tous les champs.');
+            return;
+        }
+        const btn = document.getElementById('btnSubmitLogin');
+        btn.disabled = true;
+        btn.textContent = 'Connexion...';
+        try {
+            await onLogin({ identifier, password });
+            closeModal();
+        } catch (err) {
+            showErr(err.message || 'Échec de la connexion.');
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = 'Se connecter';
+            }
+        }
+    });
+
+    document.getElementById('formRegister')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        clearErr();
+        const username = (document.getElementById('regUsername')?.value || '').trim();
+        const email = (document.getElementById('regEmail')?.value || '').trim();
+        const password = document.getElementById('regPassword')?.value || '';
+        const confirm = document.getElementById('regPasswordConfirm')?.value || '';
+
+        if (username.length < 3) {
+            showErr('Le pseudo doit contenir au moins 3 caractères.');
+            return;
+        }
+        if (!email.includes('@')) {
+            showErr('Veuillez saisir une adresse e-mail valide.');
+            return;
+        }
+        if (password.length < 8) {
+            showErr('Le mot de passe doit contenir au moins 8 caractères.');
+            return;
+        }
+        if (password !== confirm) {
+            showErr('Les deux mots de passe ne correspondent pas.');
+            return;
+        }
+
+        const btn = document.getElementById('btnSubmitRegister');
+        btn.disabled = true;
+        btn.textContent = 'Création du compte...';
+        try {
+            await onRegister({ username, email, password });
+            closeModal();
+        } catch (err) {
+            showErr(err.message || "Échec de l'inscription.");
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = 'Créer mon compte';
+            }
+        }
+    });
+}
+
+export function openAccountModal(user, { onUpdateProfile, onChangePassword, onDeleteAccount, onLogout }) {
+    const memberSince = user.created_at
+        ? new Date(user.created_at).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })
+        : '—';
+
+    openModal('⚙️ Mon Compte War Creator', `
+        <div class="account-stats-bar">
+            <div class="kpi-card">
+                <small>Général</small>
+                <strong style="font-size:16px;">${escapeHtml(user.username)}</strong>
+            </div>
+            <div class="kpi-card">
+                <small>Listes en ligne</small>
+                <strong>${user.roster_count ?? 0}</strong>
+            </div>
+            <div class="kpi-card">
+                <small>Membre depuis</small>
+                <strong style="font-size:14px;">${escapeHtml(memberSince)}</strong>
+            </div>
+        </div>
+
+        <div id="accountErrorBox" class="auth-error hidden"></div>
+
+        <div class="account-section">
+            <h4>Informations du profil</h4>
+            <form id="formUpdateProfile" class="auth-form" novalidate>
+                <div class="auth-field">
+                    <label for="profUsername">Pseudo</label>
+                    <input type="text" id="profUsername" value="${escapeHtml(user.username)}" minlength="3" maxlength="32" required>
+                </div>
+                <div class="auth-field">
+                    <label for="profEmail">Adresse e-mail</label>
+                    <input type="email" id="profEmail" value="${escapeHtml(user.email)}" required>
+                </div>
+                <div class="auth-actions">
+                    <button type="submit" class="btn btn-primary" id="btnSaveProfile">Enregistrer le profil</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="account-section">
+            <h4>Changer de mot de passe</h4>
+            <form id="formChangePassword" class="auth-form" novalidate>
+                <div class="auth-field">
+                    <label for="curPassword">Mot de passe actuel</label>
+                    <input type="password" id="curPassword" autocomplete="current-password" required>
+                </div>
+                <div class="auth-field">
+                    <label for="newPassword">Nouveau mot de passe (8 caractères min.)</label>
+                    <input type="password" id="newPassword" autocomplete="new-password" minlength="8" required>
+                </div>
+                <div class="auth-field">
+                    <label for="newPasswordConfirm">Confirmer le nouveau mot de passe</label>
+                    <input type="password" id="newPasswordConfirm" autocomplete="new-password" minlength="8" required>
+                </div>
+                <div class="auth-actions">
+                    <button type="submit" class="btn btn-accent" id="btnChangePwd">Mettre à jour le mot de passe</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="account-section danger-zone">
+            <h4>Zone de danger</h4>
+            <p style="font-size:12px;color:var(--text-muted);margin:0 0 8px;">
+                La suppression de votre compte efface définitivement votre profil ainsi que toutes vos listes d'armée sauvegardées.
+            </p>
+            <form id="formDeleteAccount" class="auth-form" novalidate>
+                <div class="auth-field">
+                    <label for="delAccountPwd">Confirmez avec votre mot de passe</label>
+                    <input type="password" id="delAccountPwd" autocomplete="current-password" placeholder="Votre mot de passe actuel">
+                </div>
+                <div class="auth-actions" style="justify-content:space-between;">
+                    <button type="button" class="btn btn-ghost" id="btnModalLogout">🚪 Se déconnecter</button>
+                    <button type="submit" class="btn btn-danger-outline" id="btnDeleteAccount">Supprimer mon compte</button>
+                </div>
+            </form>
+        </div>
+    `);
+
+    const errBox = document.getElementById('accountErrorBox');
+    const showErr = (msg) => {
+        errBox.textContent = msg;
+        errBox.classList.remove('hidden');
+        errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+    const clearErr = () => {
+        errBox.textContent = '';
+        errBox.classList.add('hidden');
+    };
+
+    document.getElementById('formUpdateProfile')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        clearErr();
+        const username = (document.getElementById('profUsername')?.value || '').trim();
+        const email = (document.getElementById('profEmail')?.value || '').trim();
+        const btn = document.getElementById('btnSaveProfile');
+        btn.disabled = true;
+        try {
+            await onUpdateProfile({ username, email });
+            showToast('Profil mis à jour !');
+            closeModal();
+        } catch (err) {
+            showErr(err.message || 'Impossible de mettre à jour le profil.');
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    });
+
+    document.getElementById('formChangePassword')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        clearErr();
+        const current_password = document.getElementById('curPassword')?.value || '';
+        const new_password = document.getElementById('newPassword')?.value || '';
+        const confirm = document.getElementById('newPasswordConfirm')?.value || '';
+        if (new_password.length < 8) {
+            showErr('Le nouveau mot de passe doit contenir au moins 8 caractères.');
+            return;
+        }
+        if (new_password !== confirm) {
+            showErr('Les deux nouveaux mots de passe ne correspondent pas.');
+            return;
+        }
+        const btn = document.getElementById('btnChangePwd');
+        btn.disabled = true;
+        try {
+            await onChangePassword({ current_password, new_password });
+            document.getElementById('curPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('newPasswordConfirm').value = '';
+            showToast('Mot de passe modifié avec succès !');
+        } catch (err) {
+            showErr(err.message || 'Impossible de changer le mot de passe.');
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    });
+
+    document.getElementById('btnModalLogout')?.addEventListener('click', async () => {
+        closeModal();
+        await onLogout();
+    });
+
+    document.getElementById('formDeleteAccount')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        clearErr();
+        const password = document.getElementById('delAccountPwd')?.value || '';
+        if (!password) {
+            showErr('Saisissez votre mot de passe pour confirmer la suppression.');
+            return;
+        }
+        if (!confirm('Êtes-vous sûr de vouloir supprimer définitivement votre compte et toutes vos listes sauvegardées ?')) {
+            return;
+        }
+        const btn = document.getElementById('btnDeleteAccount');
+        btn.disabled = true;
+        try {
+            await onDeleteAccount({ password });
+            closeModal();
+        } catch (err) {
+            showErr(err.message || 'Suppression impossible.');
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    });
+}

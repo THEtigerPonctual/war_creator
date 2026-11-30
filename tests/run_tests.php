@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+require_once dirname(__DIR__) . '/src/Config.php';
+require_once dirname(__DIR__) . '/src/Database.php';
+require_once dirname(__DIR__) . '/src/Auth.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
 require_once dirname(__DIR__) . '/src/CostCalculator.php';
 require_once dirname(__DIR__) . '/src/V6Validator.php';
@@ -10,6 +13,9 @@ require_once dirname(__DIR__) . '/src/Analytics.php';
 require_once dirname(__DIR__) . '/src/ArmyGenerator.php';
 require_once dirname(__DIR__) . '/src/CombatSimulator.php';
 
+use WarCreator\Config;
+use WarCreator\Database;
+use WarCreator\Auth;
 use WarCreator\Repository;
 use WarCreator\CostCalculator;
 use WarCreator\V6Validator;
@@ -377,13 +383,15 @@ $txt = $exporter->toPlainText($empire, $empireRoster, $ev);
 $bbc = $exporter->toBBCode($empire, $empireRoster, $ev);
 assertTrue(str_contains($txt, 'OST DU REIKLAND') && str_contains($bbc, '[b]'), "Exports Texte clair et BBCode générés");
 
-$tmpStoreDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'war_creator_test_' . bin2hex(random_bytes(4));
-$store = new RosterStore($tmpStoreDir);
-$saved = $store->saveRoster($empireRoster, $empire, $ev);
-$loaded = $store->loadRoster($saved['id']);
-assertTrue($loaded['name'] === 'Ost du Reikland' && count($loaded['entries']) === 6, "Sauvegarde et chargement JSON RosterStore");
-assertTrue($store->deleteRoster($saved['id']) === true, "Suppression RosterStore");
-@rmdir($tmpStoreDir);
+$testDbCfg = new Config(null, ['DB_DRIVER' => 'sqlite', 'DB_SQLITE_PATH' => ':memory:']);
+$testDb = new Database($testDbCfg);
+$testAuth = new Auth($testDb, false);
+$testUser = $testAuth->register('KarlFranz', 'karl@altdorf.emp', 'Reikland123!');
+$store = new RosterStore($testDb);
+$saved = $store->saveRoster($testUser['id'], $empireRoster, $empire, $ev);
+$loaded = $store->loadRoster($saved['id'], $testUser['id']);
+assertTrue($loaded['name'] === 'Ost du Reikland' && count($loaded['entries']) === 6 && $loaded['is_owner'] === true, "Sauvegarde et chargement BDD RosterStore (PDO)");
+assertTrue($store->deleteRoster($testUser['id'], $saved['id']) === true, "Suppression BDD RosterStore (PDO)");
 
 // 15. Validation Domaine de Magie interdit & Groupe d'options exclusif (max 1)
 $badLoreRoster = $empireRoster;
@@ -1507,6 +1515,113 @@ assertTrue(
     count(array_filter($evCarnoNoItzl['errors'], fn($e) => str_contains($e, "Marque Sacrée d'Itzl"))) > 0,
     "Hommes-Lézards V6 : Contemplation interdit Arme Magique au Slann & Marque d'Itzl requise pour Carnosaure/Sang-Froid"
 );
+
+// 31. Comptes utilisateurs, Base de données, Partage Public/Privé & Configuration alwaysdata
+$adCfg = new Config(null, [
+    'APP_ENV' => 'production',
+    'DB_HOST' => 'mysql-demo.alwaysdata.net',
+    'DB_NAME' => 'demo_war_creator',
+    'DB_USER' => 'demo',
+    'DB_PASS' => 'secret#pass',
+]);
+$adDb = $adCfg->dbConfig();
+assertTrue(
+    $adCfg->isProduction() === true &&
+    $adDb['driver'] === 'mysql' &&
+    $adDb['host'] === 'mysql-demo.alwaysdata.net' &&
+    $adDb['database'] === 'demo_war_creator' &&
+    $adDb['charset'] === 'utf8mb4',
+    "Config alwaysdata : auto-détection MySQL + utf8mb4 + production"
+);
+
+$prevProto = $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? null;
+$_SERVER['HTTP_X_FORWARDED_PROTO'] = 'https';
+assertTrue($adCfg->isHttpsRequest() === true, "Config alwaysdata : détection HTTPS via reverse proxy (X-Forwarded-Proto)");
+if ($prevProto === null) unset($_SERVER['HTTP_X_FORWARDED_PROTO']); else $_SERVER['HTTP_X_FORWARDED_PROTO'] = $prevProto;
+
+$dbOnline = new Database(new Config(null, ['DB_DRIVER' => 'sqlite', 'DB_SQLITE_PATH' => ':memory:']));
+$health = $dbOnline->healthCheck();
+assertTrue($health['connected'] === true && $health['driver'] === 'sqlite', "Database::healthCheck() opérationnel");
+
+$authA = new Auth($dbOnline, false);
+$authB = new Auth($dbOnline, false);
+$storeOnline = new RosterStore($dbOnline);
+
+$uA = $authA->register('EmpereurKarl', 'karl@empire.v6', 'MotDePasseFort1');
+$uB = $authB->register('ThorgrimRoi', 'thorgrim@karaz.v6', 'BarbeLongue99');
+assertTrue($uA['id'] > 0 && $uB['id'] > 0 && $uA['id'] !== $uB['id'], "Auth : création de deux comptes distincts");
+
+// Doublon email ou pseudo rejeté
+$dupBlocked = false;
+try {
+    $authB->register('empereurkarl', 'autre@empire.v6', 'MotDePasseFort1');
+} catch (\Throwable $e) {
+    $dupBlocked = $e->getCode() === 409;
+}
+assertTrue($dupBlocked, "Auth : doublon de pseudo (insensible à la casse) bloqué (409)");
+
+// Connexion par e-mail et par pseudo + rejet mauvais mot de passe
+$authA->logout();
+assertTrue($authA->currentUser() === null, "Auth : déconnexion efface la session");
+$loggedEmail = $authA->login('karl@empire.v6', 'MotDePasseFort1');
+assertTrue($loggedEmail['username'] === 'EmpereurKarl', "Auth : connexion par e-mail réussie");
+$authA->logout();
+$loggedUser = $authA->login('EmpereurKarl', 'MotDePasseFort1');
+assertTrue($loggedUser['email'] === 'karl@empire.v6', "Auth : connexion par pseudo réussie");
+
+$badPwdBlocked = false;
+try {
+    $authA->login('karl@empire.v6', 'MauvaisMotDePasse');
+} catch (\Throwable $e) {
+    $badPwdBlocked = $e->getCode() === 401;
+}
+assertTrue($badPwdBlocked, "Auth : mauvais mot de passe rejeté (401)");
+
+// Protection CSRF
+$csrf = $authA->getCsrfToken();
+$csrfOk = true;
+try { $authA->verifyCsrfToken($csrf); } catch (\Throwable $e) { $csrfOk = false; }
+$csrfBadBlocked = false;
+try { $authA->verifyCsrfToken('faux_jeton'); } catch (\Throwable $e) { $csrfBadBlocked = $e->getCode() === 403; }
+assertTrue($csrfOk && $csrfBadBlocked, "Auth : vérification CSRF valide acceptée et faux jeton bloqué (403)");
+
+// Isolation des listes privées vs partage public
+$savedA = $storeOnline->saveRoster($uA['id'], $empireRoster, $empire, $ev);
+assertTrue(count($storeOnline->listRostersForUser($uA['id'])) === 1 && count($storeOnline->listRostersForUser($uB['id'])) === 0, "RosterStore : isolation stricte des listes par compte");
+
+$privBlocked = false;
+try {
+    $storeOnline->loadRoster($savedA['id'], $uB['id']);
+} catch (\Throwable $e) {
+    $privBlocked = $e->getCode() === 403;
+}
+assertTrue($privBlocked, "RosterStore : liste privée inaccessible aux autres comptes (403)");
+
+// Passage en public -> lisible par B et invité, mais sauvegarde par B crée une copie sans écraser A
+assertTrue($storeOnline->setVisibility($uA['id'], $savedA['id'], true) === true, "RosterStore : passage de la liste en mode public");
+$publicLoadedByGuest = $storeOnline->loadRoster($savedA['id'], null);
+assertTrue($publicLoadedByGuest['is_public'] === true && $publicLoadedByGuest['is_owner'] === false && $publicLoadedByGuest['author_username'] === 'EmpereurKarl', "RosterStore : liste publique lisible par un visiteur avec auteur");
+
+$clonedByB = $storeOnline->saveRoster($uB['id'], array_merge($empireRoster, ['id' => $savedA['id'], 'name' => 'Copie de Thorgrim']), $empire, $ev);
+assertTrue($clonedByB['id'] !== $savedA['id'] && $clonedByB['user_id'] === $uB['id'], "RosterStore : sauvegarder la liste publique d'un autre joueur crée une copie personnelle sans écraser l'original");
+assertTrue($storeOnline->deleteRoster($uB['id'], $savedA['id']) === false, "RosterStore : un utilisateur ne peut pas supprimer la liste d'un autre compte");
+
+// Mise à jour profil, changement de mot de passe & suppression compte en cascade
+$updProf = $authA->updateProfile($uA['id'], 'KarlFranz_V6', 'empereur@altdorf.v6');
+assertTrue($updProf['username'] === 'KarlFranz_V6' && $updProf['email'] === 'empereur@altdorf.v6', "Auth : mise à jour du profil");
+$authA->changePassword($uA['id'], 'MotDePasseFort1', 'NouveauPassV6!');
+$authA->logout();
+$relog = $authA->login('empereur@altdorf.v6', 'NouveauPassV6!');
+assertTrue($relog['id'] === $uA['id'], "Auth : changement de mot de passe effectif");
+
+$authA->deleteAccount($uA['id'], 'NouveauPassV6!');
+$cascadedGone = false;
+try {
+    $storeOnline->loadRoster($savedA['id'], null);
+} catch (\Throwable $e) {
+    $cascadedGone = $e->getCode() === 404;
+}
+assertTrue($authA->currentUser() === null && $cascadedGone, "Auth : suppression du compte supprime aussi ses listes en cascade (FK ON DELETE CASCADE)");
 
 echo "\n====================================\n";
 echo "RÉSULTAT : {$passed} PASS / {$failed} FAIL\n";

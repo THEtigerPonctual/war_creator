@@ -11,7 +11,7 @@ $armies = $repo->getArmiesIndex();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>War Creator — Warhammer Battle V6 (2000–2006)</title>
-    <link rel="stylesheet" href="assets/css/style.css?v=6.4">
+    <link rel="stylesheet" href="assets/css/style.css?v=7.0">
 </head>
 <body>
 <div class="app-shell">
@@ -57,9 +57,28 @@ $armies = $repo->getArmiesIndex();
             </div>
 
             <button type="button" class="btn btn-ghost" id="btnOpenRosters" title="Charger ou gérer vos listes sauvegardées">📂 Listes</button>
-            <button type="button" class="btn btn-primary" id="btnSaveRoster" title="Sauvegarder la liste sur le serveur">💾 Sauvegarder</button>
+            <button type="button" class="btn btn-primary" id="btnSaveRoster" title="Sauvegarder la liste dans votre compte en ligne">💾 Sauvegarder</button>
             <button type="button" class="btn btn-accent" id="btnExportModal" title="Exporter en texte, BBCode ou JSON">📤 Exporter</button>
             <button type="button" class="btn btn-gold" id="btnPrintSheet" title="Ouvrir la fiche d'armée imprimable / PDF">🖨️ PDF</button>
+
+            <button type="button" class="btn btn-account" id="btnAuthTrigger" title="Se connecter ou créer un compte">👤 Connexion</button>
+
+            <div class="nav-dropdown hidden" id="ddAccount">
+                <button type="button" class="btn btn-account nav-dropdown-toggle" aria-expanded="false">
+                    👤 <span id="accountUsernameLabel">Compte</span> <span class="caret">▾</span>
+                </button>
+                <div class="nav-dropdown-menu nav-dropdown-right" role="menu">
+                    <div class="account-menu-header">
+                        <strong id="accountMenuName"></strong>
+                        <small id="accountMenuEmail"></small>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <button type="button" class="dropdown-item" id="btnAccountRosters">📂 Mes Listes (<span id="accountRosterCount">0</span>)</button>
+                    <button type="button" class="dropdown-item" id="btnAccountSettings">⚙️ Mon compte &amp; sécurité</button>
+                    <div class="dropdown-divider"></div>
+                    <button type="button" class="dropdown-item dropdown-item-danger" id="btnAccountLogout">🚪 Déconnexion</button>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -289,6 +308,6 @@ $armies = $repo->getArmiesIndex();
     <input type="hidden" name="payload" id="printPayloadInput">
 </form>
 
-<script type="module" src="assets/js/app.js?v=6.4"></script>
+<script type="module" src="assets/js/app.js?v=7.0"></script>
 </body>
 </html>

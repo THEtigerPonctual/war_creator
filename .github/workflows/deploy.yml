@@ -11,22 +11,44 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: Déploiement SSH vers alwaysdata
+  test:
+    name: Vérification PHP & Tests V6
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check required secrets
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo, pdo_sqlite, pdo_mysql, mbstring, json
+
+      - name: PHP syntax lint
+        run: |
+          find public src scripts tests -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Run automated tests
+        run: php tests/run_tests.php
+
+  deploy:
+    name: Déploiement SSH vers alwaysdata
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required SSH secrets
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
         run: |
           if [ -z "$SSH_HOST" ] || [ -z "$SSH_USER" ] || [ -z "$SSH_PRIVATE_KEY" ]; then
-            echo "::error::Secrets manquants. Configure SSH_HOST, SSH_USER et SSH_PRIVATE_KEY dans Settings > Secrets and variables > Actions."
+            echo "::error::Secrets SSH manquants. Configure SSH_HOST, SSH_USER et SSH_PRIVATE_KEY dans Settings > Secrets and variables > Actions."
             exit 1
           fi
 
@@ -46,7 +68,7 @@ jobs:
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
-          REMOTE_DIR: www/war_creator
+          REMOTE_DIR: ${{ vars.ALWAYSDATA_REMOTE_DIR || 'www/war_creator' }}
         run: |
           ssh -o BatchMode=yes "${SSH_USER}@${SSH_HOST}" "mkdir -p ~/${REMOTE_DIR}/storage/rosters"
 
@@ -54,10 +76,69 @@ jobs:
             --exclude='.git/' \
             --exclude='.github/' \
             --exclude='.gitignore' \
+            --exclude='.env' \
+            --exclude='.env.local' \
             --exclude='tests/' \
             --exclude='start.bat' \
             --exclude='README.md' \
             --exclude='storage/rosters/*.json' \
+            --exclude='storage/*.sqlite*' \
+            --exclude='storage/sessions/' \
             ./ "${SSH_USER}@${SSH_HOST}:${REMOTE_DIR}/"
 
-          ssh -o BatchMode=yes "${SSH_USER}@${SSH_HOST}" "chmod 755 ~/${REMOTE_DIR} && chmod 775 ~/${REMOTE_DIR}/storage ~/${REMOTE_DIR}/storage/rosters"
+          ssh -o BatchMode=yes "${SSH_USER}@${SSH_HOST}" "chmod 755 ~/${REMOTE_DIR} ~/${REMOTE_DIR}/public && chmod 775 ~/${REMOTE_DIR}/storage ~/${REMOTE_DIR}/storage/rosters"
+
+      - name: Sync production .env on alwaysdata (if DB secrets are configured)
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          REMOTE_DIR: ${{ vars.ALWAYSDATA_REMOTE_DIR || 'www/war_creator' }}
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASS: ${{ secrets.DB_PASS }}
+          APP_URL: ${{ secrets.APP_URL }}
+          ALLOW_REGISTRATION: ${{ vars.ALLOW_REGISTRATION || 'true' }}
+        run: |
+          if [ -n "$DB_HOST" ] && [ -n "$DB_NAME" ] && [ -n "$DB_USER" ] && [ -n "$DB_PASS" ]; then
+            PORT="${DB_PORT:-3306}"
+            esc() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'; }
+            printf 'APP_ENV=production\nAPP_URL="%s"\nDB_DRIVER=mysql\nDB_HOST="%s"\nDB_PORT=%s\nDB_NAME="%s"\nDB_USER="%s"\nDB_PASS="%s"\nDB_CHARSET=utf8mb4\nSESSION_SECURE=auto\nSESSION_LIFETIME=604800\nALLOW_REGISTRATION=%s\n' \
+              "$(esc "$APP_URL")" \
+              "$(esc "$DB_HOST")" \
+              "$PORT" \
+              "$(esc "$DB_NAME")" \
+              "$(esc "$DB_USER")" \
+              "$(esc "$DB_PASS")" \
+              "$ALLOW_REGISTRATION" \
+              | ssh -o BatchMode=yes "${SSH_USER}@${SSH_HOST}" "cat > ~/${REMOTE_DIR}/.env && chmod 600 ~/${REMOTE_DIR}/.env"
+            echo "Fichier .env de production synchronisé sur alwaysdata (chmod 600)."
+          else
+            echo "::notice::Secrets DB_HOST/DB_NAME/DB_USER/DB_PASS non définis dans GitHub Actions : le fichier .env existant sur alwaysdata est conservé tel quel."
+          fi
+
+      - name: Run database migration on alwaysdata
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          REMOTE_DIR: ${{ vars.ALWAYSDATA_REMOTE_DIR || 'www/war_creator' }}
+        run: |
+          ssh -o BatchMode=yes "${SSH_USER}@${SSH_HOST}" "
+            if [ -f ~/${REMOTE_DIR}/.env ]; then
+              php ~/${REMOTE_DIR}/scripts/migrate.php
+            else
+              echo '::warning::Aucun fichier .env détecté sur alwaysdata. Configurez les secrets DB_* ou créez ~/${REMOTE_DIR}/.env puis lancez php ~/${REMOTE_DIR}/scripts/migrate.php.'
+            fi
+          "
+
+      - name: Verify live health endpoint (if APP_URL is set)
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+        run: |
+          if [ -n "$APP_URL" ]; then
+            CLEAN_URL="${APP_URL%/}"
+            echo "Vérification de ${CLEAN_URL}/api.php?action=health ..."
+            curl -fsS "${CLEAN_URL}/api.php?action=health"
+            echo ""
+          fi

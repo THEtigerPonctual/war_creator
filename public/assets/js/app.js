@@ -23,10 +23,18 @@ import {
     encodeShareCode,
     decodeShareCode
 } from './battle_tools.js';
+import {
+    openAuthModal,
+    openAccountModal
+} from './auth_ui.js';
 
 const DRAFT_KEY = 'war_creator_v6_draft';
 
 const state = {
+    user: null,
+    csrfToken: null,
+    allowRegistration: true,
+    dbDriver: null,
     rules: null,
     armiesIndex: [],
     templates: [],
@@ -70,23 +78,34 @@ function closeAllDropdowns() {
 }
 
 async function apiGet(query) {
-    const res = await fetch(`api.php?${query}`);
+    const res = await fetch(`api.php?${query}`, {
+        credentials: 'same-origin'
+    });
     const data = await res.json();
     if (!res.ok || data.ok === false) {
-        throw new Error(data.error || 'Erreur serveur PHP');
+        const err = new Error(data.error || 'Erreur serveur PHP');
+        err.status = res.status;
+        throw err;
     }
     return data;
 }
 
 async function apiPost(action, body) {
+    const headers = { 'Content-Type': 'application/json' };
+    if (state.csrfToken) {
+        headers['X-CSRF-Token'] = state.csrfToken;
+    }
     const res = await fetch(`api.php?action=${encodeURIComponent(action)}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
+        credentials: 'same-origin',
+        headers,
+        body: JSON.stringify(body ?? {})
     });
     const data = await res.json();
     if (!res.ok || data.ok === false) {
-        throw new Error(data.error || 'Erreur serveur PHP');
+        const err = new Error(data.error || 'Erreur serveur PHP');
+        err.status = res.status;
+        throw err;
     }
     return data;
 }
@@ -151,19 +170,58 @@ async function init() {
     bindStaticEvents();
     try {
         const boot = await apiGet('action=bootstrap');
+        state.user = boot.user || null;
+        state.csrfToken = boot.csrf_token || null;
+        state.allowRegistration = boot.allow_registration !== false;
+        state.dbDriver = boot.db_driver || null;
         state.rules = boot.rules;
         state.armiesIndex = boot.armies || [];
         state.savedRosters = boot.rosters || [];
         state.templates = boot.templates || [];
+        renderAccountBar();
 
-        const savedDraft = localStorage.getItem(DRAFT_KEY);
-        if (savedDraft) {
+        if (boot.db_ready === false && boot.db_error) {
+            showToast(`Base de données non disponible : ${boot.db_error}`, true);
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const sharedRosterId = params.get('roster');
+        let loadedFromUrl = false;
+
+        if (sharedRosterId) {
             try {
-                const parsed = JSON.parse(savedDraft);
-                if (parsed && parsed.army_id && state.armiesIndex.some(a => a.id === parsed.army_id)) {
-                    state.roster = { ...state.roster, ...parsed };
-                }
-            } catch { /* ignore broken draft */ }
+                const res = await apiGet(`action=roster&id=${encodeURIComponent(sharedRosterId)}`);
+                const r = res.roster;
+                state.roster = {
+                    id: r.is_owner ? r.id : null,
+                    army_id: r.army_id,
+                    name: r.name,
+                    mode: r.mode || 'standard',
+                    points_limit: r.points_limit || 2000,
+                    allow_special_characters: !!r.allow_special_characters,
+                    chaos_general_faction: r.chaos_general_faction || 'mortal',
+                    notes: r.notes || '',
+                    entries: r.entries || []
+                };
+                state.selectedUid = state.roster.entries[0]?.uid || null;
+                loadedFromUrl = true;
+                const byText = r.author_username && !r.is_owner ? ` (par ${r.author_username})` : '';
+                showToast(`Liste « ${r.name} » chargée${byText}.`);
+            } catch (urlErr) {
+                showToast(urlErr.message, true);
+            }
+        }
+
+        if (!loadedFromUrl) {
+            const savedDraft = localStorage.getItem(DRAFT_KEY);
+            if (savedDraft) {
+                try {
+                    const parsed = JSON.parse(savedDraft);
+                    if (parsed && parsed.army_id && state.armiesIndex.some(a => a.id === parsed.army_id)) {
+                        state.roster = { ...state.roster, ...parsed };
+                    }
+                } catch { /* ignore broken draft */ }
+            }
         }
 
         syncConfigInputs();
@@ -172,6 +230,118 @@ async function init() {
     } catch (err) {
         showToast(err.message, true);
     }
+}
+
+function renderAccountBar() {
+    const btnAuth = document.getElementById('btnAuthTrigger');
+    const ddAccount = document.getElementById('ddAccount');
+    if (!btnAuth || !ddAccount) return;
+
+    if (state.user) {
+        btnAuth.classList.add('hidden');
+        ddAccount.classList.remove('hidden');
+        document.getElementById('accountUsernameLabel').textContent = state.user.username;
+        document.getElementById('accountMenuName').textContent = state.user.username;
+        document.getElementById('accountMenuEmail').textContent = state.user.email;
+        const countEl = document.getElementById('accountRosterCount');
+        if (countEl) countEl.textContent = String(state.savedRosters.length ?? state.user.roster_count ?? 0);
+    } else {
+        btnAuth.classList.remove('hidden');
+        ddAccount.classList.add('hidden');
+    }
+}
+
+function openAuthFlow(initialTab = 'login', reasonMessage = '', afterAuthCallback = null) {
+    openAuthModal({
+        initialTab,
+        allowRegistration: state.allowRegistration,
+        reasonMessage,
+        onLogin: async ({ identifier, password }) => {
+            const res = await apiPost('auth_login', { identifier, password });
+            state.user = res.user;
+            state.csrfToken = res.csrf_token || state.csrfToken;
+            state.savedRosters = res.rosters || [];
+            renderAccountBar();
+            showToast(`Bienvenue, ${state.user.username} !`);
+            if (afterAuthCallback) await afterAuthCallback();
+        },
+        onRegister: async ({ username, email, password }) => {
+            const res = await apiPost('auth_register', { username, email, password });
+            state.user = res.user;
+            state.csrfToken = res.csrf_token || state.csrfToken;
+            state.savedRosters = res.rosters || [];
+            renderAccountBar();
+            showToast(`Compte créé ! Bienvenue, ${state.user.username}.`);
+            if (afterAuthCallback) await afterAuthCallback();
+        }
+    });
+}
+
+async function logoutUser() {
+    try {
+        const res = await apiPost('auth_logout', {});
+        state.user = null;
+        state.csrfToken = res.csrf_token || state.csrfToken;
+        state.savedRosters = [];
+        state.roster.id = null;
+        renderAccountBar();
+        showToast('Vous êtes déconnecté.');
+    } catch (err) {
+        showToast(err.message, true);
+    }
+}
+
+function openAccountSettingsFlow() {
+    if (!state.user) {
+        openAuthFlow('login');
+        return;
+    }
+    const userWithCount = { ...state.user, roster_count: state.savedRosters.length };
+    openAccountModal(userWithCount, {
+        onUpdateProfile: async ({ username, email }) => {
+            const res = await apiPost('auth_update_profile', { username, email });
+            state.user = res.user;
+            renderAccountBar();
+        },
+        onChangePassword: async ({ current_password, new_password }) => {
+            await apiPost('auth_change_password', { current_password, new_password });
+        },
+        onDeleteAccount: async ({ password }) => {
+            const res = await apiPost('auth_delete_account', { password });
+            state.user = null;
+            state.csrfToken = res.csrf_token || state.csrfToken;
+            state.savedRosters = [];
+            state.roster.id = null;
+            renderAccountBar();
+            showToast('Votre compte et vos listes ont été supprimés.');
+        },
+        onLogout: logoutUser
+    });
+}
+
+function showSavedRostersDialog() {
+    openSavedRostersModal(state.savedRosters, {
+        user: state.user,
+        onOpenAuth: (tab) => openAuthFlow(tab, '', () => openRostersManager()),
+        onLoad: loadSavedRoster,
+        onDuplicate: cloneSavedRoster,
+        onToggleVisibility: toggleRosterVisibility,
+        onCopyShareLink: copyRosterShareLink,
+        onDelete: deleteSavedRoster,
+        onImportJson: importRosterJson,
+        onImportShareCode: (code) => importRosterJson(decodeShareCode(code))
+    });
+}
+
+async function openRostersManager() {
+    if (state.user) {
+        try {
+            const res = await apiGet('action=rosters');
+            state.savedRosters = res.rosters || [];
+            renderAccountBar();
+        } catch { /* fallback cached */ }
+    }
+    showSavedRostersDialog();
 }
 
 function bindStaticEvents() {
@@ -449,21 +619,14 @@ function bindStaticEvents() {
         openMagicLibraryModal(state.army, state.magicItems);
     });
 
-    document.getElementById('btnOpenRosters').addEventListener('click', async () => {
-        try {
-            const res = await apiGet('action=rosters');
-            state.savedRosters = res.rosters || [];
-        } catch { /* fallback cached */ }
-        openSavedRostersModal(state.savedRosters, {
-            onLoad: loadSavedRoster,
-            onDuplicate: cloneSavedRoster,
-            onDelete: deleteSavedRoster,
-            onImportJson: importRosterJson,
-            onImportShareCode: (code) => importRosterJson(decodeShareCode(code))
-        });
-    });
+    document.getElementById('btnOpenRosters').addEventListener('click', openRostersManager);
 
     document.getElementById('btnSaveRoster').addEventListener('click', saveRosterToServer);
+
+    document.getElementById('btnAuthTrigger')?.addEventListener('click', () => openAuthFlow('login'));
+    document.getElementById('btnAccountRosters')?.addEventListener('click', openRostersManager);
+    document.getElementById('btnAccountSettings')?.addEventListener('click', openAccountSettingsFlow);
+    document.getElementById('btnAccountLogout')?.addEventListener('click', logoutUser);
 
     document.getElementById('btnExportModal').addEventListener('click', () => {
         openExportModal(
@@ -977,14 +1140,51 @@ function renderEditor() {
 }
 
 async function saveRosterToServer() {
+    if (!state.user) {
+        openAuthFlow(
+            'login',
+            'Connectez-vous ou créez un compte gratuit pour sauvegarder cette liste dans votre espace en ligne.',
+            () => saveRosterToServer()
+        );
+        return;
+    }
     try {
         const res = await apiPost('save_roster', state.roster);
         state.roster.id = res.roster.id;
         state.savedRosters = res.rosters || [];
+        if (res.user) state.user = res.user;
+        renderAccountBar();
         saveDraft();
-        showToast(`Liste « ${res.roster.name} » sauvegardée !`);
+        showToast(`Liste « ${res.roster.name} » sauvegardée en ligne !`);
+    } catch (err) {
+        if (err.status === 401) {
+            state.user = null;
+            renderAccountBar();
+            openAuthFlow('login', 'Votre session a expiré. Reconnectez-vous pour sauvegarder.', () => saveRosterToServer());
+            return;
+        }
+        showToast(err.message, true);
+    }
+}
+
+async function toggleRosterVisibility(id, isPublic) {
+    try {
+        const res = await apiPost('toggle_roster_visibility', { id, is_public: isPublic });
+        state.savedRosters = res.rosters || [];
+        showSavedRostersDialog();
+        showToast(isPublic ? 'Liste rendue publique ! Vous pouvez copier son lien direct.' : 'Liste repassée en privé.');
     } catch (err) {
         showToast(err.message, true);
+    }
+}
+
+async function copyRosterShareLink(id) {
+    const url = `${window.location.origin}${window.location.pathname}?roster=${encodeURIComponent(id)}`;
+    try {
+        await navigator.clipboard.writeText(url);
+        showToast('Lien de partage copié dans le presse-papiers !');
+    } catch {
+        window.prompt('Copiez ce lien de partage :', url);
     }
 }
 
@@ -1043,14 +1243,10 @@ async function deleteSavedRoster(id) {
     try {
         const res = await apiPost('delete_roster', { id });
         state.savedRosters = res.rosters || [];
+        if (res.user) state.user = res.user;
         if (state.roster.id === id) state.roster.id = null;
-        openSavedRostersModal(state.savedRosters, {
-            onLoad: loadSavedRoster,
-            onDuplicate: cloneSavedRoster,
-            onDelete: deleteSavedRoster,
-            onImportJson: importRosterJson,
-            onImportShareCode: (code) => importRosterJson(decodeShareCode(code))
-        });
+        renderAccountBar();
+        showSavedRostersDialog();
         showToast('Liste supprimée.');
     } catch (err) {
         showToast(err.message, true);

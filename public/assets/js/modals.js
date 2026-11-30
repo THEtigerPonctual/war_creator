@@ -115,10 +115,24 @@ export function openMagicLibraryModal(army, magicItems) {
     document.getElementById('mlCat').addEventListener('change', update);
 }
 
-export function openSavedRostersModal(rosters, { onLoad, onDelete, onDuplicate, onImportJson, onImportShareCode }) {
+export function openSavedRostersModal(rosters, {
+    user = null,
+    onOpenAuth,
+    onLoad,
+    onDelete,
+    onDuplicate,
+    onToggleVisibility,
+    onCopyShareLink,
+    onImportJson,
+    onImportShareCode
+}) {
+    const headerNote = user
+        ? `Synchronisées sur le compte <strong>${escapeHtml(user.username)}</strong> (base de données en ligne)`
+        : `Connectez-vous pour sauvegarder et retrouver vos listes depuis n'importe quel appareil.`;
+
     openModal('📂 Mes Listes d\'Armée Sauvegardées', `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
-            <span style="font-size:12px;color:var(--text-muted);">Stockées côté serveur PHP dans <code>storage/rosters/</code></span>
+            <span style="font-size:12px;color:var(--text-muted);">${headerNote}</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-sm btn-gold" id="btnPasteShareCode">🔗 Importer Code Partage</button>
                 <label class="btn btn-sm btn-accent" style="cursor:pointer;">
@@ -136,26 +150,48 @@ export function openSavedRostersModal(rosters, { onLoad, onDelete, onDuplicate, 
             </div>
         </div>
         <div id="savedRostersList">
-            ${(!rosters || rosters.length === 0) ? `
-                <div class="empty-state">Aucune liste sauvegardée sur le serveur pour le moment. Cliquez sur <strong>💾 Sauvegarder</strong> pour enregistrer votre armée.</div>
+            ${!user ? `
+                <div class="auth-callout-box">
+                    <div style="font-size:28px;margin-bottom:6px;">🛡️</div>
+                    <h4 style="margin:0 0 6px;color:var(--gold-bright);">Espace personnel en ligne</h4>
+                    <p style="margin:0 0 14px;color:var(--text-muted);font-size:12.5px;">
+                        Créez un compte gratuit ou connectez-vous pour enregistrer vos listes d'armée en base de données, les gérer et les partager par lien direct.
+                    </p>
+                    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-gold" id="btnRostersLogin">👤 Se connecter</button>
+                        <button type="button" class="btn btn-primary" id="btnRostersRegister">✨ Créer un compte</button>
+                    </div>
+                </div>
+            ` : ((!rosters || rosters.length === 0) ? `
+                <div class="empty-state">Aucune liste sauvegardée sur votre compte pour le moment. Cliquez sur <strong>💾 Sauvegarder</strong> pour enregistrer votre armée.</div>
             ` : rosters.map(r => `
                 <div class="saved-roster-row">
                     <div>
                         <strong style="font-size:14px;">${escapeHtml(r.name)}</strong>
                         <span class="mini-tag ${r.valid ? 'slot-core' : 'slot-lord'}" style="margin-left:6px;">${r.valid ? '✓ Valide V6' : '✗ Incomplète'}</span>
+                        <span class="mini-tag ${r.is_public ? 'vis-public' : 'vis-private'}" style="margin-left:4px;">${r.is_public ? '🌐 Publique' : '🔒 Privée'}</span>
                         <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
                             ${escapeHtml(r.army_name)} • <strong>${r.total_points} / ${r.points_limit} pts</strong> • ${r.character_count !== null && r.character_count !== undefined ? `${r.character_count} perso. • ` : ''}${r.unit_count} unité(s) • ${new Date(r.updated_at).toLocaleString('fr-FR')}
                         </div>
                     </div>
-                    <div style="display:flex;gap:6px;">
+                    <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
                         <button type="button" class="btn btn-sm btn-gold btn-load-roster" data-id="${escapeHtml(r.id)}">Charger</button>
                         ${onDuplicate ? `<button type="button" class="btn btn-sm btn-ghost btn-clone-roster" data-id="${escapeHtml(r.id)}" title="Dupliquer cette liste">⧉ Cloner</button>` : ''}
+                        ${onToggleVisibility ? `<button type="button" class="btn btn-sm btn-ghost btn-vis-roster" data-id="${escapeHtml(r.id)}" data-public="${r.is_public ? '1' : '0'}" title="${r.is_public ? 'Rendre privée' : 'Rendre publique pour partager le lien'}">${r.is_public ? '🔒 Privée' : '🌐 Partager'}</button>` : ''}
+                        ${(r.is_public && onCopyShareLink) ? `<button type="button" class="btn btn-sm btn-accent btn-link-roster" data-id="${escapeHtml(r.id)}" title="Copier le lien de partage direct">🔗 Lien</button>` : ''}
                         <button type="button" class="btn btn-sm btn-danger-outline btn-del-roster" data-id="${escapeHtml(r.id)}">Suppr.</button>
                     </div>
                 </div>
-            `).join('')}
+            `).join(''))}
         </div>
     `);
+
+    document.getElementById('btnRostersLogin')?.addEventListener('click', () => {
+        if (onOpenAuth) onOpenAuth('login');
+    });
+    document.getElementById('btnRostersRegister')?.addEventListener('click', () => {
+        if (onOpenAuth) onOpenAuth('register');
+    });
 
     document.querySelectorAll('.btn-load-roster').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -168,6 +204,15 @@ export function openSavedRostersModal(rosters, { onLoad, onDelete, onDuplicate, 
             onDuplicate(btn.dataset.id);
             closeModal();
         });
+    });
+    document.querySelectorAll('.btn-vis-roster').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const nextPublic = btn.dataset.public !== '1';
+            onToggleVisibility(btn.dataset.id, nextPublic);
+        });
+    });
+    document.querySelectorAll('.btn-link-roster').forEach(btn => {
+        btn.addEventListener('click', () => onCopyShareLink(btn.dataset.id));
     });
     document.querySelectorAll('.btn-del-roster').forEach(btn => {
         btn.addEventListener('click', () => onDelete(btn.dataset.id));

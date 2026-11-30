@@ -26,9 +26,15 @@ Créateur de listes d'armée en **PHP 8 + JavaScript** basé sur les règles off
   - **🔎 Bestiaire & Comparateur Global V6** : recherche et comparaison côte à côte jusqu'à 4 unités parmi les 470 unités des 17 armées.
   - **⚖️ Aide-Mémoire Officiel V6** : toutes les tables du Livre de Règles (Schéma d'armée, CC, F/E, Sauvegardes, Résultat de Combat, Fiascos).
   - **↩️ Historique Annuler/Rétablir (`Ctrl+Z`/`Ctrl+Y`)**, **⬆️⬇️ réorganisation des unités** et **📝 Notes tactiques** imprimées sur la Fiche PDF.
-- **Sauvegarde / chargement JSON** (serveur PHP + import/export local) et **Exportation** en Texte clair, BBCode (forum) et **Fiche d'Armée imprimable / PDF** (`public/print.php`).
+- **Comptes utilisateurs & Base de données en ligne** :
+  - Inscription, connexion (pseudo ou e-mail), gestion du profil, changement de mot de passe, protection CSRF, limitation anti-brute-force et sessions sécurisées (`HttpOnly`, `SameSite=Lax`, `Secure` automatique derrière HTTPS/alwaysdata).
+  - Sauvegarde des listes d'armée en **base de données MySQL/MariaDB** (production **alwaysdata**) ou **SQLite** (automatique en local sans configuration).
+  - **Partage de listes en ligne** : bascule Privée / Publique avec lien direct (`?roster=<id>`) et impression PDF (`print.php?id=<id>`).
+- **Exportation** en Texte clair, BBCode (forum), JSON, Code Partage (`WCV6:...`) et **Fiche d'Armée imprimable / PDF** (`public/print.php`).
 
-## Lancement rapide
+## Lancement rapide (Local)
+
+En local, si aucun fichier `.env` MySQL n'est présent, l'application crée et utilise automatiquement une base SQLite locale (`storage/war_creator.sqlite`).
 
 ### Option 1 : Script Windows (`start.bat`)
 Double-cliquez sur `start.bat` (utilise `php` ou automatiquement `C:\xampp\php\php.exe`).
@@ -38,6 +44,51 @@ Double-cliquez sur `start.bat` (utilise `php` ou automatiquement `C:\xampp\php\p
 C:\xampp\php\php.exe -S 127.0.0.1:8080 -t public
 ```
 Puis ouvrez `http://127.0.0.1:8080` dans votre navigateur.
+
+## Déploiement en ligne sur alwaysdata
+
+### 1. Créer la base de données MySQL sur alwaysdata
+Dans l'interface d'administration alwaysdata (**Bases de données > MySQL**) :
+1. Créez une base de données (ex. `moncompte_war_creator`).
+2. Créez (ou réutilisez) un utilisateur MySQL avec tous les droits sur cette base.
+3. Notez les 4 informations :
+   - **Hôte (`DB_HOST`)** : `mysql-moncompte.alwaysdata.net`
+   - **Base (`DB_NAME`)** : `moncompte_war_creator`
+   - **Utilisateur (`DB_USER`)** : `moncompte` (ou votre utilisateur dédié)
+   - **Mot de passe (`DB_PASS`)** : mot de passe MySQL
+
+### 2. Configurer le site Web sur alwaysdata
+Dans **Web > Sites > Modifier votre site** :
+- **Type** : PHP (Apache) — version **PHP 8.2** ou supérieure.
+- **Répertoire racine** : `/www/war_creator/public` (recommandé — un `.htaccess` racine protège aussi les dossiers internes par sécurité).
+- Activez **Forcer HTTPS** dans l'onglet SSL / Sécurité.
+
+### 3. Configurer les secrets GitHub Actions (déploiement automatique)
+Dans votre dépôt GitHub (**Settings > Secrets and variables > Actions > Secrets**), ajoutez :
+- **SSH (obligatoires)** :
+  - `SSH_HOST` : `ssh-moncompte.alwaysdata.net`
+  - `SSH_USER` : `moncompte`
+  - `SSH_PRIVATE_KEY` : votre clé privée SSH
+- **Base de données alwaysdata (recommandés pour générer `.env` automatiquement)** :
+  - `DB_HOST` : `mysql-moncompte.alwaysdata.net`
+  - `DB_NAME` : `moncompte_war_creator`
+  - `DB_USER` : `moncompte`
+  - `DB_PASS` : votre mot de passe MySQL
+  - `APP_URL` : `https://moncompte.alwaysdata.net` (permet aussi le contrôle de santé automatique après déploiement)
+
+*(Alternative : créez directement le fichier `~/www/war_creator/.env` en SSH sur alwaysdata à partir de `.env.example`.)*
+
+À chaque `git push` sur `main`, le workflow GitHub Actions exécute les tests PHP, déploie les fichiers sur alwaysdata, met à jour `.env` (permissions `600`), applique automatiquement les tables SQL (`scripts/migrate.php`) et vérifie `/api.php?action=health`.
+
+### 4. Vérifier que le site est bien connecté à alwaysdata
+Ouvrez dans votre navigateur :
+```
+https://moncompte.alwaysdata.net/api.php?action=health
+```
+Vous devez obtenir :
+```json
+{"ok":true,"db_connected":true,"db_driver":"mysql","php_version":"8.x.x","env":"production"}
+```
 
 ## Tests automatisés
 

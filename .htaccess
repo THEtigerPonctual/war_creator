@@ -1,0 +1,17 @@
+# War Creator V6 — Protection racine (si le site alwaysdata pointe sur /www/war_creator au lieu de /www/war_creator/public)
+# Recommandation alwaysdata : définissez le répertoire racine du site sur /www/war_creator/public
+
+<FilesMatch "(^\.env|^\.git|composer\.(json|lock)|schema\.sql)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Interdire tout accès direct aux dossiers internes
+    RewriteRule ^(src|data|storage|database|scripts|tests|\.git|\.github)(/|$) - [F,L,NC]
+
+    # Rediriger vers public/ si le répertoire racine du site n'est pas déjà public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

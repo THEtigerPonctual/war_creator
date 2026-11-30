@@ -1,22 +1,31 @@
 <?php
 declare(strict_types=1);
 
+require_once dirname(__DIR__) . '/src/Config.php';
+require_once dirname(__DIR__) . '/src/Database.php';
+require_once dirname(__DIR__) . '/src/Auth.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
 require_once dirname(__DIR__) . '/src/CostCalculator.php';
 require_once dirname(__DIR__) . '/src/V6Validator.php';
 require_once dirname(__DIR__) . '/src/RosterStore.php';
 require_once dirname(__DIR__) . '/src/Analytics.php';
 
+use WarCreator\Config;
+use WarCreator\Database;
+use WarCreator\Auth;
 use WarCreator\Repository;
 use WarCreator\CostCalculator;
 use WarCreator\V6Validator;
 use WarCreator\RosterStore;
 use WarCreator\Analytics;
 
+$config = new Config();
+$db = new Database($config);
+$auth = new Auth($db);
 $repo = new Repository();
 $calculator = new CostCalculator($repo);
 $validator = new V6Validator($repo, $calculator);
-$store = new RosterStore();
+$store = new RosterStore($db);
 $analyticsEngine = new Analytics();
 
 $roster = null;
@@ -34,7 +43,8 @@ try {
             $roster = $decoded;
         }
     } elseif (!empty($_GET['id'])) {
-        $roster = $store->loadRoster((string)$_GET['id']);
+        $auth->startSession();
+        $roster = $store->loadRoster((string)$_GET['id'], $auth->currentUserId());
     }
 
     if ($roster === null) {
@@ -544,7 +554,7 @@ function formatSlotWeightTag(string $slot, array $weights): string
                 <h1><?= h(trim((string)($roster['name'] ?? '')) ?: ('Armée ' . $army['name'])) ?></h1>
                 <div class="sheet-meta">
                     <strong><?= h(($army['emblem'] ?? '') . ' ' . $army['name']) ?></strong> — <?= h($army['book']) ?><br>
-                    Format : <?= h($eval['limits']['label']) ?> • Warhammer Fantasy Battles 6<sup>e</sup> édition (V6)
+                    Format : <?= h($eval['limits']['label']) ?> • Warhammer Fantasy Battles 6<sup>e</sup> édition (V6)<?php if (!empty($roster['author_username'])): ?> • Général : <strong><?= h((string)$roster['author_username']) ?></strong><?php endif; ?>
                 </div>
             </div>
             <div class="sheet-totals">

@@ -1,4 +1,10 @@
+.env
+.env.local
 storage/rosters/*.json
 !storage/rosters/.gitkeep
+storage/*.sqlite
+storage/*.sqlite-shm
+storage/*.sqlite-wal
+storage/sessions/
 .DS_Store
 Thumbs.db
