@@ -32,11 +32,12 @@ class CostCalculator
         $totalPoints = 0;
         $totalModels = 0;
 
-        // Réserve de magie de base en 6e édition
+        // Réserve de magie de base (WFB vs 40k)
+        $is40k = (($army['game_system'] ?? 'wfb') === 'w40k');
         $isDwarf = in_array($armyId, ['dwarfs_2001', 'dwarfs_2006', 'slayer_army'], true);
         $isTombKings = ($armyId === 'tomb_kings');
-        $baseCastingDice = ($isDwarf || $isTombKings) ? 0 : 2;
-        $baseDispelDice = $isDwarf ? 4 : 2;
+        $baseCastingDice = ($is40k || $isDwarf || $isTombKings) ? 0 : 2;
+        $baseDispelDice = $is40k ? 0 : ($isDwarf ? 4 : 2);
         $bonusCastingDice = 0;
         $bonusDispelDice = 0;
 
@@ -47,6 +48,13 @@ class CostCalculator
             'core_counted' => 0.0,
             'special' => 0.0,
             'rare' => 0.0,
+            // Slots Warhammer 40,000
+            'hq' => 0.0,
+            'troops' => 0.0,
+            'elites' => 0.0,
+            'fast_attack' => 0.0,
+            'heavy_support' => 0.0,
+            'transport' => 0.0,
         ];
 
         $categoryPoints = [
@@ -55,6 +63,13 @@ class CostCalculator
             'core' => 0,
             'special' => 0,
             'rare' => 0,
+            'hq' => 0,
+            'troops' => 0,
+            'elites' => 0,
+            'fast_attack' => 0,
+            'heavy_support' => 0,
+            'transport' => 0,
+            'mercenaries' => 0,
         ];
 
         foreach ($entriesIn as $idx => $entry) {
@@ -254,6 +269,9 @@ class CostCalculator
             if (isset($categoryPoints[$effectiveSlot])) {
                 $categoryPoints[$effectiveSlot] += $entryTotal;
             }
+            if (!empty($def['is_mercenary'])) {
+                $categoryPoints['mercenaries'] += $entryTotal;
+            }
 
             $totalPoints += $entryTotal;
             $totalModels += $size;
@@ -311,11 +329,17 @@ class CostCalculator
         $rareUsed = (int)ceil($slotSums['rare']);
         $coreUsed = (int)ceil($slotSums['core_counted']);
         $coreTotal = (int)ceil($slotSums['core']);
+        $hqUsed = (int)ceil($slotSums['hq']);
+        $troopsUsed = (int)ceil($slotSums['troops']);
+        $elitesUsed = (int)ceil($slotSums['elites']);
+        $fastAttackUsed = (int)ceil($slotSums['fast_attack']);
+        $heavySupportUsed = (int)ceil($slotSums['heavy_support']);
+        $transportUsed = (int)ceil($slotSums['transport']);
 
         $characterCount = 0;
         $troopUnitCount = 0;
         foreach ($evaluatedEntries as $ee) {
-            if (in_array($ee['slot'], ['lord', 'hero'], true)) {
+            if (in_array($ee['slot'], ['lord', 'hero', 'hq'], true)) {
                 $characterCount++;
             } else {
                 $troopUnitCount++;
@@ -334,13 +358,19 @@ class CostCalculator
             'slots' => [
                 'lords' => $lordsUsed,
                 'heroes' => $heroesUsed,
-                'characters_total' => $lordsUsed + $heroesUsed,
+                'characters_total' => $is40k ? $hqUsed : ($lordsUsed + $heroesUsed),
                 'core_counted' => $coreUsed,
                 'core_total' => $coreTotal,
                 'special' => $specialUsed,
                 'special_raw' => $slotSums['special'],
                 'rare' => $rareUsed,
                 'rare_raw' => $slotSums['rare'],
+                'hq' => $hqUsed,
+                'troops' => $troopsUsed,
+                'elites' => $elitesUsed,
+                'fast_attack' => $fastAttackUsed,
+                'heavy_support' => $heavySupportUsed,
+                'transport' => $transportUsed,
             ],
             'magic_summary' => [
                 'base_casting_dice' => $baseCastingDice,

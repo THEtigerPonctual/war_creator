@@ -1,0 +1,294 @@
+{
+  "game_systems": [
+    {
+      "id": "wfb",
+      "name": "Warhammer Battle",
+      "short_name": "Battle",
+      "icon": "⚔️",
+      "accent": "#d4a84f",
+      "description": "Warhammer Fantasy Battles & The Old World — Batailles de régiments dans le Vieux Monde."
+    },
+    {
+      "id": "w40k",
+      "name": "Warhammer 40,000",
+      "short_name": "40K",
+      "icon": "🦅",
+      "accent": "#4a90d9",
+      "description": "Warhammer 40,000 — Batailles futuristes du 41e Millénaire."
+    }
+  ],
+  "editions": [
+    {
+      "id": "wfb_v6",
+      "game_system": "wfb",
+      "name": "Warhammer Battle V6",
+      "short_label": "V6 • 2000–2006",
+      "years": "2000–2006",
+      "schema_type": "slots",
+      "profile_format": "wfb",
+      "default_points": 2000,
+      "presets": [
+        { "pts": 500, "mode": "border_patrol", "label": "500" },
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" },
+        { "pts": 3000, "mode": "standard", "label": "3000" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Bataille Standard V6" },
+        { "id": "border_patrol", "name": "Patrouille Frontalière (500 pts)" },
+        { "id": "narrative", "name": "Jeu Libre / Narratif (sans quotas)" }
+      ],
+      "summary": "Schéma officiel par choix (BRB p. 240) : Personnages, Seigneurs (dès 2 000 pts), Base min., Spécial max., Rare max. Bonus de rang par 4 figurines.",
+      "highlights": [
+        "Schéma par choix selon la tranche de points (<2000, 2000–2999, 3000+).",
+        "Général obligatoire : personnage au plus haut Commandement.",
+        "Grande Bannière : si bannière magique, aucun autre objet magique.",
+        "Magie : 2 Dés de Pouvoir + 2 Dés de Dissipation de base + niveaux de sorciers.",
+        "Patrouille Frontalière 500 pts (Recueil 2003/2004)."
+      ],
+      "default_rules": {
+        "schema_type": "slots",
+        "strict_general_ld": true,
+        "allow_bsb_magic_items_with_banner": false,
+        "allow_lords_under_2000": false,
+        "enforce_unique_magic_items": true,
+        "enforce_0_1_limits": true,
+        "rank_width": 4,
+        "magic_system": "v6_pool",
+        "lord_max_pct": 25,
+        "hero_max_pct": 25,
+        "chars_max_pct": 50,
+        "core_min_pct": 25,
+        "special_max_pct": 50,
+        "rare_max_pct": 25,
+        "max_duplicate_special": 0,
+        "max_duplicate_rare": 0
+      }
+    },
+    {
+      "id": "wfb_v7",
+      "game_system": "wfb",
+      "name": "Warhammer Battle V7",
+      "short_label": "V7 • 2006–2010",
+      "years": "2006–2010",
+      "schema_type": "slots",
+      "profile_format": "wfb",
+      "default_points": 2000,
+      "presets": [
+        { "pts": 500, "mode": "border_patrol", "label": "500" },
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" },
+        { "pts": 2500, "mode": "standard", "label": "2500" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Bataille Standard V7" },
+        { "id": "border_patrol", "name": "Patrouille Frontalière (500 pts)" },
+        { "id": "narrative", "name": "Jeu Libre / Narratif (sans quotas)" }
+      ],
+      "summary": "Schéma par choix V7 (rangs de 5 figurines, magie V7 avec dés générés par chaque sorcier, relances de Grande Bannière sur tous les tests de Cd).",
+      "highlights": [
+        "Bonus de rang désormais à partir de 5 figurines de front (au lieu de 4 en V6).",
+        "Schéma par choix identique à la V6 (Seigneurs à 2 000+ pts, 3+ Base, 4 Spécial, 2 Rare).",
+        "Un sorcier ne peut utiliser que ses propres Dés de Pouvoir + les 2 dés de réserve.",
+        "Grande Bannière : autorise les objets magiques même sans bannière magique."
+      ],
+      "default_rules": {
+        "schema_type": "slots",
+        "strict_general_ld": true,
+        "allow_bsb_magic_items_with_banner": false,
+        "allow_lords_under_2000": false,
+        "enforce_unique_magic_items": true,
+        "enforce_0_1_limits": true,
+        "rank_width": 5,
+        "magic_system": "v7_pool",
+        "lord_max_pct": 25,
+        "hero_max_pct": 25,
+        "chars_max_pct": 50,
+        "core_min_pct": 25,
+        "special_max_pct": 50,
+        "rare_max_pct": 25,
+        "max_duplicate_special": 0,
+        "max_duplicate_rare": 0
+      }
+    },
+    {
+      "id": "wfb_v8",
+      "game_system": "wfb",
+      "name": "Warhammer Battle V8",
+      "short_label": "V8 • 2010–2015",
+      "years": "2010–2015",
+      "schema_type": "percentages",
+      "profile_format": "wfb",
+      "default_points": 2500,
+      "presets": [
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" },
+        { "pts": 2500, "mode": "standard", "label": "2500" },
+        { "pts": 3000, "mode": "standard", "label": "3000" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Bataille Rangée V8 (%)" },
+        { "id": "narrative", "name": "Jeu Libre / Narratif (sans quotas)" }
+      ],
+      "summary": "Schéma officiel en pourcentages V8 : Seigneurs ≤ 25 %, Héros ≤ 25 %, Base ≥ 25 %, Spéciales ≤ 50 %, Rares ≤ 25 %. Minimum 3 unités + 1 Général. Max 3× même Spéciale / 2× même Rare.",
+      "highlights": [
+        "Passage complet aux pourcentages : Seigneurs ≤ 25 %, Héros ≤ 25 %, Base ≥ 25 %, Spéciales ≤ 50 %, Rares ≤ 25 %.",
+        "Seigneurs autorisés même en dessous de 2 000 pts (dans la limite des 25 %).",
+        "Doublons limités : max 3 exemplaires d'une même unité Spéciale, max 2 d'une même unité Rare.",
+        "Vents de Magie 2D6, Hordes (10 de front), Frappe sur 2 rangs, Indomptable."
+      ],
+      "default_rules": {
+        "schema_type": "percentages",
+        "separate_lord_hero_pct": true,
+        "lord_max_pct": 25,
+        "hero_max_pct": 25,
+        "chars_max_pct": 50,
+        "core_min_pct": 25,
+        "special_max_pct": 50,
+        "rare_max_pct": 25,
+        "min_units_non_char": 3,
+        "max_duplicate_special": 3,
+        "max_duplicate_rare": 2,
+        "strict_general_ld": true,
+        "allow_bsb_magic_items_with_banner": false,
+        "allow_lords_under_2000": true,
+        "enforce_unique_magic_items": true,
+        "enforce_0_1_limits": false,
+        "rank_width": 5,
+        "magic_system": "v8_winds"
+      }
+    },
+    {
+      "id": "wfb_tow",
+      "game_system": "wfb",
+      "name": "The Old World",
+      "short_label": "TOW • 2024+",
+      "years": "2024+",
+      "schema_type": "percentages",
+      "profile_format": "wfb",
+      "default_points": 2000,
+      "presets": [
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" },
+        { "pts": 2500, "mode": "standard", "label": "2500" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Grande Armée (The Old World)" },
+        { "id": "narrative", "name": "Jeu Libre / Narratif (sans quotas)" }
+      ],
+      "summary": "Schéma The Old World : Personnages réunis ≤ 50 %, Base ≥ 25 %, Spéciales ≤ 50 %, Rares ≤ 25 %, Mercenaires ≤ 20 %. Minimum 3 unités + 1 Général.",
+      "highlights": [
+        "Personnages (Seigneurs + Héros réunis) jusqu'à 50 % du budget total.",
+        "Unités de Base : minimum 25 % du budget.",
+        "Unités Spéciales : maximum 50 % • Unités Rares : maximum 25 %.",
+        "Mercenaires / Alliés : maximum 20 % du budget.",
+        "Grande Bannière : peut cumuler étendard magique et objets magiques (selon budget)."
+      ],
+      "default_rules": {
+        "schema_type": "percentages",
+        "separate_lord_hero_pct": false,
+        "lord_max_pct": 50,
+        "hero_max_pct": 50,
+        "chars_max_pct": 50,
+        "core_min_pct": 25,
+        "special_max_pct": 50,
+        "rare_max_pct": 25,
+        "mercenaries_max_pct": 20,
+        "min_units_non_char": 3,
+        "max_duplicate_special": 0,
+        "max_duplicate_rare": 0,
+        "strict_general_ld": true,
+        "allow_bsb_magic_items_with_banner": true,
+        "allow_lords_under_2000": true,
+        "enforce_unique_magic_items": true,
+        "enforce_0_1_limits": true,
+        "rank_width": 5,
+        "magic_system": "tow_wizard"
+      }
+    },
+    {
+      "id": "w40k_v4",
+      "game_system": "w40k",
+      "name": "Warhammer 40,000 V4 / V5",
+      "short_label": "40K V4/V5 • 2004–2012",
+      "years": "2004–2012",
+      "schema_type": "foc_40k",
+      "profile_format": "40k_classic",
+      "default_points": 1500,
+      "presets": [
+        { "pts": 400, "mode": "patrol_40k", "label": "400" },
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" },
+        { "pts": 2500, "mode": "standard", "label": "2500" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Schéma d'Armée Classique (FOC)" },
+        { "id": "patrol_40k", "name": "Patrouille 40K (400 pts)" },
+        { "id": "narrative", "name": "Jeu Libre / Apocalypse (sans quotas)" }
+      ],
+      "summary": "Schéma de Structure d'Armée classique 40K (V3–V5) : 1–2 QG, 2–6 Troupes, 0–3 Élite, 0–3 Attaque Rapide, 0–3 Soutien. Profils classiques CC/CT/F/E/PV/I/A/Cd/Svg.",
+      "highlights": [
+        "1 à 2 QG obligatoires (dont le Seigneur de Guerre / Commandant).",
+        "2 à 6 choix de Troupes obligatoires pour capturer les objectifs.",
+        "0–3 Élite, 0–3 Attaque Rapide, 0–3 Soutien + Transports Assignés.",
+        "Profils classiques 40K (CC, CT, F, E, PV, I, A, Cd, Svg) et Blindages véhicules."
+      ],
+      "default_rules": {
+        "schema_type": "foc_40k",
+        "min_hq": 1,
+        "max_hq": 2,
+        "min_troops": 2,
+        "max_troops": 6,
+        "max_elites": 3,
+        "max_fast_attack": 3,
+        "max_heavy_support": 3,
+        "enforce_unique_magic_items": true,
+        "enforce_0_1_limits": true
+      }
+    },
+    {
+      "id": "w40k_v10",
+      "game_system": "w40k",
+      "name": "Warhammer 40,000 V10",
+      "short_label": "40K V10 • 2023–2026",
+      "years": "2023–2026",
+      "schema_type": "v10_40k",
+      "profile_format": "40k_v10",
+      "default_points": 2000,
+      "presets": [
+        { "pts": 500, "mode": "patrol_40k", "label": "500" },
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 2000, "mode": "standard", "label": "2000" },
+        { "pts": 3000, "mode": "standard", "label": "3000" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Jeu Égal V10 (Règle des 3)" },
+        { "id": "patrol_40k", "name": "Patrouille / Incursion (500–1000 pts)" },
+        { "id": "narrative", "name": "Croisade / Jeu Libre (sans quotas)" }
+      ],
+      "summary": "Schéma moderne V10 : au moins 1 Personnage (Seigneur de Guerre), max 3× par fiche technique (6× Ligne & Transports), max 1× Héros Épique, max 3 Améliorations (1 par Personnage).",
+      "highlights": [
+        "Au moins 1 Personnage désigné comme Seigneur de Guerre.",
+        "Règle des 3 : maximum 3 exemplaires de chaque fiche technique.",
+        "Unités Ligne (Troupes) & Transports Assignés : jusqu'à 6 exemplaires.",
+        "Améliorations (Enhancements) : maximum 3 dans l'armée, 1 seule par Personnage non-Épique.",
+        "Profils V10 modernes : Mouvement (M), Endurance (E), Sauvegarde (Svg), PV, Commandement (Cd), Contrôle d'Objectif (CO)."
+      ],
+      "default_rules": {
+        "schema_type": "v10_40k",
+        "min_characters": 1,
+        "max_datasheet_copies": 3,
+        "max_battleline_copies": 6,
+        "max_enhancements": 3,
+        "max_enhancements_per_char": 1,
+        "enforce_unique_magic_items": true,
+        "enforce_0_1_limits": true
+      }
+    }
+  ]
+}

@@ -15,9 +15,17 @@ class Analytics
         $limitPts = max(1, (int)($eval['limits']['points_limit'] ?? 2000));
         $totalModels = max(0, (int)($eval['total_models'] ?? 0));
 
+        $is40k = (($army['game_system'] ?? ($eval['game_system'] ?? 'wfb')) === 'w40k');
         $catPts = $eval['category_points'] ?? ['lord' => 0, 'hero' => 0, 'core' => 0, 'special' => 0, 'rare' => 0];
         $catBreakdown = [];
-        $labels = [
+        $labels = $is40k ? [
+            'hq' => 'QG / Perso.',
+            'troops' => 'Troupes / Ligne',
+            'elites' => 'Élite',
+            'fast_attack' => 'Attaque Rapide',
+            'heavy_support' => 'Soutien Lourd',
+            'transport' => 'Transports',
+        ] : [
             'lord' => 'Seigneurs',
             'hero' => 'Héros',
             'core' => 'Base',
@@ -64,7 +72,7 @@ class Analytics
             $profiles = $e['profiles'] ?? [];
             $puSingle = $this->estimateModelUnitStrength($e, $profiles);
 
-            if (in_array($slot, ['lord', 'hero'], true)) {
+            if (in_array($slot, ['lord', 'hero', 'hq'], true)) {
                 $roles['characters']['points'] += $pts;
                 $roles['characters']['count']++;
                 $totalUnitStrength += $puSingle;

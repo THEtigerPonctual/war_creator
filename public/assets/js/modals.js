@@ -164,11 +164,21 @@ export function openSavedRostersModal(rosters, {
                 </div>
             ` : ((!rosters || rosters.length === 0) ? `
                 <div class="empty-state">Aucune liste sauvegardée sur votre compte pour le moment. Cliquez sur <strong>💾 Sauvegarder</strong> pour enregistrer votre armée.</div>
-            ` : rosters.map(r => `
+            ` : rosters.map(r => {
+                const edLabel = ({
+                    wfb_v6: 'Battle V6',
+                    wfb_v7: 'Battle V7',
+                    wfb_v8: 'Battle V8',
+                    wfb_tow: 'The Old World',
+                    w40k_v4: '40K V4/V5',
+                    w40k_v10: '40K V10'
+                })[r.edition_id || 'wfb_v6'] || (r.edition_id || 'V6');
+                return `
                 <div class="saved-roster-row">
                     <div>
                         <strong style="font-size:14px;">${escapeHtml(r.name)}</strong>
-                        <span class="mini-tag ${r.valid ? 'slot-core' : 'slot-lord'}" style="margin-left:6px;">${r.valid ? '✓ Valide V6' : '✗ Incomplète'}</span>
+                        <span class="mini-tag ${r.game_system === 'w40k' ? 'slot-special' : 'slot-hero'}" style="margin-left:6px;">${escapeHtml(edLabel)}</span>
+                        <span class="mini-tag ${r.valid ? 'slot-core' : 'slot-lord'}" style="margin-left:4px;">${r.valid ? '✓ Valide' : '✗ Incomplète'}</span>
                         <span class="mini-tag ${r.is_public ? 'vis-public' : 'vis-private'}" style="margin-left:4px;">${r.is_public ? '🌐 Publique' : '🔒 Privée'}</span>
                         <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
                             ${escapeHtml(r.army_name)} • <strong>${r.total_points} / ${r.points_limit} pts</strong> • ${r.character_count !== null && r.character_count !== undefined ? `${r.character_count} perso. • ` : ''}${r.unit_count} unité(s) • ${new Date(r.updated_at).toLocaleString('fr-FR')}
@@ -182,7 +192,8 @@ export function openSavedRostersModal(rosters, {
                         <button type="button" class="btn btn-sm btn-danger-outline btn-del-roster" data-id="${escapeHtml(r.id)}">Suppr.</button>
                     </div>
                 </div>
-            `).join(''))}
+            `;
+            }).join(''))}
         </div>
     `);
 

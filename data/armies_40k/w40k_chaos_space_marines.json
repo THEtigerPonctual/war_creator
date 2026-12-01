@@ -1,0 +1,964 @@
+{
+    "id": "w40k_chaos_space_marines",
+    "game_system": "w40k",
+    "name": "Space Marines du Chaos",
+    "name_en": "Chaos Space Marines",
+    "book": "Codex : Space Marines du Chaos",
+    "year": 2024,
+    "era_2003": false,
+    "is_special_army": false,
+    "accent": "#9e242c",
+    "emblem": "✴️",
+    "description": "Légions renégates de la Longue Guerre : guerriers surhumains bénis par les Dieux Sombres, machines-démons et cultistes fanatiques.",
+    "special_rules": [
+        "Pactes Sombres : chaque unité peut conclure un Pacte (Touches Fatales ou Touches Soutenues 1) au risque de subir D3 blessures mortelles.",
+        "Marques du Chaos : Khorne, Tzeentch, Nurgle, Slaanesh ou Chaos Universel."
+    ],
+    "lore_access": [
+        "w40k_dark_hereticus"
+    ],
+    "magic_items": [
+        {
+            "id": "csm_eye_tzeentch",
+            "name": "Œil de Tzeentch",
+            "name_en": "Œil de Tzeentch",
+            "category": "enhancements",
+            "category_fr": "Améliorations & Reliques",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Génère +1 PC sur un test de Pacte Sombre réussi."
+        },
+        {
+            "id": "csm_talisman_blood",
+            "name": "Talisman de Sang Ardent",
+            "name_en": "Talisman de Sang Ardent",
+            "category": "enhancements",
+            "category_fr": "Améliorations & Reliques",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "+D3 Force et +D3 Attaques en mêlée (Khorne)."
+        },
+        {
+            "id": "csm_elixir",
+            "name": "Élixir Enivrant",
+            "name_en": "Élixir Enivrant",
+            "category": "enhancements",
+            "category_fr": "Améliorations & Reliques",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère Insensible à la Douleur 5+ au porteur (Slaanesh)."
+        }
+    ],
+    "units": [
+        {
+            "id": "csm_lord",
+            "name": "Seigneur du Chaos",
+            "name_en": "Chaos Lord",
+            "slot": "hq",
+            "slot_weights": {
+                "hq": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 90,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Seigneur du Chaos",
+                    "M": "6\"",
+                    "CC": "6",
+                    "CT": "5",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "3",
+                    "I": "5",
+                    "A": "4",
+                    "Cd": "10",
+                    "Svg": "3+",
+                    "Inv": "4+",
+                    "PU": "1",
+                    "M_v10": "6\"",
+                    "E_v10": "4",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "4+",
+                    "PV_v10": "5",
+                    "Cd_v10": "6+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Chance de Gloire",
+                    "description": "Une fois par bataille, +1 A, +1 F, +1 PA et +1 Dégâts en mêlée."
+                }
+            ],
+            "default_equipment": [
+                "Armure énergétique",
+                "Marteau Démon / Arme maudite",
+                "Pistolet à plasma"
+            ],
+            "option_groups": [
+                {
+                    "name": "Marque du Chaos",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "csm_m_k",
+                            "name": "Marque de Khorne",
+                            "name_en": "Marque de Khorne",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "csm_m_n",
+                            "name": "Marque de Nurgle",
+                            "name_en": "Marque de Nurgle",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "csm_m_s",
+                            "name": "Marque de Slaanesh",
+                            "name_en": "Marque de Slaanesh",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "csm_m_t",
+                            "name": "Marque de Tzeentch",
+                            "name_en": "Marque de Tzeentch",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "enhancements"
+            ],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "csm_sorcerer",
+            "name": "Sorcier du Chaos",
+            "name_en": "Chaos Sorcerer",
+            "slot": "hq",
+            "slot_weights": {
+                "hq": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 60,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Sorcier du Chaos",
+                    "M": "6\"",
+                    "CC": "5",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "4",
+                    "A": "3",
+                    "Cd": "10",
+                    "Svg": "3+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "6\"",
+                    "E_v10": "4",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "",
+                    "PV_v10": "4",
+                    "Cd_v10": "6+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Prescience",
+                    "description": "-1 pour toucher les attaques visant l'unité du Sorcier."
+                }
+            ],
+            "default_equipment": [
+                "Bâton de Force",
+                "Pistolet bolter"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 1,
+                "max_level": 2,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 1,
+                "base_dispel_dice": 1
+            },
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "enhancements"
+            ],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "csm_abaddon",
+            "name": "Abaddon le Fléau",
+            "name_en": "Abaddon the Despoiler",
+            "slot": "hq",
+            "slot_weights": {
+                "hq": 1
+            },
+            "is_special_character": true,
+            "is_epic_hero": true,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 295,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Abaddon",
+                    "M": "5\"",
+                    "CC": "7",
+                    "CT": "5",
+                    "F": "5",
+                    "E": "5",
+                    "PV": "5",
+                    "I": "6",
+                    "A": "5",
+                    "Cd": "10",
+                    "Svg": "2+",
+                    "Inv": "4+",
+                    "PU": "1",
+                    "M_v10": "5\"",
+                    "E_v10": "5",
+                    "Svg_v10": "2+",
+                    "Inv_v10": "4+",
+                    "PV_v10": "9",
+                    "Cd_v10": "5+",
+                    "CO_v10": "4"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Maître de Guerre",
+                    "description": "Aura au choix : relance complète des touches, Inv. 4+ ou +1 Cd et +1 PC."
+                }
+            ],
+            "default_equipment": [
+                "Drach'nyen",
+                "Serre d'Horus",
+                "Toutes les Marques du Chaos"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "csm_legionaries",
+            "name": "Légionnaires (Space Marines du Chaos)",
+            "name_en": "Legionaries",
+            "slot": "troops",
+            "slot_weights": {
+                "troops": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": true,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 18,
+            "min_size": 5,
+            "max_size": 10,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Légionnaire",
+                    "M": "6\"",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "2",
+                    "Cd": "8",
+                    "Svg": "3+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "6\"",
+                    "E_v10": "4",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "",
+                    "PV_v10": "2",
+                    "Cd_v10": "6+",
+                    "CO_v10": "2"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Vétérans de la Longue Guerre",
+                    "description": "Relance des jets de blessure de 1 en mêlée (tous sur objectif)."
+                }
+            ],
+            "default_equipment": [
+                "Armure énergétique",
+                "Bolter ou Épée tronçonneuse",
+                "Pistolet bolter"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes spéciales / lourdes",
+                    "max": 2,
+                    "options": [
+                        {
+                            "id": "csm_las",
+                            "name": "Canon laser",
+                            "name_en": "Canon laser",
+                            "cost": 15,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "csm_reaper",
+                            "name": "Autocanon Faucheur",
+                            "name_en": "Autocanon Faucheur",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "csm_plasma",
+                            "name": "Fusil à plasma",
+                            "name_en": "Fusil à plasma",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "csm_heavy_melee",
+                            "name": "Arme de mêlée lourde",
+                            "name_en": "Arme de mêlée lourde",
+                            "cost": 10,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [
+                {
+                    "id": "csm_champ",
+                    "name": "Aspirant Champion (inclus)",
+                    "name_en": "Aspirant Champion (inclus)",
+                    "cost": 0,
+                    "included": true,
+                    "profiles": []
+                },
+                {
+                    "id": "csm_icon",
+                    "name": "Icône du Chaos",
+                    "name_en": "Icône du Chaos",
+                    "cost": 10,
+                    "included": false,
+                    "profiles": []
+                }
+            ],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "csm_cultists",
+            "name": "Bande de Cultistes du Chaos",
+            "name_en": "Cultist Mob",
+            "slot": "troops",
+            "slot_weights": {
+                "troops": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": true,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 5,
+            "min_size": 10,
+            "max_size": 20,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Cultiste",
+                    "M": "6\"",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "3",
+                    "A": "1",
+                    "Cd": "7",
+                    "Svg": "6+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "6\"",
+                    "E_v10": "3",
+                    "Svg_v10": "6+",
+                    "Inv_v10": "",
+                    "PV_v10": "1",
+                    "Cd_v10": "7+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Pour les Dieux Sombres",
+                    "description": "Contrôle persistant des objectifs."
+                }
+            ],
+            "default_equipment": [
+                "Pistolet mitrailleur",
+                "Arme d'assaut brutale"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "csm_terminators",
+            "name": "Terminators du Chaos",
+            "name_en": "Chaos Terminator Squad",
+            "slot": "elites",
+            "slot_weights": {
+                "elites": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 37,
+            "min_size": 5,
+            "max_size": 10,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Terminator Chaos",
+                    "M": "5\"",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "4",
+                    "A": "2",
+                    "Cd": "9",
+                    "Svg": "2+",
+                    "Inv": "4+",
+                    "PU": "1",
+                    "M_v10": "5\"",
+                    "E_v10": "5",
+                    "Svg_v10": "2+",
+                    "Inv_v10": "4+",
+                    "PV_v10": "3",
+                    "Cd_v10": "6+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Apothéose Impie",
+                    "description": "Relance tous les jets de touche lors d'un Pacte Sombre."
+                }
+            ],
+            "default_equipment": [
+                "Armure Terminator (2+/4+i)",
+                "Combi-bolter",
+                "Arme maudite"
+            ],
+            "option_groups": [
+                {
+                    "name": "Armes",
+                    "max": 2,
+                    "options": [
+                        {
+                            "id": "csm_t_pf",
+                            "name": "Gantelets énergétiques",
+                            "name_en": "Gantelets énergétiques",
+                            "cost": 15,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        },
+                        {
+                            "id": "csm_t_reaper",
+                            "name": "Autocanon Faucheur",
+                            "name_en": "Autocanon Faucheur",
+                            "cost": 15,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "csm_raptors",
+            "name": "Raptors du Chaos",
+            "name_en": "Raptors",
+            "slot": "fast_attack",
+            "slot_weights": {
+                "fast_attack": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 18,
+            "min_size": 5,
+            "max_size": 10,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Raptor",
+                    "M": "12\"",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "2",
+                    "Cd": "8",
+                    "Svg": "3+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "12\"",
+                    "E_v10": "4",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "",
+                    "PV_v10": "2",
+                    "Cd_v10": "6+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Terrifiant",
+                    "description": "-1 au Commandement des ennemis à 6\"."
+                }
+            ],
+            "default_equipment": [
+                "Réacteurs dorsaux",
+                "Pistolet bolter",
+                "Épée tronçonneuse Astartes"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "csm_obliterators",
+            "name": "Obliterators",
+            "name_en": "Obliterators",
+            "slot": "heavy_support",
+            "slot_weights": {
+                "heavy_support": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 85,
+            "min_size": 2,
+            "max_size": 4,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Obliterator",
+                    "M": "4\"",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "5",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "4",
+                    "A": "3",
+                    "Cd": "9",
+                    "Svg": "2+",
+                    "Inv": "5+",
+                    "PU": "1",
+                    "M_v10": "4\"",
+                    "E_v10": "7",
+                    "Svg_v10": "2+",
+                    "Inv_v10": "5+",
+                    "PV_v10": "5",
+                    "Cd_v10": "6+",
+                    "CO_v10": "2"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Tir Indirect Warp",
+                    "description": "Une fois par bataille, leurs armes gagnent Tir Indirect."
+                }
+            ],
+            "default_equipment": [
+                "Armes de Chairmétal (3 profils adaptatifs)",
+                "Poings broyeurs"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "csm_forgefiend",
+            "name": "Ferrocentaurus (Machine-Démon)",
+            "name_en": "Forgefiend",
+            "slot": "heavy_support",
+            "slot_weights": {
+                "heavy_support": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 190,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Ferrocentaurus",
+                    "M": "8\"",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "6",
+                    "E": "8",
+                    "PV": "12",
+                    "I": "3",
+                    "A": "3",
+                    "Cd": "8",
+                    "Svg": "3+",
+                    "Inv": "5+",
+                    "PU": "1",
+                    "M_v10": "8\"",
+                    "E_v10": "10",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "5+",
+                    "PV_v10": "12",
+                    "Cd_v10": "6+",
+                    "CO_v10": "3"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Munitions Démoniaques",
+                    "description": "Peut obtenir Blessures Dévastatrices au prix d'un test de Surchauffe."
+                }
+            ],
+            "default_equipment": [
+                "3× Canons Ectoplasma (ou 2× Autocanon Hadès)",
+                "Mâchoires démoniaques"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "csm_rhino",
+            "name": "Rhino du Chaos",
+            "name_en": "Chaos Rhino",
+            "slot": "transport",
+            "slot_weights": {
+                "transport": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": true,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 75,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Rhino du Chaos",
+                    "M": "12\"",
+                    "CC": "-",
+                    "CT": "4",
+                    "F": "6",
+                    "E": "7",
+                    "PV": "10",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "8",
+                    "Svg": "3+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "12\"",
+                    "E_v10": "9",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "",
+                    "PV_v10": "10",
+                    "Cd_v10": "6+",
+                    "CO_v10": "2"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Réparation Démoniaque",
+                    "description": "Récupère 1 PV à chaque phase de Commandement."
+                }
+            ],
+            "default_equipment": [
+                "Combi-bolter",
+                "Capacité : 12 figurines"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        }
+    ]
+}

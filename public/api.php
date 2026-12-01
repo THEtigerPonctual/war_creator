@@ -7,6 +7,7 @@ require_once dirname(__DIR__) . '/src/Auth.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
 require_once dirname(__DIR__) . '/src/CostCalculator.php';
 require_once dirname(__DIR__) . '/src/V6Validator.php';
+require_once dirname(__DIR__) . '/src/RulesEngine.php';
 require_once dirname(__DIR__) . '/src/RosterStore.php';
 require_once dirname(__DIR__) . '/src/Exporter.php';
 require_once dirname(__DIR__) . '/src/Analytics.php';
@@ -19,6 +20,7 @@ use WarCreator\Auth;
 use WarCreator\Repository;
 use WarCreator\CostCalculator;
 use WarCreator\V6Validator;
+use WarCreator\RulesEngine;
 use WarCreator\RosterStore;
 use WarCreator\Exporter;
 use WarCreator\Analytics;
@@ -32,13 +34,14 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 $config = new Config();
 $db = new Database($config);
 $auth = new Auth($db);
-$repo = new Repository();
+$repo = new Repository(null, $db);
 $calculator = new CostCalculator($repo);
-$validator = new V6Validator($repo, $calculator);
+$v6Validator = new V6Validator($repo, $calculator);
+$rulesEngine = new RulesEngine($repo, $calculator, $v6Validator);
 $store = new RosterStore($db);
 $exporter = new Exporter();
 $analytics = new Analytics();
-$generator = new ArmyGenerator($repo, $validator);
+$generator = new ArmyGenerator($repo, $v6Validator, $rulesEngine);
 $simulator = new CombatSimulator();
 
 $action = (string)($_GET['action'] ?? '');
@@ -79,10 +82,12 @@ try {
         case 'health':
             try {
                 $health = $db->healthCheck();
+                $repo->syncCatalogToDatabase(false);
                 $respond([
                     'ok' => true,
                     'db_connected' => $health['connected'],
                     'db_driver' => $health['driver'],
+                    'tables' => $db->tableStats(),
                     'php_version' => PHP_VERSION,
                     'env' => $config->isProduction() ? 'production' : 'development',
                 ]);
@@ -100,14 +105,19 @@ try {
             $user = null;
             $rosters = [];
             $dbError = null;
+            $tableStats = null;
             try {
                 $user = $auth->currentUser();
                 if ($user !== null) {
                     $rosters = $store->listRostersForUser($user['id']);
                 }
+                $repo->syncCatalogToDatabase(false);
+                $tableStats = $db->tableStats();
             } catch (\Throwable $e) {
                 $dbError = $e->getMessage();
             }
+            $armiesWfb = $repo->getArmiesIndex('wfb');
+            $armies40k = $repo->getArmiesIndex('w40k');
             $respond([
                 'ok' => true,
                 'user' => $user,
@@ -116,8 +126,19 @@ try {
                 'db_driver' => $db->driver(),
                 'db_ready' => $dbError === null,
                 'db_error' => $dbError,
-                'rules' => $repo->getRules(),
-                'armies' => $repo->getArmiesIndex(),
+                'db_tables' => $tableStats,
+                'game_systems' => $repo->getGameSystems(),
+                'editions' => $repo->getEditions(),
+                'rules' => $repo->getRules('wfb'),
+                'rules_by_system' => [
+                    'wfb' => $repo->getRules('wfb'),
+                    'w40k' => $repo->getRules('w40k'),
+                ],
+                'armies' => array_merge($armiesWfb, $armies40k),
+                'armies_by_system' => [
+                    'wfb' => $armiesWfb,
+                    'w40k' => $armies40k,
+                ],
                 'rosters' => $rosters,
                 'templates' => $generator->getTemplates(),
             ]);
@@ -223,7 +244,7 @@ try {
             $payload = $readBody();
             $armyId = (string)($payload['army_id'] ?? '');
             $army = $repo->getArmy($armyId);
-            $eval = $validator->validate($army, $payload);
+            $eval = $rulesEngine->validate($army, $payload);
             $eval['analytics'] = $analytics->analyze($army, $eval);
             $respond([
                 'ok' => true,
@@ -236,8 +257,9 @@ try {
             $pointsLimit = (int)($payload['points_limit'] ?? 2000);
             $style = (string)($payload['style'] ?? 'equilibree');
             $mode = (string)($payload['mode'] ?? 'standard');
+            $editionId = (string)($payload['edition_id'] ?? '');
             $army = $repo->getArmy($armyId);
-            $gen = $generator->generate($army, $pointsLimit, $style, $mode);
+            $gen = $generator->generate($army, $pointsLimit, $style, $mode, $editionId);
             $gen['evaluation']['analytics'] = $analytics->analyze($army, $gen['evaluation']);
             $respond([
                 'ok' => true,
@@ -252,30 +274,10 @@ try {
             ]);
 
         case 'bestiary':
-            $all = [];
-            foreach ($repo->getArmiesIndex() as $meta) {
-                $a = $repo->getArmy($meta['id']);
-                foreach ($a['units'] as $u) {
-                    $all[] = [
-                        'id' => $u['id'],
-                        'army_id' => $a['id'],
-                        'army_name' => $a['name'],
-                        'army_emblem' => $a['emblem'],
-                        'name' => $u['name'],
-                        'slot' => $u['slot'],
-                        'is_special_character' => (bool)$u['is_special_character'],
-                        'base_cost' => (int)$u['base_cost'],
-                        'model_cost' => (int)$u['model_cost'],
-                        'min_size' => (int)$u['min_size'],
-                        'variable_size' => (bool)$u['variable_size'],
-                        'profile' => $u['profiles'][0] ?? null,
-                        'rules' => array_map(fn($r) => $r['name'], array_slice($u['rules'] ?? [], 0, 5)),
-                    ];
-                }
-            }
+            $gameSystem = isset($_GET['game_system']) ? (string)$_GET['game_system'] : null;
             $respond([
                 'ok' => true,
-                'units' => $all,
+                'units' => $repo->getBestiary($gameSystem),
             ]);
 
         case 'simulate':
@@ -304,7 +306,7 @@ try {
             $id = (string)($_GET['id'] ?? '');
             $roster = $store->loadRoster($id, $auth->currentUserId());
             $army = $repo->getArmy((string)$roster['army_id']);
-            $eval = $validator->validate($army, $roster);
+            $eval = $rulesEngine->validate($army, $roster);
             $eval['analytics'] = $analytics->analyze($army, $eval);
             $respond([
                 'ok' => true,
@@ -317,7 +319,7 @@ try {
             $user = $auth->requireUser();
             $payload = $readBody();
             $army = $repo->getArmy((string)($payload['army_id'] ?? ''));
-            $eval = $validator->validate($army, $payload);
+            $eval = $rulesEngine->validate($army, $payload);
             $saved = $store->saveRoster($user['id'], $payload, $army, $eval);
             $respond([
                 'ok' => true,
@@ -360,7 +362,7 @@ try {
             $payload = $readBody();
             $format = (string)($payload['format'] ?? 'text');
             $army = $repo->getArmy((string)($payload['army_id'] ?? ''));
-            $eval = $validator->validate($army, $payload);
+            $eval = $rulesEngine->validate($army, $payload);
             if ($format === 'bbcode') {
                 $content = $exporter->toBBCode($army, $payload, $eval);
             } elseif ($format === 'json') {

@@ -7,6 +7,7 @@ require_once dirname(__DIR__) . '/src/Auth.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
 require_once dirname(__DIR__) . '/src/CostCalculator.php';
 require_once dirname(__DIR__) . '/src/V6Validator.php';
+require_once dirname(__DIR__) . '/src/RulesEngine.php';
 require_once dirname(__DIR__) . '/src/RosterStore.php';
 require_once dirname(__DIR__) . '/src/Analytics.php';
 
@@ -16,15 +17,17 @@ use WarCreator\Auth;
 use WarCreator\Repository;
 use WarCreator\CostCalculator;
 use WarCreator\V6Validator;
+use WarCreator\RulesEngine;
 use WarCreator\RosterStore;
 use WarCreator\Analytics;
 
 $config = new Config();
 $db = new Database($config);
 $auth = new Auth($db);
-$repo = new Repository();
+$repo = new Repository(null, $db);
 $calculator = new CostCalculator($repo);
-$validator = new V6Validator($repo, $calculator);
+$v6Validator = new V6Validator($repo, $calculator);
+$validator = new RulesEngine($repo, $calculator, $v6Validator);
 $store = new RosterStore($db);
 $analyticsEngine = new Analytics();
 
@@ -57,8 +60,9 @@ try {
 
     $armyRules = !empty($army['special_rules']) ? $army['special_rules'] : ($army['army_rules'] ?? []);
 
+    $sys = (string)($army['game_system'] ?? 'wfb');
     $loresByName = [];
-    foreach ($repo->getRules()['lores_of_magic'] ?? [] as $l) {
+    foreach ($repo->getRules($sys)['lores_of_magic'] ?? [] as $l) {
         $loresByName[$l['name']] = $l;
     }
     foreach ($eval['entries'] as $e) {
@@ -70,7 +74,15 @@ try {
     $error = $e->getMessage();
 }
 
-$slotOrder = [
+$is40kPrint = (($army['game_system'] ?? ($eval['game_system'] ?? 'wfb')) === 'w40k');
+$slotOrder = $is40kPrint ? [
+    'hq' => ['label' => 'QG / Personnages', 'is_char' => true, 'color' => '#9e2121'],
+    'troops' => ['label' => 'Troupes / Ligne', 'is_char' => false, 'color' => '#1f6b3a'],
+    'elites' => ['label' => 'Élite', 'is_char' => false, 'color' => '#1f568c'],
+    'fast_attack' => ['label' => 'Attaque Rapide', 'is_char' => false, 'color' => '#b05e1a'],
+    'heavy_support' => ['label' => 'Soutien Lourd', 'is_char' => false, 'color' => '#66308a'],
+    'transport' => ['label' => 'Transports Assignés', 'is_char' => false, 'color' => '#475569'],
+] : [
     'lord' => ['label' => 'Seigneurs', 'is_char' => true, 'color' => '#9e2121'],
     'hero' => ['label' => 'Héros', 'is_char' => true, 'color' => '#b05e1a'],
     'core' => ['label' => 'Unités de Base', 'is_char' => false, 'color' => '#1f6b3a'],
@@ -554,7 +566,7 @@ function formatSlotWeightTag(string $slot, array $weights): string
                 <h1><?= h(trim((string)($roster['name'] ?? '')) ?: ('Armée ' . $army['name'])) ?></h1>
                 <div class="sheet-meta">
                     <strong><?= h(($army['emblem'] ?? '') . ' ' . $army['name']) ?></strong> — <?= h($army['book']) ?><br>
-                    Format : <?= h($eval['limits']['label']) ?> • Warhammer Fantasy Battles 6<sup>e</sup> édition (V6)<?php if (!empty($roster['author_username'])): ?> • Général : <strong><?= h((string)$roster['author_username']) ?></strong><?php endif; ?>
+                    Format : <?= h($eval['limits']['label']) ?> • <?= h($eval['edition_name'] ?? 'Warhammer Battle V6') ?><?php if (!empty($roster['author_username'])): ?> • Général : <strong><?= h((string)$roster['author_username']) ?></strong><?php endif; ?>
                 </div>
             </div>
             <div class="sheet-totals">
@@ -563,31 +575,45 @@ function formatSlotWeightTag(string $slot, array $weights): string
                     <?= (int)$eval['character_count'] ?> personnage(s) • <?= (int)$eval['unit_count'] ?> unité(s) • <?= (int)$eval['total_models'] ?> fig(s)
                 </div>
                 <div class="<?= $eval['valid'] ? 'badge-ok' : 'badge-err' ?>">
-                    <?= $eval['valid'] ? '✓ Liste Conforme aux Règles V6' : '✗ ' . count($eval['errors']) . ' erreur(s) V6' ?>
+                    <?= $eval['valid'] ? ('✓ Liste Conforme (' . h($eval['edition_short'] ?? 'V6') . ')') : '✗ ' . count($eval['errors']) . ' erreur(s)' ?>
                 </div>
             </div>
         </div>
 
         <div class="summary-grid">
+            <?php if (!empty($eval['ribbon_slots'])): ?>
+                <div class="summary-box" style="grid-column: span 2;">
+                    Schéma d'Armée (<?= h($eval['edition_name'] ?? '') ?>)
+                    <strong><?= h(implode(' • ', array_map(fn($r) => $r['label'] . ' ' . $r['value'], $eval['ribbon_slots']))) ?></strong>
+                </div>
+            <?php else: ?>
+                <div class="summary-box">
+                    Personnages (Seigneurs + Héros)
+                    <strong><?= (int)($eval['slots']['characters_total'] ?? 0) ?> / <?= (int)($eval['limits']['max_characters'] ?? 0) ?></strong>
+                </div>
+                <div class="summary-box">
+                    Unités de Troupes
+                    <strong>Base <?= (int)($eval['slots']['core_counted'] ?? 0) ?>/<?= (int)($eval['limits']['min_core'] ?? 0) ?>+ • Spé <?= (int)($eval['slots']['special'] ?? 0) ?>/<?= (int)($eval['limits']['max_special'] ?? 0) ?> • Rare <?= (int)($eval['slots']['rare'] ?? 0) ?>/<?= (int)($eval['limits']['max_rare'] ?? 0) ?></strong>
+                </div>
+            <?php endif; ?>
+            <?php if (!$is40kPrint): ?>
+                <div class="summary-box">
+                    Phase de Magie
+                    <strong>
+                        <?= !empty($eval['magic_summary']['is_khemri_incantations'])
+                            ? ('Incantations (auto) • ' . (int)$eval['magic_summary']['total_dispel_dice'] . 'D Dissip.')
+                            : ((int)$eval['magic_summary']['total_casting_dice'] . 'D Pouvoir • ' . (int)$eval['magic_summary']['total_dispel_dice'] . 'D Dissip.') ?>
+                    </strong>
+                </div>
+            <?php else: ?>
+                <div class="summary-box">
+                    Effectifs & Commandement
+                    <strong><?= (int)$eval['character_count'] ?> QG/Perso. • <?= (int)$eval['unit_count'] ?> unité(s) • <?= (int)$eval['total_models'] ?> fig(s)</strong>
+                </div>
+            <?php endif; ?>
             <div class="summary-box">
-                Personnages (Seigneurs + Héros)
-                <strong><?= (int)$eval['slots']['characters_total'] ?> / <?= (int)$eval['limits']['max_characters'] ?> (dont Seign. <?= (int)$eval['slots']['lords'] ?>/<?= (int)$eval['limits']['max_lords'] ?>)</strong>
-            </div>
-            <div class="summary-box">
-                Unités de Troupes (hors Perso.)
-                <strong>Base <?= (int)$eval['slots']['core_counted'] ?>/<?= (int)$eval['limits']['min_core'] ?>+ • Spé <?= (int)$eval['slots']['special'] ?>/<?= (int)$eval['limits']['max_special'] ?> • Rare <?= (int)$eval['slots']['rare'] ?>/<?= (int)$eval['limits']['max_rare'] ?></strong>
-            </div>
-            <div class="summary-box">
-                Phase de Magie V6
-                <strong>
-                    <?= !empty($eval['magic_summary']['is_khemri_incantations'])
-                        ? ('Incantations (auto) • ' . (int)$eval['magic_summary']['total_dispel_dice'] . 'D Dissip.')
-                        : ((int)$eval['magic_summary']['total_casting_dice'] . 'D Pouvoir • ' . (int)$eval['magic_summary']['total_dispel_dice'] . 'D Dissip.') ?>
-                </strong>
-            </div>
-            <div class="summary-box">
-                Puissance d'Unité & Déploiement
-                <strong>PU totale : <?= (int)($analytics['total_unit_strength'] ?? 0) ?> • <?= (int)($analytics['deployment_drops'] ?? 0) ?> pose(s)</strong>
+                <?= $is40kPrint ? 'Déploiement' : "Puissance d'Unité & Déploiement" ?>
+                <strong><?= $is40kPrint ? ((int)($analytics['deployment_drops'] ?? 0) . ' pose(s)') : ('PU totale : ' . (int)($analytics['total_unit_strength'] ?? 0) . ' • ' . (int)($analytics['deployment_drops'] ?? 0) . ' pose(s)') ?></strong>
             </div>
         </div>
 

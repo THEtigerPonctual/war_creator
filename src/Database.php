@@ -111,6 +111,8 @@ class Database
                     email VARCHAR(190) NOT NULL,
                     password_hash VARCHAR(255) NOT NULL,
                     role VARCHAR(20) NOT NULL DEFAULT 'user',
+                    preferred_game VARCHAR(16) NOT NULL DEFAULT 'wfb',
+                    preferred_edition VARCHAR(32) NOT NULL DEFAULT 'wfb_v6',
                     created_at DATETIME NOT NULL,
                     updated_at DATETIME NOT NULL,
                     last_login_at DATETIME NULL DEFAULT NULL,
@@ -121,16 +123,104 @@ class Database
             ");
 
             $pdo->exec("
+                CREATE TABLE IF NOT EXISTS game_editions (
+                    id VARCHAR(32) NOT NULL,
+                    game_system VARCHAR(16) NOT NULL,
+                    name VARCHAR(120) NOT NULL,
+                    short_label VARCHAR(64) NOT NULL,
+                    years VARCHAR(32) NOT NULL DEFAULT '',
+                    schema_type VARCHAR(32) NOT NULL DEFAULT 'slots',
+                    profile_format VARCHAR(32) NOT NULL DEFAULT 'wfb',
+                    default_points INT NOT NULL DEFAULT 2000,
+                    summary TEXT NOT NULL,
+                    rules_json LONGTEXT NOT NULL,
+                    sort_order INT NOT NULL DEFAULT 0,
+                    updated_at DATETIME NOT NULL,
+                    PRIMARY KEY (id),
+                    KEY idx_editions_system (game_system, sort_order)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS armies (
+                    id VARCHAR(64) NOT NULL,
+                    game_system VARCHAR(16) NOT NULL DEFAULT 'wfb',
+                    name VARCHAR(140) NOT NULL,
+                    name_en VARCHAR(140) NOT NULL DEFAULT '',
+                    book VARCHAR(190) NOT NULL DEFAULT '',
+                    year INT NOT NULL DEFAULT 2000,
+                    era_2003 TINYINT(1) NOT NULL DEFAULT 0,
+                    is_special_army TINYINT(1) NOT NULL DEFAULT 0,
+                    accent VARCHAR(16) NOT NULL DEFAULT '#d4a84f',
+                    emblem VARCHAR(16) NOT NULL DEFAULT '',
+                    description TEXT NOT NULL,
+                    unit_count INT NOT NULL DEFAULT 0,
+                    magic_item_count INT NOT NULL DEFAULT 0,
+                    counts_json TEXT NOT NULL,
+                    data_json LONGTEXT NOT NULL,
+                    sort_order INT NOT NULL DEFAULT 0,
+                    updated_at DATETIME NOT NULL,
+                    PRIMARY KEY (id),
+                    KEY idx_armies_system (game_system, is_special_army, sort_order)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS army_units (
+                    id VARCHAR(120) NOT NULL,
+                    army_id VARCHAR(64) NOT NULL,
+                    game_system VARCHAR(16) NOT NULL DEFAULT 'wfb',
+                    name VARCHAR(160) NOT NULL,
+                    name_en VARCHAR(160) NOT NULL DEFAULT '',
+                    slot VARCHAR(32) NOT NULL,
+                    is_special_character TINYINT(1) NOT NULL DEFAULT 0,
+                    base_cost INT NOT NULL DEFAULT 0,
+                    model_cost INT NOT NULL DEFAULT 0,
+                    min_size INT NOT NULL DEFAULT 1,
+                    max_size INT NOT NULL DEFAULT 1,
+                    variable_size TINYINT(1) NOT NULL DEFAULT 0,
+                    profiles_json TEXT NOT NULL,
+                    rules_json TEXT NOT NULL,
+                    data_json LONGTEXT NOT NULL,
+                    PRIMARY KEY (army_id, id),
+                    KEY idx_army_units_slot (army_id, slot),
+                    KEY idx_army_units_system (game_system, slot),
+                    CONSTRAINT fk_army_units_army FOREIGN KEY (army_id) REFERENCES armies (id) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS army_magic_items (
+                    id VARCHAR(120) NOT NULL,
+                    army_id VARCHAR(64) NOT NULL,
+                    name VARCHAR(160) NOT NULL,
+                    name_en VARCHAR(160) NOT NULL DEFAULT '',
+                    category VARCHAR(48) NOT NULL,
+                    category_fr VARCHAR(80) NOT NULL DEFAULT '',
+                    cost INT NOT NULL DEFAULT 0,
+                    multiple_allowed TINYINT(1) NOT NULL DEFAULT 0,
+                    description TEXT NOT NULL,
+                    data_json TEXT NOT NULL,
+                    PRIMARY KEY (army_id, id),
+                    KEY idx_magic_items_cat (army_id, category),
+                    CONSTRAINT fk_magic_items_army FOREIGN KEY (army_id) REFERENCES armies (id) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+
+            $pdo->exec("
                 CREATE TABLE IF NOT EXISTS rosters (
                     id VARCHAR(80) NOT NULL,
                     user_id INT UNSIGNED NOT NULL,
                     name VARCHAR(140) NOT NULL,
+                    game_system VARCHAR(16) NOT NULL DEFAULT 'wfb',
+                    edition_id VARCHAR(32) NOT NULL DEFAULT 'wfb_v6',
                     army_id VARCHAR(64) NOT NULL,
                     army_name VARCHAR(120) NOT NULL,
                     mode VARCHAR(32) NOT NULL DEFAULT 'standard',
                     points_limit INT NOT NULL DEFAULT 2000,
                     allow_special_characters TINYINT(1) NOT NULL DEFAULT 0,
                     chaos_general_faction VARCHAR(32) NULL DEFAULT NULL,
+                    custom_rules_json TEXT NULL DEFAULT NULL,
                     total_points INT NOT NULL DEFAULT 0,
                     character_count INT NOT NULL DEFAULT 0,
                     unit_count INT NOT NULL DEFAULT 0,
@@ -143,6 +233,7 @@ class Database
                     PRIMARY KEY (id),
                     KEY idx_rosters_user_updated (user_id, updated_at),
                     KEY idx_rosters_public_updated (is_public, updated_at),
+                    KEY idx_rosters_edition (game_system, edition_id),
                     CONSTRAINT fk_rosters_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
                 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
             ");
@@ -157,6 +248,13 @@ class Database
                     KEY idx_auth_attempts_lookup (ip_hash, action, attempted_at)
                 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
             ");
+
+            // Migrations non-destructives pour bases existantes
+            $this->ensureColumnMysql($pdo, 'users', 'preferred_game', "VARCHAR(16) NOT NULL DEFAULT 'wfb'");
+            $this->ensureColumnMysql($pdo, 'users', 'preferred_edition', "VARCHAR(32) NOT NULL DEFAULT 'wfb_v6'");
+            $this->ensureColumnMysql($pdo, 'rosters', 'game_system', "VARCHAR(16) NOT NULL DEFAULT 'wfb'");
+            $this->ensureColumnMysql($pdo, 'rosters', 'edition_id', "VARCHAR(32) NOT NULL DEFAULT 'wfb_v6'");
+            $this->ensureColumnMysql($pdo, 'rosters', 'custom_rules_json', "TEXT NULL DEFAULT NULL");
         } else {
             $pdo->exec("
                 CREATE TABLE IF NOT EXISTS users (
@@ -165,6 +263,8 @@ class Database
                     email TEXT NOT NULL UNIQUE,
                     password_hash TEXT NOT NULL,
                     role TEXT NOT NULL DEFAULT 'user',
+                    preferred_game TEXT NOT NULL DEFAULT 'wfb',
+                    preferred_edition TEXT NOT NULL DEFAULT 'wfb_v6',
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL,
                     last_login_at TEXT NULL
@@ -172,16 +272,102 @@ class Database
             ");
 
             $pdo->exec("
+                CREATE TABLE IF NOT EXISTS game_editions (
+                    id TEXT PRIMARY KEY,
+                    game_system TEXT NOT NULL,
+                    name TEXT NOT NULL,
+                    short_label TEXT NOT NULL,
+                    years TEXT NOT NULL DEFAULT '',
+                    schema_type TEXT NOT NULL DEFAULT 'slots',
+                    profile_format TEXT NOT NULL DEFAULT 'wfb',
+                    default_points INTEGER NOT NULL DEFAULT 2000,
+                    summary TEXT NOT NULL DEFAULT '',
+                    rules_json TEXT NOT NULL,
+                    sort_order INTEGER NOT NULL DEFAULT 0,
+                    updated_at TEXT NOT NULL
+                )
+            ");
+            $pdo->exec("CREATE INDEX IF NOT EXISTS idx_editions_system ON game_editions (game_system, sort_order)");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS armies (
+                    id TEXT PRIMARY KEY,
+                    game_system TEXT NOT NULL DEFAULT 'wfb',
+                    name TEXT NOT NULL,
+                    name_en TEXT NOT NULL DEFAULT '',
+                    book TEXT NOT NULL DEFAULT '',
+                    year INTEGER NOT NULL DEFAULT 2000,
+                    era_2003 INTEGER NOT NULL DEFAULT 0,
+                    is_special_army INTEGER NOT NULL DEFAULT 0,
+                    accent TEXT NOT NULL DEFAULT '#d4a84f',
+                    emblem TEXT NOT NULL DEFAULT '',
+                    description TEXT NOT NULL DEFAULT '',
+                    unit_count INTEGER NOT NULL DEFAULT 0,
+                    magic_item_count INTEGER NOT NULL DEFAULT 0,
+                    counts_json TEXT NOT NULL DEFAULT '{}',
+                    data_json TEXT NOT NULL,
+                    sort_order INTEGER NOT NULL DEFAULT 0,
+                    updated_at TEXT NOT NULL
+                )
+            ");
+            $pdo->exec("CREATE INDEX IF NOT EXISTS idx_armies_system ON armies (game_system, is_special_army, sort_order)");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS army_units (
+                    id TEXT NOT NULL,
+                    army_id TEXT NOT NULL,
+                    game_system TEXT NOT NULL DEFAULT 'wfb',
+                    name TEXT NOT NULL,
+                    name_en TEXT NOT NULL DEFAULT '',
+                    slot TEXT NOT NULL,
+                    is_special_character INTEGER NOT NULL DEFAULT 0,
+                    base_cost INTEGER NOT NULL DEFAULT 0,
+                    model_cost INTEGER NOT NULL DEFAULT 0,
+                    min_size INTEGER NOT NULL DEFAULT 1,
+                    max_size INTEGER NOT NULL DEFAULT 1,
+                    variable_size INTEGER NOT NULL DEFAULT 0,
+                    profiles_json TEXT NOT NULL DEFAULT '[]',
+                    rules_json TEXT NOT NULL DEFAULT '[]',
+                    data_json TEXT NOT NULL,
+                    PRIMARY KEY (army_id, id),
+                    FOREIGN KEY (army_id) REFERENCES armies (id) ON DELETE CASCADE
+                )
+            ");
+            $pdo->exec("CREATE INDEX IF NOT EXISTS idx_army_units_slot ON army_units (army_id, slot)");
+            $pdo->exec("CREATE INDEX IF NOT EXISTS idx_army_units_system ON army_units (game_system, slot)");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS army_magic_items (
+                    id TEXT NOT NULL,
+                    army_id TEXT NOT NULL,
+                    name TEXT NOT NULL,
+                    name_en TEXT NOT NULL DEFAULT '',
+                    category TEXT NOT NULL,
+                    category_fr TEXT NOT NULL DEFAULT '',
+                    cost INTEGER NOT NULL DEFAULT 0,
+                    multiple_allowed INTEGER NOT NULL DEFAULT 0,
+                    description TEXT NOT NULL DEFAULT '',
+                    data_json TEXT NOT NULL,
+                    PRIMARY KEY (army_id, id),
+                    FOREIGN KEY (army_id) REFERENCES armies (id) ON DELETE CASCADE
+                )
+            ");
+            $pdo->exec("CREATE INDEX IF NOT EXISTS idx_magic_items_cat ON army_magic_items (army_id, category)");
+
+            $pdo->exec("
                 CREATE TABLE IF NOT EXISTS rosters (
                     id TEXT PRIMARY KEY,
                     user_id INTEGER NOT NULL,
                     name TEXT NOT NULL,
+                    game_system TEXT NOT NULL DEFAULT 'wfb',
+                    edition_id TEXT NOT NULL DEFAULT 'wfb_v6',
                     army_id TEXT NOT NULL,
                     army_name TEXT NOT NULL,
                     mode TEXT NOT NULL DEFAULT 'standard',
                     points_limit INTEGER NOT NULL DEFAULT 2000,
                     allow_special_characters INTEGER NOT NULL DEFAULT 0,
                     chaos_general_faction TEXT NULL,
+                    custom_rules_json TEXT NULL,
                     total_points INTEGER NOT NULL DEFAULT 0,
                     character_count INTEGER NOT NULL DEFAULT 0,
                     unit_count INTEGER NOT NULL DEFAULT 0,
@@ -196,6 +382,7 @@ class Database
             ");
             $pdo->exec("CREATE INDEX IF NOT EXISTS idx_rosters_user_updated ON rosters (user_id, updated_at)");
             $pdo->exec("CREATE INDEX IF NOT EXISTS idx_rosters_public_updated ON rosters (is_public, updated_at)");
+            $pdo->exec("CREATE INDEX IF NOT EXISTS idx_rosters_edition ON rosters (game_system, edition_id)");
 
             $pdo->exec("
                 CREATE TABLE IF NOT EXISTS auth_attempts (
@@ -206,7 +393,35 @@ class Database
                 )
             ");
             $pdo->exec("CREATE INDEX IF NOT EXISTS idx_auth_attempts_lookup ON auth_attempts (ip_hash, action, attempted_at)");
+
+            // Migrations non-destructives pour SQLite existant
+            $this->ensureColumnSqlite($pdo, 'users', 'preferred_game', "TEXT NOT NULL DEFAULT 'wfb'");
+            $this->ensureColumnSqlite($pdo, 'users', 'preferred_edition', "TEXT NOT NULL DEFAULT 'wfb_v6'");
+            $this->ensureColumnSqlite($pdo, 'rosters', 'game_system', "TEXT NOT NULL DEFAULT 'wfb'");
+            $this->ensureColumnSqlite($pdo, 'rosters', 'edition_id', "TEXT NOT NULL DEFAULT 'wfb_v6'");
+            $this->ensureColumnSqlite($pdo, 'rosters', 'custom_rules_json', "TEXT NULL");
         }
+    }
+
+    private function ensureColumnMysql(PDO $pdo, string $table, string $column, string $definition): void
+    {
+        $stmt = $pdo->prepare("SHOW COLUMNS FROM `{$table}` LIKE ?");
+        $stmt->execute([$column]);
+        if ($stmt->fetch() === false) {
+            $pdo->exec("ALTER TABLE `{$table}` ADD COLUMN `{$column}` {$definition}");
+        }
+    }
+
+    private function ensureColumnSqlite(PDO $pdo, string $table, string $column, string $definition): void
+    {
+        $stmt = $pdo->query("PRAGMA table_info({$table})");
+        $cols = $stmt ? $stmt->fetchAll() : [];
+        foreach ($cols as $c) {
+            if (($c['name'] ?? '') === $column) {
+                return;
+            }
+        }
+        $pdo->exec("ALTER TABLE {$table} ADD COLUMN {$column} {$definition}");
     }
 
     public function healthCheck(): array
@@ -218,5 +433,20 @@ class Database
             'connected' => $ok,
             'driver' => $this->driver(),
         ];
+    }
+
+    public function tableStats(): array
+    {
+        $pdo = $this->pdo();
+        $tables = ['users', 'rosters', 'game_editions', 'armies', 'army_units', 'army_magic_items'];
+        $stats = [];
+        foreach ($tables as $t) {
+            try {
+                $stats[$t] = (int)$pdo->query("SELECT COUNT(*) FROM {$t}")->fetchColumn();
+            } catch (\Throwable) {
+                $stats[$t] = 0;
+            }
+        }
+        return $stats;
     }
 }

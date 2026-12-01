@@ -3,37 +3,137 @@ declare(strict_types=1);
 
 namespace WarCreator;
 
+use PDO;
 use RuntimeException;
 
 class Repository
 {
     private string $dataDir;
-    private ?array $rulesCache = null;
-    private ?array $indexCache = null;
+    private ?Database $db;
+    private bool $dbSynced = false;
+    /** @var array<string, array> */
+    private array $rulesCache = [];
+    private ?array $editionsCache = null;
+    /** @var array<string, array> */
+    private array $indexCache = [];
     /** @var array<string, array> */
     private array $armyCache = [];
 
-    public function __construct(?string $dataDir = null)
+    public function __construct(?string $dataDir = null, ?Database $db = null)
     {
         $this->dataDir = $dataDir ?? dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data';
+        $this->db = $db;
     }
 
-    public function getRules(): array
+    public function setDatabase(Database $db): void
     {
-        if ($this->rulesCache === null) {
-            $path = $this->dataDir . DIRECTORY_SEPARATOR . 'rules_v6.json';
-            $this->rulesCache = $this->readJson($path);
-        }
-        return $this->rulesCache;
+        $this->db = $db;
+        $this->dbSynced = false;
     }
 
-    public function getArmiesIndex(): array
+    public function getRules(string $gameSystem = 'wfb'): array
     {
-        if ($this->indexCache === null) {
-            $path = $this->dataDir . DIRECTORY_SEPARATOR . 'armies_index.json';
-            $this->indexCache = $this->readJson($path);
+        $sys = ($gameSystem === 'w40k') ? 'w40k' : 'wfb';
+        if (!isset($this->rulesCache[$sys])) {
+            $file = ($sys === 'w40k') ? 'rules_40k.json' : 'rules_v6.json';
+            $path = $this->dataDir . DIRECTORY_SEPARATOR . $file;
+            $this->rulesCache[$sys] = $this->readJson($path);
         }
-        return $this->indexCache;
+        return $this->rulesCache[$sys];
+    }
+
+    public function getEditionsConfig(): array
+    {
+        if ($this->editionsCache === null) {
+            $path = $this->dataDir . DIRECTORY_SEPARATOR . 'editions.json';
+            $this->editionsCache = $this->readJson($path);
+        }
+        return $this->editionsCache;
+    }
+
+    public function getGameSystems(): array
+    {
+        return $this->getEditionsConfig()['game_systems'] ?? [];
+    }
+
+    public function getEditions(?string $gameSystem = null): array
+    {
+        $all = $this->getEditionsConfig()['editions'] ?? [];
+        if ($gameSystem === null || $gameSystem === 'all') {
+            return $all;
+        }
+        return array_values(array_filter($all, fn($e) => ($e['game_system'] ?? 'wfb') === $gameSystem));
+    }
+
+    public function getEdition(string $editionId): array
+    {
+        foreach ($this->getEditions() as $ed) {
+            if (($ed['id'] ?? '') === $editionId) {
+                return $ed;
+            }
+        }
+        // Fallback sécurisé sur V6
+        return $this->getEditions()[0];
+    }
+
+    /**
+     * Retourne l'index des armées pour un système ('wfb', 'w40k' ou 'all').
+     * Par défaut 'wfb' pour rétrocompatibilité stricte.
+     */
+    public function getArmiesIndex(string $gameSystem = 'wfb'): array
+    {
+        $key = in_array($gameSystem, ['wfb', 'w40k', 'all'], true) ? $gameSystem : 'wfb';
+        if (isset($this->indexCache[$key])) {
+            return $this->indexCache[$key];
+        }
+
+        if ($this->db !== null) {
+            try {
+                $this->ensureCatalogSynced();
+                $pdo = $this->db->pdo();
+                if ($key === 'all') {
+                    $stmt = $pdo->query('SELECT * FROM armies ORDER BY game_system ASC, is_special_army ASC, sort_order ASC');
+                } else {
+                    $stmt = $pdo->prepare('SELECT * FROM armies WHERE game_system = ? ORDER BY is_special_army ASC, sort_order ASC');
+                    $stmt->execute([$key]);
+                }
+                $rows = $stmt->fetchAll();
+                if (!empty($rows)) {
+                    $list = [];
+                    foreach ($rows as $r) {
+                        $counts = json_decode((string)$r['counts_json'], true);
+                        $list[] = [
+                            'id' => (string)$r['id'],
+                            'game_system' => (string)$r['game_system'],
+                            'name' => (string)$r['name'],
+                            'name_en' => (string)$r['name_en'],
+                            'book' => (string)$r['book'],
+                            'year' => (int)$r['year'],
+                            'era_2003' => (bool)$r['era_2003'],
+                            'is_special_army' => (bool)$r['is_special_army'],
+                            'accent' => (string)$r['accent'],
+                            'emblem' => (string)$r['emblem'],
+                            'description' => (string)$r['description'],
+                            'unit_count' => (int)$r['unit_count'],
+                            'magic_item_count' => (int)$r['magic_item_count'],
+                            'counts' => is_array($counts) ? $counts : [],
+                        ];
+                    }
+                    $this->indexCache[$key] = $list;
+                    return $list;
+                }
+            } catch (\Throwable) {
+                // Fallback JSON silencieux si SQL non prêt
+            }
+        }
+
+        $wfb = $this->readIndexFile('armies_index.json', 'wfb');
+        $w40k = $this->readIndexFile('armies_40k_index.json', 'w40k');
+        $this->indexCache['wfb'] = $wfb;
+        $this->indexCache['w40k'] = $w40k;
+        $this->indexCache['all'] = array_merge($wfb, $w40k);
+
+        return $this->indexCache[$key];
     }
 
     public function getArmy(string $armyId): array
@@ -42,14 +142,302 @@ class Repository
         if ($safeId === '' || $safeId !== $armyId) {
             throw new RuntimeException("Identifiant d'armée invalide : {$armyId}");
         }
-        if (!isset($this->armyCache[$safeId])) {
-            $path = $this->dataDir . DIRECTORY_SEPARATOR . 'armies' . DIRECTORY_SEPARATOR . "{$safeId}.json";
-            if (!is_file($path)) {
-                throw new RuntimeException("Armée introuvable : {$safeId}");
-            }
-            $this->armyCache[$safeId] = $this->readJson($path);
+        if (isset($this->armyCache[$safeId])) {
+            return $this->armyCache[$safeId];
         }
-        return $this->armyCache[$safeId];
+
+        if ($this->db !== null) {
+            try {
+                $this->ensureCatalogSynced();
+                $pdo = $this->db->pdo();
+                $stmt = $pdo->prepare('SELECT data_json, game_system FROM armies WHERE id = ? LIMIT 1');
+                $stmt->execute([$safeId]);
+                $row = $stmt->fetch();
+                if ($row && !empty($row['data_json'])) {
+                    $decoded = json_decode((string)$row['data_json'], true);
+                    if (is_array($decoded)) {
+                        if (empty($decoded['game_system'])) {
+                            $decoded['game_system'] = (string)$row['game_system'];
+                        }
+                        $this->armyCache[$safeId] = $decoded;
+                        return $decoded;
+                    }
+                }
+            } catch (\Throwable) {
+                // Fallback JSON
+            }
+        }
+
+        $wfbPath = $this->dataDir . DIRECTORY_SEPARATOR . 'armies' . DIRECTORY_SEPARATOR . "{$safeId}.json";
+        $w40kPath = $this->dataDir . DIRECTORY_SEPARATOR . 'armies_40k' . DIRECTORY_SEPARATOR . "{$safeId}.json";
+        if (is_file($wfbPath)) {
+            $army = $this->readJson($wfbPath);
+            $army['game_system'] = $army['game_system'] ?? 'wfb';
+            $this->armyCache[$safeId] = $army;
+            return $army;
+        }
+        if (is_file($w40kPath)) {
+            $army = $this->readJson($w40kPath);
+            $army['game_system'] = $army['game_system'] ?? 'w40k';
+            $this->armyCache[$safeId] = $army;
+            return $army;
+        }
+
+        throw new RuntimeException("Armée introuvable : {$safeId}");
+    }
+
+    /**
+     * Synchronise les éditions et toutes les armées (WFB + 40k), leurs unités
+     * et leurs objets magiques / reliques dans les tables SQL (MySQL ou SQLite).
+     */
+    public function syncCatalogToDatabase(bool $force = false): array
+    {
+        if ($this->db === null) {
+            throw new RuntimeException("Aucune base de données associée au Repository.");
+        }
+
+        $pdo = $this->db->pdo();
+        $this->db->ensureSchema();
+
+        $editions = $this->getEditions();
+        $wfbIndex = $this->readIndexFile('armies_index.json', 'wfb');
+        $w40kIndex = $this->readIndexFile('armies_40k_index.json', 'w40k');
+        $allIndex = array_merge($wfbIndex, $w40kIndex);
+
+        if (!$force) {
+            $edCount = (int)$pdo->query('SELECT COUNT(*) FROM game_editions')->fetchColumn();
+            $armyCount = (int)$pdo->query('SELECT COUNT(*) FROM armies')->fetchColumn();
+            $unitCount = (int)$pdo->query('SELECT COUNT(*) FROM army_units')->fetchColumn();
+            if ($edCount >= count($editions) && $armyCount >= count($allIndex) && $unitCount > 0) {
+                $this->dbSynced = true;
+                return ['synced' => false, 'editions' => $edCount, 'armies' => $armyCount, 'units' => $unitCount];
+            }
+        }
+
+        $now = gmdate('Y-m-d H:i:s');
+        $isMysql = ($this->db->driver() === 'mysql');
+        $edInserted = 0;
+        $armiesInserted = 0;
+        $unitsInserted = 0;
+        $itemsInserted = 0;
+
+        $pdo->beginTransaction();
+        try {
+            $edSql = $isMysql
+                ? 'REPLACE INTO game_editions (id, game_system, name, short_label, years, schema_type, profile_format, default_points, summary, rules_json, sort_order, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                : 'INSERT OR REPLACE INTO game_editions (id, game_system, name, short_label, years, schema_type, profile_format, default_points, summary, rules_json, sort_order, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+            $edStmt = $pdo->prepare($edSql);
+
+            foreach ($editions as $i => $ed) {
+                $edStmt->execute([
+                    (string)$ed['id'],
+                    (string)($ed['game_system'] ?? 'wfb'),
+                    (string)$ed['name'],
+                    (string)($ed['short_label'] ?? $ed['name']),
+                    (string)($ed['years'] ?? ''),
+                    (string)($ed['schema_type'] ?? 'slots'),
+                    (string)($ed['profile_format'] ?? 'wfb'),
+                    (int)($ed['default_points'] ?? 2000),
+                    (string)($ed['summary'] ?? ''),
+                    json_encode($ed, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                    $i + 1,
+                    $now,
+                ]);
+                $edInserted++;
+            }
+
+            $armySql = $isMysql
+                ? 'REPLACE INTO armies (id, game_system, name, name_en, book, year, era_2003, is_special_army, accent, emblem, description, unit_count, magic_item_count, counts_json, data_json, sort_order, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                : 'INSERT OR REPLACE INTO armies (id, game_system, name, name_en, book, year, era_2003, is_special_army, accent, emblem, description, unit_count, magic_item_count, counts_json, data_json, sort_order, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+            $armyStmt = $pdo->prepare($armySql);
+
+            $delUnitsStmt = $pdo->prepare('DELETE FROM army_units WHERE army_id = ?');
+            $delItemsStmt = $pdo->prepare('DELETE FROM army_magic_items WHERE army_id = ?');
+
+            $unitSql = $isMysql
+                ? 'REPLACE INTO army_units (id, army_id, game_system, name, name_en, slot, is_special_character, base_cost, model_cost, min_size, max_size, variable_size, profiles_json, rules_json, data_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                : 'INSERT OR REPLACE INTO army_units (id, army_id, game_system, name, name_en, slot, is_special_character, base_cost, model_cost, min_size, max_size, variable_size, profiles_json, rules_json, data_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+            $unitStmt = $pdo->prepare($unitSql);
+
+            $itemSql = $isMysql
+                ? 'REPLACE INTO army_magic_items (id, army_id, name, name_en, category, category_fr, cost, multiple_allowed, description, data_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                : 'INSERT OR REPLACE INTO army_magic_items (id, army_id, name, name_en, category, category_fr, cost, multiple_allowed, description, data_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+            $itemStmt = $pdo->prepare($itemSql);
+
+            foreach ($allIndex as $sortIdx => $meta) {
+                $aid = (string)$meta['id'];
+                $sys = (string)($meta['game_system'] ?? 'wfb');
+                $dir = ($sys === 'w40k') ? 'armies_40k' : 'armies';
+                $path = $this->dataDir . DIRECTORY_SEPARATOR . $dir . DIRECTORY_SEPARATOR . "{$aid}.json";
+                if (!is_file($path)) {
+                    continue;
+                }
+                $armyData = $this->readJson($path);
+                $armyData['game_system'] = $sys;
+
+                $armyStmt->execute([
+                    $aid,
+                    $sys,
+                    (string)($meta['name'] ?? $armyData['name']),
+                    (string)($meta['name_en'] ?? $armyData['name_en'] ?? ''),
+                    (string)($meta['book'] ?? $armyData['book'] ?? ''),
+                    (int)($meta['year'] ?? $armyData['year'] ?? 2000),
+                    !empty($meta['era_2003']) ? 1 : 0,
+                    !empty($meta['is_special_army']) ? 1 : 0,
+                    (string)($meta['accent'] ?? $armyData['accent'] ?? '#d4a84f'),
+                    (string)($meta['emblem'] ?? $armyData['emblem'] ?? ''),
+                    (string)($meta['description'] ?? $armyData['description'] ?? ''),
+                    count($armyData['units'] ?? []),
+                    count($armyData['magic_items'] ?? []),
+                    json_encode($meta['counts'] ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                    json_encode($armyData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                    $sortIdx + 1,
+                    $now,
+                ]);
+                $armiesInserted++;
+
+                $delUnitsStmt->execute([$aid]);
+                foreach ($armyData['units'] ?? [] as $u) {
+                    $unitStmt->execute([
+                        (string)$u['id'],
+                        $aid,
+                        $sys,
+                        (string)$u['name'],
+                        (string)($u['name_en'] ?? $u['name']),
+                        (string)$u['slot'],
+                        !empty($u['is_special_character']) ? 1 : 0,
+                        (int)($u['base_cost'] ?? 0),
+                        (int)($u['model_cost'] ?? 0),
+                        (int)($u['min_size'] ?? 1),
+                        (int)($u['max_size'] ?? 1),
+                        !empty($u['variable_size']) ? 1 : 0,
+                        json_encode($u['profiles'] ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                        json_encode($u['rules'] ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                        json_encode($u, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                    ]);
+                    $unitsInserted++;
+                }
+
+                $delItemsStmt->execute([$aid]);
+                foreach ($armyData['magic_items'] ?? [] as $it) {
+                    $itemStmt->execute([
+                        (string)$it['id'],
+                        $aid,
+                        (string)$it['name'],
+                        (string)($it['name_en'] ?? $it['name']),
+                        (string)($it['category'] ?? 'enchanted'),
+                        (string)($it['category_fr'] ?? ''),
+                        (int)($it['cost'] ?? 0),
+                        !empty($it['multiple_allowed']) ? 1 : 0,
+                        (string)($it['description'] ?? ''),
+                        json_encode($it, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                    ]);
+                    $itemsInserted++;
+                }
+            }
+
+            $pdo->commit();
+            $this->dbSynced = true;
+            $this->indexCache = [];
+            $this->armyCache = [];
+        } catch (\Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $e;
+        }
+
+        return [
+            'synced' => true,
+            'editions' => $edInserted,
+            'armies' => $armiesInserted,
+            'units' => $unitsInserted,
+            'magic_items' => $itemsInserted,
+        ];
+    }
+
+    private function ensureCatalogSynced(): void
+    {
+        if ($this->dbSynced || $this->db === null) {
+            return;
+        }
+        $this->syncCatalogToDatabase(false);
+    }
+
+    public function getBestiary(?string $gameSystem = null): array
+    {
+        $sys = ($gameSystem === 'w40k' || $gameSystem === 'wfb') ? $gameSystem : null;
+
+        if ($this->db !== null) {
+            try {
+                $this->ensureCatalogSynced();
+                $pdo = $this->db->pdo();
+                $sql = '
+                    SELECT u.id, u.army_id, u.game_system, a.name AS army_name, a.emblem AS army_emblem,
+                           u.name, u.slot, u.is_special_character, u.base_cost, u.model_cost,
+                           u.min_size, u.variable_size, u.profiles_json, u.rules_json
+                    FROM army_units u
+                    JOIN armies a ON a.id = u.army_id
+                ';
+                if ($sys !== null) {
+                    $stmt = $pdo->prepare($sql . ' WHERE u.game_system = ? ORDER BY a.sort_order ASC, u.name ASC');
+                    $stmt->execute([$sys]);
+                } else {
+                    $stmt = $pdo->query($sql . ' ORDER BY a.game_system ASC, a.sort_order ASC, u.name ASC');
+                }
+                $rows = $stmt->fetchAll();
+                if (!empty($rows)) {
+                    $all = [];
+                    foreach ($rows as $r) {
+                        $profiles = json_decode((string)$r['profiles_json'], true) ?: [];
+                        $rules = json_decode((string)$r['rules_json'], true) ?: [];
+                        $all[] = [
+                            'id' => (string)$r['id'],
+                            'army_id' => (string)$r['army_id'],
+                            'game_system' => (string)$r['game_system'],
+                            'army_name' => (string)$r['army_name'],
+                            'army_emblem' => (string)$r['army_emblem'],
+                            'name' => (string)$r['name'],
+                            'slot' => (string)$r['slot'],
+                            'is_special_character' => (bool)$r['is_special_character'],
+                            'base_cost' => (int)$r['base_cost'],
+                            'model_cost' => (int)$r['model_cost'],
+                            'min_size' => (int)$r['min_size'],
+                            'variable_size' => (bool)$r['variable_size'],
+                            'profile' => $profiles[0] ?? null,
+                            'rules' => array_map(fn($x) => $x['name'] ?? '', array_slice($rules, 0, 5)),
+                        ];
+                    }
+                    return $all;
+                }
+            } catch (\Throwable) {
+                // Fallback JSON
+            }
+        }
+
+        $all = [];
+        foreach ($this->getArmiesIndex($sys ?? 'all') as $meta) {
+            $a = $this->getArmy($meta['id']);
+            foreach ($a['units'] as $u) {
+                $all[] = [
+                    'id' => $u['id'],
+                    'army_id' => $a['id'],
+                    'game_system' => $a['game_system'] ?? 'wfb',
+                    'army_name' => $a['name'],
+                    'army_emblem' => $a['emblem'],
+                    'name' => $u['name'],
+                    'slot' => $u['slot'],
+                    'is_special_character' => (bool)$u['is_special_character'],
+                    'base_cost' => (int)$u['base_cost'],
+                    'model_cost' => (int)$u['model_cost'],
+                    'min_size' => (int)$u['min_size'],
+                    'variable_size' => (bool)$u['variable_size'],
+                    'profile' => $u['profiles'][0] ?? null,
+                    'rules' => array_map(fn($r) => $r['name'], array_slice($u['rules'] ?? [], 0, 5)),
+                ];
+            }
+        }
+        return $all;
     }
 
     public function getUnitsById(array $army): array
@@ -66,10 +454,13 @@ class Repository
 
     /**
      * Retourne les unités Mercenaires (Chiens de Guerre & Régiments de Renom) recrutables en choix Rare
-     * par une armée V6 selon les règles officielles (Recueil 2002 / Chroniques 2004 / LA Ogres 2005).
+     * par une armée Warhammer Battle selon les règles officielles.
      */
     public function getMercenaryUnitsForArmy(array $army): array
     {
+        if (($army['game_system'] ?? 'wfb') === 'w40k') {
+            return [];
+        }
         $armyId = (string)($army['id'] ?? '');
         if ($armyId === '' || $armyId === 'dogs_of_war') {
             return [];
@@ -77,8 +468,6 @@ class Repository
         if (isset($army['allows_mercenaries']) && !$army['allows_mercenaries']) {
             return [];
         }
-        // Règle officielle V6 (LA Bretonnie p. 65) : la Bretonnie interdit totalement les Mercenaires.
-        // L'Armée Tueuse de Karak Kadrin (Tempête du Chaos) dispose directement des Pirates de Long Drong en Spécial sans autres Mercenaires.
         if (in_array($armyId, ['bretonnia', 'slayer_army'], true)) {
             return [];
         }
@@ -109,7 +498,6 @@ class Repository
         foreach ($dow['units'] ?? [] as $u) {
             $en = strtolower((string)($u['name_en'] ?? ''));
 
-            // Exclure les personnages / unités strictement réservés à l'armée Mercenaires pure
             $skip = false;
             foreach ($excludedDowOnly as $kw) {
                 if (str_contains($en, $kw)) {
@@ -121,12 +509,10 @@ class Repository
                 continue;
             }
 
-            // Éviter le doublon des unités Ogres Mercenaires dans l'armée Royaumes Ogres elle-même
             if ($armyId === 'ogre_kingdoms' && in_array($en, ['ogre bulls', 'ironguts', 'leadbelchers', 'maneaters', 'rhinox riders'], true)) {
                 continue;
             }
 
-            // Restrictions officielles V6 « Pour qui combattent-ils ? » par Régiment de Renom
             if (str_contains($en, 'long drong')) {
                 if (!in_array($armyId, array_merge(['empire', 'army_of_middenland', 'kislev'], $dwarfFactions, $lizardFactions, $elfFactions), true)) {
                     continue;
@@ -168,38 +554,31 @@ class Repository
                     continue;
                 }
             } elseif (str_contains($en, 'mengil')) {
-                // Officiel WD 318 / Chroniques : Mengil Manhide interdit aux Hauts Elfes, Elfes Sylvains, Nains et Bretonnie
                 if (in_array($armyId, array_merge($dwarfFactions, $elfFactions), true)) {
                     continue;
                 }
             } elseif (str_contains($en, 'anakonda')) {
-                // Officiel Lustrie / WD 308 : Amazones d'Anakonda recrutables par Hommes-Lézards, Ordre et Ogres (jamais Chaos/EN/Skavens/MV/O&G)
                 if (in_array($armyId, array_merge($evilFactions, $undeadFactions, ['orcs_and_goblins']), true)) {
                     continue;
                 }
             } elseif (str_contains($en, 'goblin hewer') || str_contains($en, 'malakai')) {
-                // Officiel Tempête du Chaos 2004 : Faucheuse de Malakai recrutable par Empire, Middenland, Kislev (déjà présente nativement chez Nains / Tueurs)
                 if (!in_array($armyId, ['empire', 'army_of_middenland', 'kislev'], true)) {
                     continue;
                 }
             }
 
-            // Détermination du choix et de la pondération officielle V6 en allié
             $slot = 'rare';
             $weights = ['rare' => 1];
             $isGeneric = in_array($en, $genericMultiAllowed, true);
             $maxPerArmy = $isGeneric ? ($u['max_per_army'] ?? null) : 1;
 
             if (str_contains($en, 'tichi') && in_array($armyId, $lizardFactions, true)) {
-                // Officiel V6 : les Chevaucheurs de Tichi-Huichi comptent comme choix SPÉCIAL chez les Hommes-Lézards
                 $slot = 'special';
                 $weights = ['special' => 1];
             } elseif (str_contains($en, 'asarnil')) {
-                // Officiel Chroniques 2004 : Asarnil coûte 2 choix Rares en allié d'une autre armée
                 $slot = 'rare';
                 $weights = ['rare' => 2];
             } elseif (str_contains($en, 'truthsayer') || str_contains($en, 'dark emissary') || str_contains($en, 'gotrek')) {
-                // Officiel V6 : 1 choix Rare + 1 choix Héros
                 $slot = 'rare';
                 $weights = ['rare' => 1, 'hero' => 1];
             }
@@ -222,7 +601,8 @@ class Repository
 
     public function getMagicItemsForArmy(array $army): array
     {
-        $rules = $this->getRules();
+        $sys = (string)($army['game_system'] ?? 'wfb');
+        $rules = $this->getRules($sys);
         $isDwarf = in_array($army['id'], ['dwarfs_2001', 'dwarfs_2006', 'slayer_army'], true);
         $items = [];
         if (!$isDwarf) {
@@ -238,7 +618,8 @@ class Repository
 
     public function getLoresForArmy(array $army): array
     {
-        $rules = $this->getRules();
+        $sys = (string)($army['game_system'] ?? 'wfb');
+        $rules = $this->getRules($sys);
         $allowed = $army['lore_access'] ?? [];
         $result = [];
         foreach ($rules['lores_of_magic'] ?? [] as $lore) {
@@ -247,6 +628,19 @@ class Repository
             }
         }
         return $result;
+    }
+
+    private function readIndexFile(string $filename, string $gameSystem): array
+    {
+        $path = $this->dataDir . DIRECTORY_SEPARATOR . $filename;
+        if (!is_file($path)) {
+            return [];
+        }
+        $rows = $this->readJson($path);
+        foreach ($rows as &$r) {
+            $r['game_system'] = $r['game_system'] ?? $gameSystem;
+        }
+        return $rows;
     }
 
     private function readJson(string $path): array

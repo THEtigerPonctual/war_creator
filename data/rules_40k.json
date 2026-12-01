@@ -1,0 +1,125 @@
+{
+  "edition": "Warhammer 40,000 (V4/V5 & V10)",
+  "common_magic_items": [
+    {
+      "id": "w40k_common_iron_halo",
+      "name": "Halo de Fer / Champ Réfracteur",
+      "name_en": "Iron Halo / Refractor Field",
+      "category": "enhancements",
+      "category_fr": "Améliorations / Reliques",
+      "cost": 20,
+      "common": true,
+      "multiple_allowed": false,
+      "description": "Confère une sauvegarde invulnérable de 4+ au porteur."
+    },
+    {
+      "id": "w40k_common_artificer_armour",
+      "name": "Armure d'Artificier",
+      "name_en": "Artificer Armour",
+      "category": "enhancements",
+      "category_fr": "Améliorations / Reliques",
+      "cost": 15,
+      "common": true,
+      "multiple_allowed": false,
+      "description": "Améliore la sauvegarde d'armure du porteur à 2+ et confère Insensible à la Douleur 5+."
+    },
+    {
+      "id": "w40k_common_tactical_genius",
+      "name": "Maître Stratège",
+      "name_en": "Master Tactician",
+      "category": "enhancements",
+      "category_fr": "Améliorations / Reliques",
+      "cost": 25,
+      "common": true,
+      "multiple_allowed": false,
+      "description": "Permet de redéployer jusqu'à 3 unités après le déploiement et génère +1 Point de Commandement sur 4+."
+    },
+    {
+      "id": "w40k_common_master_crafted",
+      "name": "Arme de Maître",
+      "name_en": "Master-Crafted Weapon",
+      "category": "enhancements",
+      "category_fr": "Améliorations / Reliques",
+      "cost": 15,
+      "common": true,
+      "multiple_allowed": false,
+      "description": "+1 aux jets de touche et +1 aux Dégâts sur une arme du porteur."
+    },
+    {
+      "id": "w40k_common_deep_strike_beacon",
+      "name": "Balise de Téléportation Tactique",
+      "name_en": "Teleport Homer / Strike Beacon",
+      "category": "enhancements",
+      "category_fr": "Améliorations / Reliques",
+      "cost": 20,
+      "common": true,
+      "multiple_allowed": false,
+      "description": "L'unité du porteur gagne Frappe en Profondeur et peut arriver à 6\" d'une balise alliée."
+    }
+  ],
+  "lores_of_magic": [
+    {
+      "id": "w40k_librarius",
+      "name": "Discipline Librarius (Space Marines)",
+      "core": true,
+      "spells": [
+        { "name": "Châtiment (Smite)", "description": "Attaque psychique à 18\", inflige D3 blessures mortelles (D6 sur jet critique)." },
+        { "name": "Voile du Temps", "description": "L'unité ciblée relance ses jets d'Avance et de Charge et frappe en premier." },
+        { "name": "Forteresse Psychique", "description": "Confère une sauvegarde invulnérable de 4+ contre les attaques à distance." },
+        { "name": "Puissance des Héros", "description": "+2 en Force, +1 en Endurance et +1 Attaque à un Personnage allié." }
+      ]
+    },
+    {
+      "id": "w40k_dark_hereticus",
+      "name": "Discipline Héréticus Noir (Chaos)",
+      "core": false,
+      "spells": [
+        { "name": "Distorsion Temporelle", "description": "Une unité alliée à 12\" effectue immédiatement un mouvement normal supplémentaire." },
+        { "name": "Présage Noir", "description": "L'unité ciblée reçoit +1 aux jets de touche jusqu'à la prochaine phase psychique." },
+        { "name": "Maléfice Mortel", "description": "Retire les sauvegardes invulnérables d'une unité ennemie à 12\"." },
+        { "name": "Don du Chaos", "description": "Inflige D3+1 blessures mortelles ; si un personnage périt, un Enfant du Chaos apparaît." }
+      ]
+    },
+    {
+      "id": "w40k_runes_of_fate",
+      "name": "Runes du Destin (Aeldari)",
+      "core": false,
+      "spells": [
+        { "name": "Guide", "description": "Une unité Aeldari à 12\" relance tous ses jets de touche au tir." },
+        { "name": "Malédiction (Doom)", "description": "Relancez tous les jets de blessure contre l'unité ennemie ciblée." },
+        { "name": "Chance (Fortune)", "description": "Les jets de blessure contre l'unité Aeldari ciblée subissent un malus de -1." },
+        { "name": "Tempête Psychique", "description": "Attaque psychique de zone infligeant 2D6 touches F6 PA-2." }
+      ]
+    },
+    {
+      "id": "w40k_waaagh",
+      "name": "Pouvoirs de la Waaagh! (Orks)",
+      "core": false,
+      "spells": [
+        { "name": "Eul' Saut (Da Jump)", "description": "Téléporte une bande de Boyz n'importe où à plus de 9\" des ennemis." },
+        { "name": "Sentier d'la Guerre", "description": "+1 Attaque de mêlée à toute l'unité d'Orks jusqu'au tour suivant." },
+        { "name": "Coup d'Boule de Gork", "description": "Inflige D6 blessures mortelles à une figurine ennemie visible à 24\"." }
+      ]
+    },
+    {
+      "id": "w40k_hive_mind",
+      "name": "Esprit de la Ruche (Tyranides)",
+      "core": false,
+      "spells": [
+        { "name": "Catalyseur", "description": "Confère Insensible à la Douleur 5+ à une unité Tyranide à 18\"." },
+        { "name": "Assaut Symbiotique", "description": "Une unité peut charger même après avoir Avancé." },
+        { "name": "Hurlement Psychique", "description": "Inflige D3 blessures mortelles et force un test d'Ébranlement à -1." }
+      ]
+    },
+    {
+      "id": "w40k_sanctic",
+      "name": "Discipline Impériale (Astra Militarum)",
+      "core": false,
+      "spells": [
+        { "name": "Barrière Psychique", "description": "L'unité escortée bénéficie d'une sauvegarde invulnérable de 4+ contre les tirs." },
+        { "name": "Suaire Nocturne", "description": "Les attaques à distance visant l'unité subissent -1 pour toucher." },
+        { "name": "Maelström Psychique", "description": "Décharge psychique F7 PA-2 Dégâts 2 à 18\"." }
+      ]
+    }
+  ]
+}

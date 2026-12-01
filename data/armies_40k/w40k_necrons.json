@@ -1,0 +1,640 @@
+{
+    "id": "w40k_necrons",
+    "game_system": "w40k",
+    "name": "Nécrons (Dynasties Éveillées)",
+    "name_en": "Necrons",
+    "book": "Codex : Nécrons",
+    "year": 2023,
+    "era_2003": false,
+    "is_special_army": false,
+    "accent": "#28a86b",
+    "emblem": "⚱️",
+    "description": "Légions immortelles de métal vivant : phalanges implacables de Guerriers Nécrons, armes à fission désintégratrices et protocoles de réanimation.",
+    "special_rules": [
+        "Protocoles de Réanimation : à chaque phase de Commandement, chaque unité Nécron récupère D3 PV / figurines détruites.",
+        "Armes à Fission (Gauss) : Blessures Fatales sur un jet de touche critique de 6."
+    ],
+    "lore_access": [],
+    "magic_items": [
+        {
+            "id": "nec_veil_darkness",
+            "name": "Voile des Ténèbres",
+            "name_en": "Voile des Ténèbres",
+            "category": "enhancements",
+            "category_fr": "Améliorations & Reliques",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Une fois par bataille, téléporte le porteur et son unité n'importe où à plus de 9\"."
+        },
+        {
+            "id": "nec_nether_realm",
+            "name": "Coffret du Royaume Inférieur",
+            "name_en": "Coffret du Royaume Inférieur",
+            "category": "enhancements",
+            "category_fr": "Améliorations & Reliques",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère Discrétion (-1 pour toucher au tir) à l'unité du porteur."
+        }
+    ],
+    "units": [
+        {
+            "id": "nec_overlord",
+            "name": "Tétrarque Nécron",
+            "name_en": "Necron Overlord",
+            "slot": "hq",
+            "slot_weights": {
+                "hq": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 85,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Tétrarque",
+                    "M": "5\"",
+                    "CC": "5",
+                    "CT": "5",
+                    "F": "5",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "2",
+                    "A": "3",
+                    "Cd": "10",
+                    "Svg": "2+",
+                    "Inv": "4+",
+                    "PU": "1",
+                    "M_v10": "5\"",
+                    "E_v10": "5",
+                    "Svg_v10": "2+",
+                    "Inv_v10": "4+",
+                    "PV_v10": "6",
+                    "Cd_v10": "6+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Ma Volonté S'Accomplira",
+                    "description": "Réduit de 1 PC un Stratagème et Orbe de Résurrection (D6 PV récupérés)."
+                }
+            ],
+            "default_equipment": [
+                "Fauchard / Lame du Néant",
+                "Orbe de Résurrection",
+                "Champ de phase (4+ Inv.)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "enhancements"
+            ],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "nec_technomancer",
+            "name": "Technomancien (Cryptek)",
+            "name_en": "Technomancer",
+            "slot": "hq",
+            "slot_weights": {
+                "hq": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 85,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Technomancien",
+                    "M": "10\"",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "3",
+                    "I": "2",
+                    "A": "2",
+                    "Cd": "10",
+                    "Svg": "4+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "10\"",
+                    "E_v10": "4",
+                    "Svg_v10": "4+",
+                    "Inv_v10": "",
+                    "PV_v10": "4",
+                    "Cd_v10": "6+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Rites de Réanimation",
+                    "description": "Confère Insensible à la Douleur 5+ à son unité et répare D3 PV d'une figurine proche."
+                }
+            ],
+            "default_equipment": [
+                "Bâton de Lumière",
+                "Cape Canoptek (Vol)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "enhancements"
+            ],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "nec_imotekh",
+            "name": "Imotekh le Seigneur des Tempêtes",
+            "name_en": "Imotekh the Stormlord",
+            "slot": "hq",
+            "slot_weights": {
+                "hq": 1
+            },
+            "is_special_character": true,
+            "is_epic_hero": true,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 100,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Imotekh",
+                    "M": "5\"",
+                    "CC": "6",
+                    "CT": "5",
+                    "F": "5",
+                    "E": "5",
+                    "PV": "4",
+                    "I": "2",
+                    "A": "4",
+                    "Cd": "10",
+                    "Svg": "2+",
+                    "Inv": "4+",
+                    "PU": "1",
+                    "M_v10": "5\"",
+                    "E_v10": "5",
+                    "Svg_v10": "2+",
+                    "Inv_v10": "4+",
+                    "PV_v10": "6",
+                    "Cd_v10": "6+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Grand Stratège",
+                    "description": "+1 Point de Commandement par tour et Appel de la Tempête (D3 mortelles en zone)."
+                }
+            ],
+            "default_equipment": [
+                "Bâton du Destructeur",
+                "Gantelet de Feu"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "nec_warriors",
+            "name": "Phalange de Guerriers Nécrons",
+            "name_en": "Necron Warriors",
+            "slot": "troops",
+            "slot_weights": {
+                "troops": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": true,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 10,
+            "min_size": 10,
+            "max_size": 20,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Guerrier Nécron",
+                    "M": "5\"",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "10",
+                    "Svg": "4+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "5\"",
+                    "E_v10": "4",
+                    "Svg_v10": "4+",
+                    "Inv_v10": "",
+                    "PV_v10": "1",
+                    "Cd_v10": "7+",
+                    "CO_v10": "2"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Leur Nombre Est Légion",
+                    "description": "Relance le jet de Protocoles de Réanimation."
+                }
+            ],
+            "default_equipment": [
+                "Écorcheur Gauss (ou Faucheuse Gauss)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "nec_immortals",
+            "name": "Immortels Nécrons",
+            "name_en": "Immortals",
+            "slot": "troops",
+            "slot_weights": {
+                "troops": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": true,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 15,
+            "min_size": 5,
+            "max_size": 10,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Immortel",
+                    "M": "5\"",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "5",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "10",
+                    "Svg": "3+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "5\"",
+                    "E_v10": "5",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "",
+                    "PV_v10": "1",
+                    "Cd_v10": "7+",
+                    "CO_v10": "2"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Avancée Implacable",
+                    "description": "Relance des 1 pour blesser (tous sur objectif)."
+                }
+            ],
+            "default_equipment": [
+                "Éclateur Gauss ou Carabine Tesla"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "nec_wraiths",
+            "name": "Spectres Canopteks",
+            "name_en": "Canoptek Wraiths",
+            "slot": "fast_attack",
+            "slot_weights": {
+                "fast_attack": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 40,
+            "min_size": 3,
+            "max_size": 6,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Spectre Canoptek",
+                    "M": "10\"",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "6",
+                    "E": "5",
+                    "PV": "3",
+                    "I": "4",
+                    "A": "3",
+                    "Cd": "10",
+                    "Svg": "3+",
+                    "Inv": "4+",
+                    "PU": "1",
+                    "M_v10": "10\"",
+                    "E_v10": "6",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "4+",
+                    "PV_v10": "4",
+                    "Cd_v10": "8+",
+                    "CO_v10": "2"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Forme Spectrale",
+                    "description": "Traverse les décors et inflige des mortelles au survol."
+                }
+            ],
+            "default_equipment": [
+                "Griffes vicieuses",
+                "Projecteur de particules"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "nec_doomsday_ark",
+            "name": "Arche du Jugement Dernier",
+            "name_en": "Doomsday Ark",
+            "slot": "heavy_support",
+            "slot_weights": {
+                "heavy_support": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 200,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Arche du Jugement",
+                    "M": "10\"",
+                    "CC": "-",
+                    "CT": "4",
+                    "F": "6",
+                    "E": "8",
+                    "PV": "14",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "10",
+                    "Svg": "3+",
+                    "Inv": "4+",
+                    "PU": "1",
+                    "M_v10": "10\"",
+                    "E_v10": "9",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "4+",
+                    "PV_v10": "14",
+                    "Cd_v10": "7+",
+                    "CO_v10": "5"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Blindage Quantique",
+                    "description": "Invulnérable 4+ et Blessures Dévastatrices si immobile."
+                }
+            ],
+            "default_equipment": [
+                "Canon Jugement Dernier (F18 PA-4 Dégâts 4)",
+                "2× Bordées d'Écorcheurs Gauss"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "nec_monolith",
+            "name": "Monolithe Nécron",
+            "name_en": "Monolith",
+            "slot": "heavy_support",
+            "slot_weights": {
+                "heavy_support": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 375,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Monolithe (Bl. 14/14/14)",
+                    "M": "8\"",
+                    "CC": "-",
+                    "CT": "4",
+                    "F": "8",
+                    "E": "10",
+                    "PV": "20",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "10",
+                    "Svg": "2+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "8\"",
+                    "E_v10": "13",
+                    "Svg_v10": "2+",
+                    "Inv_v10": "",
+                    "PV_v10": "22",
+                    "Cd_v10": "7+",
+                    "CO_v10": "8"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Portail d'Éternité",
+                    "description": "Téléporte une unité d'infanterie Nécron directement devant le Monolithe."
+                }
+            ],
+            "default_equipment": [
+                "Fouet à Particules",
+                "4× Rayons de Mort / Flux Gauss",
+                "Portail d'Éternité"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        }
+    ]
+}

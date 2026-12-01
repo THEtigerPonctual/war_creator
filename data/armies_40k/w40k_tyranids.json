@@ -1,0 +1,732 @@
+{
+    "id": "w40k_tyranids",
+    "game_system": "w40k",
+    "name": "Tyranides (Flottes-Ruches)",
+    "name_en": "Tyranids",
+    "book": "Codex : Tyranides",
+    "year": 2023,
+    "era_2003": false,
+    "is_special_army": false,
+    "accent": "#7a2b8f",
+    "emblem": "🪲",
+    "description": "Le Grand Dévoreur : essaims bio-organiques innombrables coordonnés par l'Esprit de la Ruche et soutenus par des créatures monstrueuses colossales.",
+    "special_rules": [
+        "Synapse : les unités à 6\" d'une créature Synapse réussissent leurs tests de Commandement/Ébranlement sur 3D6.",
+        "Ombre dans le Warp : une fois par bataille, toute l'armée ennemie passe un test d'Ébranlement."
+    ],
+    "lore_access": [
+        "w40k_hive_mind"
+    ],
+    "magic_items": [
+        {
+            "id": "tyr_adaptive_bio",
+            "name": "Biologie Adaptative",
+            "name_en": "Biologie Adaptative",
+            "category": "enhancements",
+            "category_fr": "Améliorations & Reliques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Confère Insensible à la Douleur 5+ (4+ une fois blessé)."
+        },
+        {
+            "id": "tyr_synaptic_lynchpin",
+            "name": "Pivot Synaptique",
+            "name_en": "Pivot Synaptique",
+            "category": "enhancements",
+            "category_fr": "Améliorations & Reliques",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Étend la portée Synapse de ce monstre à 9\"."
+        }
+    ],
+    "units": [
+        {
+            "id": "tyr_hive_tyrant",
+            "name": "Tyran des Ruches",
+            "name_en": "Hive Tyrant",
+            "slot": "hq",
+            "slot_weights": {
+                "hq": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 235,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Tyran des Ruches",
+                    "M": "8\"",
+                    "CC": "6",
+                    "CT": "4",
+                    "F": "6",
+                    "E": "6",
+                    "PV": "6",
+                    "I": "5",
+                    "A": "4",
+                    "Cd": "10",
+                    "Svg": "2+",
+                    "Inv": "4+",
+                    "PU": "1",
+                    "M_v10": "8\"",
+                    "E_v10": "10",
+                    "Svg_v10": "2+",
+                    "Inv_v10": "4+",
+                    "PV_v10": "10",
+                    "Cd_v10": "7+",
+                    "CO_v10": "3"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Volonté de l'Esprit de la Ruche",
+                    "description": "Aura d'Armes d'Assaut et réduction du coût d'un Stratagème à 12\"."
+                }
+            ],
+            "default_equipment": [
+                "Épée d'os et Bio-knout",
+                "Canon Venin Lourd",
+                "Synapse"
+            ],
+            "option_groups": [
+                {
+                    "name": "Biomorphe",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "tyr_wings",
+                            "name": "Ailes (M12\", Vol)",
+                            "name_en": "Ailes (M12\", Vol)",
+                            "cost": 15,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 2,
+                "max_level": 2,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 2,
+                "base_dispel_dice": 2
+            },
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "enhancements"
+            ],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "tyr_swarmlord",
+            "name": "Le Maître des Essaims",
+            "name_en": "The Swarmlord",
+            "slot": "hq",
+            "slot_weights": {
+                "hq": 1
+            },
+            "is_special_character": true,
+            "is_epic_hero": true,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 240,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Maître des Essaims",
+                    "M": "8\"",
+                    "CC": "8",
+                    "CT": "4",
+                    "F": "6",
+                    "E": "6",
+                    "PV": "6",
+                    "I": "6",
+                    "A": "5",
+                    "Cd": "10",
+                    "Svg": "2+",
+                    "Inv": "4+",
+                    "PU": "1",
+                    "M_v10": "8\"",
+                    "E_v10": "10",
+                    "Svg_v10": "2+",
+                    "Inv_v10": "4+",
+                    "PV_v10": "10",
+                    "Cd_v10": "7+",
+                    "CO_v10": "3"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Commandant de la Ruche",
+                    "description": "+1 Point de Commandement par tour."
+                }
+            ],
+            "default_equipment": [
+                "4× Sabres d'Os",
+                "Impulsion Synaptique"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 2,
+                "max_level": 2,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 2,
+                "base_dispel_dice": 2
+            },
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "tyr_termagants",
+            "name": "Essaim de Termagants",
+            "name_en": "Termagants",
+            "slot": "troops",
+            "slot_weights": {
+                "troops": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": true,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 6,
+            "min_size": 10,
+            "max_size": 20,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Termagant",
+                    "M": "6\"",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "6",
+                    "Svg": "5+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "6\"",
+                    "E_v10": "3",
+                    "Svg_v10": "5+",
+                    "Inv_v10": "",
+                    "PV_v10": "1",
+                    "Cd_v10": "8+",
+                    "CO_v10": "2"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Horreurs Grouillantes",
+                    "description": "Mouvement réactif de D6\" quand l'ennemi s'approche à 9\"."
+                }
+            ],
+            "default_equipment": [
+                "Écorcheur (ou Dévoreur)",
+                "Griffes chitineuses"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "tyr_hormagaunts",
+            "name": "Essaim d'Hormagaunts",
+            "name_en": "Hormagaunts",
+            "slot": "troops",
+            "slot_weights": {
+                "troops": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": true,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 6,
+            "min_size": 10,
+            "max_size": 20,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Hormagaunt",
+                    "M": "10\"",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "5",
+                    "A": "2",
+                    "Cd": "6",
+                    "Svg": "5+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "10\"",
+                    "E_v10": "3",
+                    "Svg_v10": "5+",
+                    "Inv_v10": "",
+                    "PV_v10": "1",
+                    "Cd_v10": "8+",
+                    "CO_v10": "2"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Bond Prédateur",
+                    "description": "Peut Avancer et Charger au même tour."
+                }
+            ],
+            "default_equipment": [
+                "Griffes tranchantes"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "tyr_warriors",
+            "name": "Guerriers Tyranides",
+            "name_en": "Tyranid Warriors",
+            "slot": "elites",
+            "slot_weights": {
+                "elites": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 25,
+            "min_size": 3,
+            "max_size": 6,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Guerrier Tyranide",
+                    "M": "6\"",
+                    "CC": "5",
+                    "CT": "3",
+                    "F": "5",
+                    "E": "4",
+                    "PV": "3",
+                    "I": "4",
+                    "A": "3",
+                    "Cd": "10",
+                    "Svg": "4+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "6\"",
+                    "E_v10": "5",
+                    "Svg_v10": "4+",
+                    "Inv_v10": "",
+                    "PV_v10": "3",
+                    "Cd_v10": "7+",
+                    "CO_v10": "2"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Relais Synaptique",
+                    "description": "Relance des jets de sauvegarde ou de touche de 1 en mêlée."
+                }
+            ],
+            "default_equipment": [
+                "Bio-armes de mêlée / Crache-mort",
+                "Synapse"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "tyr_zoanthropes",
+            "name": "Zoanthropes",
+            "name_en": "Zoanthropes",
+            "slot": "elites",
+            "slot_weights": {
+                "elites": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 33,
+            "min_size": 3,
+            "max_size": 6,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Zoanthrope",
+                    "M": "5\"",
+                    "CC": "3",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "3",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "10",
+                    "Svg": "5+",
+                    "Inv": "4+",
+                    "PU": "1",
+                    "M_v10": "5\"",
+                    "E_v10": "5",
+                    "Svg_v10": "5+",
+                    "Inv_v10": "4+",
+                    "PV_v10": "3",
+                    "Cd_v10": "7+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Champ Warp",
+                    "description": "Confère une sauvegarde invulnérable de 6+ aux unités Tyranides à 6\"."
+                }
+            ],
+            "default_equipment": [
+                "Éclair Warp (Focalisé F12 PA-3 D6+1 ou Sorcier Blast)",
+                "Synapse"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "tyr_gargoyles",
+            "name": "Essaim de Gargouilles",
+            "name_en": "Gargoyles",
+            "slot": "fast_attack",
+            "slot_weights": {
+                "fast_attack": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 8,
+            "min_size": 10,
+            "max_size": 20,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Gargouille",
+                    "M": "12\"",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "6",
+                    "Svg": "6+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "12\"",
+                    "E_v10": "3",
+                    "Svg_v10": "6+",
+                    "Inv_v10": "",
+                    "PV_v10": "1",
+                    "Cd_v10": "8+",
+                    "CO_v10": "2"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Harcèlement Aérien",
+                    "description": "Mouvement de 6\" après avoir tiré."
+                }
+            ],
+            "default_equipment": [
+                "Écorcheur",
+                "Ailes (Vol, Frappe en Profondeur)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "tyr_carnifex",
+            "name": "Carnifex",
+            "name_en": "Carnifex",
+            "slot": "heavy_support",
+            "slot_weights": {
+                "heavy_support": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 125,
+            "min_size": 1,
+            "max_size": 2,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Carnifex",
+                    "M": "8\"",
+                    "CC": "3",
+                    "CT": "3",
+                    "F": "9",
+                    "E": "6",
+                    "PV": "8",
+                    "I": "2",
+                    "A": "4",
+                    "Cd": "10",
+                    "Svg": "2+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "8\"",
+                    "E_v10": "9",
+                    "Svg_v10": "2+",
+                    "Inv_v10": "",
+                    "PV_v10": "8",
+                    "Cd_v10": "8+",
+                    "CO_v10": "3"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Charge Broyante",
+                    "description": "Mouvement réactif vers l'ennemi lorsqu'il est pris pour cible."
+                }
+            ],
+            "default_equipment": [
+                "Pinces broyeuses",
+                "Canon Venin Lourd / Dévoreurs"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "tyr_exocrine",
+            "name": "Exocrine",
+            "name_en": "Exocrine",
+            "slot": "heavy_support",
+            "slot_weights": {
+                "heavy_support": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 135,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Exocrine",
+                    "M": "8\"",
+                    "CC": "3",
+                    "CT": "4",
+                    "F": "7",
+                    "E": "8",
+                    "PV": "14",
+                    "I": "2",
+                    "A": "3",
+                    "Cd": "9",
+                    "Svg": "3+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "8\"",
+                    "E_v10": "10",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "",
+                    "PV_v10": "14",
+                    "Cd_v10": "8+",
+                    "CO_v10": "4"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Ciblage Symbiotique",
+                    "description": "Toute l'armée relance les 1 pour toucher sur la cible touchée par l'Exocrine."
+                }
+            ],
+            "default_equipment": [
+                "Canon Bio-plasmique (D6+3 tirs F8 PA-3 Dégâts 3)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        }
+    ]
+}

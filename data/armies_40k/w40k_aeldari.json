@@ -1,0 +1,746 @@
+{
+    "id": "w40k_aeldari",
+    "game_system": "w40k",
+    "name": "Aeldari (Eldars des Vaisseaux-Mondes)",
+    "name_en": "Aeldari",
+    "book": "Codex : Aeldari / Eldars",
+    "year": 2023,
+    "era_2003": false,
+    "is_special_army": false,
+    "accent": "#2d8ab6",
+    "emblem": "🌙",
+    "description": "Guerriers séculaires hyper-spécialisés, maîtres de la vitesse antigrav, de la prescience psychique et des Guerriers Aspects.",
+    "special_rules": [
+        "Fils du Destin : réserve de dés du destin pré-lancés pour remplacer des jets cruciaux.",
+        "Vélocité Inégalée : relance d'un jet de touche et d'un jet de blessure par unité et par phase."
+    ],
+    "lore_access": [
+        "w40k_runes_of_fate"
+    ],
+    "magic_items": [
+        {
+            "id": "eld_phoenix_gem",
+            "name": "Gemme du Phénix",
+            "name_en": "Gemme du Phénix",
+            "category": "enhancements",
+            "category_fr": "Améliorations & Reliques",
+            "cost": 25,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Le porteur ressuscite à 1 PV sur 2+ la première fois qu'il est détruit."
+        },
+        {
+            "id": "eld_readers_runes",
+            "name": "Liseur des Runes",
+            "name_en": "Liseur des Runes",
+            "category": "enhancements",
+            "category_fr": "Améliorations & Reliques",
+            "cost": 20,
+            "common": false,
+            "multiple_allowed": false,
+            "description": "Modifie un dé du Destin en 6 naturel à chaque tour."
+        }
+    ],
+    "units": [
+        {
+            "id": "eld_farseer",
+            "name": "Grand Prophète",
+            "name_en": "Farseer",
+            "slot": "hq",
+            "slot_weights": {
+                "hq": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 80,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Grand Prophète",
+                    "M": "7\"",
+                    "CC": "5",
+                    "CT": "5",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "3",
+                    "I": "5",
+                    "A": "2",
+                    "Cd": "10",
+                    "Svg": "6+",
+                    "Inv": "4+",
+                    "PU": "1",
+                    "M_v10": "7\"",
+                    "E_v10": "3",
+                    "Svg_v10": "6+",
+                    "Inv_v10": "4+",
+                    "PV_v10": "4",
+                    "Cd_v10": "6+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Divination",
+                    "description": "Transforme un dé du Destin utilisé à 12\" en 6 automatique."
+                }
+            ],
+            "default_equipment": [
+                "Armure runique (4+ Inv.)",
+                "Lame sorcière",
+                "Pistolet shuriken"
+            ],
+            "option_groups": [
+                {
+                    "name": "Monture",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "eld_skyrunner",
+                            "name": "Motojet Coureur Céleste (M14\")",
+                            "name_en": "Motojet Coureur Céleste (M14\")",
+                            "cost": 15,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 2,
+                "max_level": 2,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 2,
+                "base_dispel_dice": 2
+            },
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "enhancements"
+            ],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "eld_autarch",
+            "name": "Autarque Aeldari",
+            "name_en": "Autarch",
+            "slot": "hq",
+            "slot_weights": {
+                "hq": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 75,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Autarque",
+                    "M": "7\"",
+                    "CC": "6",
+                    "CT": "6",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "3",
+                    "I": "6",
+                    "A": "3",
+                    "Cd": "10",
+                    "Svg": "3+",
+                    "Inv": "4+",
+                    "PU": "1",
+                    "M_v10": "7\"",
+                    "E_v10": "3",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "4+",
+                    "PV_v10": "4",
+                    "Cd_v10": "6+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Voie du Stratège",
+                    "description": "Génère +1 Point de Commandement par tour s'il est Seigneur de Guerre."
+                }
+            ],
+            "default_equipment": [
+                "Glaive stellaire",
+                "Fuseur Dragon / Fusil faucheur"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 50,
+            "allowed_magic_categories": [
+                "enhancements"
+            ],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "eld_eldrad",
+            "name": "Eldrad Ulthran",
+            "name_en": "Eldrad Ulthran",
+            "slot": "hq",
+            "slot_weights": {
+                "hq": 1
+            },
+            "is_special_character": true,
+            "is_epic_hero": true,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": 1,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 110,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Eldrad Ulthran",
+                    "M": "7\"",
+                    "CC": "5",
+                    "CT": "5",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "3",
+                    "I": "6",
+                    "A": "3",
+                    "Cd": "10",
+                    "Svg": "6+",
+                    "Inv": "4+",
+                    "PU": "1",
+                    "M_v10": "7\"",
+                    "E_v10": "3",
+                    "Svg_v10": "6+",
+                    "Inv_v10": "4+",
+                    "PV_v10": "5",
+                    "Cd_v10": "6+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Divination Suprême",
+                    "description": "+3 Dés du Destin au début de la partie et Malédiction psychique (+1 pour blesser)."
+                }
+            ],
+            "default_equipment": [
+                "Bâton d'Ulthamar",
+                "Armure des Dernières Runes"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": true,
+                "base_level": 2,
+                "max_level": 2,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 2,
+                "base_dispel_dice": 2
+            },
+            "can_be_general": true,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "eld_guardians",
+            "name": "Gardiens Défenseurs",
+            "name_en": "Guardian Defenders",
+            "slot": "troops",
+            "slot_weights": {
+                "troops": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": true,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": true,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 100,
+            "model_cost": 0,
+            "min_size": 10,
+            "max_size": 10,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Gardien",
+                    "M": "7\"",
+                    "CC": "3",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "4+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "7\"",
+                    "E_v10": "3",
+                    "Svg_v10": "4+",
+                    "Inv_v10": "",
+                    "PV_v10": "1",
+                    "Cd_v10": "7+",
+                    "CO_v10": "2"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Défenseurs du Destin",
+                    "description": "Génère 1 dé du Destin sur objectif contrôlé."
+                }
+            ],
+            "default_equipment": [
+                "Catapulte shuriken",
+                "Plateforme d'Arme Lourde (Lance Ardente incluse)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "eld_banshees",
+            "name": "Banshees Huantes",
+            "name_en": "Howling Banshees",
+            "slot": "elites",
+            "slot_weights": {
+                "elites": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 15,
+            "min_size": 5,
+            "max_size": 10,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Banshee",
+                    "M": "8\"",
+                    "CC": "5",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "3",
+                    "PV": "1",
+                    "I": "6",
+                    "A": "2",
+                    "Cd": "9",
+                    "Svg": "4+",
+                    "Inv": "5+",
+                    "PU": "1",
+                    "M_v10": "8\"",
+                    "E_v10": "3",
+                    "Svg_v10": "4+",
+                    "Inv_v10": "5+",
+                    "PV_v10": "1",
+                    "Cd_v10": "6+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Combat en Premier",
+                    "description": "Frappe toujours en premier et peut Avancer et Charger."
+                }
+            ],
+            "default_equipment": [
+                "Épée énergétique",
+                "Pistolet shuriken",
+                "Masque de Banshee"
+            ],
+            "option_groups": [],
+            "command_group": [
+                {
+                    "id": "eld_exarch",
+                    "name": "Exarque Banshee (incluse)",
+                    "name_en": "Exarque Banshee (incluse)",
+                    "cost": 0,
+                    "included": true,
+                    "profiles": []
+                }
+            ],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "eld_wraithguard",
+            "name": "Gardes Fantômes",
+            "name_en": "Wraithguard",
+            "slot": "elites",
+            "slot_weights": {
+                "elites": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 38,
+            "min_size": 5,
+            "max_size": 10,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Garde Fantôme",
+                    "M": "5\"",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "5",
+                    "E": "6",
+                    "PV": "3",
+                    "I": "4",
+                    "A": "2",
+                    "Cd": "10",
+                    "Svg": "2+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "5\"",
+                    "E_v10": "7",
+                    "Svg_v10": "2+",
+                    "Inv_v10": "",
+                    "PV_v10": "3",
+                    "Cd_v10": "6+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Riposte Spectrale",
+                    "description": "Tire immédiatement en riposte lorsqu'une unité ennemie lui tire dessus."
+                }
+            ],
+            "default_equipment": [
+                "Canon Fantôme (F14 PA-4 Dégâts D6)"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "eld_windriders",
+            "name": "Motojets Gardiens du Vent",
+            "name_en": "Windriders",
+            "slot": "fast_attack",
+            "slot_weights": {
+                "fast_attack": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 27,
+            "min_size": 3,
+            "max_size": 6,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Gardien du Vent",
+                    "M": "14\"",
+                    "CC": "3",
+                    "CT": "4",
+                    "F": "3",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "4",
+                    "A": "1",
+                    "Cd": "8",
+                    "Svg": "3+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "14\"",
+                    "E_v10": "4",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "",
+                    "PV_v10": "2",
+                    "Cd_v10": "7+",
+                    "CO_v10": "2"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Raid Rapide",
+                    "description": "Relance les jets de touche de 1 (tous contre la cible la plus proche)."
+                }
+            ],
+            "default_equipment": [
+                "Motojet antigrav",
+                "Canon shuriken"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "eld_fire_prism",
+            "name": "Char Antigrav Prisme de Feu",
+            "name_en": "Fire Prism",
+            "slot": "heavy_support",
+            "slot_weights": {
+                "heavy_support": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 180,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Prisme de Feu (Bl. 12/12/10)",
+                    "M": "14\"",
+                    "CC": "-",
+                    "CT": "4",
+                    "F": "6",
+                    "E": "8",
+                    "PV": "12",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "9",
+                    "Svg": "3+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "14\"",
+                    "E_v10": "9",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "",
+                    "PV_v10": "12",
+                    "Cd_v10": "7+",
+                    "CO_v10": "3"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Tir Lié",
+                    "description": "Peut tracer sa ligne de vue depuis un autre Prisme de Feu allié."
+                }
+            ],
+            "default_equipment": [
+                "Canon Prisme (Dispersé ou Focalisé F18 PA-4 D6)",
+                "Catapultes shuriken jumelées"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        },
+        {
+            "id": "eld_wave_serpent",
+            "name": "Serpent (Transport Antigrav)",
+            "name_en": "Wave Serpent",
+            "slot": "transport",
+            "slot_weights": {
+                "transport": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": true,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 120,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Serpent (Bl. 12/12/10)",
+                    "M": "14\"",
+                    "CC": "-",
+                    "CT": "4",
+                    "F": "6",
+                    "E": "8",
+                    "PV": "13",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "9",
+                    "Svg": "3+",
+                    "Inv": "5+",
+                    "PU": "1",
+                    "M_v10": "14\"",
+                    "E_v10": "9",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "5+",
+                    "PV_v10": "13",
+                    "Cd_v10": "7+",
+                    "CO_v10": "2"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Décharge du Bouclier",
+                    "description": "Inflige D3 blessures mortelles à une unité proche."
+                }
+            ],
+            "default_equipment": [
+                "Lances Ardentes jumelées",
+                "Bouclier Serpent (5+ Inv.)",
+                "Capacité : 12 figurines"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0
+        }
+    ]
+}

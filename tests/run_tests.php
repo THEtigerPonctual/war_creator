@@ -7,6 +7,7 @@ require_once dirname(__DIR__) . '/src/Auth.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
 require_once dirname(__DIR__) . '/src/CostCalculator.php';
 require_once dirname(__DIR__) . '/src/V6Validator.php';
+require_once dirname(__DIR__) . '/src/RulesEngine.php';
 require_once dirname(__DIR__) . '/src/RosterStore.php';
 require_once dirname(__DIR__) . '/src/Exporter.php';
 require_once dirname(__DIR__) . '/src/Analytics.php';
@@ -19,6 +20,7 @@ use WarCreator\Auth;
 use WarCreator\Repository;
 use WarCreator\CostCalculator;
 use WarCreator\V6Validator;
+use WarCreator\RulesEngine;
 use WarCreator\RosterStore;
 use WarCreator\Exporter;
 use WarCreator\Analytics;
@@ -1622,6 +1624,108 @@ try {
     $cascadedGone = $e->getCode() === 404;
 }
 assertTrue($authA->currentUser() === null && $cascadedGone, "Auth : suppression du compte supprime aussi ses listes en cascade (FK ON DELETE CASCADE)");
+
+// =========================================================================
+// TESTS TABLES SQL ARMÉES, MULTI-ÉDITIONS (V6/V7/V8/TOW) & WARHAMMER 40,000
+// =========================================================================
+$repoSql = new Repository(null, $dbOnline);
+$syncInfo = $repoSql->syncCatalogToDatabase(true);
+$sqlStats = $dbOnline->tableStats();
+assertTrue($sqlStats['game_editions'] === 6, "SQL game_editions : 6 éditions synchronisées (V6, V7, V8, TOW, 40K V4/V5, 40K V10)");
+assertTrue($sqlStats['armies'] === 33, "SQL armies : 33 armées en table SQL (25 Battle + 8 Warhammer 40K)");
+assertTrue($sqlStats['army_units'] >= 650, "SQL army_units : {$sqlStats['army_units']} unités indexées en SQL");
+assertTrue($sqlStats['army_magic_items'] >= 1000, "SQL army_magic_items : {$sqlStats['army_magic_items']} objets/reliques indexés en SQL");
+
+$armies40k = $repoSql->getArmiesIndex('w40k');
+assertTrue(count($armies40k) === 8, "Warhammer 40,000 : 8 factions officielles chargées depuis SQL");
+foreach ($armies40k as $m40k) {
+    $a40k = $repoSql->getArmy($m40k['id']);
+    $ok40k = count($a40k['units']) >= 8;
+    foreach ($a40k['units'] as $u40) {
+        if (empty($u40['profiles'][0]['M_v10']) || empty($u40['profiles'][0]['CO_v10'])) {
+            $ok40k = false;
+        }
+    }
+    assertTrue($ok40k, "40K {$m40k['id']} : " . count($a40k['units']) . " unités avec profils classiques V4/V5 + V10 complets");
+}
+
+$bestiary40k = $repoSql->getBestiary('w40k');
+assertTrue(count($bestiary40k) >= 75, "Bestiaire SQL 40K : " . count($bestiary40k) . " fiches techniques récupérées via JOIN SQL");
+
+$calcSql = new CostCalculator($repoSql);
+$v6Sql = new V6Validator($repoSql, $calcSql);
+$rulesEngine = new RulesEngine($repoSql, $calcSql, $v6Sql);
+$genMulti = new ArmyGenerator($repoSql, $v6Sql, $rulesEngine);
+
+// Test WFB V8 (Pourcentages : Base >= 25%, Seigneurs <= 25%)
+$v8UnderCore = $empireRoster;
+$v8UnderCore['edition_id'] = 'wfb_v8';
+$v8UnderCore['points_limit'] = 2000;
+$evV8 = $rulesEngine->validate($empire, $v8UnderCore);
+assertTrue($evV8['schema_type'] === 'percentages' && !$evV8['valid'] && count(array_filter($evV8['errors'], fn($e) => str_contains($e, '25 %'))) > 0, "Règles V8 : bloque une liste Empire sous le minimum de 25 % de Base");
+
+// Test WFB The Old World (Personnages réunis <= 50%, GB + objets autorisée)
+$evTow = $rulesEngine->validate($empire, array_merge($empireRoster, ['edition_id' => 'wfb_tow', 'points_limit' => 1200]));
+assertTrue($evTow['edition_id'] === 'wfb_tow' && $evTow['schema_type'] === 'percentages' && $evTow['valid'] === true, "Règles The Old World : liste Empire valide en pourcentages TOW (Perso <= 50%, Base >= 25%)");
+
+// Test Règles personnalisées (Custom Rules : autoriser un Seigneur sous 2000 pts en V6)
+$lordUnder2000 = $empireRoster;
+$lordUnder2000['points_limit'] = 1500;
+$evV6Strict1500 = $rulesEngine->validate($empire, $lordUnder2000);
+$lordUnder2000Custom = array_merge($lordUnder2000, ['custom_rules' => ['allow_lords_under_2000' => true]]);
+$evV6Custom1500 = $rulesEngine->validate($empire, $lordUnder2000Custom);
+assertTrue(!$evV6Strict1500['valid'] && $evV6Custom1500['valid'] && $evV6Custom1500['has_custom_rules'] === true, "Règles personnalisées : activer « Seigneur sous 2000 pts » rend valide la liste à 1500 pts");
+
+// Test Warhammer 40,000 V4/V5 (FOC classique : 1-2 QG, 2-6 Troupes)
+$smArmy = $repoSql->getArmy('w40k_space_marines');
+$smRoster = [
+    'game_system' => 'w40k',
+    'edition_id' => 'w40k_v4',
+    'army_id' => 'w40k_space_marines',
+    'name' => 'Compagnie Ultramarines',
+    'mode' => 'standard',
+    'points_limit' => 1500,
+    'entries' => [
+        ['uid' => 'hq1', 'unit_id' => 'sm_captain', 'size' => 1, 'is_general' => true, 'magic_items' => ['sm_honour_vehement']],
+        ['uid' => 'tr1', 'unit_id' => 'sm_intercessors', 'size' => 10, 'options' => ['sm_plasma']],
+        ['uid' => 'tr2', 'unit_id' => 'sm_assault_intercessors', 'size' => 10],
+        ['uid' => 'el1', 'unit_id' => 'sm_terminators', 'size' => 5],
+        ['uid' => 'hs1', 'unit_id' => 'sm_predator', 'size' => 1],
+    ]
+];
+$ev40kV4 = $rulesEngine->validate($smArmy, $smRoster);
+assertTrue($ev40kV4['valid'] === true && $ev40kV4['schema_type'] === 'foc_40k', "40K V4/V5 (FOC) : liste Space Marines valide (" . implode('; ', $ev40kV4['errors']) . ")");
+
+// Test Warhammer 40,000 V10 (Règle des 3 + Max 1 Amélioration/Perso)
+$smV10Bad = $smRoster;
+$smV10Bad['edition_id'] = 'w40k_v10';
+$smV10Bad['points_limit'] = 2000;
+$smV10Bad['entries'][] = ['uid' => 'el2', 'unit_id' => 'sm_terminators', 'size' => 5];
+$smV10Bad['entries'][] = ['uid' => 'el3', 'unit_id' => 'sm_terminators', 'size' => 5];
+$smV10Bad['entries'][] = ['uid' => 'el4', 'unit_id' => 'sm_terminators', 'size' => 5]; // 4e unité Terminator -> interdit par Règle des 3 !
+$ev40kV10Bad = $rulesEngine->validate($smArmy, $smV10Bad);
+assertTrue(!$ev40kV10Bad['valid'] && count(array_filter($ev40kV10Bad['errors'], fn($e) => str_contains($e, 'Règle des 3'))) > 0, "40K V10 : Règle des 3 bloque une 4e escouade de Terminators");
+
+// Auto-générateur 40K valide sur les 8 factions
+$gen40kOk = 0;
+foreach ($armies40k as $m40k) {
+    $a40k = $repoSql->getArmy($m40k['id']);
+    $g40k = $genMulti->generate($a40k, 1500, 'equilibree', 'standard', 'w40k_v10');
+    if ($g40k['evaluation']['valid'] && $g40k['evaluation']['total_points'] > 0 && $g40k['evaluation']['total_points'] <= 1500) {
+        $gen40kOk++;
+    }
+}
+assertTrue($gen40kOk === 8, "Générateur Auto 40K V10 : {$gen40kOk}/8 factions génèrent une liste 100 % valide");
+
+// Sauvegarde en SQL liée au compte avec game_system, edition_id et custom_rules
+$saved40k = $storeOnline->saveRoster($uB['id'], array_merge($smRoster, ['edition_id' => 'w40k_v10', 'custom_rules' => ['max_enhancements' => 4]]), $smArmy, $ev40kV4);
+$loaded40k = $storeOnline->loadRoster($saved40k['id'], $uB['id']);
+assertTrue(
+    $loaded40k['game_system'] === 'w40k'
+    && $loaded40k['edition_id'] === 'w40k_v10'
+    && ($loaded40k['custom_rules']['max_enhancements'] ?? 0) === 4,
+    "RosterStore SQL : sauvegarde & chargement d'une liste 40K V10 + règles personnalisées liée au compte"
+);
 
 echo "\n====================================\n";
 echo "RÉSULTAT : {$passed} PASS / {$failed} FAIL\n";

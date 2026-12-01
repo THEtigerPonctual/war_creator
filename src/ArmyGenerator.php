@@ -7,19 +7,24 @@ class ArmyGenerator
 {
     private Repository $repo;
     private V6Validator $validator;
+    private ?RulesEngine $rulesEngine;
 
-    public function __construct(Repository $repo, V6Validator $validator)
+    public function __construct(Repository $repo, V6Validator $validator, ?RulesEngine $rulesEngine = null)
     {
         $this->repo = $repo;
         $this->validator = $validator;
+        $this->rulesEngine = $rulesEngine;
     }
 
     /**
-     * Génère automatiquement une liste d'armée 100 % VALIDE V6 pour n'importe laquelle des 17 armées.
+     * Génère automatiquement une liste d'armée valide (WFB V6/V7/V8/TOW ou Warhammer 40,000 V4/V5/V10).
      * Styles : equilibree | assaut | tir | magie
      */
-    public function generate(array $army, int $pointsLimit = 2000, string $style = 'equilibree', string $mode = 'standard'): array
+    public function generate(array $army, int $pointsLimit = 2000, string $style = 'equilibree', string $mode = 'standard', string $editionId = ''): array
     {
+        if (($army['game_system'] ?? 'wfb') === 'w40k') {
+            return $this->generate40k($army, $pointsLimit, $style, $mode, $editionId);
+        }
         $armyId = $army['id'];
         if ($mode === 'border_patrol') {
             $pointsLimit = min(500, max(300, $pointsLimit));
@@ -339,19 +344,25 @@ class ArmyGenerator
         ];
         $rosterName = ($mode === 'border_patrol' ? 'Patrouille Frontalière' : ($styleNames[$style] ?? 'Ost')) . ' — ' . $army['name'];
 
+        $edId = $editionId !== '' ? $editionId : 'wfb_v6';
         $roster = [
             'id' => null,
+            'game_system' => 'wfb',
+            'edition_id' => $edId,
             'army_id' => $armyId,
             'name' => $rosterName,
             'mode' => $mode,
             'points_limit' => $pointsLimit,
             'allow_special_characters' => false,
             'chaos_general_faction' => 'mortal',
-            'notes' => "Liste générée automatiquement selon les règles officielles Warhammer Battle V6 ({$pointsLimit} pts).",
+            'custom_rules' => [],
+            'notes' => "Liste générée automatiquement ({$edId} — {$pointsLimit} pts).",
             'entries' => $entries,
         ];
 
-        $eval = $this->validator->validate($army, $roster);
+        $eval = ($this->rulesEngine !== null)
+            ? $this->rulesEngine->validate($army, $roster)
+            : $this->validator->validate($army, $roster);
         return ['roster' => $roster, 'evaluation' => $eval];
     }
 
@@ -626,6 +637,160 @@ class ArmyGenerator
             if ($v > $max) $max = $v;
         }
         return $max;
+    }
+
+    private function generate40k(array $army, int $pointsLimit, string $style, string $mode, string $editionId): array
+    {
+        $edId = $editionId !== '' ? $editionId : 'w40k_v10';
+        $isPatrol = ($mode === 'patrol_40k');
+        $pointsLimit = $isPatrol ? max(300, min(1000, $pointsLimit)) : max(500, min(6000, $pointsLimit));
+
+        $units = array_values(array_filter($army['units'] ?? [], fn($u) => empty($u['is_special_character'])));
+        $bySlot = ['hq' => [], 'troops' => [], 'elites' => [], 'fast_attack' => [], 'heavy_support' => [], 'transport' => []];
+        foreach ($units as $u) {
+            if (isset($bySlot[$u['slot']])) {
+                $bySlot[$u['slot']][] = $u;
+            }
+        }
+        $lores = $this->repo->getLoresForArmy($army);
+        $defaultLore = $lores[0]['name'] ?? '';
+        $magicItems = array_values($this->repo->getMagicItemsForArmy($army));
+
+        $entries = [];
+        $seq = 1;
+        $unitCounts = [];
+
+        $makeEntry = function (array $u, bool $isWarlord = false) use (&$seq, $defaultLore): array {
+            $includedCmds = array_values(array_map(
+                fn($c) => $c['id'],
+                array_filter($u['command_group'] ?? [], fn($c) => !empty($c['included']))
+            ));
+            return [
+                'uid' => 'gen40k_' . ($seq++),
+                'unit_id' => $u['id'],
+                'custom_name' => '',
+                'size' => $u['variable_size'] ? max(1, (int)$u['min_size']) : max(1, (int)($u['min_size'] ?? 1)),
+                'options' => [],
+                'command' => $includedCmds,
+                'mount' => null,
+                'wizard_level' => !empty($u['magic']['is_wizard']) ? (int)$u['magic']['base_level'] : 0,
+                'lore' => !empty($u['magic']['is_wizard']) ? $defaultLore : '',
+                'is_general' => $isWarlord,
+                'is_bsb' => false,
+                'magic_items' => [],
+            ];
+        };
+
+        $validate = function (array $cur) use ($army, $pointsLimit, $mode, $edId): array {
+            $payload = [
+                'game_system' => 'w40k',
+                'edition_id' => $edId,
+                'army_id' => $army['id'],
+                'name' => "Force {$army['name']}",
+                'mode' => $mode,
+                'points_limit' => $pointsLimit,
+                'allow_special_characters' => false,
+                'entries' => $cur,
+            ];
+            if ($this->rulesEngine !== null) {
+                return $this->rulesEngine->validate($army, $payload);
+            }
+            return $this->validator->validate($army, $payload);
+        };
+
+        $tryAdd = function (array $u, bool $isWarlord = false) use (&$entries, &$unitCounts, $makeEntry, $validate, $pointsLimit): bool {
+            $maxCopies = in_array($u['slot'], ['troops', 'transport'], true) ? 6 : 3;
+            if (($unitCounts[$u['id']] ?? 0) >= $maxCopies) {
+                return false;
+            }
+            $candidate = $entries;
+            $candidate[] = $makeEntry($u, $isWarlord);
+            $ev = $validate($candidate);
+            if ($ev['total_points'] <= $pointsLimit) {
+                $entries = $candidate;
+                $unitCounts[$u['id']] = ($unitCounts[$u['id']] ?? 0) + 1;
+                return true;
+            }
+            return false;
+        };
+
+        // 1. 1 QG Seigneur de Guerre
+        if (!empty($bySlot['hq'])) {
+            $hqList = $bySlot['hq'];
+            usort($hqList, fn($a, $b) => ($a['base_cost'] <=> $b['base_cost']));
+            $pick = ($style === 'magie')
+                ? ($this->findFirst($hqList, fn($u) => !empty($u['magic']['is_wizard'])) ?? $hqList[0])
+                : $hqList[0];
+            $tryAdd($pick, true);
+            // Ajouter 1 Amélioration si budget dispo
+            if (!empty($entries) && !empty($magicItems)) {
+                $test = $entries;
+                $test[0]['magic_items'][] = $magicItems[0]['id'];
+                if ($validate($test)['total_points'] <= $pointsLimit) {
+                    $entries = $test;
+                }
+            }
+        }
+
+        // 2. Troupes obligatoires (2 en standard, 1 en patrouille)
+        $minTroops = $isPatrol ? 1 : 2;
+        if (!empty($bySlot['troops'])) {
+            for ($i = 0; $i < $minTroops; $i++) {
+                $t = $bySlot['troops'][$i % count($bySlot['troops'])];
+                $tryAdd($t, false);
+            }
+        }
+
+        // 3. Remplir selon le style jusqu'au budget
+        $orderByStyle = match ($style) {
+            'assaut' => ['elites', 'fast_attack', 'troops', 'transport', 'heavy_support', 'hq'],
+            'tir' => ['heavy_support', 'elites', 'troops', 'fast_attack', 'transport', 'hq'],
+            'magie' => ['hq', 'elites', 'troops', 'heavy_support', 'fast_attack'],
+            default => ['elites', 'heavy_support', 'fast_attack', 'troops', 'transport', 'hq'],
+        };
+
+        $maxPerSlot = $isPatrol
+            ? ['hq' => 1, 'troops' => 3, 'elites' => 1, 'fast_attack' => 0, 'heavy_support' => 0, 'transport' => 1]
+            : ['hq' => 2, 'troops' => 5, 'elites' => 3, 'fast_attack' => 3, 'heavy_support' => 3, 'transport' => 2];
+
+        $slotAdded = ['hq' => 1, 'troops' => min($minTroops, count($entries)), 'elites' => 0, 'fast_attack' => 0, 'heavy_support' => 0, 'transport' => 0];
+
+        for ($round = 0; $round < 8; $round++) {
+            $progress = false;
+            foreach ($orderByStyle as $sk) {
+                if (empty($bySlot[$sk]) || ($slotAdded[$sk] ?? 0) >= ($maxPerSlot[$sk] ?? 3)) {
+                    continue;
+                }
+                if ($isPatrol && in_array($sk, ['elites', 'fast_attack', 'heavy_support'], true) && ($slotAdded['elites'] + $slotAdded['fast_attack'] + $slotAdded['heavy_support']) >= 1) {
+                    continue;
+                }
+                $u = $bySlot[$sk][$round % count($bySlot[$sk])];
+                if ($tryAdd($u, false)) {
+                    $slotAdded[$sk] = ($slotAdded[$sk] ?? 0) + 1;
+                    $progress = true;
+                }
+            }
+            if (!$progress) {
+                break;
+            }
+        }
+
+        $styleLabels = ['equilibree' => 'Équilibrée', 'assaut' => 'Assaut', 'tir' => 'Appui-Feu', 'magie' => 'Psychique'];
+        $roster = [
+            'id' => null,
+            'game_system' => 'w40k',
+            'edition_id' => $edId,
+            'army_id' => $army['id'],
+            'name' => "Force {$army['name']} (" . ($styleLabels[$style] ?? 'Auto') . ")",
+            'mode' => $mode,
+            'points_limit' => $pointsLimit,
+            'allow_special_characters' => false,
+            'custom_rules' => [],
+            'notes' => "Liste générée automatiquement ({$edId}).",
+            'entries' => $entries,
+        ];
+        $evaluation = $validate($entries);
+        return ['roster' => $roster, 'evaluation' => $evaluation];
     }
 
     private function getMaxLd(?array $entry, array $units): int

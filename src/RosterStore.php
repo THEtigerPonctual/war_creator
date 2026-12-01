@@ -18,7 +18,7 @@ class RosterStore
     {
         $pdo = $this->db->pdo();
         $stmt = $pdo->prepare('
-            SELECT id, user_id, name, army_id, army_name, mode, points_limit,
+            SELECT id, user_id, name, game_system, edition_id, army_id, army_name, mode, points_limit,
                    total_points, character_count, unit_count, valid, is_public,
                    created_at, updated_at
             FROM rosters
@@ -33,6 +33,8 @@ class RosterStore
             $items[] = [
                 'id' => (string)$row['id'],
                 'name' => (string)$row['name'],
+                'game_system' => (string)($row['game_system'] ?? 'wfb'),
+                'edition_id' => (string)($row['edition_id'] ?? 'wfb_v6'),
                 'army_id' => (string)$row['army_id'],
                 'army_name' => (string)$row['army_name'],
                 'points_limit' => (int)$row['points_limit'],
@@ -77,6 +79,13 @@ class RosterStore
         if (!is_array($entries)) {
             $entries = [];
         }
+        $customRules = null;
+        if (!empty($row['custom_rules_json'])) {
+            $decodedRules = json_decode((string)$row['custom_rules_json'], true);
+            if (is_array($decodedRules)) {
+                $customRules = $decodedRules;
+            }
+        }
 
         return [
             'id' => (string)$row['id'],
@@ -85,12 +94,15 @@ class RosterStore
             'is_owner' => $isOwner,
             'is_public' => $isPublic,
             'name' => (string)$row['name'],
+            'game_system' => (string)($row['game_system'] ?? 'wfb'),
+            'edition_id' => (string)($row['edition_id'] ?? 'wfb_v6'),
             'army_id' => (string)$row['army_id'],
             'army_name' => (string)$row['army_name'],
             'mode' => (string)$row['mode'],
             'points_limit' => (int)$row['points_limit'],
             'allow_special_characters' => (bool)$row['allow_special_characters'],
             'chaos_general_faction' => $row['chaos_general_faction'] !== null ? (string)$row['chaos_general_faction'] : null,
+            'custom_rules' => $customRules ?? [],
             'total_points' => (int)$row['total_points'],
             'character_count' => (int)$row['character_count'],
             'unit_count' => (int)$row['unit_count'],
@@ -111,12 +123,22 @@ class RosterStore
         if ($name === '') {
             $name = 'Armée ' . $army['name'];
         }
-        $mode = (($payload['mode'] ?? 'standard') === 'border_patrol') ? 'border_patrol' : 'standard';
+        $gameSystem = (string)($army['game_system'] ?? ($payload['game_system'] ?? 'wfb'));
+        $editionId = (string)($payload['edition_id'] ?? ($evaluation['edition_id'] ?? ($gameSystem === 'w40k' ? 'w40k_v10' : 'wfb_v6')));
+        $allowedModes = ['standard', 'border_patrol', 'patrol_40k', 'narrative'];
+        $rawMode = (string)($payload['mode'] ?? 'standard');
+        $mode = in_array($rawMode, $allowedModes, true) ? $rawMode : 'standard';
+
         $pointsLimit = max(100, min(50000, (int)($payload['points_limit'] ?? 2000)));
         $allowSpecial = !empty($payload['allow_special_characters']) ? 1 : 0;
         $chaosFaction = isset($evaluation['chaos_general_faction']) && $evaluation['chaos_general_faction'] !== ''
             ? (string)$evaluation['chaos_general_faction']
             : null;
+        $customRules = is_array($payload['custom_rules'] ?? null) ? $payload['custom_rules'] : [];
+        $customRulesJson = !empty($customRules)
+            ? json_encode($customRules, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+            : null;
+
         $totalPoints = (int)($evaluation['total_points'] ?? 0);
         $charCount = (int)($evaluation['character_count'] ?? 0);
         $unitCount = (int)($evaluation['unit_count'] ?? 0);
@@ -144,36 +166,35 @@ class RosterStore
 
             $upd = $pdo->prepare('
                 UPDATE rosters
-                SET name = ?, army_id = ?, army_name = ?, mode = ?, points_limit = ?,
-                    allow_special_characters = ?, chaos_general_faction = ?,
+                SET name = ?, game_system = ?, edition_id = ?, army_id = ?, army_name = ?, mode = ?, points_limit = ?,
+                    allow_special_characters = ?, chaos_general_faction = ?, custom_rules_json = ?,
                     total_points = ?, character_count = ?, unit_count = ?, valid = ?,
                     is_public = ?, notes = ?, entries_json = ?, updated_at = ?
                 WHERE id = ? AND user_id = ?
             ');
             $upd->execute([
-                $name, (string)$army['id'], (string)$army['name'], $mode, $pointsLimit,
-                $allowSpecial, $chaosFaction,
+                $name, $gameSystem, $editionId, (string)$army['id'], (string)$army['name'], $mode, $pointsLimit,
+                $allowSpecial, $chaosFaction, $customRulesJson,
                 $totalPoints, $charCount, $unitCount, $valid,
                 $isPublic, $notes, $entriesJson, $nowDb,
                 $id, $userId,
             ]);
             $createdAt = (string)$existing['created_at'];
         } else {
-            // Either new roster, or cloning a public roster belonging to someone else
             $id = $this->generateId($name !== '' ? $name : (string)$army['id']);
             $isPublic = !empty($payload['is_public']) ? 1 : 0;
 
             $ins = $pdo->prepare('
                 INSERT INTO rosters (
-                    id, user_id, name, army_id, army_name, mode, points_limit,
-                    allow_special_characters, chaos_general_faction,
+                    id, user_id, name, game_system, edition_id, army_id, army_name, mode, points_limit,
+                    allow_special_characters, chaos_general_faction, custom_rules_json,
                     total_points, character_count, unit_count, valid, is_public,
                     notes, entries_json, created_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ');
             $ins->execute([
-                $id, $userId, $name, (string)$army['id'], (string)$army['name'], $mode, $pointsLimit,
-                $allowSpecial, $chaosFaction,
+                $id, $userId, $name, $gameSystem, $editionId, (string)$army['id'], (string)$army['name'], $mode, $pointsLimit,
+                $allowSpecial, $chaosFaction, $customRulesJson,
                 $totalPoints, $charCount, $unitCount, $valid, $isPublic,
                 $notes, $entriesJson, $nowDb, $nowDb,
             ]);
@@ -186,12 +207,15 @@ class RosterStore
             'is_owner' => true,
             'is_public' => (bool)$isPublic,
             'name' => $name,
+            'game_system' => $gameSystem,
+            'edition_id' => $editionId,
             'army_id' => (string)$army['id'],
             'army_name' => (string)$army['name'],
             'mode' => $mode,
             'points_limit' => $pointsLimit,
             'allow_special_characters' => (bool)$allowSpecial,
             'chaos_general_faction' => $chaosFaction,
+            'custom_rules' => $customRules,
             'total_points' => $totalPoints,
             'character_count' => $charCount,
             'unit_count' => $unitCount,

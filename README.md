@@ -1,6 +1,21 @@
-# War Creator — Warhammer Battle V6 (2000–2006)
+# War Creator — Warhammer Battle (V6 / V7 / V8 / The Old World) & Warhammer 40,000 (V4/V5 & V10)
 
-Créateur de listes d'armée en **PHP 8 + JavaScript** basé sur les règles officielles et les Livres d'Armée complets de **Warhammer Fantasy Battles 6e édition (V6 — 2000 à 2006)**, incluant la période **2003** ainsi que les sorties de fin d'édition (Bretonnie 2004, Royaumes Ogres et Elfes Sylvains 2005, Nains révisé 2006).
+Créateur de listes d'armée multi-éditions en **PHP 8 + JavaScript + SQL (MySQL / SQLite)** pour **Warhammer Fantasy Battles** (V6, V7, V8, The Old World) et **Warhammer 40,000** (V4/V5 Classique & V10 Moderne), avec **version téléphone dédiée**, **moteur de règles personnalisable par version**, **comptes utilisateurs** et **catalogue complet stocké en tables SQL**.
+
+## Nouveautés majeures
+
+- **Base de données SQL complète** (`database/schema.sql`, `src/Database.php`, `scripts/migrate.php`) :
+  - `users` : comptes utilisateurs (inscription, connexion, profil, préférences).
+  - `rosters` : listes d'armée sauvegardées liées au compte (`user_id`, système de jeu, édition, règles personnalisées, partage public/privé).
+  - `game_editions` : les 6 éditions officielles et leurs règles par défaut.
+  - `armies`, `army_units`, `army_magic_items` : les **33 armées** (25 Battle + 8 Warhammer 40K), **690 unités** et **1 151 objets / reliques** synchronisés en SQL.
+- **Warhammer 40,000 intégré (8 factions)** : Space Marines, Astra Militarum, Space Marines du Chaos, Orks, Aeldari, Tyranides, Nécrons et Empire T'au — avec profils classiques V4/V5 (`CC/CT/F/E/PV/I/A/Cd/Svg`) et fiches techniques V10 (`M/E/Svg/PV/Cd/CO`), générateur automatique 40K, export et fiche PDF.
+- **Multi-versions & Règles modulables** (`src/RulesEngine.php`, bouton **⚙️ Règles**) :
+  - **Warhammer Battle V6** (choix/slots BRB p. 240 + Patrouille 500 pts), **V7** (rangs de 5), **V8** (pourcentages 25/25/25+/50/25 % + doublons max 3 Spé / 2 Rare), **The Old World** (Personnages ≤ 50 %, Base ≥ 25 %, Mercenaires ≤ 20 %), **40K V4/V5** (FOC 1–2 QG / 2–6 Troupes / 0–3 Élite-AR-Soutien) et **40K V10** (Seigneur de Guerre, Règle des 3 / Ligne 6, max 3 Améliorations).
+  - Personnalisation libre des règles par version (pourcentages, slots, Commandement strict, Seigneurs sous 2 000 pts, mode Jeu Libre/Narratif) sauvegardée avec la liste.
+- **Interface stabilisée & Version Téléphone complète** :
+  - Correction des problèmes d'interface (anti-race-condition sur la validation live, préservation du focus et du scroll dans l'éditeur, menus déroulants protégés contre les débordements).
+  - Sur smartphone (`<= 860px`) : barre de navigation fixe en bas (`Catalogue`, `Ma Liste`, `Éditeur`, `Outils`), résumé pliable en haut, tiroir d'outils mobile et modales adaptées au tactile.
 
 ## Armées officielles incluses (25 armées : 17 Livres d'Armée + 8 Armées Spéciales & Campagnes V6)
 

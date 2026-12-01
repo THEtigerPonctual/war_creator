@@ -27,18 +27,23 @@ import {
     openAuthModal,
     openAccountModal
 } from './auth_ui.js';
+import { openRulesEditorModal } from './rules_ui.js';
 
-const DRAFT_KEY = 'war_creator_v6_draft';
+const DRAFT_KEY = 'war_creator_draft_v8';
 
 const state = {
     user: null,
     csrfToken: null,
     allowRegistration: true,
     dbDriver: null,
+    gameSystems: [],
+    editions: [],
     rules: null,
+    rulesBySystem: {},
     armiesIndex: [],
+    armiesBySystem: { wfb: [], w40k: [] },
     templates: [],
-    bestiaryCache: null,
+    bestiaryCache: {},
     army: null,
     mercenaries: [],
     magicItems: [],
@@ -55,26 +60,72 @@ const state = {
     lastSnapshot: null,
     roster: {
         id: null,
+        game_system: 'wfb',
+        edition_id: 'wfb_v6',
         army_id: 'empire',
         name: "Ost de l'Empire",
         mode: 'standard',
         points_limit: 2000,
         allow_special_characters: false,
         chaos_general_faction: 'mortal',
+        custom_rules: {},
         notes: '',
         entries: []
     }
 };
 
 let evalTimer = null;
+let evalSeq = 0;
+let evalController = null;
 let lastCatalogKey = null;
 let lastRosterArmyId = null;
+
+function isMobileViewport() {
+    return window.innerWidth <= 860;
+}
+
+function getActiveEdition() {
+    return (state.editions || []).find(e => e.id === state.roster.edition_id)
+        || (state.editions || []).find(e => e.game_system === state.roster.game_system)
+        || state.editions[0]
+        || { id: 'wfb_v6', game_system: 'wfb', name: 'Warhammer Battle V6', short_label: 'V6 • 2000–2006', presets: [], modes: [] };
+}
+
+function getActiveRules() {
+    return state.rulesBySystem[state.roster.game_system] || state.rules;
+}
+
+function setMobileTab(tab) {
+    const valid = ['catalog', 'roster', 'editor'].includes(tab) ? tab : 'roster';
+    document.body.dataset.mobileTab = valid;
+    document.querySelectorAll('[data-mobile-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mobileNav === valid);
+    });
+}
+
+function closeMobileDrawer() {
+    document.getElementById('mobileDrawerBackdrop')?.classList.add('hidden');
+}
 
 function closeAllDropdowns() {
     document.querySelectorAll('.nav-dropdown.open').forEach(dd => {
         dd.classList.remove('open');
         dd.querySelector('.nav-dropdown-toggle')?.setAttribute('aria-expanded', 'false');
     });
+}
+
+function clampDropdownPosition(dd) {
+    const menu = dd.querySelector('.nav-dropdown-menu');
+    if (!menu) return;
+    menu.classList.remove('nav-dropdown-right');
+    if (dd.id === 'ddAccount') {
+        menu.classList.add('nav-dropdown-right');
+        return;
+    }
+    const rect = menu.getBoundingClientRect();
+    if (rect.right > window.innerWidth - 10) {
+        menu.classList.add('nav-dropdown-right');
+    }
 }
 
 async function apiGet(query) {
@@ -90,17 +141,19 @@ async function apiGet(query) {
     return data;
 }
 
-async function apiPost(action, body) {
+async function apiPost(action, body, signal = null) {
     const headers = { 'Content-Type': 'application/json' };
     if (state.csrfToken) {
         headers['X-CSRF-Token'] = state.csrfToken;
     }
-    const res = await fetch(`api.php?action=${encodeURIComponent(action)}`, {
+    const opts = {
         method: 'POST',
         credentials: 'same-origin',
         headers,
         body: JSON.stringify(body ?? {})
-    });
+    };
+    if (signal) opts.signal = signal;
+    const res = await fetch(`api.php?action=${encodeURIComponent(action)}`, opts);
     const data = await res.json();
     if (!res.ok || data.ok === false) {
         const err = new Error(data.error || 'Erreur serveur PHP');
@@ -130,12 +183,13 @@ async function performUndo() {
     if (state.undoStack.length === 0) return;
     state.redoStack.push(JSON.stringify(state.roster));
     const prev = JSON.parse(state.undoStack.pop());
-    const armyChanged = prev.army_id !== state.roster.army_id;
+    const armyChanged = prev.army_id !== state.roster.army_id || prev.game_system !== state.roster.game_system;
     state.roster = prev;
     if (!state.roster.entries.some(e => e.uid === state.selectedUid)) {
         state.selectedUid = state.roster.entries[0]?.uid || null;
     }
     updateUndoRedoButtons();
+    syncGameSystemUi();
     if (armyChanged) await loadArmy(state.roster.army_id, true);
     else syncConfigInputs();
     await evaluateNow();
@@ -146,12 +200,13 @@ async function performRedo() {
     if (state.redoStack.length === 0) return;
     state.undoStack.push(JSON.stringify(state.roster));
     const next = JSON.parse(state.redoStack.pop());
-    const armyChanged = next.army_id !== state.roster.army_id;
+    const armyChanged = next.army_id !== state.roster.army_id || next.game_system !== state.roster.game_system;
     state.roster = next;
     if (!state.roster.entries.some(e => e.uid === state.selectedUid)) {
         state.selectedUid = state.roster.entries[0]?.uid || null;
     }
     updateUndoRedoButtons();
+    syncGameSystemUi();
     if (armyChanged) await loadArmy(state.roster.army_id, true);
     else syncConfigInputs();
     await evaluateNow();
@@ -159,11 +214,12 @@ async function performRedo() {
 }
 
 async function ensureBestiary() {
-    if (!state.bestiaryCache) {
-        const res = await apiGet('action=bestiary');
-        state.bestiaryCache = res.units || [];
+    const sys = state.roster.game_system || 'wfb';
+    if (!state.bestiaryCache[sys]) {
+        const res = await apiGet(`action=bestiary&game_system=${encodeURIComponent(sys)}`);
+        state.bestiaryCache[sys] = res.units || [];
     }
-    return state.bestiaryCache;
+    return state.bestiaryCache[sys];
 }
 
 async function init() {
@@ -174,8 +230,15 @@ async function init() {
         state.csrfToken = boot.csrf_token || null;
         state.allowRegistration = boot.allow_registration !== false;
         state.dbDriver = boot.db_driver || null;
+        state.gameSystems = boot.game_systems || [];
+        state.editions = boot.editions || [];
         state.rules = boot.rules;
+        state.rulesBySystem = boot.rules_by_system || { wfb: boot.rules };
         state.armiesIndex = boot.armies || [];
+        state.armiesBySystem = boot.armies_by_system || {
+            wfb: state.armiesIndex.filter(a => (a.game_system || 'wfb') === 'wfb'),
+            w40k: state.armiesIndex.filter(a => a.game_system === 'w40k')
+        };
         state.savedRosters = boot.rosters || [];
         state.templates = boot.templates || [];
         renderAccountBar();
@@ -191,45 +254,62 @@ async function init() {
         if (sharedRosterId) {
             try {
                 const res = await apiGet(`action=roster&id=${encodeURIComponent(sharedRosterId)}`);
-                const r = res.roster;
-                state.roster = {
-                    id: r.is_owner ? r.id : null,
-                    army_id: r.army_id,
-                    name: r.name,
-                    mode: r.mode || 'standard',
-                    points_limit: r.points_limit || 2000,
-                    allow_special_characters: !!r.allow_special_characters,
-                    chaos_general_faction: r.chaos_general_faction || 'mortal',
-                    notes: r.notes || '',
-                    entries: r.entries || []
-                };
-                state.selectedUid = state.roster.entries[0]?.uid || null;
+                applyLoadedRoster(res.roster, res.roster.is_owner ? res.roster.id : null);
                 loadedFromUrl = true;
-                const byText = r.author_username && !r.is_owner ? ` (par ${r.author_username})` : '';
-                showToast(`Liste « ${r.name} » chargée${byText}.`);
+                const byText = res.roster.author_username && !res.roster.is_owner ? ` (par ${res.roster.author_username})` : '';
+                showToast(`Liste « ${res.roster.name} » chargée${byText}.`);
             } catch (urlErr) {
                 showToast(urlErr.message, true);
             }
         }
 
         if (!loadedFromUrl) {
-            const savedDraft = localStorage.getItem(DRAFT_KEY);
+            const savedDraft = localStorage.getItem(DRAFT_KEY) || localStorage.getItem('war_creator_v6_draft');
             if (savedDraft) {
                 try {
                     const parsed = JSON.parse(savedDraft);
                     if (parsed && parsed.army_id && state.armiesIndex.some(a => a.id === parsed.army_id)) {
-                        state.roster = { ...state.roster, ...parsed };
+                        const meta = state.armiesIndex.find(a => a.id === parsed.army_id);
+                        const sys = parsed.game_system || meta?.game_system || 'wfb';
+                        state.roster = {
+                            ...state.roster,
+                            ...parsed,
+                            game_system: sys,
+                            edition_id: parsed.edition_id || (sys === 'w40k' ? 'w40k_v10' : 'wfb_v6'),
+                            custom_rules: parsed.custom_rules || {}
+                        };
                     }
                 } catch { /* ignore broken draft */ }
             }
         }
 
+        syncGameSystemUi();
         syncConfigInputs();
         await loadArmy(state.roster.army_id, false);
         await evaluateNow();
     } catch (err) {
         showToast(err.message, true);
     }
+}
+
+function applyLoadedRoster(r, forcedId) {
+    const meta = state.armiesIndex.find(a => a.id === r.army_id);
+    const sys = r.game_system || meta?.game_system || 'wfb';
+    state.roster = {
+        id: forcedId,
+        game_system: sys,
+        edition_id: r.edition_id || (sys === 'w40k' ? 'w40k_v10' : 'wfb_v6'),
+        army_id: r.army_id,
+        name: r.name || 'Liste chargée',
+        mode: r.mode || 'standard',
+        points_limit: r.points_limit || 2000,
+        allow_special_characters: !!r.allow_special_characters,
+        chaos_general_faction: r.chaos_general_faction || 'mortal',
+        custom_rules: r.custom_rules || {},
+        notes: r.notes || '',
+        entries: r.entries || []
+    };
+    state.selectedUid = state.roster.entries[0]?.uid || null;
 }
 
 function renderAccountBar() {
@@ -344,6 +424,224 @@ async function openRostersManager() {
     showSavedRostersDialog();
 }
 
+function openRulesModalFlow() {
+    openRulesEditorModal({
+        state,
+        onSelectEdition: async (nextEdId) => {
+            await switchEdition(nextEdId);
+        },
+        onApplyCustomRules: async (customRules) => {
+            pushUndoSnapshot();
+            state.roster.custom_rules = customRules;
+            await evaluateNow();
+        },
+        onResetRules: async () => {
+            pushUndoSnapshot();
+            state.roster.custom_rules = {};
+            await evaluateNow();
+        }
+    });
+}
+
+async function switchGameSystem(nextSys) {
+    if (nextSys === state.roster.game_system) return;
+    if (state.roster.entries.length > 0) {
+        const label = nextSys === 'w40k' ? 'Warhammer 40,000' : 'Warhammer Battle';
+        if (!confirm(`Passer sur ${label} va démarrer une nouvelle liste. Continuer ?`)) {
+            return;
+        }
+    }
+    pushUndoSnapshot();
+    const sysEditions = state.editions.filter(e => e.game_system === nextSys);
+    const defaultEd = nextSys === 'w40k'
+        ? (sysEditions.find(e => e.id === 'w40k_v10') || sysEditions[0])
+        : (sysEditions.find(e => e.id === 'wfb_v6') || sysEditions[0]);
+    const sysArmies = state.armiesBySystem[nextSys] || [];
+    const firstArmy = sysArmies[0];
+
+    state.roster = {
+        id: null,
+        game_system: nextSys,
+        edition_id: defaultEd ? defaultEd.id : (nextSys === 'w40k' ? 'w40k_v10' : 'wfb_v6'),
+        army_id: firstArmy ? firstArmy.id : 'empire',
+        name: firstArmy ? (nextSys === 'w40k' ? `Force — ${firstArmy.name}` : `Ost — ${firstArmy.name}`) : 'Nouvelle armée',
+        mode: 'standard',
+        points_limit: defaultEd?.default_points || 2000,
+        allow_special_characters: false,
+        chaos_general_faction: 'mortal',
+        custom_rules: {},
+        notes: '',
+        entries: []
+    };
+    state.selectedUid = null;
+    syncGameSystemUi();
+    syncConfigInputs();
+    if (firstArmy) {
+        await loadArmy(firstArmy.id, true);
+    }
+    await evaluateNow();
+    showToast(`Système actif : ${nextSys === 'w40k' ? 'Warhammer 40,000' : 'Warhammer Battle'} (${defaultEd?.name || ''})`);
+}
+
+async function switchEdition(nextEdId) {
+    const ed = state.editions.find(e => e.id === nextEdId);
+    if (!ed) return;
+    pushUndoSnapshot();
+    state.roster.edition_id = ed.id;
+    state.roster.custom_rules = {};
+    // Ajuster le mode si non supporté par la nouvelle version
+    const validModes = (ed.modes || []).map(m => m.id);
+    if (validModes.length > 0 && !validModes.includes(state.roster.mode)) {
+        state.roster.mode = validModes[0];
+    }
+    syncGameSystemUi();
+    syncConfigInputs();
+    renderCatalog();
+    await evaluateNow();
+    showToast(`Version active : ${ed.name}`);
+}
+
+function populateArmySelect() {
+    const sys = state.roster.game_system || 'wfb';
+    const sel = document.getElementById('armySelect');
+    const only2003 = sys === 'wfb' && document.getElementById('filterEra2003')?.checked;
+    const baseList = state.armiesBySystem[sys] || [];
+    const list = only2003 ? baseList.filter(a => a.era_2003) : baseList;
+
+    let optHtml = '';
+    if (sys === 'w40k') {
+        optHtml = `<optgroup label="Factions Warhammer 40,000">${list.map(a =>
+            `<option value="${escapeHtml(a.id)}">${escapeHtml(`${a.emblem} ${a.name}`)}</option>`
+        ).join('')}</optgroup>`;
+    } else {
+        const mainList = list.filter(a => !a.is_special_army);
+        const specList = list.filter(a => a.is_special_army);
+        if (mainList.length > 0) {
+            optHtml += `<optgroup label="Livres d'Armée Officiels">${mainList.map(a =>
+                `<option value="${escapeHtml(a.id)}">${escapeHtml(`${a.emblem} ${a.name} (${a.year})`)}</option>`
+            ).join('')}</optgroup>`;
+        }
+        if (specList.length > 0) {
+            optHtml += `<optgroup label="Armées Spéciales & Campagnes">${specList.map(a =>
+                `<option value="${escapeHtml(a.id)}">${escapeHtml(`${a.emblem} ${a.name} (${a.year})`)}</option>`
+            ).join('')}</optgroup>`;
+        }
+    }
+    sel.innerHTML = optHtml;
+    if (list.some(a => a.id === state.roster.army_id)) {
+        sel.value = state.roster.army_id;
+    } else if (list.length > 0) {
+        sel.value = list[0].id;
+    }
+}
+
+function syncGameSystemUi() {
+    const sys = state.roster.game_system || 'wfb';
+    const is40k = sys === 'w40k';
+    const ed = getActiveEdition();
+
+    document.body.dataset.game = sys;
+    document.querySelectorAll('[data-game-switch]').forEach(btn => {
+        const active = btn.dataset.gameSwitch === sys;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    const crest = document.getElementById('brandCrest');
+    if (crest) crest.textContent = is40k ? '🦅' : '⚔️';
+    const pill = document.getElementById('headerEditionPill');
+    if (pill) pill.textContent = ed.short_label || ed.name;
+    const sub = document.getElementById('headerSubtitle');
+    if (sub) sub.textContent = is40k
+        ? `Créateur d'armée — ${ed.name}`
+        : `Créateur de listes d'armée — ${ed.name}`;
+
+    // Populate Edition selector
+    const edSel = document.getElementById('editionSelect');
+    const sysEditions = state.editions.filter(e => e.game_system === sys);
+    if (edSel && sysEditions.length > 0) {
+        edSel.innerHTML = sysEditions.map(e =>
+            `<option value="${escapeHtml(e.id)}">${escapeHtml(`${e.name} (${e.years})`)}</option>`
+        ).join('');
+        edSel.value = ed.id;
+    }
+
+    // Populate Modes selector
+    const modeSel = document.getElementById('modeSelect');
+    if (modeSel && ed.modes?.length) {
+        modeSel.innerHTML = ed.modes.map(m =>
+            `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}</option>`
+        ).join('');
+        modeSel.value = state.roster.mode;
+    }
+
+    // Populate Points Presets
+    const presetBox = document.getElementById('presetBtnsContainer');
+    if (presetBox && ed.presets?.length) {
+        presetBox.innerHTML = ed.presets.map(p =>
+            `<button type="button" class="preset-btn ${state.roster.points_limit === p.pts ? 'active' : ''}" data-pts="${p.pts}" data-mode="${escapeHtml(p.mode)}">${escapeHtml(p.label)}</button>`
+        ).join('');
+        presetBox.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                pushUndoSnapshot();
+                const pts = parseInt(btn.dataset.pts, 10);
+                const mode = btn.dataset.mode;
+                state.roster.points_limit = pts;
+                state.roster.mode = mode;
+                document.getElementById('pointsLimitInput').value = String(pts);
+                document.getElementById('modeSelect').value = mode;
+                updatePresetButtons(pts);
+                scheduleEvaluate();
+            });
+        });
+    }
+
+    // Army label & Era 2003 toggle
+    const armyLabel = document.getElementById('armySelectLabel');
+    if (armyLabel) armyLabel.textContent = is40k ? 'Faction / Codex 40K' : 'Armée officielle';
+    document.getElementById('era2003Wrapper')?.classList.toggle('hidden', is40k || ed.id !== 'wfb_v6');
+    const spLbl = document.getElementById('specialCharsLabel');
+    if (spLbl) spLbl.textContent = is40k ? 'Héros Épiques' : 'Perso. Spéciaux';
+
+    // Populate Army Select & Catalog Tabs
+    populateArmySelect();
+    renderCatalogTabs();
+}
+
+function renderCatalogTabs() {
+    const tabsEl = document.getElementById('catalogTabs');
+    if (!tabsEl) return;
+    const is40k = state.roster.game_system === 'w40k';
+    const tabs = is40k ? [
+        ['all', 'Tous'],
+        ['hq', 'QG'],
+        ['troops', 'Troupes'],
+        ['elites', 'Élite'],
+        ['fast_attack', 'Att. Rapide'],
+        ['heavy_support', 'Soutien'],
+        ['transport', 'Transports'],
+        ['special_char', 'Héros Épiques']
+    ] : [
+        ['all', 'Tous'],
+        ['lord', 'Seigneurs'],
+        ['hero', 'Héros'],
+        ['core', 'Base'],
+        ['special', 'Spécial'],
+        ['rare', 'Rare'],
+        ['mercenary', `💰 Mercenaires (${(state.mercenaries || []).length})`],
+        ['special_char', 'Perso. Spé.']
+    ];
+
+    if (!tabs.some(([k]) => k === state.catalogSlotFilter)) {
+        state.catalogSlotFilter = 'all';
+    }
+
+    tabsEl.innerHTML = tabs.map(([slot, label]) => {
+        const hideMerc = slot === 'mercenary' && (!state.mercenaries || state.mercenaries.length === 0);
+        return `<button type="button" class="cat-tab ${state.catalogSlotFilter === slot ? 'active' : ''} ${hideMerc ? 'hidden' : ''}" data-slot="${slot}" ${slot === 'mercenary' ? 'id="tabMercenaries"' : ''}>${escapeHtml(label)}</button>`;
+    }).join('');
+}
+
 function bindStaticEvents() {
     document.getElementById('btnCloseModal').addEventListener('click', closeModal);
     document.getElementById('modalBackdrop').addEventListener('click', e => {
@@ -352,6 +650,7 @@ function bindStaticEvents() {
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
             closeAllDropdowns();
+            closeMobileDrawer();
             closeModal();
         }
         if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
@@ -364,7 +663,17 @@ function bindStaticEvents() {
         }
     });
 
-    // Topbar dropdown menus
+    // Game System switch buttons (Battle / 40K)
+    document.querySelectorAll('[data-game-switch]').forEach(btn => {
+        btn.addEventListener('click', () => switchGameSystem(btn.dataset.gameSwitch));
+    });
+
+    // Edition select & Rules modal
+    document.getElementById('editionSelect')?.addEventListener('change', e => switchEdition(e.target.value));
+    document.getElementById('btnOpenRulesEditor')?.addEventListener('click', openRulesModalFlow);
+    document.getElementById('btnConfigRules')?.addEventListener('click', openRulesModalFlow);
+
+    // Topbar dropdown menus (avec détection anti-débordement)
     document.querySelectorAll('.nav-dropdown').forEach(dd => {
         const toggle = dd.querySelector('.nav-dropdown-toggle');
         toggle?.addEventListener('click', e => {
@@ -374,6 +683,7 @@ function bindStaticEvents() {
             if (!wasOpen) {
                 dd.classList.add('open');
                 toggle.setAttribute('aria-expanded', 'true');
+                clampDropdownPosition(dd);
             }
         });
         dd.querySelectorAll('.dropdown-item').forEach(item => {
@@ -381,6 +691,42 @@ function bindStaticEvents() {
         });
     });
     document.addEventListener('click', () => closeAllDropdowns());
+
+    // Mobile summary bar & config collapse
+    const btnMobCfg = document.getElementById('btnToggleMobileConfig');
+    const cfgBar = document.getElementById('configBar');
+    btnMobCfg?.addEventListener('click', () => {
+        const expanded = cfgBar.classList.toggle('mobile-open');
+        btnMobCfg.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        const caret = btnMobCfg.querySelector('.mobile-caret');
+        if (caret) caret.textContent = expanded ? '⚙️ ▴' : '⚙️ ▾';
+    });
+
+    // Mobile Bottom Nav
+    document.querySelectorAll('[data-mobile-nav]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            setMobileTab(btn.dataset.mobileNav);
+            cfgBar?.classList.remove('mobile-open');
+        });
+    });
+    document.getElementById('btnMobileBackToRoster')?.addEventListener('click', () => setMobileTab('roster'));
+
+    // Mobile Tools Drawer
+    const drawerBg = document.getElementById('mobileDrawerBackdrop');
+    document.getElementById('btnOpenMobileMenu')?.addEventListener('click', () => {
+        drawerBg?.classList.remove('hidden');
+    });
+    document.getElementById('btnCloseMobileDrawer')?.addEventListener('click', closeMobileDrawer);
+    drawerBg?.addEventListener('click', e => {
+        if (e.target.id === 'mobileDrawerBackdrop') closeMobileDrawer();
+    });
+    document.querySelectorAll('[data-drawer-trigger]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.dataset.drawerTrigger;
+            closeMobileDrawer();
+            document.getElementById(targetId)?.click();
+        });
+    });
 
     document.getElementById('btnUndo').addEventListener('click', performUndo);
     document.getElementById('btnRedo').addEventListener('click', performRedo);
@@ -398,7 +744,8 @@ function bindStaticEvents() {
         const meta = state.armiesIndex.find(a => a.id === nextArmyId);
         state.roster.id = null;
         state.roster.army_id = nextArmyId;
-        state.roster.name = meta ? `Ost — ${meta.name}` : 'Nouvelle armée';
+        const prefix = state.roster.game_system === 'w40k' ? 'Force' : 'Ost';
+        state.roster.name = meta ? `${prefix} — ${meta.name}` : 'Nouvelle armée';
         state.roster.notes = '';
         state.roster.entries = [];
         state.selectedUid = null;
@@ -408,28 +755,10 @@ function bindStaticEvents() {
     });
 
     // Era 2003 filter
-    document.getElementById('filterEra2003').addEventListener('change', e => {
-        const only2003 = e.target.checked;
+    document.getElementById('filterEra2003').addEventListener('change', () => {
+        populateArmySelect();
         const sel = document.getElementById('armySelect');
-        const list = only2003 ? state.armiesIndex.filter(a => a.era_2003) : state.armiesIndex;
-        const mainList = list.filter(a => !a.is_special_army);
-        const specList = list.filter(a => a.is_special_army);
-        let optHtml = '';
-        if (mainList.length > 0) {
-            optHtml += `<optgroup label="Livres d'Armée Officiels V6">${mainList.map(a =>
-                `<option value="${escapeHtml(a.id)}">${escapeHtml(`${a.emblem} ${a.name} (${a.year})`)}</option>`
-            ).join('')}</optgroup>`;
-        }
-        if (specList.length > 0) {
-            optHtml += `<optgroup label="Armées Spéciales & Campagnes V6">${specList.map(a =>
-                `<option value="${escapeHtml(a.id)}">${escapeHtml(`${a.emblem} ${a.name} (${a.year})`)}</option>`
-            ).join('')}</optgroup>`;
-        }
-        sel.innerHTML = optHtml;
-        if (list.some(a => a.id === state.roster.army_id)) {
-            sel.value = state.roster.army_id;
-        } else if (list.length > 0) {
-            sel.value = list[0].id;
+        if (sel.value && sel.value !== state.roster.army_id) {
             sel.dispatchEvent(new Event('change'));
         }
     });
@@ -455,10 +784,16 @@ function bindStaticEvents() {
             state.roster.points_limit = 500;
             document.getElementById('pointsLimitInput').value = '500';
             updatePresetButtons(500);
-        } else if (state.roster.points_limit === 500) {
-            state.roster.points_limit = 2000;
-            document.getElementById('pointsLimitInput').value = '2000';
-            updatePresetButtons(2000);
+        } else if (state.roster.mode === 'patrol_40k') {
+            const p = state.roster.edition_id === 'w40k_v4' ? 400 : 500;
+            state.roster.points_limit = p;
+            document.getElementById('pointsLimitInput').value = String(p);
+            updatePresetButtons(p);
+        } else if (state.roster.points_limit <= 500) {
+            const defPts = getActiveEdition().default_points || 2000;
+            state.roster.points_limit = defPts;
+            document.getElementById('pointsLimitInput').value = String(defPts);
+            updatePresetButtons(defPts);
         }
         scheduleEvaluate();
     });
@@ -473,20 +808,6 @@ function bindStaticEvents() {
         }
         updatePresetButtons(v);
         scheduleEvaluate();
-    });
-
-    document.querySelectorAll('.preset-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            pushUndoSnapshot();
-            const pts = parseInt(btn.dataset.pts, 10);
-            const mode = btn.dataset.mode;
-            state.roster.points_limit = pts;
-            state.roster.mode = mode;
-            document.getElementById('pointsLimitInput').value = String(pts);
-            document.getElementById('modeSelect').value = mode;
-            updatePresetButtons(pts);
-            scheduleEvaluate();
-        });
     });
 
     document.getElementById('chaosFactionSelect').addEventListener('change', e => {
@@ -532,7 +853,7 @@ function bindStaticEvents() {
         document.getElementById('armyRulesBox').classList.toggle('hidden');
     });
 
-    // 7 Feature Modals & Actions
+    // Feature Modals & Actions
     document.getElementById('btnOpenGenerator').addEventListener('click', () => {
         openGeneratorModal({
             state,
@@ -541,26 +862,28 @@ function bindStaticEvents() {
                     pushUndoSnapshot();
                     const res = await apiPost('generate', {
                         army_id: state.roster.army_id,
+                        edition_id: state.roster.edition_id,
                         points_limit: state.roster.points_limit,
                         mode: state.roster.mode,
                         style
                     });
-                    state.roster = res.roster;
+                    state.roster = { ...state.roster, ...res.roster };
                     state.selectedUid = state.roster.entries[0]?.uid || null;
                     syncConfigInputs();
                     await evaluateNow();
-                    showToast(`Armée générée (${res.evaluation.total_points} pts) — ${res.evaluation.valid ? 'Valide V6 ✓' : 'À ajuster'}`);
+                    if (isMobileViewport()) setMobileTab('roster');
+                    showToast(`Armée générée (${res.evaluation.total_points} pts) — ${res.evaluation.valid ? 'Valide ✓' : 'À ajuster'}`);
                 } catch (err) {
                     showToast(err.message, true);
                 }
             },
             onLoadTemplate: async (tpl) => {
                 pushUndoSnapshot();
-                state.roster = JSON.parse(JSON.stringify(tpl.roster));
-                state.roster.id = null;
-                state.selectedUid = state.roster.entries[0]?.uid || null;
+                applyLoadedRoster(JSON.parse(JSON.stringify(tpl.roster)), null);
+                syncGameSystemUi();
                 await loadArmy(state.roster.army_id, true);
                 await evaluateNow();
+                if (isMobileViewport()) setMobileTab('roster');
                 showToast(`Modèle « ${tpl.title} » chargé !`);
             }
         });
@@ -578,14 +901,8 @@ function bindStaticEvents() {
         });
     });
 
-    document.getElementById('btnOpenCombatRes').addEventListener('click', () => {
-        openCombatResModal();
-    });
-
-    document.getElementById('btnOpenMagicAssist').addEventListener('click', () => {
-        openMagicAssistantModal(state);
-    });
-
+    document.getElementById('btnOpenCombatRes').addEventListener('click', () => openCombatResModal());
+    document.getElementById('btnOpenMagicAssist').addEventListener('click', () => openMagicAssistantModal(state));
     document.getElementById('btnOpenDeployment').addEventListener('click', () => {
         openDeploymentModal(state, (planText) => {
             state.roster.notes = planText;
@@ -594,33 +911,14 @@ function bindStaticEvents() {
             saveDraft();
         });
     });
-
-    document.getElementById('btnOpenUnitCards').addEventListener('click', () => {
-        openUnitCardsModal(state);
-    });
-
-    document.getElementById('btnOpenVictoryPts').addEventListener('click', () => {
-        openVictoryPointsModal(state);
-    });
-
-    document.getElementById('btnOpenBestiary').addEventListener('click', () => {
-        openBestiaryModal({ state, ensureBestiary });
-    });
-
-    document.getElementById('btnOpenReference').addEventListener('click', () => {
-        openReferenceModal();
-    });
-
-    document.getElementById('btnOpenGrimoire').addEventListener('click', () => {
-        openGrimoireModal(state.rules, state.lores);
-    });
-
-    document.getElementById('btnOpenMagicLib').addEventListener('click', () => {
-        openMagicLibraryModal(state.army, state.magicItems);
-    });
+    document.getElementById('btnOpenUnitCards').addEventListener('click', () => openUnitCardsModal(state));
+    document.getElementById('btnOpenVictoryPts').addEventListener('click', () => openVictoryPointsModal(state));
+    document.getElementById('btnOpenBestiary').addEventListener('click', () => openBestiaryModal({ state, ensureBestiary }));
+    document.getElementById('btnOpenReference').addEventListener('click', () => openReferenceModal());
+    document.getElementById('btnOpenGrimoire').addEventListener('click', () => openGrimoireModal(getActiveRules(), state.lores));
+    document.getElementById('btnOpenMagicLib').addEventListener('click', () => openMagicLibraryModal(state.army, state.magicItems));
 
     document.getElementById('btnOpenRosters').addEventListener('click', openRostersManager);
-
     document.getElementById('btnSaveRoster').addEventListener('click', saveRosterToServer);
 
     document.getElementById('btnAuthTrigger')?.addEventListener('click', () => openAuthFlow('login'));
@@ -641,6 +939,8 @@ function bindStaticEvents() {
 }
 
 function syncConfigInputs() {
+    const edSel = document.getElementById('editionSelect');
+    if (edSel && state.roster.edition_id) edSel.value = state.roster.edition_id;
     document.getElementById('armySelect').value = state.roster.army_id;
     document.getElementById('rosterNameInput').value = state.roster.name || '';
     document.getElementById('rosterNotesInput').value = state.roster.notes || '';
@@ -681,22 +981,16 @@ async function loadArmy(armyId, resetFilter = true) {
         <ul>${rulesList.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul>
     `;
 
-    const mercTab = document.getElementById('tabMercenaries');
-    if (mercTab) {
-        mercTab.classList.toggle('hidden', state.mercenaries.length === 0);
-        mercTab.textContent = `💰 Mercenaires (${state.mercenaries.length})`;
-    }
-
     if (resetFilter || (state.catalogSlotFilter === 'mercenary' && state.mercenaries.length === 0)) {
         state.catalogSlotFilter = 'all';
-        document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t.dataset.slot === 'all'));
     }
+    renderCatalogTabs();
     syncConfigInputs();
     renderCatalog();
 }
 
 function effectiveCatalogSlot(u) {
-    if (u.is_mercenary) return u.slot;
+    if (u.is_mercenary || state.roster.game_system === 'w40k') return u.slot;
     if (state.army?.id === 'wood_elves' && (u.name_en || '').toLowerCase().includes('eternal guard')) {
         const hasHighbornGen = state.roster.entries.some(e => {
             if (!e.is_general) return false;
@@ -741,9 +1035,11 @@ function renderCatalog() {
     const listEl = document.getElementById('catalogList');
     if (!state.army) return;
 
+    const is40k = state.roster.game_system === 'w40k';
+    const is40kV10 = is40k && state.roster.edition_id === 'w40k_v10';
     const q = state.catalogSearch;
     const filter = state.catalogSlotFilter;
-    const catKey = `${state.army.id}|${filter}|${q}`;
+    const catKey = `${state.army.id}|${state.roster.edition_id}|${filter}|${q}`;
     const keepScroll = lastCatalogKey === catKey;
     const prevScroll = keepScroll ? listEl.scrollTop : 0;
     lastCatalogKey = catKey;
@@ -772,13 +1068,13 @@ function renderCatalog() {
     });
 
     if (units.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">Aucune unité dans ce filtre. ${filter === 'mercenary' ? '(La Bretonnie et certaines armées spéciales interdisent les Mercenaires.)' : (filter === 'special_char' ? '' : '(Activez « Perso. Spéciaux » pour voir les héros nommés.)')}</div>`;
+        listEl.innerHTML = `<div class="empty-state">Aucune unité dans ce filtre. ${filter === 'mercenary' ? '(Cette armée interdit les Mercenaires.)' : (filter === 'special_char' ? '' : `(Activez « ${is40k ? 'Héros Épiques' : 'Perso. Spéciaux'} » pour voir les héros nommés.)`)}</div>`;
         return;
     }
 
-    const mercBannerHtml = (filter === 'rare' && (state.mercenaries || []).length > 0)
+    const mercBannerHtml = (!is40k && filter === 'rare' && (state.mercenaries || []).length > 0)
         ? `<div class="merc-shortcut-banner">
-            <span>💰 <strong>${state.mercenaries.length} unités Mercenaires</strong> (Chiens de Guerre & Régiments de Renom) sont aussi recrutables en choix Rare V6.</span>
+            <span>💰 <strong>${state.mercenaries.length} unités Mercenaires</strong> sont aussi recrutables en choix Rare.</span>
             <button type="button" class="btn btn-sm btn-gold" id="btnJumpMercTab">Voir les Mercenaires →</button>
         </div>`
         : '';
@@ -791,6 +1087,27 @@ function renderCatalog() {
         const p = u.profiles?.[0];
         const is2for1 = Object.values(u.slot_weights || {}).some(v => v === 0.5);
         const multiSlotBadge = formatSlotWeightsBadge(effSlot, u.slot_weights);
+
+        let statsHtml = '';
+        if (p) {
+            if (is40kV10) {
+                statsHtml = `<div class="mini-stats mini-stats-6">
+                    <span><small>M</small><b>${escapeHtml(p.M_v10 || p.M)}</b></span>
+                    <span><small>E</small><b>${escapeHtml(p.E_v10 || p.E)}</b></span>
+                    <span><small>Svg</small><b>${escapeHtml((p.Svg_v10 || p.Svg || '-') + ((p.Inv_v10 || p.Inv) ? '/' + (p.Inv_v10 || p.Inv) + 'i' : ''))}</b></span>
+                    <span><small>PV</small><b>${escapeHtml(p.PV_v10 || p.PV)}</b></span>
+                    <span><small>Cd</small><b>${escapeHtml(p.Cd_v10 || p.Cd)}</b></span>
+                    <span><small>CO</small><b>${escapeHtml(p.CO_v10 || '1')}</b></span>
+                </div>`;
+            } else {
+                statsHtml = `<div class="mini-stats">
+                    <span><small>M</small><b>${escapeHtml(p.M)}</b></span><span><small>CC</small><b>${escapeHtml(p.CC)}</b></span><span><small>CT</small><b>${escapeHtml(p.CT)}</b></span>
+                    <span><small>F</small><b>${escapeHtml(p.F)}</b></span><span><small>E</small><b>${escapeHtml(p.E)}</b></span><span><small>PV</small><b>${escapeHtml(p.PV)}</b></span>
+                    <span><small>I</small><b>${escapeHtml(p.I)}</b></span><span><small>A</small><b>${escapeHtml(p.A)}</b></span><span><small>Cd</small><b>${escapeHtml(p.Cd)}</b></span>
+                </div>`;
+            }
+        }
+
         return `<div class="cat-unit-card slot-${effSlot}">
             <div class="cat-unit-top">
                 <div>
@@ -798,21 +1115,17 @@ function renderCatalog() {
                 </div>
                 <div class="cat-unit-cost">${costStr}</div>
             </div>
-            ${p ? `<div class="mini-stats">
-                <span><small>M</small><b>${escapeHtml(p.M)}</b></span><span><small>CC</small><b>${escapeHtml(p.CC)}</b></span><span><small>CT</small><b>${escapeHtml(p.CT)}</b></span>
-                <span><small>F</small><b>${escapeHtml(p.F)}</b></span><span><small>E</small><b>${escapeHtml(p.E)}</b></span><span><small>PV</small><b>${escapeHtml(p.PV)}</b></span>
-                <span><small>I</small><b>${escapeHtml(p.I)}</b></span><span><small>A</small><b>${escapeHtml(p.A)}</b></span><span><small>Cd</small><b>${escapeHtml(p.Cd)}</b></span>
-            </div>` : ''}
+            ${statsHtml}
             <div class="cat-unit-meta">
                 <div class="tag-list">
                     <span class="mini-tag slot-${effSlot}">${slotLabelFr(effSlot)}</span>
                     ${u.is_mercenary ? `<span class="mini-tag warn">💰 ${u.is_regiment_of_renown ? 'Régiment de Renom' : 'Mercenaire'}</span>` : ''}
                     ${multiSlotBadge ? `<span class="mini-tag warn">${escapeHtml(multiSlotBadge)}</span>` : ''}
-                    ${u.is_special_character ? '<span class="mini-tag warn">Perso. Spécial</span>' : ''}
+                    ${u.is_special_character ? `<span class="mini-tag warn">${is40k ? 'Héros Épique' : 'Perso. Spécial'}</span>` : ''}
                     ${u.max_per_army ? `<span class="mini-tag warn">0–${u.max_per_army}</span>` : ''}
                     ${is2for1 ? '<span class="mini-tag">2 pour 1</span>' : ''}
-                    ${u.magic?.is_wizard ? `<span class="mini-tag">Sorcier Niv.${u.magic.base_level}</span>` : ''}
-                    ${effSlot === 'core' && !u.counts_toward_core ? '<span class="mini-tag warn">Hors min. Base</span>' : ''}
+                    ${u.magic?.is_wizard ? `<span class="mini-tag">${is40k ? 'Psyker' : 'Sorcier Niv.' + u.magic.base_level}</span>` : ''}
+                    ${!is40k && effSlot === 'core' && !u.counts_toward_core ? '<span class="mini-tag warn">Hors min. Base</span>' : ''}
                 </div>
                 <button type="button" class="btn-add-unit" data-add-unit="${escapeHtml(u.id)}">+ Ajouter</button>
             </div>
@@ -825,8 +1138,7 @@ function renderCatalog() {
         btn.addEventListener('click', () => addUnitToRoster(btn.dataset.addUnit));
     });
     document.getElementById('btnJumpMercTab')?.addEventListener('click', () => {
-        const tab = document.getElementById('tabMercenaries');
-        if (tab) tab.click();
+        document.getElementById('tabMercenaries')?.click();
     });
 }
 
@@ -838,7 +1150,7 @@ function addUnitToRoster(unitId) {
     pushUndoSnapshot();
     const uid = 'u_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
     const hasGeneral = state.roster.entries.some(e => e.is_general);
-    const autoGeneral = !hasGeneral && def.can_be_general && ['lord', 'hero'].includes(def.slot);
+    const autoGeneral = !hasGeneral && def.can_be_general && ['lord', 'hero', 'hq'].includes(def.slot);
 
     const includedCmds = (def.command_group || []).filter(c => c.included).map(c => c.id);
 
@@ -853,9 +1165,9 @@ function addUnitToRoster(unitId) {
         wizard_level: def.magic?.is_wizard ? def.magic.base_level : 0,
         lore: (def.magic?.is_wizard && state.lores.length === 1) ? state.lores[0].name : '',
         is_general: autoGeneral,
-        is_bsb: (state.army.id === 'bretonnia' && def.name_en.toLowerCase().includes('battle standard')) ||
-                (state.army.id === 'dogs_of_war' && def.name_en.toLowerCase().includes('paymaster')) ||
-                (state.army.id === 'tomb_kings' && def.name_en.toLowerCase().includes('icon bearer')),
+        is_bsb: (state.army.id === 'bretonnia' && (def.name_en || '').toLowerCase().includes('battle standard')) ||
+                (state.army.id === 'dogs_of_war' && (def.name_en || '').toLowerCase().includes('paymaster')) ||
+                (state.army.id === 'tomb_kings' && (def.name_en || '').toLowerCase().includes('icon bearer')),
         magic_items: []
     };
 
@@ -869,6 +1181,9 @@ function addUnitToRoster(unitId) {
     state.editorMagicCat = 'all';
     state.editorMagicSearch = '';
     evaluateNow();
+    if (isMobileViewport()) {
+        showToast(`+ ${def.name} ajoutée à la liste`);
+    }
 }
 
 function moveEntry(uid, delta) {
@@ -916,14 +1231,23 @@ function saveDraft() {
 
 function scheduleEvaluate() {
     clearTimeout(evalTimer);
-    evalTimer = setTimeout(evaluateNow, 80);
+    evalTimer = setTimeout(evaluateNow, 90);
 }
 
 async function evaluateNow() {
     saveDraft();
     state.lastSnapshot = JSON.stringify(state.roster);
+    const reqSeq = ++evalSeq;
+    if (evalController) {
+        try { evalController.abort(); } catch { /* ignore */ }
+    }
+    evalController = new AbortController();
+
     try {
-        const res = await apiPost('evaluate', state.roster);
+        const res = await apiPost('evaluate', state.roster, evalController.signal);
+        // Ignorer les réponses obsolètes si une nouvelle requête a été lancée entre-temps
+        if (reqSeq !== evalSeq) return;
+
         state.evaluation = res.evaluation;
         if (state.roster.army_id === 'forces_of_chaos' && state.evaluation.chaos_general_faction) {
             state.roster.chaos_general_faction = state.evaluation.chaos_general_faction;
@@ -934,6 +1258,7 @@ async function evaluateNow() {
         renderRoster();
         renderEditor();
     } catch (err) {
+        if (err.name === 'AbortError') return;
         showToast(err.message, true);
     }
 }
@@ -943,11 +1268,29 @@ function renderRibbon() {
     if (!ev) return;
 
     const lim = ev.limits;
-    const slots = ev.slots;
     const ms = ev.magic_summary;
+    const is40k = ev.game_system === 'w40k';
+    const hasEntries = (ev.entry_count ?? ev.entries?.length ?? 0) > 0;
 
     document.getElementById('totalPointsDisplay').textContent = ev.total_points.toLocaleString('fr-FR');
     document.getElementById('limitPointsDisplay').textContent = lim.points_limit.toLocaleString('fr-FR');
+
+    // Mise à jour barre compacte mobile
+    const mobArmy = document.getElementById('mobileArmySummary');
+    if (mobArmy) {
+        mobArmy.textContent = `${state.army?.emblem || '⚔️'} ${state.army?.name || ''} • ${ev.edition_short || ''}`;
+    }
+    const mobPts = document.getElementById('mobilePtsSummary');
+    if (mobPts) {
+        mobPts.textContent = `${ev.total_points} / ${lim.points_limit} pts`;
+        mobPts.classList.toggle('over', ev.points_remaining < 0);
+    }
+    const mobBadge = document.getElementById('mobileRosterCountBadge');
+    if (mobBadge) {
+        mobBadge.textContent = String(ev.entry_count ?? 0);
+        mobBadge.classList.toggle('badge-ok', hasEntries && ev.valid);
+        mobBadge.classList.toggle('badge-err', hasEntries && !ev.valid);
+    }
 
     const remBadge = document.getElementById('remainingPointsBadge');
     const bar = document.getElementById('pointsBarFill');
@@ -964,29 +1307,33 @@ function renderRibbon() {
         bar.classList.remove('over');
     }
 
-    const setSlot = (elId, text, status) => {
-        const el = document.getElementById(elId);
-        el.querySelector('.slot-val').textContent = text;
-        el.classList.remove('ok', 'err');
-        if (status) el.classList.add(status);
-    };
+    // Slots dynamiques selon la version (V6/V7 slots, V8/TOW %, 40K FOC, 40K V10)
+    const slotsEl = document.getElementById('orgSlots');
+    const ribbonSlots = ev.ribbon_slots || [];
+    if (slotsEl && ribbonSlots.length > 0) {
+        slotsEl.innerHTML = ribbonSlots.map(rs => `
+            <div class="slot-pill ${rs.status || ''}" title="${escapeHtml(rs.title || rs.label)}">
+                <span class="slot-label">${escapeHtml(rs.label)}</span>
+                <strong class="slot-val">${escapeHtml(rs.value)}</strong>
+            </div>
+        `).join('');
+    }
 
-    const hasEntries = (ev.entry_count ?? ev.entries?.length ?? 0) > 0;
-    setSlot('slotChars', `${slots.characters_total} / ${lim.max_characters}`,
-        !hasEntries ? '' : (slots.characters_total >= 1 && slots.characters_total <= lim.max_characters ? 'ok' : 'err'));
-    setSlot('slotLords', `${slots.lords} / ${lim.max_lords}`,
-        !hasEntries ? '' : (slots.lords <= lim.max_lords ? 'ok' : 'err'));
-    setSlot('slotCore', `${slots.core_counted} / ${lim.min_core}+`,
-        !hasEntries ? '' : (slots.core_counted >= lim.min_core ? 'ok' : 'err'));
-    setSlot('slotSpecial', `${slots.special} / ${lim.max_special}`,
-        !hasEntries ? '' : (slots.special <= lim.max_special ? 'ok' : 'err'));
-    setSlot('slotRare', `${slots.rare} / ${lim.max_rare}`,
-        !hasEntries ? '' : (slots.rare <= lim.max_rare ? 'ok' : 'err'));
-
-    document.getElementById('castingDiceVal').textContent = ms.is_khemri_incantations ? 'Auto' : String(ms.total_casting_dice);
-    document.getElementById('dispelDiceVal').textContent = String(ms.total_dispel_dice);
-    document.getElementById('totalPuVal').textContent = String(ev.analytics?.total_unit_strength ?? 0);
+    // Magie / PU (WFB uniquement) + Figurines
+    document.getElementById('pillCastDice')?.classList.toggle('hidden', is40k);
+    document.getElementById('pillDispelDice')?.classList.toggle('hidden', is40k);
+    document.getElementById('pillUnitStrength')?.classList.toggle('hidden', is40k);
+    if (!is40k) {
+        document.getElementById('castingDiceVal').textContent = ms.is_khemri_incantations ? 'Auto' : String(ms.total_casting_dice);
+        document.getElementById('dispelDiceVal').textContent = String(ms.total_dispel_dice);
+        document.getElementById('totalPuVal').textContent = String(ev.analytics?.total_unit_strength ?? 0);
+    }
     document.getElementById('totalModelsVal').textContent = String(ev.total_models);
+
+    const customTag = document.getElementById('customRulesIndicator');
+    if (customTag) {
+        customTag.classList.toggle('hidden', !ev.has_custom_rules);
+    }
 
     const badge = document.getElementById('validationBadge');
     badge.className = 'status-badge';
@@ -995,10 +1342,10 @@ function renderRibbon() {
         badge.textContent = 'Liste vide';
     } else if (ev.valid) {
         badge.classList.add('status-ok');
-        badge.textContent = '✓ Liste Valide V6';
+        badge.textContent = `✓ Valide (${ev.edition_short || 'OK'})`;
     } else {
         badge.classList.add('status-err');
-        badge.textContent = `✗ ${ev.errors.length} erreur${ev.errors.length > 1 ? 's' : ''} V6`;
+        badge.textContent = `✗ ${ev.errors.length} erreur${ev.errors.length > 1 ? 's' : ''}`;
     }
 
     document.getElementById('rosterFormatHint').textContent = lim.label;
@@ -1009,29 +1356,29 @@ function renderRoster() {
     const valPanel = document.getElementById('validationPanel');
     const sectionsEl = document.getElementById('rosterSections');
     const statsEl = document.getElementById('rosterHeaderStats');
-
     if (!ev) return;
 
+    const is40k = ev.game_system === 'w40k';
     const charCnt = ev.character_count ?? 0;
     const unitCnt = ev.unit_count ?? 0;
     const hasEntries = (ev.entry_count ?? ev.entries?.length ?? 0) > 0;
-    statsEl.innerHTML = `<span class="mini-tag" title="Personnages (Seigneurs et Héros)">${charCnt} perso.</span> <span class="mini-tag" title="Unités hors personnages (Base, Spécial, Rare)">${unitCnt} unité${unitCnt > 1 ? 's' : ''}</span>`;
+    statsEl.innerHTML = `<span class="mini-tag">${charCnt} ${is40k ? 'QG' : 'perso.'}</span> <span class="mini-tag">${unitCnt} unité${unitCnt > 1 ? 's' : ''}</span>`;
 
     let valHtml = '';
     if (ev.errors?.length > 0) {
         valHtml += `<div class="val-box err">
-            <strong>⚠️ Règles V6 non respectées (${ev.errors.length}) :</strong>
+            <strong>⚠️ Règles ${escapeHtml(ev.edition_name || '')} non respectées (${ev.errors.length}) :</strong>
             <ul>${ev.errors.map(e => `<li>${escapeHtml(e)}</li>`).join('')}</ul>
         </div>`;
     }
     if (ev.warnings?.length > 0 && hasEntries) {
         valHtml += `<div class="val-box warn">
-            <strong>💡 Rappels tactiques V6 :</strong>
+            <strong>💡 Rappels tactiques :</strong>
             <ul>${ev.warnings.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul>
         </div>`;
     }
     if (ev.valid && hasEntries) {
-        valHtml += `<div class="val-box ok"><strong>✓ Votre liste respecte intégralement les règles officielles Warhammer Battle V6 !</strong></div>`;
+        valHtml += `<div class="val-box ok"><strong>✓ Votre liste respecte intégralement les règles ${escapeHtml(ev.edition_name || '')}${ev.has_custom_rules ? ' (règles personnalisées)' : ''} !</strong></div>`;
     }
     valPanel.innerHTML = valHtml;
 
@@ -1039,9 +1386,11 @@ function renderRoster() {
         lastRosterArmyId = state.roster.army_id;
         sectionsEl.innerHTML = `<div class="empty-roster">
             <div class="empty-icon">${escapeHtml(state.army?.emblem || '⚔️')}</div>
-            <h3>Votre ost attend ses ordres</h3>
-            <p>Ajoutez des unités à gauche ou cliquez sur <strong>🎲 Armée Rapide</strong> pour générer une liste valide V6.</p>
+            <h3>Votre armée attend ses ordres</h3>
+            <p>Ajoutez des unités depuis le catalogue ou cliquez sur <strong>🎲 Auto</strong> pour générer une liste valide.</p>
+            <button type="button" class="btn btn-gold mobile-only-inline" id="btnEmptyGoCatalog" style="margin-top:10px;">📖 Ouvrir le Catalogue</button>
         </div>`;
+        document.getElementById('btnEmptyGoCatalog')?.addEventListener('click', () => setMobileTab('catalog'));
         return;
     }
 
@@ -1049,7 +1398,14 @@ function renderRoster() {
     const prevRosterScroll = keepRosterScroll ? sectionsEl.scrollTop : 0;
     lastRosterArmyId = state.roster.army_id;
 
-    const slotDefs = [
+    const slotDefs = is40k ? [
+        ['hq', 'QG / Personnages'],
+        ['troops', 'Troupes / Ligne'],
+        ['elites', 'Unités d\'Élite'],
+        ['fast_attack', 'Attaque Rapide'],
+        ['heavy_support', 'Soutien Lourd'],
+        ['transport', 'Transports Assignés']
+    ] : [
         ['lord', 'Seigneurs'],
         ['hero', 'Héros'],
         ['core', 'Unités de Base'],
@@ -1057,7 +1413,8 @@ function renderRoster() {
         ['rare', 'Unités Rares']
     ];
 
-    const bySlot = { lord: [], hero: [], core: [], special: [], rare: [] };
+    const bySlot = {};
+    slotDefs.forEach(([k]) => { bySlot[k] = []; });
     ev.entries.forEach(e => {
         if (bySlot[e.slot]) bySlot[e.slot].push(e);
     });
@@ -1083,9 +1440,9 @@ function renderRoster() {
                     <div class="roster-entry-top">
                         <div class="roster-entry-title">
                             <span>${e.variable_size ? `${e.size}× ` : ''}${escapeHtml(title)}</span>
-                            ${e.is_general ? '<span class="role-badge role-general">👑 Général</span>' : ''}
+                            ${e.is_general ? `<span class="role-badge role-general">👑 ${is40k ? 'Seign. Guerre' : 'Général'}</span>` : ''}
                             ${e.is_bsb ? '<span class="role-badge role-bsb">🚩 Grande Bannière</span>' : ''}
-                            ${e.wizard_level > 0 ? `<span class="role-badge role-wizard">✨ Niv.${e.wizard_level}${e.lore ? ' • ' + escapeHtml(e.lore) : ''}</span>` : ''}
+                            ${e.wizard_level > 0 ? `<span class="role-badge role-wizard">✨ ${is40k ? 'Psyker' : 'Niv.' + e.wizard_level}${e.lore ? ' • ' + escapeHtml(e.lore) : ''}</span>` : ''}
                             ${e.is_mercenary ? '<span class="mini-tag warn">💰 Mercenaire</span>' : ''}
                             ${multiSlotBadge ? `<span class="mini-tag warn">${escapeHtml(multiSlotBadge)}</span>` : ''}
                         </div>
@@ -1112,6 +1469,9 @@ function renderRoster() {
             state.editorMagicSearch = '';
             renderRoster();
             renderEditor();
+            if (isMobileViewport()) {
+                setMobileTab('editor');
+            }
         });
     });
     sectionsEl.querySelectorAll('.btn-up-entry').forEach(btn => {
@@ -1135,7 +1495,7 @@ function renderEditor() {
             if (state.lastSnapshot) pushUndoSnapshot(state.lastSnapshot);
             scheduleEvaluate();
         },
-        onOpenLore: (loreName) => openGrimoireModal(state.rules, state.lores, loreName)
+        onOpenLore: (loreName) => openGrimoireModal(getActiveRules(), state.lores, loreName)
     });
 }
 
@@ -1155,7 +1515,7 @@ async function saveRosterToServer() {
         if (res.user) state.user = res.user;
         renderAccountBar();
         saveDraft();
-        showToast(`Liste « ${res.roster.name} » sauvegardée en ligne !`);
+        showToast(`Liste « ${res.roster.name} » sauvegardée sur votre compte !`);
     } catch (err) {
         if (err.status === 401) {
             state.user = null;
@@ -1192,22 +1552,12 @@ async function loadSavedRoster(id) {
     try {
         pushUndoSnapshot();
         const res = await apiGet(`action=roster&id=${encodeURIComponent(id)}`);
-        const r = res.roster;
-        state.roster = {
-            id: r.id,
-            army_id: r.army_id,
-            name: r.name,
-            mode: r.mode || 'standard',
-            points_limit: r.points_limit || 2000,
-            allow_special_characters: !!r.allow_special_characters,
-            chaos_general_faction: r.chaos_general_faction || 'mortal',
-            notes: r.notes || '',
-            entries: r.entries || []
-        };
-        state.selectedUid = state.roster.entries[0]?.uid || null;
+        applyLoadedRoster(res.roster, res.roster.id);
+        syncGameSystemUi();
         await loadArmy(state.roster.army_id, true);
         await evaluateNow();
-        showToast(`Liste « ${r.name} » chargée.`);
+        if (isMobileViewport()) setMobileTab('roster');
+        showToast(`Liste « ${res.roster.name} » chargée.`);
     } catch (err) {
         showToast(err.message, true);
     }
@@ -1217,22 +1567,12 @@ async function cloneSavedRoster(id) {
     try {
         pushUndoSnapshot();
         const res = await apiGet(`action=roster&id=${encodeURIComponent(id)}`);
-        const r = res.roster;
-        state.roster = {
-            id: null,
-            army_id: r.army_id,
-            name: `${r.name} (Copie)`,
-            mode: r.mode || 'standard',
-            points_limit: r.points_limit || 2000,
-            allow_special_characters: !!r.allow_special_characters,
-            chaos_general_faction: r.chaos_general_faction || 'mortal',
-            notes: r.notes || '',
-            entries: r.entries || []
-        };
-        state.selectedUid = state.roster.entries[0]?.uid || null;
+        const r = { ...res.roster, name: `${res.roster.name} (Copie)` };
+        applyLoadedRoster(r, null);
+        syncGameSystemUi();
         await loadArmy(state.roster.army_id, true);
         await evaluateNow();
-        showToast(`Copie de « ${r.name} » prête à éditer !`);
+        showToast(`Copie de « ${res.roster.name} » prête à éditer !`);
     } catch (err) {
         showToast(err.message, true);
     }
@@ -1259,18 +1599,8 @@ async function importRosterJson(imported) {
         return;
     }
     pushUndoSnapshot();
-    state.roster = {
-        id: null,
-        army_id: imported.army_id,
-        name: imported.name || 'Liste importée',
-        mode: imported.mode || 'standard',
-        points_limit: imported.points_limit || 2000,
-        allow_special_characters: !!imported.allow_special_characters,
-        chaos_general_faction: imported.chaos_general_faction || 'mortal',
-        notes: imported.notes || '',
-        entries: imported.entries || []
-    };
-    state.selectedUid = state.roster.entries[0]?.uid || null;
+    applyLoadedRoster(imported, null);
+    syncGameSystemUi();
     await loadArmy(state.roster.army_id, true);
     await evaluateNow();
     showToast(`Liste « ${state.roster.name} » importée !`);

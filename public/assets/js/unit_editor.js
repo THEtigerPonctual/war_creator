@@ -28,12 +28,22 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
     const sameEntry = lastRenderedUid === entry.uid;
     const prevBodyScroll = sameEntry ? bodyEl.scrollTop : 0;
     const prevPickerScroll = sameEntry ? (bodyEl.querySelector('.magic-item-picker')?.scrollTop ?? 0) : 0;
+    // Préserver le focus & le curseur si l'utilisateur est en train de taper dans un champ de l'éditeur
+    const activeEl = document.activeElement;
+    const preserveFocusId = (sameEntry && activeEl && bodyEl.contains(activeEl) && ['edCustomName', 'edUnitSize', 'edMagicSearch'].includes(activeEl.id))
+        ? activeEl.id
+        : null;
+    const preserveSelStart = (preserveFocusId && typeof activeEl.selectionStart === 'number') ? activeEl.selectionStart : null;
+    const preserveSelEnd = (preserveFocusId && typeof activeEl.selectionEnd === 'number') ? activeEl.selectionEnd : null;
     lastRenderedUid = entry.uid;
 
     const def = state.army.units.find(u => u.id === entry.unit_id)
         || (state.mercenaries || []).find(u => u.id === entry.unit_id);
     const evalEntry = state.evaluation?.entries?.find(e => e.uid === entry.uid);
     if (!def) return;
+
+    const is40k = (state.roster.game_system === 'w40k') || (state.army.game_system === 'w40k');
+    const is40kV10 = is40k && (state.roster.edition_id === 'w40k_v10');
 
     titleEl.textContent = def.name;
     const effSlot = evalEntry?.slot || def.slot;
@@ -58,7 +68,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
         allProfiles.push(...activeMount.profiles);
     }
 
-    const isChar = ['lord', 'hero'].includes(def.slot);
+    const isChar = ['lord', 'hero', 'hq'].includes(def.slot);
     const hasStandard = (def.command_group || []).some(c =>
         selectedCmdIds.has(c.id) && /standard|étendard|banner|porte-enseigne/i.test((c.name_en || '') + ' ' + (c.name || ''))
     );
@@ -78,35 +88,62 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
 
     let html = '';
 
-    // 1. STATLINES TABLE
+    // 1. STATLINES TABLE (adapté à l'édition : WFB / 40K V4-V5 vs 40K V10)
     if (allProfiles.length > 0) {
-        html += `<div class="editor-block">
-            <h4>Profils Officiels V6</h4>
-            <div class="table-wrap">
-            <table class="stat-table">
-                <thead>
-                    <tr><th>Nom</th><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th><th>Svg</th></tr>
-                </thead>
-                <tbody>
-                    ${allProfiles.map(p => `
-                        <tr>
-                            <td><strong>${escapeHtml(p.name)}</strong></td>
-                            <td>${escapeHtml(p.M)}</td>
-                            <td>${escapeHtml(p.CC)}</td>
-                            <td>${escapeHtml(p.CT)}</td>
-                            <td>${escapeHtml(p.F)}</td>
-                            <td>${escapeHtml(p.E)}</td>
-                            <td>${escapeHtml(p.PV)}</td>
-                            <td>${escapeHtml(p.I)}</td>
-                            <td>${escapeHtml(p.A)}</td>
-                            <td>${escapeHtml(p.Cd)}</td>
-                            <td>${escapeHtml((p.Svg || '-') + (p.Inv ? '/' + p.Inv + 'i' : ''))}</td>
-                        </tr>
-                    `).join('')}
-                </tbody>
-            </table>
-            </div>
-        </div>`;
+        if (is40kV10) {
+            html += `<div class="editor-block">
+                <h4>Fiche Technique 40K V10</h4>
+                <div class="table-wrap">
+                <table class="stat-table">
+                    <thead>
+                        <tr><th>Unité</th><th>M</th><th>E</th><th>Svg</th><th>PV</th><th>Cd</th><th>CO</th></tr>
+                    </thead>
+                    <tbody>
+                        ${allProfiles.map(p => `
+                            <tr>
+                                <td><strong>${escapeHtml(p.name)}</strong></td>
+                                <td>${escapeHtml(p.M_v10 || p.M)}</td>
+                                <td>${escapeHtml(p.E_v10 || p.E)}</td>
+                                <td>${escapeHtml((p.Svg_v10 || p.Svg || '-') + ((p.Inv_v10 || p.Inv) ? '/' + (p.Inv_v10 || p.Inv) + 'i' : ''))}</td>
+                                <td>${escapeHtml(p.PV_v10 || p.PV)}</td>
+                                <td>${escapeHtml(p.Cd_v10 || p.Cd)}</td>
+                                <td>${escapeHtml(p.CO_v10 || '1')}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+                </div>
+            </div>`;
+        } else {
+            const profHeading = is40k ? 'Profils Classiques 40K (V4/V5)' : 'Profils Officiels';
+            html += `<div class="editor-block">
+                <h4>${profHeading}</h4>
+                <div class="table-wrap">
+                <table class="stat-table">
+                    <thead>
+                        <tr><th>Nom</th><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th><th>Svg</th></tr>
+                    </thead>
+                    <tbody>
+                        ${allProfiles.map(p => `
+                            <tr>
+                                <td><strong>${escapeHtml(p.name)}</strong></td>
+                                <td>${escapeHtml(p.M)}</td>
+                                <td>${escapeHtml(p.CC)}</td>
+                                <td>${escapeHtml(p.CT)}</td>
+                                <td>${escapeHtml(p.F)}</td>
+                                <td>${escapeHtml(p.E)}</td>
+                                <td>${escapeHtml(p.PV)}</td>
+                                <td>${escapeHtml(p.I)}</td>
+                                <td>${escapeHtml(p.A)}</td>
+                                <td>${escapeHtml(p.Cd)}</td>
+                                <td>${escapeHtml((p.Svg || '-') + (p.Inv ? '/' + p.Inv + 'i' : ''))}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+                </div>
+            </div>`;
+        }
     }
 
     // 2. UNIT SIZE & CUSTOM NAME
@@ -139,7 +176,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
                 <div class="opt-row">
                     <label>
                         <input type="checkbox" id="edIsGeneral" ${entry.is_general ? 'checked' : ''}>
-                        <span>👑 Désigner comme <strong>Général de l'Armée</strong></span>
+                        <span>👑 Désigner comme <strong>${is40k ? 'Seigneur de Guerre' : "Général de l'Armée"}</strong></span>
                     </label>
                     <span class="opt-cost">Gratuit</span>
                 </div>
@@ -338,6 +375,11 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
             });
             if (hasBsbBanner) {
                 budgetText = `Grande Bannière ${isDwarf ? 'Runique' : 'Magique'} : ${spent} pts (sans plafond — aucun autre objet)`;
+            } else if (is40k) {
+                budgetText = is40kV10
+                    ? `Amélioration V10 (max 1 / Personnage, max 3 / armée) : ${spent} pts`
+                    : `Budget Reliques & Équipements : ${spent} / ${def.magic_allowance} pts`;
+                isOver = !is40kV10 && spent > def.magic_allowance;
             } else {
                 budgetText = `Budget ${isDwarf ? 'Objets Runiques' : 'Objets Magiques'} : ${spent} / ${def.magic_allowance} pts`;
                 isOver = spent > def.magic_allowance;
@@ -354,7 +396,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
         });
 
         html += `<div class="editor-block">
-            <h4>✨ ${canTakeWarMachineRunes ? "Runes d'Ingénierie" : (canTakeUnitBanner ? (isDwarf ? 'Étendard Runique' : 'Bannière Magique') : (isDwarf ? 'Objets Runiques' : 'Objets Magiques / Pouvoirs'))}</h4>
+            <h4>✨ ${is40k ? 'Améliorations & Reliques' : (canTakeWarMachineRunes ? "Runes d'Ingénierie" : (canTakeUnitBanner ? (isDwarf ? 'Étendard Runique' : 'Bannière Magique') : (isDwarf ? 'Objets Runiques' : 'Objets Magiques / Pouvoirs')))}</h4>
             <div class="magic-budget-bar ${isOver ? 'over' : ''}">
                 <span>${escapeHtml(budgetText)}</span>
             </div>
@@ -422,6 +464,15 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
         bodyEl.scrollTop = prevBodyScroll;
         const pickerEl = bodyEl.querySelector('.magic-item-picker');
         if (pickerEl) pickerEl.scrollTop = prevPickerScroll;
+        if (preserveFocusId) {
+            const restored = document.getElementById(preserveFocusId);
+            if (restored) {
+                restored.focus({ preventScroll: true });
+                if (preserveSelStart !== null && typeof restored.setSelectionRange === 'function') {
+                    try { restored.setSelectionRange(preserveSelStart, preserveSelEnd ?? preserveSelStart); } catch { /* ignore number inputs */ }
+                }
+            }
+        }
     } else {
         bodyEl.scrollTop = 0;
     }
@@ -608,7 +659,13 @@ export function slotLabelFr(slot) {
         hero: 'Héros',
         core: 'Base',
         special: 'Spécial',
-        rare: 'Rare'
+        rare: 'Rare',
+        hq: 'QG / Perso.',
+        troops: 'Troupes / Ligne',
+        elites: 'Élite',
+        fast_attack: 'Attaque Rapide',
+        heavy_support: 'Soutien Lourd',
+        transport: 'Transport'
     })[slot] || slot;
 }
 
