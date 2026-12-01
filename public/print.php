@@ -126,7 +126,9 @@ function formatSlotWeightTag(string $slot, array $weights): string
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $error ? 'Erreur' : h(($roster['name'] ?? 'Liste') . ' — Fiche d\'Armée Warhammer V6') ?></title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <title><?= $error ? 'Erreur' : h(($roster['name'] ?? 'Liste') . ' — Fiche d\'Armée War Creator') ?></title>
     <style>
         :root {
             --ink: #1a1612;
@@ -562,11 +564,14 @@ function formatSlotWeightTag(string $slot, array $weights): string
 
     <div class="sheet">
         <div class="sheet-header">
-            <div>
-                <h1><?= h(trim((string)($roster['name'] ?? '')) ?: ('Armée ' . $army['name'])) ?></h1>
-                <div class="sheet-meta">
-                    <strong><?= h(($army['emblem'] ?? '') . ' ' . $army['name']) ?></strong> — <?= h($army['book']) ?><br>
-                    Format : <?= h($eval['limits']['label']) ?> • <?= h($eval['edition_name'] ?? 'Warhammer Battle V6') ?><?php if (!empty($roster['author_username'])): ?> • Général : <strong><?= h((string)$roster['author_username']) ?></strong><?php endif; ?>
+            <div style="display:flex;align-items:center;gap:12px;">
+                <img src="assets/img/logo.png" alt="War Creator" style="width:52px;height:52px;border-radius:8px;border:1.5px solid #8a6421;object-fit:cover;flex-shrink:0;" onerror="this.src='assets/img/favicon.svg'">
+                <div>
+                    <h1><?= h(trim((string)($roster['name'] ?? '')) ?: ('Armée ' . $army['name'])) ?></h1>
+                    <div class="sheet-meta">
+                        <strong><?= h(($army['emblem'] ?? '') . ' ' . $army['name']) ?></strong> — <?= h($army['book']) ?><br>
+                        Format : <?= h($eval['limits']['label']) ?> • <?= h($eval['edition_name'] ?? 'Warhammer Battle V6') ?><?php if (!empty($roster['author_username'])): ?> • Général : <strong><?= h((string)$roster['author_username']) ?></strong><?php endif; ?>
+                    </div>
                 </div>
             </div>
             <div class="sheet-totals">

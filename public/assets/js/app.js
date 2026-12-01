@@ -128,17 +128,30 @@ function clampDropdownPosition(dd) {
     }
 }
 
-async function apiGet(query) {
-    const res = await fetch(`api.php?${query}`, {
-        credentials: 'same-origin'
-    });
-    const data = await res.json();
+async function parseApiResponse(res) {
+    const raw = await res.text();
+    let data = null;
+    try {
+        data = JSON.parse(raw);
+    } catch {
+        const snippet = raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 180);
+        const err = new Error(snippet ? `Réponse serveur invalide : ${snippet}` : `Erreur serveur HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
+    }
     if (!res.ok || data.ok === false) {
         const err = new Error(data.error || 'Erreur serveur PHP');
         err.status = res.status;
         throw err;
     }
     return data;
+}
+
+async function apiGet(query) {
+    const res = await fetch(`api.php?${query}`, {
+        credentials: 'same-origin'
+    });
+    return parseApiResponse(res);
 }
 
 async function apiPost(action, body, signal = null) {
@@ -154,13 +167,7 @@ async function apiPost(action, body, signal = null) {
     };
     if (signal) opts.signal = signal;
     const res = await fetch(`api.php?action=${encodeURIComponent(action)}`, opts);
-    const data = await res.json();
-    if (!res.ok || data.ok === false) {
-        const err = new Error(data.error || 'Erreur serveur PHP');
-        err.status = res.status;
-        throw err;
-    }
-    return data;
+    return parseApiResponse(res);
 }
 
 function pushUndoSnapshot(explicitPrev = null) {
@@ -547,8 +554,6 @@ function syncGameSystemUi() {
         btn.setAttribute('aria-selected', active ? 'true' : 'false');
     });
 
-    const crest = document.getElementById('brandCrest');
-    if (crest) crest.textContent = is40k ? '🦅' : '⚔️';
     const pill = document.getElementById('headerEditionPill');
     if (pill) pill.textContent = ed.short_label || ed.name;
     const sub = document.getElementById('headerSubtitle');

@@ -23,14 +23,19 @@ $editions = $repo->getEditions('wfb');
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>War Creator — Warhammer Battle &amp; Warhammer 40,000</title>
-    <link rel="stylesheet" href="assets/css/style.css?v=8.0">
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <link rel="apple-touch-icon" href="assets/img/logo.png">
+    <link rel="stylesheet" href="assets/css/style.css?v=8.1">
 </head>
 <body data-game="wfb" data-mobile-tab="roster">
 <div class="app-shell">
     <!-- HEADER / TOP COMMAND BAR -->
     <header class="topbar">
         <div class="brand">
-            <div class="brand-crest" id="brandCrest">⚔️</div>
+            <div class="brand-crest" id="brandCrest">
+                <img src="assets/img/logo.png" alt="Logo War Creator" class="brand-logo-img" onerror="this.src='assets/img/favicon.svg'">
+            </div>
             <div class="brand-text">
                 <h1>WAR CREATOR <span class="edition-pill" id="headerEditionPill">V6 • 2000–2006</span></h1>
                 <p id="headerSubtitle">Créateur de listes multi-éditions — Warhammer Battle &amp; Warhammer 40,000</p>
@@ -396,6 +401,6 @@ $editions = $repo->getEditions('wfb');
     <input type="hidden" name="payload" id="printPayloadInput">
 </form>
 
-<script type="module" src="assets/js/app.js?v=8.0"></script>
+<script type="module" src="assets/js/app.js?v=8.1"></script>
 </body>
 </html>

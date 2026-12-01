@@ -1,6 +1,29 @@
 <?php
 declare(strict_types=1);
 
+// Empêcher PHP d'injecter des avertissements HTML (<br /><b>...) dans les réponses JSON
+@ini_set('display_errors', '0');
+@ini_set('display_startup_errors', '0');
+@ini_set('html_errors', '0');
+ob_start();
+
+register_shutdown_function(static function (): void {
+    $err = error_get_last();
+    if ($err !== null && in_array($err['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR], true)) {
+        if (ob_get_level() > 0) {
+            @ob_clean();
+        }
+        if (!headers_sent()) {
+            http_response_code(500);
+            header('Content-Type: application/json; charset=utf-8');
+        }
+        echo json_encode([
+            'ok' => false,
+            'error' => 'Erreur interne serveur PHP : ' . $err['message'],
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    }
+});
+
 require_once dirname(__DIR__) . '/src/Config.php';
 require_once dirname(__DIR__) . '/src/Database.php';
 require_once dirname(__DIR__) . '/src/Auth.php';
@@ -72,6 +95,9 @@ $requirePostAndCsrf = static function () use ($method, $auth, $getCsrfHeader): v
 };
 
 $respond = static function (array $data, int $status = 200): void {
+    if (ob_get_level() > 0) {
+        @ob_clean();
+    }
     http_response_code($status);
     echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;

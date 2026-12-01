@@ -36,12 +36,12 @@ class Auth
         $lifetime = max(3600, $this->config->getInt('SESSION_LIFETIME', 604800));
         $isSecure = $this->config->isHttpsRequest();
 
-        ini_set('session.use_strict_mode', '1');
-        ini_set('session.use_only_cookies', '1');
-        ini_set('session.gc_maxlifetime', (string)$lifetime);
+        @ini_set('session.use_strict_mode', '1');
+        @ini_set('session.use_only_cookies', '1');
+        @ini_set('session.gc_maxlifetime', (string)$lifetime);
 
-        session_name('war_creator_sid');
-        session_set_cookie_params([
+        @session_name('war_creator_sid');
+        @session_set_cookie_params([
             'lifetime' => $lifetime,
             'path' => '/',
             'domain' => '',
@@ -49,7 +49,7 @@ class Auth
             'httponly' => true,
             'samesite' => 'Lax',
         ]);
-        session_start();
+        @session_start();
     }
 
     public function getCsrfToken(): string
@@ -405,7 +405,7 @@ class Auth
     private function regenerateSession(): void
     {
         if ($this->usePhpSession && session_status() === PHP_SESSION_ACTIVE && !headers_sent()) {
-            session_regenerate_id(true);
+            @session_regenerate_id(true);
         }
     }
 

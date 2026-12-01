@@ -405,8 +405,13 @@ class Database
 
     private function ensureColumnMysql(PDO $pdo, string $table, string $column, string $definition): void
     {
-        $stmt = $pdo->prepare("SHOW COLUMNS FROM `{$table}` LIKE ?");
-        $stmt->execute([$column]);
+        $stmt = $pdo->prepare('
+            SELECT COLUMN_NAME
+            FROM INFORMATION_SCHEMA.COLUMNS
+            WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?
+            LIMIT 1
+        ');
+        $stmt->execute([$table, $column]);
         if ($stmt->fetch() === false) {
             $pdo->exec("ALTER TABLE `{$table}` ADD COLUMN `{$column}` {$definition}");
         }

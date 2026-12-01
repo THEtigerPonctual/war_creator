@@ -75,17 +75,24 @@ html, body {
     min-width: 0;
 }
 .brand-crest {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    background: radial-gradient(circle at 30% 30%, #4a3719, #1d160e);
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: radial-gradient(circle at 30% 30%, #4a3719, #161310);
     border: 1px solid var(--gold);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 18px;
     flex-shrink: 0;
-    box-shadow: 0 0 12px rgba(212, 168, 79, 0.25);
+    overflow: hidden;
+    box-shadow: 0 0 14px rgba(212, 168, 79, 0.3);
+}
+.brand-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 .brand-text h1 {
     margin: 0;
