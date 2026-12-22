@@ -12,8 +12,6 @@ use RuntimeException;
  */
 class NecromundaCampaign
 {
-    private const ELITE_ACTIONS = ['medical', 'bionics', 'tactics', 'trading'];
-
     /** @var string[] */
     private array $lines = [];
 
@@ -157,12 +155,7 @@ class NecromundaCampaign
             $fighter['specialization'] = $p['specialization'];
         }
         if (isset($p['start_skill']) && ($creation || $fighter['start_skill'] === null)) {
-            $probe = ['start_skill' => null] + $fighter;
-            $allowed = [];
-            foreach ($this->gangs->access($gang, $probe)['primary'] as $set) {
-                $allowed = array_merge($allowed, $this->gangs->skillsInSet($gang, $probe, $set));
-            }
-            if (!NecromundaGang::is($fighter, 'Leader', 'Champion') || !in_array($p['start_skill'], $allowed, true)) {
+            if (!in_array($p['start_skill'], $this->gangs->startSkills($gang, $fighter), true)) {
                 throw new RuntimeException('La compétence de départ se choisit parmi les listes primaires.', 400);
             }
             $fighter['start_skill'] = $p['start_skill'];
@@ -723,24 +716,16 @@ class NecromundaCampaign
 
     private function checkAction(array $gang, array $fighter, string $action): void
     {
-        $spyrer = NecromundaGang::is($fighter, 'Spyrer');
-        $vehicle = $this->isVehicle($gang, $fighter);
         if ($action === 'chop_shop') {
-            if (!$vehicle) {
+            if (!$this->isVehicle($gang, $fighter)) {
                 throw new RuntimeException('Le garage est réservé aux véhicules.', 400);
             }
             return; // Un véhicule endommagé peut être conduit au garage.
         }
-        $allowed = match (true) {
-            $spyrer => ['evolution', 'maintenance', 'terrorise', 'train'],
-            NecromundaGang::is($fighter, 'Leader', 'Champion') => array_merge(self::ELITE_ACTIONS, ['work', 'train', 'other']),
-            NecromundaGang::is($fighter, 'Ganger', 'Prospect') => ['work', 'train', 'other'],
-            default => ['train', 'other'],
-        };
         if ($fighter['status'] !== 'active') {
             throw new RuntimeException("{$fighter['name']} n'est pas en état d'agir.", 400);
         }
-        if (!in_array($action, $allowed, true)) {
+        if (!in_array($action, $this->gangs->actionsFor($gang, $fighter), true)) {
             throw new RuntimeException("{$fighter['name']} ne peut pas faire cette action.", 400);
         }
     }
@@ -910,8 +895,9 @@ class NecromundaCampaign
         }
         $choice = null;
         $possible = false;
+        $open = $this->gangs->advanceChoices($gang, $fighter);
         foreach ($rules['advancements'] as $adv) {
-            $possible = $possible || ($adv['min'] <= $roll && $this->canTake($gang, $fighter, $adv));
+            $possible = $possible || ($adv['min'] <= $roll && isset($open[$adv['id']]));
             $choice = $adv['id'] === ($p['choice'] ?? '') ? $adv : $choice;
         }
         if ($choice === null) {
@@ -920,14 +906,14 @@ class NecromundaCampaign
         if ($possible && $choice['min'] > $roll) {
             throw new RuntimeException("Un {$roll} ne permet pas cette avancée.", 400);
         }
-        if (!$this->canTake($gang, $fighter, $choice)) {
+        if (!isset($open[$choice['id']])) {
             throw new RuntimeException('Cette avancée dépasse le maximum ou ne propose aucune compétence.', 400);
         }
         if (isset($choice['stat'])) {
             $fighter['mods'][$choice['stat']] = ($fighter['mods'][$choice['stat']] ?? 0) + 1;
             $label = $choice['label'];
         } else {
-            $label = $this->learn($gang, $fighter, $choice, $p);
+            $label = $this->learn($fighter, $choice, $open[$choice['id']], $p);
         }
         $fighter['value_add'] += $choice['cost'];
         $fighter['rank']++;
@@ -939,32 +925,9 @@ class NecromundaCampaign
         return $message;
     }
 
-    private function canTake(array $gang, array $fighter, array $adv): bool
+    /** @param array<string, string[]> $choices compétences disponibles par liste */
+    private function learn(array &$fighter, array $choice, array $choices, array $p): string
     {
-        return isset($adv['stat'])
-            ? $this->gangs->canShift($gang, $fighter, $adv['stat'], 1)
-            : $this->skillChoices($gang, $fighter, $adv['skill']) !== [];
-    }
-
-    /** @return array<string, string[]> compétences disponibles par liste */
-    private function skillChoices(array $gang, array $fighter, string $level): array
-    {
-        $sets = $level === 'any'
-            ? array_column($this->repo->rules()['skill_sets'], 'id')
-            : $this->gangs->access($gang, $fighter)[$level];
-        $choices = [];
-        foreach ($sets as $set) {
-            $names = $this->gangs->skillsInSet($gang, $fighter, $set);
-            if ($names !== []) {
-                $choices[$set] = $names;
-            }
-        }
-        return $choices;
-    }
-
-    private function learn(array $gang, array &$fighter, array $choice, array $p): string
-    {
-        $choices = $this->skillChoices($gang, $fighter, $choice['skill']);
         $skill = (string)($p['skill'] ?? '');
         if ($skill === '' && !empty($choice['random'])) {
             $set = $choices[$p['set'] ?? ''] ?? throw new RuntimeException('Choisissez la liste de compétences à tirer.', 400);

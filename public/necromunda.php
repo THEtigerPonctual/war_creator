@@ -1,0 +1,53 @@
+<?php
+declare(strict_types=1);
+$version = '8.3';
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#161310">
+    <title>Necromunda — War Creator</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <link rel="apple-touch-icon" href="assets/img/logo.png">
+    <link rel="stylesheet" href="assets/css/style.css?v=8.3">
+    <link rel="stylesheet" href="assets/css/necromunda.css?v=<?= $version ?>">
+</head>
+<body class="necro">
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-crest">
+            <img src="assets/img/logo.png" alt="" class="brand-logo-img">
+        </div>
+        <div class="brand-text">
+            <h1>WAR CREATOR <span class="edition-pill">Necromunda 2026</span></h1>
+            <p>Gangs, progression et suivi de campagne</p>
+        </div>
+    </div>
+    <nav class="game-switch-group" aria-label="Système de jeu">
+        <a class="game-switch-btn" href="index.php">⚔️ Battle &amp; 40K</a>
+        <a class="game-switch-btn active" href="necromunda.php" aria-current="page">🏭 Necromunda</a>
+    </nav>
+    <div class="topbar-actions" id="topbarActions"></div>
+</header>
+
+<main id="necroApp" class="necro-main" aria-live="polite">
+    <p class="necro-loading">Chargement…</p>
+</main>
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+            <h3 id="modalTitle"></h3>
+            <button type="button" class="btn-icon modal-close" id="btnCloseModal" aria-label="Fermer">✕</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+</div>
+<div class="toast-container" id="toastContainer" role="status"></div>
+
+<script type="module" src="assets/js/necromunda.js?v=<?= $version ?>"></script>
+</body>
+</html>

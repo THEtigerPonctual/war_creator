@@ -652,6 +652,58 @@ class NecromundaGang
         return ['kind' => $promotion ? 'promotion' : 'advance', 'threshold' => $threshold, 'count' => $count];
     }
 
+    /** Avancées encore possibles : identifiant => compétences par liste (vide pour une caractéristique). */
+    public function advanceChoices(array $gang, array $fighter): array
+    {
+        $rules = $this->repo->rules();
+        $sets = $this->access($gang, $fighter) + ['any' => array_column($rules['skill_sets'], 'id')];
+        $open = [];
+        foreach ($rules['advancements'] as $adv) {
+            if (isset($adv['stat'])) {
+                if ($this->canShift($gang, $fighter, $adv['stat'], 1)) {
+                    $open[$adv['id']] = [];
+                }
+                continue;
+            }
+            $choices = [];
+            foreach ($sets[$adv['skill']] as $set) {
+                $choices[$set] = $this->skillsInSet($gang, $fighter, $set);
+            }
+            $choices = array_filter($choices);
+            if ($choices !== []) {
+                $open[$adv['id']] = $choices;
+            }
+        }
+        return $open;
+    }
+
+    /** @return string[] actions d'après-cycle permises par le rôle du combattant */
+    public function actionsFor(array $gang, array $fighter): array
+    {
+        $actions = match (true) {
+            self::is($fighter, 'Spyrer') => ['evolution', 'maintenance', 'terrorise', 'train'],
+            self::is($fighter, 'Leader', 'Champion') => ['trading', 'medical', 'bionics', 'tactics', 'work', 'train', 'other'],
+            self::is($fighter, 'Ganger', 'Prospect') => ['work', 'train', 'other'],
+            default => ['train', 'other'],
+        };
+        return $this->typeOf($gang, $fighter)['type'] === 'Vehicle' ? [...$actions, 'chop_shop'] : $actions;
+    }
+
+    /** @return string[] compétences de départ possibles d'un Chef ou d'un Champion recruté comme tel */
+    public function startSkills(array $gang, array $fighter): array
+    {
+        $recruitedElite = array_intersect($this->typeOf($gang, $fighter)['subtypes'], ['Leader', 'Champion']) !== [];
+        if (!$recruitedElite || $fighter['custom'] !== null) {
+            return [];
+        }
+        $probe = ['start_skill' => null] + $fighter;
+        $names = [];
+        foreach ($this->access($gang, $probe)['primary'] as $set) {
+            $names = array_merge($names, $this->skillsInSet($gang, $probe, $set));
+        }
+        return $names;
+    }
+
     /** @return string[] uid des combattants pouvant succéder au chef, selon l'ordre officiel */
     public function leaderCandidates(array $gang): array
     {
@@ -808,6 +860,7 @@ class NecromundaGang
             }
         }
 
+        $pending = $this->pending($fighter);
         $stats = [];
         foreach (array_keys($rules['stats']) as $stat) {
             $stats[$stat] = $this->stat($gang, $fighter, $stat);
@@ -824,7 +877,10 @@ class NecromundaGang
             'skills' => $this->skillsOf($gang, $fighter),
             'access' => $access,
             'slots' => $slots,
-            'pending' => $this->pending($fighter),
+            'start_skills' => $creation || $fighter['start_skill'] === null ? $this->startSkills($gang, $fighter) : [],
+            'actions' => $creation ? [] : $this->actionsFor($gang, $fighter),
+            'pending' => $pending,
+            'advances' => $pending !== null ? $this->advanceChoices($gang, $fighter) : null,
             'next_xp' => $rules['xp']['ranks'][$this->rankFor($fighter['xp'])] ?? null,
             'title' => $title,
         ];

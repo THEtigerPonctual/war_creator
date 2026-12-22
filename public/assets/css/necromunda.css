@@ -1,0 +1,170 @@
+/* Page Necromunda : prolonge style.css (mêmes variables, boutons et fenêtres). */
+.necro { --accent: var(--gold); font-size: 15px; line-height: 1.5; }
+html:has(body.necro), body.necro { height: auto; min-height: 100%; }
+.necro .topbar { position: sticky; top: 0; }
+.necro .btn { font-size: 14px; min-height: 36px; padding: 6px 12px; }
+.necro :is(.btn, .tab, .pick, input, select, textarea, summary, a):focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+.necro .btn.confirming { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+.necro-user, .sync { color: var(--text-muted); font-size: 13px; }
+.sync-dirty, .sync-conflict { color: var(--gold-bright); }
+
+.necro-main { max-width: 1280px; margin: 0 auto; padding: 24px 16px 64px; }
+.necro-main h2 { font: 600 20px/1.2 var(--font-display); color: var(--gold-bright); margin: 0 0 8px; }
+.necro h3 { font: 600 16px/1.3 var(--font-display); color: var(--text); margin: 24px 0 8px; }
+.necro .modal-header h3 { margin: 0; font-size: 18px; color: var(--gold-bright); }
+.necro .toast-container { top: 72px; bottom: auto; pointer-events: none; }
+.necro .toast { font-size: 14px; }
+.necro h4 { font-size: 15px; margin: 24px 0 8px; }
+.necro h5 { font-size: 13px; color: var(--gold); margin: 16px 0 4px; }
+.necro-main section { margin-bottom: 32px; }
+.necro p { margin: 0 0 8px; }
+.necro small { display: block; font-size: 13px; color: var(--text-muted); font-weight: 400; }
+.necro abbr { text-decoration: none; cursor: help; }
+.muted, .empty { color: var(--text-muted); }
+.empty { padding: 16px 0; }
+.split { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.actions, .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toolbar { margin: 16px 0; }
+
+/* Accueil */
+.picker, .gang-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.gang-list { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.pick, .saved { display: flex; align-items: center; gap: 12px; padding: 12px; text-align: left; font: inherit; color: var(--text); background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); }
+.pick { cursor: pointer; transition: border-color .15s ease-out, background .15s ease-out; }
+.pick:hover { background: var(--bg-card-hover); border-color: var(--accent); }
+.pick-emblem, .gang-emblem { display: grid; place-items: center; flex: none; width: 40px; height: 40px; font-size: 20px; border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 28%, transparent); }
+.saved { flex-wrap: wrap; }
+.saved-text { flex: 1; min-width: 160px; }
+
+/* En-tête du gang */
+.gang-head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.gang-head h2 { font-size: 26px; margin: 0; overflow-wrap: anywhere; }
+.gang-head p { margin: 0; }
+.gang-emblem { width: 56px; height: 56px; font-size: 28px; }
+.tiles { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0 0 16px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.tiles > div { padding: 12px 16px; border-left: 1px solid var(--border); }
+.tiles > div:first-child { border-left: 0; }
+.tiles dt { font-size: 13px; color: var(--text-muted); }
+.tiles dd { margin: 0; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tiles .bad dd { color: #ff9ba1; }
+.next-step { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px; background: var(--bg-elevated); border: 1px solid var(--border-gold); border-radius: var(--radius); }
+.necro-main .next-step { margin-bottom: 16px; }
+.next-step > div:first-child { flex: 1 1 320px; }
+.next-step p { margin: 0; color: var(--text-muted); }
+.notice { padding: 12px 16px; margin-bottom: 16px; border: 1px solid; border-radius: var(--radius); }
+.notice ul { margin: 4px 0 0; padding-left: 20px; }
+.notice.error { background: var(--crimson-soft); border-color: var(--crimson); }
+.notice.warn { background: var(--amber-soft); border-color: var(--amber); }
+.tabs { display: flex; gap: 4px; margin: 24px 0 16px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.tab { padding: 10px 16px; min-height: 44px; font: 600 15px var(--font-ui); color: var(--text-muted); background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--gold-bright); border-color: var(--gold); }
+.necro .tab:focus-visible { outline-offset: -3px; }
+
+/* Fiches */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; align-items: start; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.card > header { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.card h3 { margin: 0; font-size: 18px; overflow-wrap: anywhere; }
+.card header p { margin: 0; font-size: 13px; }
+.card-recovery, .card-critical, .card-captured { background: var(--bg-panel); }
+.cost { font-size: 18px; white-space: nowrap; }
+.necro .cost small { display: inline; }
+.card footer { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.line, .xp { font-size: 14px; }
+.line b { color: var(--gold); font-weight: 600; margin-right: 4px; }
+.xp { color: var(--text-muted); margin-top: 12px !important; }
+.xp b { color: var(--text); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.tag { padding: 2px 8px; font-size: 13px; font-weight: 600; border-radius: 4px; background: var(--bg-elevated); }
+.tag-critical, .tag-loss { background: var(--crimson); color: #fff; }
+.tag-captured, .tag-recovery { background: #6b4712; color: #ffe6bd; }
+.tag-pending { background: #283f5e; color: #e7f1ff; }
+.tag-win { background: #264d36; color: #e7f8ee; }
+
+.stats, .weapons { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+.stats { table-layout: fixed; }
+.stats th, .weapons th { font-size: 12px; font-weight: 600; color: var(--text-muted); padding: 4px 0; }
+.stats td { text-align: center; padding: 4px 0; font-size: 14px; font-weight: 600; background: var(--bg-deep); border: 1px solid var(--border); }
+.stats .up { color: #7fd6a0; }
+.stats .down { color: #ff9ba1; }
+.weapons th:not(:first-child), .weapons td:not(:first-child) { text-align: center; width: 40px; }
+.weapons th:first-child { text-align: left; }
+.weapons td { padding: 6px 0; font-size: 14px; border-top: 1px solid var(--border); vertical-align: top; }
+
+/* Listes */
+.rows, .plain, .timeline { list-style: none; margin: 0; padding: 0; }
+.rows > li { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.plain li { padding: 4px 0; }
+.columns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 32px; }
+.timeline > li { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.necro summary { cursor: pointer; padding: 8px 0; color: var(--gold); }
+
+/* Formulaires */
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 14px; }
+.field > span { color: var(--text-muted); }
+.necro :is(input:not([type="checkbox"]), select, textarea) { width: 100%; min-height: 40px; padding: 8px; font: inherit; font-size: 15px; color: var(--text); background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; }
+.necro .actions select { width: auto; max-width: 180px; }
+.check { display: flex; gap: 8px; align-items: center; min-height: 40px; cursor: pointer; }
+.check input { width: 20px; height: 20px; flex: none; accent-color: var(--gold); }
+.page-form { max-width: 960px; margin: 0 auto; }
+.report { margin: 0 0 12px; padding: 0 16px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-panel); }
+.report legend { padding: 0 8px; margin-left: -8px; }
+.report:not(:has(input[name="played"]:checked)) { background: none; padding-bottom: 0; }
+.report:not(:has(input[name="played"]:checked)) .report-body { display: none; }
+.report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; align-items: end; }
+.report-dice .report-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.action-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.action-extra { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.action-extra:empty { display: none; }
+.sticky-actions { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 8px; padding: 12px 0; background: var(--bg-deep); border-top: 1px solid var(--border); }
+.recruits { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 0 32px; }
+.recruit { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.recruit .split { margin-bottom: 8px; }
+.stat-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); gap: 8px; }
+.shop-item { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.shop-item.locked { opacity: .65; }
+.shop-item .btn { white-space: nowrap; }
+
+@media (max-width: 860px) {
+    .necro { padding-bottom: 0; }
+    .necro .topbar { position: static; }
+    .necro .topbar-actions { order: 4; width: 100%; margin: 0; }
+    .necro .btn, .necro :is(input:not([type="checkbox"]), select) { min-height: 44px; }
+    .necro :is(input:not([type="checkbox"]), select, textarea) { font-size: 16px; }
+    .necro .game-switch-btn { flex: 1; }
+    .necro-user { display: none; }
+    .necro .topbar-actions .btn { padding: 6px 10px; font-size: 13px; }
+    .sync { width: 100%; }
+    .necro .toast-container { top: 8px; }
+    .necro-main { padding: 16px 12px 48px; }
+    .cards, .recruits, .columns, .gang-list { grid-template-columns: minmax(0, 1fr); }
+    .tiles { grid-template-columns: repeat(3, 1fr); }
+    .tiles > div { padding: 8px 12px; }
+    .tiles > div:nth-child(4) { border-left: 0; }
+    .tab { padding: 10px 12px; }
+    .action-row { grid-template-columns: minmax(0, 1fr); }
+    .card { padding: 12px; }
+    .necro .modal-backdrop { padding: 8px; }
+    .necro .modal-dialog { max-height: 96vh; }
+    .rows .split { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .necro *, .necro .toast { transition: none; animation: none; }
+}
+
+@media print {
+    @page { margin: 10mm; }
+    .necro { --text: #000; --text-muted: #444; --gold: #000; --gold-bright: #000; --border: #999; --bg-card: #fff; --bg-panel: #fff; --bg-deep: #fff; --bg-elevated: #fff; font-size: 11px; }
+    html, body.necro { background: #fff; color: #000; }
+    .topbar, .next-step, .notice, .tabs, .toolbar, .card footer, .modal-backdrop, .toast-container { display: none !important; }
+    .necro-main { padding: 0; max-width: none; }
+    .cards { display: block; columns: 2; column-gap: 6mm; }
+    .card { break-inside: avoid; margin-bottom: 5mm; padding: 3mm; }
+    .stats td, .weapons td, .line, .xp, .necro small, .card header p { font-size: 11px; }
+    .card h3, .cost { font-size: 14px; }
+    .tag { border: 1px solid #999; color: #000 !important; background: #fff !important; }
+    .stats .up, .stats .down { color: #000; text-decoration: underline; }
+}
