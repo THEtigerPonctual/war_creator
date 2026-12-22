@@ -30,15 +30,37 @@
             "description": "Le porteur ressuscite à 1 PV sur 2+ la première fois qu'il est détruit."
         },
         {
-            "id": "eld_readers_runes",
-            "name": "Liseur des Runes",
-            "name_en": "Liseur des Runes",
+            "id": "eld_timeless_strategist",
+            "name": "Stratège Intemporel",
+            "name_en": "Stratège Intemporel",
             "category": "enhancements",
             "category_fr": "Améliorations & Reliques",
-            "cost": 20,
+            "cost": 15,
             "common": false,
             "multiple_allowed": false,
-            "description": "Modifie un dé du Destin en 6 naturel à chaque tour."
+            "description": ""
+        },
+        {
+            "id": "eld_gift_foresight",
+            "name": "Don de Prescience",
+            "name_en": "Don de Prescience",
+            "category": "enhancements",
+            "category_fr": "Améliorations & Reliques",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": ""
+        },
+        {
+            "id": "eld_psychic_destroyer",
+            "name": "Destructeur Psychique",
+            "name_en": "Destructeur Psychique",
+            "category": "enhancements",
+            "category_fr": "Améliorations & Reliques",
+            "cost": 30,
+            "common": false,
+            "multiple_allowed": false,
+            "description": ""
         }
     ],
     "units": [
@@ -770,8 +792,8 @@
             "is_chariot": false,
             "base_cost": 0,
             "model_cost": 8,
-            "min_size": 10,
-            "max_size": 10,
+            "min_size": 11,
+            "max_size": 11,
             "variable_size": false,
             "profiles": [
                 {
@@ -826,7 +848,7 @@
             "unit_banner_allowance": 0,
             "points_v10": [
                 {
-                    "models": 10,
+                    "models": 11,
                     "cost": 100
                 }
             ],

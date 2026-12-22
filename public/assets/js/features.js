@@ -1,5 +1,5 @@
-import { escapeHtml, slotLabelFr, catalogEditionId, unitCostLabel, unitForEdition, unitInEdition, usesV10Profiles } from './unit_editor.js?v=8.8';
-import { battleV6Notice, openModal, closeModal, showToast } from './modals.js?v=8.8';
+import { escapeHtml, slotLabelFr, catalogEditionId, unitCostLabel, unitForEdition, unitInEdition, usesV10Profiles } from './unit_editor.js?v=8.9';
+import { battleV6Notice, openModal, closeModal, showToast } from './modals.js?v=8.9';
 
 /**
  * 1. ANALYSE TACTIQUE & TABLEAU DE BORD V6
@@ -295,7 +295,9 @@ export async function openSimulatorModal({ state, ensureBestiary, apiSimulate })
 /** Bestiaire tel qu'il se joue dans l'édition affichée : unités existantes, points et profil. */
 function editionBestiary(state, bestiary) {
     const catalogId = catalogEditionId(state);
-    return bestiary.filter(u => unitInEdition(u, catalogId)).map(u => unitForEdition(u, catalogId));
+    return bestiary
+        .filter(u => unitInEdition(u, catalogId, state.roster.edition_id))
+        .map(u => unitForEdition(u, catalogId, state.roster.edition_id));
 }
 
 /** Colonnes de caractéristiques : [titre, valeur]. */

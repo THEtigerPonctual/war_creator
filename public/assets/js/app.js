@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel } from './unit_editor.js?v=8.8';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=8.9';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=8.8';
+} from './modals.js?v=8.9';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=8.8';
+} from './features.js?v=8.9';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,14 +22,14 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=8.8';
-import { openJournalModal } from './journal.js?v=8.8';
+} from './battle_tools.js?v=8.9';
+import { openJournalModal } from './journal.js?v=8.9';
 import {
     openAuthModal,
     openResetPasswordModal,
     openAccountModal
-} from './auth_ui.js?v=8.8';
-import { openRulesEditorModal } from './rules_ui.js?v=8.8';
+} from './auth_ui.js?v=8.9';
+import { openRulesEditorModal } from './rules_ui.js?v=8.9';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 
@@ -1001,7 +1001,7 @@ function bindStaticEvents() {
     document.getElementById('btnOpenBestiary').addEventListener('click', () => openBestiaryModal({ state, ensureBestiary }));
     document.getElementById('btnOpenReference').addEventListener('click', () => openReferenceModal(state));
     document.getElementById('btnOpenGrimoire').addEventListener('click', () => openGrimoireModal(getActiveRules(), state.lores));
-    document.getElementById('btnOpenMagicLib').addEventListener('click', () => openMagicLibraryModal(state.army, state.magicItems));
+    document.getElementById('btnOpenMagicLib').addEventListener('click', () => openMagicLibraryModal(state.army, magicItemsForEdition(state)));
 
     document.getElementById('btnOpenRosters').addEventListener('click', openRostersManager);
     document.getElementById('btnSaveRoster').addEventListener('click', saveRosterToServer);
@@ -1132,7 +1132,10 @@ function renderCatalog() {
         : (q.length >= 2 && filter === 'all' ? [...state.army.units, ...(state.mercenaries || [])] : state.army.units);
 
     const catalogId = catalogEditionId(state);
-    const units = sourcePool.filter(u => unitInEdition(u, catalogId)).map(u => unitForEdition(u, catalogId)).filter(u => {
+    const units = sourcePool
+        .filter(u => unitInEdition(u, catalogId, state.roster.edition_id))
+        .map(u => unitForEdition(u, catalogId, state.roster.edition_id))
+        .filter(u => {
         const effSlot = effectiveCatalogSlot(u);
         if (filter === 'mercenary') {
             if (u.is_special_character && !state.roster.allow_special_characters) return false;
@@ -1206,6 +1209,7 @@ function renderCatalog() {
                     ${u.is_special_character ? `<span class="mini-tag warn">${is40k ? 'Héros Épique' : 'Perso. Spécial'}</span>` : ''}
                     ${u.max_per_army ? `<span class="mini-tag warn">0–${u.max_per_army}</span>` : ''}
                     ${is2for1 ? '<span class="mini-tag">2 pour 1</span>' : ''}
+                    ${pointsSourceTag(pointsSource(u, getActiveEdition(), state.army.id))}
                     ${u.magic?.is_wizard ? `<span class="mini-tag">${is40k ? 'Psyker' : 'Sorcier Niv.' + u.magic.base_level}</span>` : ''}
                     ${!is40k && effSlot === 'core' && !u.counts_toward_core ? '<span class="mini-tag warn">Hors min. Base</span>' : ''}
                 </div>
@@ -1226,7 +1230,7 @@ function renderCatalog() {
 
 function addUnitToRoster(unitId) {
     const def = unitForEdition(state.army?.units?.find(u => u.id === unitId)
-        || (state.mercenaries || []).find(u => u.id === unitId), catalogEditionId(state));
+        || (state.mercenaries || []).find(u => u.id === unitId), catalogEditionId(state), state.roster.edition_id);
     if (!def) return;
 
     pushUndoSnapshot();
@@ -1539,7 +1543,7 @@ function renderRoster() {
                             ${e.is_general ? `<span class="role-badge role-general">👑 ${is40k ? 'Seign. Guerre' : 'Général'}</span>` : ''}
                             ${e.is_bsb ? '<span class="role-badge role-bsb">🚩 Grande Bannière</span>' : ''}
                             ${e.wizard_level > 0 ? `<span class="role-badge role-wizard">✨ ${is40k ? 'Psyker' : 'Niv.' + e.wizard_level}${e.lore ? ' • ' + escapeHtml(e.lore) : ''}</span>` : ''}
-                            ${e.costs.is_custom ? '<span class="mini-tag">✏️ Coût saisi</span>' : ''}
+                            ${e.costs.is_custom ? '<span class="mini-tag">✏️ Coût saisi</span>' : pointsSourceTag(e.points_source)}
                             ${e.is_mercenary ? '<span class="mini-tag warn">💰 Mercenaire</span>' : ''}
                             ${multiSlotBadge ? `<span class="mini-tag warn">${escapeHtml(multiSlotBadge)}</span>` : ''}
                         </div>

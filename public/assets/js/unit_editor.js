@@ -23,16 +23,60 @@ export function usesV10Profiles(state) {
 }
 
 /** Unité jouable dans cette édition ? Doit rester identique à CostCalculator::unitInEdition(). */
-export function unitInEdition(unit, editionId) {
-    return !unit?.editions?.length || !editionId || unit.editions.includes(editionId);
+export function unitInEdition(unit, catalogId, editionId = '') {
+    return (!unit?.editions?.length || !catalogId || unit.editions.includes(catalogId))
+        && !unit?.absent_editions?.includes(editionId);
 }
 
 /**
- * Adapte une unité 40K à l'édition jouée : fiche du codex en V4/V5, paliers de points
- * et équipement gratuit en V10.
+ * Adapte une unité à l'édition jouée : fiche du catalogue emprunté, puis points et profil
+ * propres à cette édition quand le site les a.
  * Doit rester identique à CostCalculator::unitForEdition().
  */
-export function unitForEdition(unit, editionId) {
+export function unitForEdition(unit, catalogId, editionId = '') {
+    const def = unitForCatalog(unit, catalogId);
+    const own = unit?.by_edition?.[editionId];
+    if (!own) return def;
+    const merged = { ...def, cost_tiers: null, repeat: null, ...own };
+    if (own.option_costs) {
+        // Options et état-major dont le prix n'est pas connu dans cette édition : retirés
+        merged.option_groups = (def.option_groups || []).map(g => ({
+            ...g,
+            options: g.options.filter(o => o.id in own.option_costs).map(o => {
+                const [cost, perModel = 0] = [].concat(own.option_costs[o.id]);
+                return { ...o, cost, cost_per_model: perModel };
+            })
+        })).filter(g => g.options.length > 0);
+        merged.command_group = (def.command_group || []).filter(c => c.included).map(c => ({ ...c, cost: 0 }));
+    }
+    return merged;
+}
+
+/** Origine des points d'une unité. Doit rester identique à CostCalculator::pointsSource(). */
+export function pointsSource(unit, edition, armyId) {
+    const own = unit?.by_edition?.[edition?.id];
+    if (own) return (own.sources ?? 1) >= 2 ? 'confirmed' : 'single';
+    const bookOwner = unit?.is_mercenary ? 'dogs_of_war' : armyId;
+    return !edition?.catalog_notice || edition.native_armies?.includes(bookOwner) ? 'native' : 'borrowed';
+}
+
+/** Étiquette des unités dont les points ne sont pas confirmés dans l'édition jouée. */
+export function pointsSourceTag(source) {
+    if (source === 'borrowed') return '<span class="mini-tag warn" title="Points et profil d\'une autre édition : vérifie-les dans ton livre">📖 Emprunté</span>';
+    if (source === 'single') return '<span class="mini-tag" title="Points trouvés dans une seule source">1 source</span>';
+    return '';
+}
+
+/** Objets et Améliorations de l'armée, au prix de l'édition jouée. */
+export function magicItemsForEdition(state) {
+    const editionId = state.roster.edition_id;
+    return (state.magicItems || [])
+        .filter(it => !it.absent_editions?.includes(editionId))
+        .map(it => ({ ...it, cost: it.cost_by_edition?.[editionId] ?? it.cost }));
+}
+
+/** Fiche du catalogue : codex en V4/V5, paliers de points et équipement gratuit en V10. */
+function unitForCatalog(unit, editionId) {
     if (editionId === 'w40k_v4' && unit?.classic) return { ...unit, ...unit.classic };
     const tiers = unit?.points_v10 || [];
     if (editionId !== 'w40k_v10' || tiers.length === 0) return unit;
@@ -91,12 +135,16 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
     lastRenderedUid = entry.uid;
 
     const def = unitForEdition(state.army.units.find(u => u.id === entry.unit_id)
-        || (state.mercenaries || []).find(u => u.id === entry.unit_id), catalogEditionId(state));
+        || (state.mercenaries || []).find(u => u.id === entry.unit_id), catalogEditionId(state), state.roster.edition_id);
     const evalEntry = state.evaluation?.entries?.find(e => e.uid === entry.uid);
     if (!def) return;
 
     const is40k = (state.roster.game_system === 'w40k') || (state.army.game_system === 'w40k');
     const is40kV10 = is40k && usesV10Profiles(state);
+    const source = pointsSource(def, currentEdition(state), state.army.id);
+    // Points retrouvés sans le profil : celui affiché reste emprunté
+    const hasBorrowedProfile = source === 'borrowed'
+        || (['single', 'confirmed'].includes(source) && !def.by_edition[state.roster.edition_id].profiles);
 
     titleEl.textContent = def.name;
     const effSlot = evalEntry?.slot || def.slot;
@@ -145,7 +193,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
     if (allProfiles.length > 0) {
         if (is40kV10) {
             html += `<div class="editor-block">
-                <h4>${currentEdition(state)?.catalog_notice ? "Fiche technique d'une autre édition (V10)" : 'Fiche Technique 40K V10'}</h4>
+                <h4>${hasBorrowedProfile ? "Fiche technique d'une autre édition (V10)" : 'Fiche Technique 40K'}</h4>
                 <div class="table-wrap">
                 <table class="stat-table">
                     <thead>
@@ -168,7 +216,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
                 </div>
             </div>`;
         } else {
-            const profHeading = currentEdition(state)?.catalog_notice ? "Profils d'une autre édition" : is40k ? 'Profils Classiques 40K (V4/V5)' : 'Profils Officiels';
+            const profHeading = hasBorrowedProfile ? "Profils d'une autre édition" : is40k ? 'Profils 40K' : 'Profils Officiels';
             html += `<div class="editor-block">
                 <h4>${profHeading}</h4>
                 <div class="table-wrap">
@@ -219,6 +267,8 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
                 Coût de base : <strong style="color:var(--gold);">${def.base_cost} pts</strong> (${def.min_size} figurine${def.min_size > 1 ? 's' : ''})
             </div>
         `}
+        ${def.repeat ? `<p style="font-size:11.5px;color:var(--text-muted);margin:6px 0 0;">+${def.repeat.add} pts par exemplaire à partir du ${def.repeat.from}e.</p>` : ''}
+        ${pointsSourceTag(source) ? `<p style="margin:6px 0 0;">${pointsSourceTag(source)}</p>` : ''}
     </div>`;
 
     // Coût du livre : pour les éditions qui empruntent leurs points, ou si un coût est déjà saisi
@@ -397,7 +447,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
     const canTakeUnitBanner = !isChar && !canTakeWarMachineRunes && def.unit_banner_allowance > 0 && hasStandard;
 
     if (canTakeCharItems || canTakeUnitBanner || canTakeWarMachineRunes) {
-        const allItems = state.magicItems || [];
+        const allItems = magicItemsForEdition(state);
         let eligibleItems = [];
         let budgetText = '';
         let spent = evalEntry?.costs?.magic_items || 0;
@@ -604,7 +654,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
             } else {
                 entry.is_bsb = false;
                 // Nettoyage automatique des bannières magiques/runiques devenues illégales sans Grande Bannière
-                const allItems = state.magicItems || [];
+                const allItems = magicItemsForEdition(state);
                 entry.magic_items = (entry.magic_items || []).filter(iid => {
                     const it = allItems.find(x => x.id === iid);
                     return !it || (it.category !== 'banners' && it.category !== 'runes_banners');
@@ -666,7 +716,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
                 set.has(c.id) && /standard|étendard|banner|porte-enseigne/i.test((c.name_en || '') + ' ' + (c.name || ''))
             );
             if (!stillHasSb && !isChar) {
-                const allItems = state.magicItems || [];
+                const allItems = magicItemsForEdition(state);
                 entry.magic_items = (entry.magic_items || []).filter(iid => {
                     const it = allItems.find(x => x.id === iid);
                     return !it || (it.category !== 'banners' && it.category !== 'runes_banners');

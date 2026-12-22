@@ -1044,11 +1044,11 @@
             "unit_banner_allowance": 0,
             "points_v10": [
                 {
-                    "models": 10,
+                    "models": 11,
                     "cost": 40
                 },
                 {
-                    "models": 20,
+                    "models": 22,
                     "cost": 80
                 }
             ],

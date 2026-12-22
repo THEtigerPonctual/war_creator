@@ -21,6 +21,8 @@ class Repository
     private array $indexCache = [];
     /** @var array<string, array> */
     private array $armyCache = [];
+    /** @var array<string, array<string, array>> */
+    private array $unitEditionsCache = [];
 
     public function __construct(?string $dataDir = null, ?Database $db = null)
     {
@@ -187,17 +189,52 @@ class Repository
         if (is_file($wfbPath)) {
             $army = $this->readJson($wfbPath);
             $army['game_system'] = $army['game_system'] ?? 'wfb';
+            $army = $this->withEditionData($army);
             $this->armyCache[$safeId] = $army;
             return $army;
         }
         if (is_file($w40kPath)) {
             $army = $this->readJson($w40kPath);
             $army['game_system'] = $army['game_system'] ?? 'w40k';
+            $army = $this->withEditionData($army);
             $this->armyCache[$safeId] = $army;
             return $army;
         }
 
         throw new RuntimeException("Armée introuvable : {$safeId}");
+    }
+
+    /**
+     * Ajoute à une armée les points et profils propres à chaque édition (data/unit_editions/<édition>.json).
+     */
+    private function withEditionData(array $army): array
+    {
+        $prefix = ($army['game_system'] === 'w40k') ? 'w40k' : 'wfb';
+        if (!isset($this->unitEditionsCache[$prefix])) {
+            $this->unitEditionsCache[$prefix] = [];
+            foreach (glob($this->dataDir . "/unit_editions/{$prefix}_*.json") ?: [] as $path) {
+                $this->unitEditionsCache[$prefix][basename($path, '.json')] = $this->readJson($path);
+            }
+        }
+        foreach ($this->unitEditionsCache[$prefix] as $editionId => $data) {
+            foreach ($army['units'] as $i => $u) {
+                if (isset($data['units'][$u['id']])) {
+                    $army['units'][$i]['by_edition'][$editionId] = $data['units'][$u['id']];
+                }
+                if (in_array($u['id'], $data['absent'] ?? [], true)) {
+                    $army['units'][$i]['absent_editions'][] = $editionId;
+                }
+            }
+            foreach ($army['magic_items'] ?? [] as $i => $it) {
+                if (isset($data['magic_items'][$it['id']])) {
+                    $army['magic_items'][$i]['cost_by_edition'][$editionId] = (int)$data['magic_items'][$it['id']];
+                }
+                if (in_array($it['id'], $data['absent_magic_items'] ?? [], true)) {
+                    $army['magic_items'][$i]['absent_editions'][] = $editionId;
+                }
+            }
+        }
+        return $army;
     }
 
     /**
@@ -285,6 +322,7 @@ class Repository
                 }
                 $armyData = $this->readJson($path);
                 $armyData['game_system'] = $sys;
+                $armyData = $this->withEditionData($armyData);
 
                 $armyStmt->execute([
                     $aid,
@@ -405,7 +443,7 @@ class Repository
                     SELECT u.id, u.army_id, u.game_system, a.name AS army_name, a.emblem AS army_emblem,
                            u.name, u.slot, u.is_special_character, u.base_cost, u.model_cost,
                            u.min_size, u.variable_size, u.profiles_json, u.rules_json,
-                           CASE WHEN u.game_system = 'w40k' THEN u.data_json END AS data_json
+                           u.data_json
                     FROM army_units u
                     JOIN armies a ON a.id = u.army_id
                 ";
@@ -464,19 +502,26 @@ class Repository
                     'variable_size' => (bool)$u['variable_size'],
                     'profile' => $u['profiles'][0] ?? null,
                     'rules' => array_map(fn($r) => $r['name'], array_slice($u['rules'] ?? [], 0, 5)),
-                ] + self::editionFields(($a['game_system'] ?? 'wfb') === 'w40k' ? $u : []);
+                ] + self::editionFields($u);
             }
         }
         return $all;
     }
 
-    /** Ce qui change d'une édition de 40K à l'autre : le bestiaire l'applique avec unitForEdition() côté navigateur. */
+    /** Ce qui change d'une édition à l'autre : le bestiaire l'applique avec unitForEdition() côté navigateur. */
     private static function editionFields(array $unit): array
     {
-        $out = array_intersect_key($unit, array_flip(['editions', 'points_v10', 'max_size']));
+        $out = array_intersect_key($unit, array_flip(['editions', 'absent_editions', 'points_v10', 'max_size']));
+        $light = array_flip(['name', 'slot', 'base_cost', 'model_cost', 'min_size', 'max_size', 'variable_size', 'cost_tiers', 'sources']);
         if (!empty($unit['classic'])) {
-            $out['classic'] = array_intersect_key($unit['classic'], array_flip(['name', 'slot', 'base_cost', 'model_cost', 'min_size', 'max_size', 'variable_size']));
+            $out['classic'] = array_intersect_key($unit['classic'], $light);
             $out['classic']['profile'] = $unit['classic']['profiles'][0] ?? $unit['profiles'][0] ?? null;
+        }
+        foreach ($unit['by_edition'] ?? [] as $editionId => $own) {
+            $out['by_edition'][$editionId] = array_intersect_key($own, $light);
+            if (!empty($own['profiles'])) {
+                $out['by_edition'][$editionId]['profile'] = $own['profiles'][0];
+            }
         }
         return $out;
     }

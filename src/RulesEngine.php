@@ -54,11 +54,41 @@ class RulesEngine
     {
         $res = $this->validateEdition($army, $roster);
         $edition = $this->repo->getEdition($res['edition_id']);
-        $res['catalog_notice'] = (string)($edition['catalog_notice'] ?? '');
+        $res['catalog_notice'] = $this->catalogNotice($edition, $res['entries'] ?? []);
         if (in_array($army['id'], $edition['absent_armies'] ?? [], true)) {
             $res['catalog_notice'] .= " Cette armée n'avait pas encore de livre dans cette édition.";
         }
         return $res;
+    }
+
+    /** Dit d'où viennent les points de la liste quand le site n'a pas tout le livre de l'édition jouée. */
+    private function catalogNotice(array $edition, array $entries): string
+    {
+        $notice = (string)($edition['catalog_notice'] ?? '');
+        $namesFrom = fn(string $source): array => array_values(array_unique(array_column(
+            array_filter($entries, fn($e) => ($e['points_source'] ?? '') === $source && empty($e['costs']['is_custom'])),
+            'name'
+        )));
+        $borrowed = $namesFrom('borrowed');
+        // Avis général si tout est emprunté, ou si le catalogue du site est justement celui de cette édition
+        if ($notice === '' || $entries === [] || ($borrowed !== [] && (empty($edition['has_own_points']) || empty($edition['catalog'])))) {
+            return $notice;
+        }
+        $listed = fn(array $names): string => implode(', ', array_slice($names, 0, 6))
+            . (count($names) > 6 ? ' et ' . (count($names) - 6) . ' autres' : '');
+        $parts = [];
+        if ($borrowed !== []) {
+            $catalog = $this->repo->getEdition((string)($edition['catalog'] ?? $edition['id']))['name'];
+            $parts[] = "Points et profils empruntés à {$catalog} pour : {$listed($borrowed)}. Vérifie-les dans ton livre.";
+        }
+        if (($single = $namesFrom('single')) !== []) {
+            $parts[] = "Points trouvés dans une seule source pour : {$listed($single)}.";
+        }
+        $hasItems = array_filter($entries, fn($e) => ($e['costs']['magic_items'] ?? 0) > 0 && empty($e['costs']['is_custom']));
+        if (($edition['game_system'] ?? '') === 'wfb' && ($edition['catalog'] ?? $edition['id']) !== $edition['id'] && $hasItems !== []) {
+            $parts[] = 'Objets magiques : prix de la V6.';
+        }
+        return implode(' ', $parts);
     }
 
     private function validateEdition(array $army, array $roster): array
@@ -410,7 +440,7 @@ class RulesEngine
             $uid = $e['unit_id'];
             $unitCounts[$uid] = ($unitCounts[$uid] ?? 0) + 1;
 
-            if (!CostCalculator::unitInEdition($def, $this->repo->catalogEditionId($editionId))) {
+            if (!CostCalculator::unitInEdition($def, $this->repo->catalogEditionId($editionId), $editionId)) {
                 $errors[] = "« {$e['name']} » n'existe pas en {$edition['name']} : retirez cette unité ou changez de version.";
             }
             if ($e['is_special_character'] && !$allowSpecialChars) {
@@ -435,6 +465,9 @@ class RulesEngine
             $enhancementTotal += $enhOnChar;
             foreach ($e['resolved_magic_items'] as $mi) {
                 $enhancementIds[$mi['id']] = ($enhancementIds[$mi['id']] ?? 0) + 1;
+                if (in_array($editionId, $mi['absent_editions'] ?? [], true)) {
+                    $errors[] = "Amélioration « {$mi['name']} » : elle n'existe pas en {$edition['name']}.";
+                }
             }
             if ($schemaType === 'v10_40k' && $enhOnChar > $limits['max_enhancements_per_char']) {
                 $errors[] = "{$tag} : « {$e['name']} » ne peut recevoir qu'au plus {$limits['max_enhancements_per_char']} Amélioration ({$enhOnChar} sélectionnées).";

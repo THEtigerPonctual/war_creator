@@ -32,22 +32,22 @@
         },
         {
             "id": "sm_bolter_discipline",
-            "name": "Discipline du Bolter",
-            "name_en": "Discipline du Bolter",
+            "name": "Discipline de Tir",
+            "name_en": "Discipline de Tir",
             "category": "enhancements",
             "category_fr": "Améliorations & Reliques",
-            "cost": 30,
+            "cost": 25,
             "common": false,
             "multiple_allowed": false,
             "description": "L'unité du porteur obtient Touches Soutenues 1 sur ses armes de tir."
         },
         {
             "id": "sm_artificer_plate",
-            "name": "Armure de la Fierté Chapitrale",
-            "name_en": "Armure de la Fierté Chapitrale",
+            "name": "Armure d'Artificier",
+            "name_en": "Armure d'Artificier",
             "category": "enhancements",
             "category_fr": "Améliorations & Reliques",
-            "cost": 20,
+            "cost": 10,
             "common": false,
             "multiple_allowed": false,
             "description": "Sauvegarde 2+ et Insensible à la Douleur 5+."

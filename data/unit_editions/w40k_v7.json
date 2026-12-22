@@ -1,0 +1,12 @@
+{
+  "absent": [],
+  "units": {
+    "nec_warriors": {"sources":2,"base_cost":0,"model_cost":13,"min_size":10,"max_size":20,"variable_size":true,"option_costs":{}},
+    "eld_windriders": {"sources":2,"base_cost":0,"model_cost":17,"min_size":3,"max_size":10,"variable_size":true,"option_costs":{}},
+    "tau_strike": {"sources":1,"base_cost":0,"model_cost":9,"min_size":5,"max_size":12,"variable_size":true,"option_costs":{}},
+    "tau_ethereal": {"sources":1,"base_cost":50,"model_cost":0,"min_size":1,"max_size":1,"variable_size":false,"option_costs":{}},
+    "tau_shadowsun": {"sources":1,"base_cost":135,"model_cost":0,"min_size":1,"max_size":1,"variable_size":false,"option_costs":{}},
+    "sm_intercessors": {"name":"Escouade Tactique","sources":1,"base_cost":0,"model_cost":14,"min_size":5,"max_size":10,"variable_size":true,"option_costs":{}},
+    "am_cadians": {"sources":1,"base_cost":50,"model_cost":0,"min_size":10,"max_size":10,"variable_size":false,"option_costs":{}}
+  }
+}

@@ -1,5 +1,5 @@
-import { escapeHtml as esc } from './unit_editor.js?v=8.8';
-import { openModal, showToast } from './modals.js?v=8.8';
+import { escapeHtml as esc } from './unit_editor.js?v=8.9';
+import { openModal, showToast } from './modals.js?v=8.9';
 
 // Journal des parties Battle et 40K : bilan, historique et saisie d'un résultat.
 

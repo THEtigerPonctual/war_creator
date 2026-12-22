@@ -33,7 +33,9 @@ class ArmyGenerator
         }
 
         $limits = $this->validator->getLimits($pointsLimit, $armyId, $mode);
-        $units = array_values(array_filter($army['units'], fn($u) => empty($u['is_special_character'])));
+        $catalogId = $this->repo->catalogEditionId($editionId);
+        $units = array_values(array_filter($army['units'], fn($u) => empty($u['is_special_character']) && CostCalculator::unitInEdition($u, $catalogId, $editionId)));
+        $units = array_map(fn($u) => CostCalculator::unitForEdition($u, $catalogId, $editionId), $units);
         $magicItems = $this->repo->getMagicItemsForArmy($army);
         $lores = $this->repo->getLoresForArmy($army);
         $defaultLore = $lores[0]['name'] ?? '';
@@ -70,9 +72,10 @@ class ArmyGenerator
             return $e;
         };
 
-        $budgetLeft = function (array $currentEntries) use ($army, $pointsLimit, $mode): int {
+        $budgetLeft = function (array $currentEntries) use ($army, $pointsLimit, $mode, $editionId): int {
             $ev = $this->validator->validate($army, [
                 'army_id' => $army['id'],
+                'edition_id' => $editionId,
                 'mode' => $mode,
                 'points_limit' => $pointsLimit,
                 'entries' => $currentEntries,
@@ -313,7 +316,7 @@ class ArmyGenerator
             'entries' => $entries,
         ]);
 
-        $tryAddPool = function (array $pool, int $maxAdditions) use (&$entries, &$used01, $makeEntry, $validate, $pointsLimit, $mode, $army): void {
+        $tryAddPool = function (array $pool, int $maxAdditions) use (&$entries, &$used01, $makeEntry, $validate, $pointsLimit, $mode, $army, $editionId): void {
             $added = 0;
             foreach ($pool as $u) {
                 if ($added >= $maxAdditions) break;
@@ -326,6 +329,7 @@ class ArmyGenerator
                 $testEntries = array_merge($entries, [$cand]);
                 $evTest = $this->validator->validate($army, [
                     'army_id' => $army['id'],
+                    'edition_id' => $editionId,
                     'mode' => $mode,
                     'points_limit' => $pointsLimit,
                     'entries' => $testEntries,
@@ -670,8 +674,8 @@ class ArmyGenerator
         $pointsLimit = $isPatrol ? max(300, min(1000, $pointsLimit)) : max(500, min(6000, $pointsLimit));
 
         $catalogId = $this->repo->catalogEditionId($edId);
-        $units = array_values(array_filter($army['units'] ?? [], fn($u) => empty($u['is_special_character']) && CostCalculator::unitInEdition($u, $catalogId)));
-        $units = array_map(fn($u) => CostCalculator::unitForEdition($u, $catalogId), $units);
+        $units = array_values(array_filter($army['units'] ?? [], fn($u) => empty($u['is_special_character']) && CostCalculator::unitInEdition($u, $catalogId, $edId)));
+        $units = array_map(fn($u) => CostCalculator::unitForEdition($u, $catalogId, $edId), $units);
         $bySlot = ['hq' => [], 'troops' => [], 'elites' => [], 'fast_attack' => [], 'heavy_support' => [], 'transport' => []];
         foreach ($units as $u) {
             if (isset($bySlot[$u['slot']])) {
@@ -680,7 +684,10 @@ class ArmyGenerator
         }
         $lores = $this->repo->getLoresForArmy($army);
         $defaultLore = $lores[0]['name'] ?? '';
-        $magicItems = array_values($this->repo->getMagicItemsForArmy($army));
+        $magicItems = array_values(array_filter(
+            $this->repo->getMagicItemsForArmy($army),
+            fn($it) => !in_array($edId, $it['absent_editions'] ?? [], true)
+        ));
 
         $entries = [];
         $seq = 1;

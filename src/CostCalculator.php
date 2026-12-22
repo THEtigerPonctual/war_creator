@@ -16,18 +16,70 @@ class CostCalculator
      * Une unité sans clé « editions » existe dans toutes les éditions de son jeu.
      * Doit rester identique à unitInEdition() dans public/assets/js/unit_editor.js.
      */
-    public static function unitInEdition(array $unit, string $editionId): bool
+    public static function unitInEdition(array $unit, string $catalogId, string $editionId = ''): bool
     {
-        return empty($unit['editions']) || $editionId === '' || in_array($editionId, $unit['editions'], true);
+        return (empty($unit['editions']) || $catalogId === '' || in_array($catalogId, $unit['editions'], true))
+            && !in_array($editionId, $unit['absent_editions'] ?? [], true);
     }
 
     /**
-     * Adapte une unité 40K à l'édition jouée. En V4/V5 : fiche du codex de l'époque.
-     * En V10 : coût par palier d'effectif, équipement gratuit (sauf écart officiel)
-     * et taille bornée par la fiche technique.
+     * Adapte une unité à l'édition jouée : fiche du catalogue emprunté ($catalogId), puis points
+     * et profil propres à cette édition quand data/unit_editions/ les donne.
      * Doit rester identique à unitForEdition() dans public/assets/js/unit_editor.js.
      */
-    public static function unitForEdition(array $unit, string $editionId): array
+    public static function unitForEdition(array $unit, string $catalogId, string $editionId = ''): array
+    {
+        $def = self::unitForCatalog($unit, $catalogId);
+        $own = $unit['by_edition'][$editionId] ?? null;
+        if ($own === null) {
+            return $def;
+        }
+        $def = array_merge($def, ['cost_tiers' => null, 'repeat' => null], $own);
+        if (isset($own['option_costs'])) {
+            // Options et état-major dont le prix n'est pas connu dans cette édition : retirés
+            $groups = [];
+            foreach ($def['option_groups'] ?? [] as $group) {
+                $options = [];
+                foreach ($group['options'] ?? [] as $option) {
+                    if (array_key_exists($option['id'], $own['option_costs'])) {
+                        [$cost, $perModel] = array_pad((array)$own['option_costs'][$option['id']], 2, 0);
+                        $options[] = array_merge($option, ['cost' => (int)$cost, 'cost_per_model' => (int)$perModel]);
+                    }
+                }
+                if ($options !== []) {
+                    $groups[] = array_merge($group, ['options' => $options]);
+                }
+            }
+            $def['option_groups'] = $groups;
+            $def['command_group'] = array_values(array_map(
+                fn($c) => array_merge($c, ['cost' => 0]),
+                array_filter($def['command_group'] ?? [], fn($c) => !empty($c['included']))
+            ));
+        }
+        return $def;
+    }
+
+    /**
+     * D'où viennent les points d'une unité dans l'édition jouée : « native » (livre de l'édition),
+     * « confirmed » (au moins deux sources), « single » (une seule source) ou « borrowed » (autre édition).
+     * Doit rester identique à pointsSource() dans public/assets/js/unit_editor.js.
+     */
+    public static function pointsSource(array $unit, array $edition, string $armyId): string
+    {
+        $own = $unit['by_edition'][$edition['id'] ?? ''] ?? null;
+        if ($own !== null) {
+            return ($own['sources'] ?? 1) >= 2 ? 'confirmed' : 'single';
+        }
+        $bookOwner = !empty($unit['is_mercenary']) ? 'dogs_of_war' : $armyId;
+        $isNative = empty($edition['catalog_notice']) || in_array($bookOwner, $edition['native_armies'] ?? [], true);
+        return $isNative ? 'native' : 'borrowed';
+    }
+
+    /**
+     * En V4/V5 : fiche du codex de l'époque. En V10 : coût par palier d'effectif, équipement
+     * gratuit (sauf écart officiel) et taille bornée par la fiche technique.
+     */
+    private static function unitForCatalog(array $unit, string $editionId): array
     {
         if ($editionId === 'w40k_v4' && !empty($unit['classic'])) {
             return array_merge($unit, $unit['classic']);
@@ -88,7 +140,10 @@ class CostCalculator
         $hasTombKingInArmy = $this->detectTombKingInArmy($armyId, $entriesIn, $unitsById);
         $hasHighElfLionGuard = $this->detectHighElfLionGuard($armyId, $entriesIn);
 
-        $catalogId = $this->repo->catalogEditionId((string)($roster['edition_id'] ?? ''));
+        $editionId = (string)($roster['edition_id'] ?? '');
+        $catalogId = $this->repo->catalogEditionId($editionId);
+        $edition = $this->repo->getEdition($editionId);
+        $copies = [];
         $evaluatedEntries = [];
         $totalPoints = 0;
         $totalModels = 0;
@@ -138,7 +193,10 @@ class CostCalculator
             if (!isset($unitsById[$unitId])) {
                 continue;
             }
-            $def = self::unitForEdition($unitsById[$unitId], $catalogId);
+            $def = self::unitForEdition($unitsById[$unitId], $catalogId, $editionId);
+            $copies[$unitId] = ($copies[$unitId] ?? 0) + 1;
+            $pointsSource = self::pointsSource($def, $edition, $armyId);
+            unset($def['by_edition']);
 
             $size = (int)($entry['size'] ?? $def['min_size'] ?? 1);
             if (!$def['variable_size']) {
@@ -149,6 +207,10 @@ class CostCalculator
 
             // Coût de base + par figurine
             $unitBasePts = self::unitBaseCost($def, $size);
+            // V11 : les exemplaires suivants d'une même fiche coûtent plus cher
+            if (!empty($def['repeat']) && $copies[$unitId] >= (int)$def['repeat']['from']) {
+                $unitBasePts += (int)$def['repeat']['add'];
+            }
 
             // Options d'équipement sélectionnées
             $selectedOptIds = array_values(array_unique(array_map('strval', $entry['options'] ?? [])));
@@ -279,6 +341,7 @@ class CostCalculator
             foreach ($selectedItemIds as $itemId) {
                 if (isset($magicItemsById[$itemId])) {
                     $it = $magicItemsById[$itemId];
+                    $it['cost'] = (int)($it['cost_by_edition'][$editionId] ?? $it['cost']);
                     $magicItemsCost += (int)$it['cost'];
                     $resolvedMagicItems[] = $it;
                     // Plaque de Domination (Hommes-Lézards V6) : +1 Dé de Pouvoir & +1 Dé de Dissipation
@@ -358,6 +421,7 @@ class CostCalculator
                 'min_size' => (int)$def['min_size'],
                 'max_size' => (int)$def['max_size'],
                 'variable_size' => (bool)$def['variable_size'],
+                'points_source' => $pointsSource,
                 'is_general' => !empty($entry['is_general']),
                 'is_bsb' => $isBsb,
                 'is_wizard' => $isWizard,
