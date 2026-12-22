@@ -268,6 +268,81 @@ class Database
             ");
 
             $pdo->exec("
+                CREATE TABLE IF NOT EXISTS necro_campaigns (
+                    id VARCHAR(80) NOT NULL,
+                    owner_id INT UNSIGNED NOT NULL,
+                    name VARCHAR(120) NOT NULL,
+                    notes TEXT NOT NULL,
+                    join_code VARCHAR(12) NOT NULL,
+                    status VARCHAR(10) NOT NULL DEFAULT 'open',
+                    created_at DATETIME NOT NULL,
+                    updated_at DATETIME NOT NULL,
+                    PRIMARY KEY (id),
+                    UNIQUE KEY uq_necro_campaigns_code (join_code),
+                    KEY idx_necro_campaigns_owner (owner_id),
+                    CONSTRAINT fk_necro_campaigns_owner FOREIGN KEY (owner_id) REFERENCES users (id) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS necro_campaign_gangs (
+                    gang_id VARCHAR(80) NOT NULL,
+                    campaign_id VARCHAR(80) NOT NULL,
+                    joined_at DATETIME NOT NULL,
+                    PRIMARY KEY (gang_id),
+                    KEY idx_necro_campaign_gangs_campaign (campaign_id, joined_at),
+                    CONSTRAINT fk_necro_campaign_gangs_gang FOREIGN KEY (gang_id) REFERENCES necro_gangs (id) ON DELETE CASCADE,
+                    CONSTRAINT fk_necro_campaign_gangs_campaign FOREIGN KEY (campaign_id) REFERENCES necro_campaigns (id) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS necro_campaign_matches (
+                    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                    campaign_id VARCHAR(80) NOT NULL,
+                    cycle INT NOT NULL DEFAULT 1,
+                    gang_a VARCHAR(80) NULL DEFAULT NULL,
+                    gang_b VARCHAR(80) NULL DEFAULT NULL,
+                    name_a VARCHAR(140) NOT NULL,
+                    name_b VARCHAR(140) NOT NULL,
+                    scenario VARCHAR(90) NOT NULL DEFAULT '',
+                    result VARCHAR(10) NOT NULL DEFAULT 'planned',
+                    created_at DATETIME NOT NULL,
+                    PRIMARY KEY (id),
+                    KEY idx_necro_campaign_matches_campaign (campaign_id, cycle),
+                    CONSTRAINT fk_necro_campaign_matches_campaign FOREIGN KEY (campaign_id) REFERENCES necro_campaigns (id) ON DELETE CASCADE,
+                    CONSTRAINT fk_necro_campaign_matches_a FOREIGN KEY (gang_a) REFERENCES necro_gangs (id) ON DELETE SET NULL,
+                    CONSTRAINT fk_necro_campaign_matches_b FOREIGN KEY (gang_b) REFERENCES necro_gangs (id) ON DELETE SET NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS game_logs (
+                    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                    user_id INT UNSIGNED NOT NULL,
+                    roster_id VARCHAR(80) NULL DEFAULT NULL,
+                    roster_name VARCHAR(140) NOT NULL DEFAULT '',
+                    game_system VARCHAR(16) NOT NULL DEFAULT 'wfb',
+                    edition_id VARCHAR(32) NOT NULL DEFAULT '',
+                    army_name VARCHAR(120) NOT NULL,
+                    points INT NOT NULL DEFAULT 0,
+                    opponent VARCHAR(80) NOT NULL DEFAULT '',
+                    opponent_army VARCHAR(120) NOT NULL DEFAULT '',
+                    played_on DATE NOT NULL,
+                    result VARCHAR(10) NOT NULL,
+                    score_for INT NULL DEFAULT NULL,
+                    score_against INT NULL DEFAULT NULL,
+                    scenario VARCHAR(120) NOT NULL DEFAULT '',
+                    notes TEXT NOT NULL,
+                    created_at DATETIME NOT NULL,
+                    PRIMARY KEY (id),
+                    KEY idx_game_logs_user (user_id, played_on),
+                    CONSTRAINT fk_game_logs_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+                    CONSTRAINT fk_game_logs_roster FOREIGN KEY (roster_id) REFERENCES rosters (id) ON DELETE SET NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+
+            $pdo->exec("
                 CREATE TABLE IF NOT EXISTS auth_attempts (
                     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
                     ip_hash VARCHAR(64) NOT NULL,
@@ -434,6 +509,76 @@ class Database
                 )
             ");
             $pdo->exec("CREATE INDEX IF NOT EXISTS idx_necro_gangs_user ON necro_gangs (user_id, updated_at)");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS necro_campaigns (
+                    id TEXT PRIMARY KEY,
+                    owner_id INTEGER NOT NULL,
+                    name TEXT NOT NULL,
+                    notes TEXT NOT NULL,
+                    join_code TEXT NOT NULL UNIQUE,
+                    status TEXT NOT NULL DEFAULT 'open',
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL,
+                    FOREIGN KEY (owner_id) REFERENCES users (id) ON DELETE CASCADE
+                )
+            ");
+            $pdo->exec("CREATE INDEX IF NOT EXISTS idx_necro_campaigns_owner ON necro_campaigns (owner_id)");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS necro_campaign_gangs (
+                    gang_id TEXT PRIMARY KEY,
+                    campaign_id TEXT NOT NULL,
+                    joined_at TEXT NOT NULL,
+                    FOREIGN KEY (gang_id) REFERENCES necro_gangs (id) ON DELETE CASCADE,
+                    FOREIGN KEY (campaign_id) REFERENCES necro_campaigns (id) ON DELETE CASCADE
+                )
+            ");
+            $pdo->exec("CREATE INDEX IF NOT EXISTS idx_necro_campaign_gangs_campaign ON necro_campaign_gangs (campaign_id, joined_at)");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS necro_campaign_matches (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    campaign_id TEXT NOT NULL,
+                    cycle INTEGER NOT NULL DEFAULT 1,
+                    gang_a TEXT NULL DEFAULT NULL,
+                    gang_b TEXT NULL DEFAULT NULL,
+                    name_a TEXT NOT NULL,
+                    name_b TEXT NOT NULL,
+                    scenario TEXT NOT NULL DEFAULT '',
+                    result TEXT NOT NULL DEFAULT 'planned',
+                    created_at TEXT NOT NULL,
+                    FOREIGN KEY (campaign_id) REFERENCES necro_campaigns (id) ON DELETE CASCADE,
+                    FOREIGN KEY (gang_a) REFERENCES necro_gangs (id) ON DELETE SET NULL,
+                    FOREIGN KEY (gang_b) REFERENCES necro_gangs (id) ON DELETE SET NULL
+                )
+            ");
+            $pdo->exec("CREATE INDEX IF NOT EXISTS idx_necro_campaign_matches_campaign ON necro_campaign_matches (campaign_id, cycle)");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS game_logs (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL,
+                    roster_id TEXT NULL DEFAULT NULL,
+                    roster_name TEXT NOT NULL DEFAULT '',
+                    game_system TEXT NOT NULL DEFAULT 'wfb',
+                    edition_id TEXT NOT NULL DEFAULT '',
+                    army_name TEXT NOT NULL,
+                    points INTEGER NOT NULL DEFAULT 0,
+                    opponent TEXT NOT NULL DEFAULT '',
+                    opponent_army TEXT NOT NULL DEFAULT '',
+                    played_on TEXT NOT NULL,
+                    result TEXT NOT NULL,
+                    score_for INTEGER NULL DEFAULT NULL,
+                    score_against INTEGER NULL DEFAULT NULL,
+                    scenario TEXT NOT NULL DEFAULT '',
+                    notes TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+                    FOREIGN KEY (roster_id) REFERENCES rosters (id) ON DELETE SET NULL
+                )
+            ");
+            $pdo->exec("CREATE INDEX IF NOT EXISTS idx_game_logs_user ON game_logs (user_id, played_on)");
 
             $pdo->exec("
                 CREATE TABLE IF NOT EXISTS auth_attempts (

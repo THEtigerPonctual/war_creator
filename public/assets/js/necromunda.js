@@ -1,15 +1,17 @@
 import { closeModal, openModal, showToast } from './modals.js?v=8.2';
 import { openAuthModal } from './auth_ui.js?v=8.2';
 import { escapeHtml as esc } from './unit_editor.js?v=8.2';
-import * as views from './necromunda_views.js?v=8.3';
-import * as forms from './necromunda_forms.js?v=8.3';
+import { createLeague, homeSection, leaguePage } from './necromunda_league.js?v=8.4';
+import * as views from './necromunda_views.js?v=8.4';
+import * as forms from './necromunda_forms.js?v=8.4';
 
 const DRAFT_KEY = 'war_creator_necro_draft_v1';
 const AUTOSAVE_DELAY = 1200;
 
 const state = {
     user: null, csrf: null, allowRegistration: true,
-    index: null, rules: null, gangs: [],
+    index: null, rules: null, gangs: [], campaigns: [],
+    league: null, campaign: null, // page de campagne ouverte ; campagne du gang ouvert
     gang: null, ev: null, items: {}, catalog: null,
     owner: true, author: '', revision: 0, sync: 'dirty',
     tab: 'fighters', form: null, shopQuery: '', draft: null
@@ -137,7 +139,8 @@ function conflictDialog() {
         <div class="toolbar">${views.button('reload-gang', 'Recharger la version du compte', { cls: 'btn-gold' })}${views.button('copy-gang', 'Garder la mienne en copie')}</div>`);
 }
 
-const setUrl = id => history.replaceState(null, '', id ? `necromunda.php?id=${encodeURIComponent(id)}` : 'necromunda.php');
+const setPageUrl = params => history.replaceState(null, '', `necromunda.php${Object.keys(params).length ? `?${new URLSearchParams(params)}` : ''}`);
+const setUrl = id => setPageUrl(id ? { id } : {});
 
 function login(reason = '', after = null) {
     const done = async message => {
@@ -167,16 +170,16 @@ async function refreshSession() {
     const data = await call('necro_bootstrap');
     Object.assign(state, {
         user: data.user, csrf: data.csrf_token, allowRegistration: data.allow_registration,
-        index: data.index, rules: data.rules, gangs: data.gangs
+        index: data.index, rules: data.rules, gangs: data.gangs, campaigns: data.campaigns
     });
 }
 
 // ------------------------------------------------------------------ Ouverture d'un gang
 
-async function show(data, { revision = 0, owner = true, author = '', sync = 'saved' } = {}) {
+async function show(data, { revision = 0, owner = true, author = '', sync = 'saved', campaign = null } = {}) {
     const { catalog } = await call('necro_catalog', null, `&id=${encodeURIComponent(data.gang.gang_id)}`);
     receive(data);
-    Object.assign(state, { catalog, revision, owner, author, sync, tab: 'fighters', form: null });
+    Object.assign(state, { catalog, revision, owner, author, sync, campaign, league: null, tab: 'fighters', form: null });
     render();
     window.scrollTo(0, 0);
 }
@@ -185,15 +188,17 @@ async function openGang(id) {
     const data = await call('necro_load', null, `&id=${encodeURIComponent(id)}`);
     const draft = readDraft();
     if (data.is_owner && draft?.gang.id === id && draft.revision === data.revision) {
-        await resume(draft);
+        await resume(draft, data.campaign);
     } else {
-        await show(data, { revision: data.revision, owner: data.is_owner, author: data.author });
+        // Le gang d'un autre participant garde le chemin de retour vers la campagne d'où il est ouvert.
+        const campaign = data.campaign || (state.league && !data.is_owner ? { id: state.league.id, name: state.league.name, opponents: [], planned: [] } : null);
+        await show(data, { revision: data.revision, owner: data.is_owner, author: data.author, campaign });
     }
     setUrl(id);
 }
 
-async function resume(draft) {
-    await show(await call('necro_evaluate', { gang: draft.gang }), { revision: draft.revision, sync: 'dirty' });
+async function resume(draft, campaign = null) {
+    await show(await call('necro_evaluate', { gang: draft.gang }), { revision: draft.revision, sync: 'dirty', campaign });
     state.draft = null;
     touched();
     renderTopbar();
@@ -209,8 +214,13 @@ function renderTopbar() {
 
 function render() {
     renderTopbar();
+    if (state.league) {
+        app.innerHTML = leaguePage(state);
+        document.title = `${state.league.name} — Necromunda`;
+        return;
+    }
     if (!state.gang) {
-        app.innerHTML = views.home(state);
+        app.innerHTML = views.home(state, homeSection(state));
         document.title = 'Necromunda — War Creator';
         return;
     }
@@ -273,17 +283,27 @@ async function equipOp(name, params) {
 
 // ------------------------------------------------------------------ Actions
 
+/** Enregistre puis referme le gang ouvert. */
+async function leaveGang() {
+    if (state.gang) {
+        if (state.sync === 'dirty' && state.user && state.gang.id) await save(true);
+        await queue;
+        state.draft = state.sync === 'dirty' ? readDraft() : null;
+    }
+    Object.assign(state, { gang: null, form: null, campaign: null });
+}
+
+const league = createLeague({ state, call, render, login, leaveGang, setUrl: setPageUrl });
+
 const actions = {
+    ...league.actions,
     login: () => login(),
     save: () => save(),
     print: () => window.print(),
     'close-modal': closeModal,
     home: async () => {
-        if (state.sync === 'dirty' && state.user && state.gang.id) await save(true);
-        await queue;
-        state.draft = state.sync === 'dirty' ? readDraft() : null;
-        state.gang = null;
-        state.form = null;
+        await leaveGang();
+        state.league = null;
         setUrl('');
         render();
     },
@@ -299,7 +319,7 @@ const actions = {
         closeModal();
         state.gang.id = '';
         state.gang.is_public = false;
-        Object.assign(state, { revision: 0, owner: true, author: '', sync: 'dirty' });
+        Object.assign(state, { revision: 0, owner: true, author: '', sync: 'dirty', campaign: null });
         return save();
     },
     'delete-gang': async d => {
@@ -358,6 +378,7 @@ const actions = {
 };
 
 const changes = {
+    ...league.changes,
     'gang-field': el => op('set', { [el.dataset.key]: el.value }, { quiet: true }),
     setting: el => op('set', { settings: { [el.dataset.key]: el.type === 'checkbox' ? el.checked : el.value } }, { quiet: true }),
     'skill-rank': el => {
@@ -403,6 +424,7 @@ const changes = {
 };
 
 const submits = {
+    ...league.submits,
     custom: async form => {
         const data = Object.fromEntries(new FormData(form));
         const stats = Object.fromEntries(Object.keys(state.rules.stats).map(k => [k, data[`stat_${k}`]]));
@@ -414,8 +436,12 @@ const submits = {
         if (data) report(data.message, data);
     },
     battle: async form => {
-        const data = await op('battle', forms.battleParams(form));
-        if (data) { openForm(null); report(data.message, data); }
+        const params = forms.battleParams(form);
+        const data = await op('battle', params);
+        if (!data) return;
+        openForm(null);
+        report(data.message, data);
+        await league.report(params.opponent, params.result);
     },
     cycle: async form => {
         const data = await op('cycle', forms.cycleParams(form));
@@ -483,6 +509,12 @@ document.addEventListener('keydown', event => {
 
 // ------------------------------------------------------------------ Démarrage
 
+async function openCampaignLink(id) {
+    if (state.user) return league.open(id);
+    render();
+    login('Connectez-vous pour voir cette campagne.', () => guard(null, () => league.open(id)));
+}
+
 (async () => {
     try {
         await refreshSession();
@@ -490,15 +522,14 @@ document.addEventListener('keydown', event => {
         app.innerHTML = `<div class="notice error"><strong>Chargement impossible</strong><p>${esc(err.message)}</p></div>`;
         return;
     }
-    const id = new URLSearchParams(location.search).get('id');
+    const params = new URLSearchParams(location.search);
     state.draft = readDraft();
-    if (id) {
-        try {
-            await openGang(id);
-            return;
-        } catch (err) {
-            showToast(err.message, true);
-        }
+    try {
+        if (params.has('id')) return await openGang(params.get('id'));
+        if (params.has('campagne')) return await openCampaignLink(params.get('campagne'));
+    } catch (err) {
+        showToast(err.message, true);
     }
     render();
+    if (params.has('code')) await guard(null, () => league.invitation(params.get('code')));
 })();

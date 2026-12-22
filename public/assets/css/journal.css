@@ -1,0 +1,26 @@
+/* Journal de parties (fenêtre de index.php) : mêmes variables que style.css. */
+.journal-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
+.journal-text { flex: 1; min-width: 0; font-size: 14px; overflow-wrap: anywhere; }
+.journal-text small { display: block; margin-top: 4px; font-size: 12.5px; color: var(--text-muted); }
+.journal-text summary { margin-top: 4px; cursor: pointer; color: var(--gold); font-size: 12.5px; }
+.journal-text p { margin: 4px 0 0; }
+.journal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.journal-result { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 4px; font-size: 12.5px; font-weight: 600; background: var(--bg-elevated); }
+.journal-win { background: #264d36; color: #e7f8ee; }
+.journal-loss { background: var(--crimson); color: #fff; }
+.journal-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.journal-table :is(th, td) { padding: 6px 4px; text-align: center; border-top: 1px solid var(--border); }
+.journal-table thead th { border-top: 0; color: var(--text-muted); font-weight: 600; }
+.journal-table th:first-child { text-align: left; }
+.journal-table tbody th { font-weight: 600; }
+#journalForm h4 { margin: 0 0 12px; font-size: 16px; color: var(--gold-bright); }
+.journal-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.journal-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-size: 13px; color: var(--text-muted); }
+.journal-form .journal-field { margin-bottom: 0; }
+:is(.journal-field, .journal-bar) :is(input, select, textarea) { min-height: 38px; padding: 7px 9px; font: inherit; font-size: 14px; color: var(--text); background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; }
+.journal-field :is(input, select, textarea) { width: 100%; }
+
+@media (max-width: 860px) {
+    :is(.journal-field, .journal-bar) :is(input, select, textarea) { min-height: 44px; font-size: 16px; }
+    .journal-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

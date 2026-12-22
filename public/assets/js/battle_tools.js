@@ -190,7 +190,7 @@ export function openMagicAssistantModal(state) {
 /**
  * 2. CALCULATEUR DE POINTS DE VICTOIRE & RÉSULTAT DE BATAILLE V6 (BRB p. 198)
  */
-export function openVictoryPointsModal(state) {
+export function openVictoryPointsModal(state, onLogGame) {
     const ev = state.evaluation;
     const entries = ev?.entries || [];
     const ptsLimit = state.roster.points_limit || 2000;
@@ -242,6 +242,7 @@ export function openVictoryPointsModal(state) {
         </div>
 
         <div id="vpVerdictBox" class="sim-result-box" style="margin-bottom:12px;"></div>
+        <button type="button" class="btn btn-gold" id="btnVpLog" style="margin-bottom:12px;">📓 Noter cette partie dans le journal</button>
 
         <h4 style="color:var(--gold-bright);margin:0 0 8px;">État de votre armée en fin de partie (${ev?.character_count ?? 0} perso. • ${ev?.unit_count ?? 0} unité(s))</h4>
         <div class="table-wrap" style="max-height:240px;overflow:auto;">
@@ -269,6 +270,7 @@ export function openVictoryPointsModal(state) {
         </div>
     `);
 
+    let outcome = null;
     const recalc = () => {
         let myLostUnitsVp = 0;
         document.querySelectorAll('.vp-unit-sel').forEach(sel => {
@@ -294,6 +296,11 @@ export function openVictoryPointsModal(state) {
 
         const diff = myVp - enemyVp;
         const v = computeVerdict(diff, ptsLimit);
+        outcome = {
+            score_for: myVp,
+            score_against: enemyVp,
+            result: v.label.startsWith('Égalité') ? 'draw' : (diff > 0 ? 'win' : 'loss')
+        };
         document.getElementById('vpVerdictBox').innerHTML = `
             <div><div class="res-val" style="color:#6be696;">${myVp} PV</div><div class="res-lbl">Votre score</div></div>
             <div><div class="res-val" style="color:#ff999f;">${enemyVp} PV</div><div class="res-lbl">Score adverse</div></div>
@@ -307,6 +314,7 @@ export function openVictoryPointsModal(state) {
         el.addEventListener('input', recalc);
     });
     recalc();
+    document.getElementById('btnVpLog').addEventListener('click', () => onLogGame(outcome));
 }
 
 /**

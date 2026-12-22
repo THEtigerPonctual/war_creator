@@ -48,11 +48,17 @@ class NecromundaStore
             throw new RuntimeException('Gang introuvable.', 404);
         }
         $isOwner = $viewerId !== null && (int)$row['user_id'] === $viewerId;
-        if (!$isOwner && !(bool)$row['is_public']) {
+        $isPublic = (bool)$row['is_public'];
+        if (!$isOwner && !$isPublic && !$this->sharesCampaign($id, $viewerId)) {
             throw new RuntimeException('Ce gang est privé.', 403);
         }
         $data = json_decode((string)$row['data_json'], true);
         $gang = $this->gangs->normalize(['id' => $row['id'], 'is_public' => (bool)$row['is_public']] + (is_array($data) ? $data : []));
+        if (!$isOwner && !$isPublic) {
+            // Vu par un participant de la même campagne : les notes du joueur restent à lui.
+            $gang['notes'] = '';
+            $gang['checkpoint'] = null;
+        }
         return ['gang' => $gang, 'is_owner' => $isOwner, 'author' => (string)$row['username'], 'revision' => (int)$row['revision']];
     }
 
@@ -105,6 +111,23 @@ class NecromundaStore
         $stmt = $this->db->pdo()->prepare('DELETE FROM necro_gangs WHERE id = ? AND user_id = ?');
         $stmt->execute([$id, $userId]);
         return $stmt->rowCount() > 0;
+    }
+
+    /** Le lecteur arbitre la campagne de ce gang, ou y a lui aussi engagé un gang. */
+    private function sharesCampaign(string $gangId, ?int $viewerId): bool
+    {
+        if ($viewerId === null) {
+            return false;
+        }
+        $stmt = $this->db->pdo()->prepare('
+            SELECT 1 FROM necro_campaign_gangs m JOIN necro_campaigns c ON c.id = m.campaign_id
+            WHERE m.gang_id = ? AND (c.owner_id = ? OR EXISTS (
+                SELECT 1 FROM necro_campaign_gangs o JOIN necro_gangs g ON g.id = o.gang_id
+                WHERE o.campaign_id = m.campaign_id AND g.user_id = ?
+            ))
+        ');
+        $stmt->execute([$gangId, $viewerId, $viewerId]);
+        return (bool)$stmt->fetchColumn();
     }
 
     private function columns(array $gang): array

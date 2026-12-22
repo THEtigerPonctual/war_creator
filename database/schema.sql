@@ -154,6 +154,73 @@ CREATE TABLE IF NOT EXISTS necro_gangs (
     CONSTRAINT fk_necro_gangs_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS necro_campaigns (
+    id VARCHAR(80) NOT NULL,
+    owner_id INT UNSIGNED NOT NULL,
+    name VARCHAR(120) NOT NULL,
+    notes TEXT NOT NULL,
+    join_code VARCHAR(12) NOT NULL,
+    status VARCHAR(10) NOT NULL DEFAULT 'open',
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_necro_campaigns_code (join_code),
+    KEY idx_necro_campaigns_owner (owner_id),
+    CONSTRAINT fk_necro_campaigns_owner FOREIGN KEY (owner_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS necro_campaign_gangs (
+    gang_id VARCHAR(80) NOT NULL,
+    campaign_id VARCHAR(80) NOT NULL,
+    joined_at DATETIME NOT NULL,
+    PRIMARY KEY (gang_id),
+    KEY idx_necro_campaign_gangs_campaign (campaign_id, joined_at),
+    CONSTRAINT fk_necro_campaign_gangs_gang FOREIGN KEY (gang_id) REFERENCES necro_gangs (id) ON DELETE CASCADE,
+    CONSTRAINT fk_necro_campaign_gangs_campaign FOREIGN KEY (campaign_id) REFERENCES necro_campaigns (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS necro_campaign_matches (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    campaign_id VARCHAR(80) NOT NULL,
+    cycle INT NOT NULL DEFAULT 1,
+    gang_a VARCHAR(80) NULL DEFAULT NULL,
+    gang_b VARCHAR(80) NULL DEFAULT NULL,
+    name_a VARCHAR(140) NOT NULL,
+    name_b VARCHAR(140) NOT NULL,
+    scenario VARCHAR(90) NOT NULL DEFAULT '',
+    result VARCHAR(10) NOT NULL DEFAULT 'planned',
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    KEY idx_necro_campaign_matches_campaign (campaign_id, cycle),
+    CONSTRAINT fk_necro_campaign_matches_campaign FOREIGN KEY (campaign_id) REFERENCES necro_campaigns (id) ON DELETE CASCADE,
+    CONSTRAINT fk_necro_campaign_matches_a FOREIGN KEY (gang_a) REFERENCES necro_gangs (id) ON DELETE SET NULL,
+    CONSTRAINT fk_necro_campaign_matches_b FOREIGN KEY (gang_b) REFERENCES necro_gangs (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS game_logs (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    user_id INT UNSIGNED NOT NULL,
+    roster_id VARCHAR(80) NULL DEFAULT NULL,
+    roster_name VARCHAR(140) NOT NULL DEFAULT '',
+    game_system VARCHAR(16) NOT NULL DEFAULT 'wfb',
+    edition_id VARCHAR(32) NOT NULL DEFAULT '',
+    army_name VARCHAR(120) NOT NULL,
+    points INT NOT NULL DEFAULT 0,
+    opponent VARCHAR(80) NOT NULL DEFAULT '',
+    opponent_army VARCHAR(120) NOT NULL DEFAULT '',
+    played_on DATE NOT NULL,
+    result VARCHAR(10) NOT NULL,
+    score_for INT NULL DEFAULT NULL,
+    score_against INT NULL DEFAULT NULL,
+    scenario VARCHAR(120) NOT NULL DEFAULT '',
+    notes TEXT NOT NULL,
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    KEY idx_game_logs_user (user_id, played_on),
+    CONSTRAINT fk_game_logs_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT fk_game_logs_roster FOREIGN KEY (roster_id) REFERENCES rosters (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- 8. Table SQL de protection anti-brute-force
 CREATE TABLE IF NOT EXISTS auth_attempts (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,

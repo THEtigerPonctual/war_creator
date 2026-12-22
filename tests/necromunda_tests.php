@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 // Tests Necromunda : données, composition, achats, après-partie et cycle de campagne.
-foreach (['Config', 'Database', 'NecromundaRepository', 'NecromundaGang', 'NecromundaCampaign', 'NecromundaStore'] as $file) {
+foreach (['Config', 'Database', 'NecromundaRepository', 'NecromundaGang', 'NecromundaCampaign', 'NecromundaStore', 'NecromundaLeague'] as $file) {
     require_once dirname(__DIR__) . "/src/{$file}.php";
 }
 
@@ -10,6 +10,7 @@ use WarCreator\Config;
 use WarCreator\Database;
 use WarCreator\NecromundaCampaign;
 use WarCreator\NecromundaGang;
+use WarCreator\NecromundaLeague;
 use WarCreator\NecromundaRepository;
 use WarCreator\NecromundaStore;
 
@@ -268,6 +269,64 @@ check($private && !$store->delete(2, $id), 'Gang privé : illisible et non suppr
 $copy = $store->save(2, $loaded['gang'], 0);
 check($copy['gang']['id'] !== $id && $store->load($id, 1)['revision'] === 2, 'Un autre compte crée une copie sans toucher l\'original');
 check($store->delete(1, $id) && $store->listForUser(1) === [], 'Suppression');
+
+// --- Campagnes partagées
+$denied = static function (callable $task): int {
+    try {
+        $task();
+    } catch (RuntimeException $e) {
+        return $e->getCode();
+    }
+    return 0;
+};
+$db->pdo()->exec("INSERT INTO users (id, username, email, password_hash, created_at, updated_at) VALUES (3, 'c', 'c@x', 'h', '2026', '2026'), (4, 'd', 'd@x', 'h', '2026', '2026')");
+$league = new NecromundaLeague($db, $repo);
+$cid = $league->create(1, 'Sous-ruche');
+$code = $league->get(1, $cid)['join_code'];
+$g['notes'] = 'plan secret';
+$strong = $store->save(2, ['id' => ''] + $g, 0)['gang']['id'];
+$fresh = $store->save(3, $gangs->create('house_goliath', 'Marteaux'), 0)['gang']['id'];
+$outsider = $store->save(4, $gangs->create('house_orlock', 'Étrangers'), 0)['gang']['id'];
+check($denied(fn() => $league->get(2, $cid)) === 403 && $denied(fn() => $league->join(2, 'FAUXCODE', $strong)) === 404, 'Campagne : fermée sans le code');
+check($denied(fn() => $league->join(2, $code, $fresh)) === 404, 'Campagne : impossible d\'engager le gang d\'un autre');
+$league->join(2, strtolower($code), $strong);
+$league->join(3, $code, $fresh);
+check($denied(fn() => $league->join(2, $code, $strong)) === 409, 'Campagne : un gang n\'en suit qu\'une à la fois');
+$view = $league->get(3, $cid);
+check($view['join_code'] === null && $view['standings'][0]['id'] === $strong && count($view['standings'][0]['leads']) === 5 && $view['standings'][1]['leads'] === [], 'Campagne : classement et Triomphes, code réservé à l\'arbitre');
+check($view['feed'] !== [] && $view['feed'][0]['gang'] === $g['name'], 'Campagne : fil des batailles');
+$shared = $store->load($strong, 3);
+check(!$shared['is_owner'] && $shared['gang']['notes'] === '' && $shared['gang']['checkpoint'] === null, 'Campagne : un participant lit les gangs, sans les notes privées');
+check($denied(fn() => $store->load($strong, 4)) === 403 && $denied(fn() => $store->load($strong, null)) === 403 && $store->load($strong, 1)['gang']['id'] === $strong, 'Campagne : gang lisible par l\'arbitre, fermé aux autres');
+check($denied(fn() => $league->drawMatches(2, $cid, 1)) === 403 && $denied(fn() => $league->update(2, $cid, ['name' => 'x'])) === 403 && $denied(fn() => $league->delete(3, $cid)) === 403, 'Campagne : gestion réservée à l\'arbitre');
+check($league->drawMatches(1, $cid, 1) === null && $denied(fn() => $league->drawMatches(1, $cid, 1)) === 400, 'Tirage : une seule rencontre par gang et par cycle');
+$match = $league->get(1, $cid)['matches'][0];
+check($league->forGang($strong)['planned'][0]['opponent'] === 'Marteaux', 'Rencontre prévue proposée au rapport de bataille');
+$side = $match['gang_a'] === $strong ? 'a' : 'b';
+$league->setResult(2, $cid, $match['id'], $side, true);
+check($denied(fn() => $league->setResult(3, $cid, $match['id'], 'draw', true)) === 409 && $denied(fn() => $league->setResult(4, $cid, $match['id'], 'draw')) === 403, 'Résultat : un report automatique n\'écrase rien, un tiers ne peut pas saisir');
+$extra = [$fresh, $strong];
+for ($i = 0; $i < 3; $i++) {
+    $extra[] = $new = $store->save(4, $gangs->create('house_escher', "Extra {$i}"), 0)['gang']['id'];
+    $league->join(4, $code, $new);
+}
+$rest = $league->drawMatches(1, $cid, 2);
+$second = array_values(array_filter($league->get(1, $cid)['matches'], static fn(array $m): bool => $m['cycle'] === 2));
+$used = array_merge(array_column($second, 'gang_a'), array_column($second, 'gang_b'));
+$rematch = array_filter($second, static fn(array $m): bool => in_array($m['gang_a'], [$strong, $fresh], true) && in_array($m['gang_b'], [$strong, $fresh], true));
+check($rest !== null && count($second) === 2 && count(array_unique($used)) === 4 && $rematch === [], 'Tirage impair : un gang au repos, pas de revanche');
+check($denied(fn() => $league->removeGang(2, $cid, $fresh)) === 403, 'Un joueur ne peut pas exclure un rival');
+$store->delete(3, $fresh);
+$after = $league->get(1, $cid);
+check(count($after['standings']) === 4 && in_array('Marteaux', [$after['matches'][count($after['matches']) - 1]['name_a'], $after['matches'][count($after['matches']) - 1]['name_b']], true), 'Gang supprimé : sorti du classement, résultat conservé');
+$league->update(1, $cid, ['status' => 'ended']);
+check($denied(fn() => $league->join(4, $code, $outsider)) === 400 && $denied(fn() => $league->setResult(1, $cid, $match['id'], 'draw')) === 400, 'Campagne terminée : plus d\'inscription ni de résultat');
+$league->update(1, $cid, ['status' => 'open', 'new_code' => true]);
+check($denied(fn() => $league->preview(4, $code)) === 404, 'Nouveau code : l\'ancien ne marche plus');
+$league->removeGang(2, $cid, $strong);
+check($denied(fn() => $league->get(2, $cid)) === 403 && $denied(fn() => $store->load($strong, 4)) === 403, 'Gang retiré : accès refermé dans les deux sens');
+$league->delete(1, $cid);
+check($league->listForUser(1) === [] && $store->load($strong, 2)['gang']['id'] === $strong, 'Campagne supprimée : les gangs restent');
 
 echo "\nNECROMUNDA : {$passed} PASS / {$failed} FAIL\n";
 exit($failed > 0 ? 1 : 0);

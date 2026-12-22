@@ -22,7 +22,8 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=8.2';
+} from './battle_tools.js?v=8.4';
+import { openJournalModal } from './journal.js?v=8.4';
 import {
     openAuthModal,
     openAccountModal
@@ -463,6 +464,20 @@ async function openRostersManager() {
         } catch { /* fallback cached */ }
     }
     showSavedRostersDialog();
+}
+
+/** Journal des parties ; prefill ouvre la saisie avec le score déjà calculé. */
+async function openJournal(prefill = null) {
+    if (!state.user) {
+        openAuthFlow('login', 'Connectez-vous pour tenir votre journal de parties.', () => openJournal(prefill));
+        return;
+    }
+    try {
+        await openJournalModal({ state, apiGet, apiPost, prefill });
+    } catch (err) {
+        closeModal();
+        showToast(err.message, true);
+    }
 }
 
 function openRulesModalFlow() {
@@ -957,7 +972,8 @@ function bindStaticEvents() {
         });
     });
     document.getElementById('btnOpenUnitCards').addEventListener('click', () => openUnitCardsModal(state));
-    document.getElementById('btnOpenVictoryPts').addEventListener('click', () => openVictoryPointsModal(state));
+    document.getElementById('btnOpenVictoryPts').addEventListener('click', () => openVictoryPointsModal(state, openJournal));
+    document.getElementById('btnOpenJournal').addEventListener('click', () => openJournal());
     document.getElementById('btnOpenBestiary').addEventListener('click', () => openBestiaryModal({ state, ensureBestiary }));
     document.getElementById('btnOpenReference').addEventListener('click', () => openReferenceModal());
     document.getElementById('btnOpenGrimoire').addEventListener('click', () => openGrimoireModal(getActiveRules(), state.lores));

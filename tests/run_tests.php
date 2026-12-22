@@ -1795,6 +1795,41 @@ $previousLog = ini_set('error_log', '/dev/null');
 assertTrue(!str_contains(\WarCreator\Http::publicMessage(new PDOException('SQLSTATE secret')), 'secret') && \WarCreator\Http::publicMessage(new RuntimeException('Liste introuvable')) === 'Liste introuvable', "Http : les erreurs SQL ne sont pas montrées aux visiteurs");
 ini_set('error_log', (string)$previousLog);
 
+// =========================================================================
+// JOURNAL DE PARTIES
+// =========================================================================
+require_once dirname(__DIR__) . '/src/GameJournal.php';
+$journal = new \WarCreator\GameJournal($dbOnline, $authA);
+$journalRefuses = static function (callable $task): int {
+    try {
+        $task();
+    } catch (RuntimeException $e) {
+        return $e->getCode();
+    }
+    return 0;
+};
+$dbOnline->pdo()->exec("INSERT INTO users (id, username, email, password_hash, created_at, updated_at) VALUES (9001, 'rival', 'rival@example.test', 'h', '2026', '2026')");
+$game = ['roster_id' => $saved40k['id'], 'roster_name' => 'Ma liste', 'game_system' => 'w40k', 'edition_id' => 'w40k_v10', 'army_name' => 'Space Marines',
+    'points' => 2000, 'opponent' => 'Léa', 'opponent_army' => 'Orks', 'played_on' => '2026-12-20', 'result' => 'win', 'score_for' => '72', 'score_against' => ''];
+$journal->save($uB['id'], $game);
+$logged = $journal->listForUser($uB['id'])[0];
+assertTrue($logged['score_for'] === 72 && $logged['score_against'] === null && $logged['roster_id'] === $saved40k['id'], "Journal : partie enregistrée avec sa liste, score adverse laissé vide");
+$journal->save($uB['id'], ['id' => $logged['id'], 'result' => 'draw', 'score_against' => 72] + $game);
+assertTrue(count($journal->listForUser($uB['id'])) === 1 && $journal->listForUser($uB['id'])[0]['result'] === 'draw', "Journal : correction d'une partie sans doublon");
+$journal->save(9001, $game);
+assertTrue($journal->listForUser(9001)[0]['roster_id'] === null, "Journal : la liste d'un autre compte n'est pas rattachée");
+assertTrue(
+    $journalRefuses(fn() => $journal->delete(9001, $logged['id'])) === 404 && $journalRefuses(fn() => $journal->save(9001, ['id' => $logged['id']] + $game)) === 404,
+    "Journal : un autre compte ne peut ni modifier ni supprimer la partie"
+);
+assertTrue(
+    $journalRefuses(fn() => $journal->save($uB['id'], ['played_on' => '2026-02-31'] + $game)) === 400 && $journalRefuses(fn() => $journal->save($uB['id'], ['result' => 'x'] + $game)) === 400,
+    "Journal : date ou résultat invalide refusé"
+);
+$storeOnline->deleteRoster($uB['id'], $saved40k['id']);
+$orphan = $journal->listForUser($uB['id'])[0];
+assertTrue($orphan['roster_id'] === null && $orphan['roster_name'] === 'Ma liste', "Journal : la partie survit à la suppression de la liste");
+
 echo "\n====================================\n";
 echo "RÉSULTAT : {$passed} PASS / {$failed} FAIL\n";
 exit($failed > 0 ? 1 : 0);
