@@ -24,12 +24,12 @@ class LegalInfo
 
     public static function footer(): string
     {
-        return '<footer class="legal-footer"><a href="mentions-legales.php">Mentions légales</a>'
+        return '<footer class="legal-footer"><a href="armees.php">Toutes les armées</a><a href="mentions-legales.php">Mentions légales</a>'
             . '<a href="confidentialite.php">Confidentialité</a></footer>';
     }
 
-    /** En-tête commun aux deux pages légales. */
-    public static function pageStart(string $title): string
+    /** En-tête commun aux pages de texte (légales, armées). $head : titre et balises, voir Seo::head(). */
+    public static function pageStart(string $title, string $head): string
     {
         $title = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
         return <<<HTML
@@ -39,10 +39,9 @@ class LegalInfo
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
                 <meta name="theme-color" content="#161310">
-                <title>{$title} — War Creator</title>
-                <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+                {$head}                <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
                 <link rel="stylesheet" href="assets/css/style.css?v=8.8">
-                <link rel="stylesheet" href="assets/css/legal.css?v=1">
+                <link rel="stylesheet" href="assets/css/legal.css?v=2">
             </head>
             <body class="legal">
             <header class="topbar">

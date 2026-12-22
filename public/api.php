@@ -76,6 +76,7 @@ use WarCreator\GameJournal;
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
+header('X-Robots-Tag: noindex');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 
 $config = new Config();

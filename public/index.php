@@ -5,12 +5,14 @@ require_once dirname(__DIR__) . '/src/Database.php';
 require_once dirname(__DIR__) . '/src/Http.php';
 require_once dirname(__DIR__) . '/src/LegalInfo.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
+require_once dirname(__DIR__) . '/src/Seo.php';
 
 use WarCreator\Config;
 use WarCreator\Database;
 use WarCreator\Http;
 use WarCreator\LegalInfo;
 use WarCreator\Repository;
+use WarCreator\Seo;
 
 Http::sendPageHeaders();
 
@@ -28,7 +30,20 @@ $editions = $repo->getEditions('wfb');
     <meta name="theme-color" content="#161310">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>War Creator — Warhammer Battle &amp; Warhammer 40,000</title>
+    <?= Seo::head(
+        "Créateur de liste d'armée Warhammer Battle et 40K | War Creator",
+        "Créez vos listes d'armée Warhammer Battle, The Old World et Warhammer 40,000 en ligne : points calculés, règles vérifiées, fiche PDF. Gratuit, en français, sans compte.",
+        '',
+        ['@graph' => [
+            ['@type' => 'WebSite', 'name' => 'War Creator', 'url' => $config->publicUrl() . '/', 'inLanguage' => 'fr'],
+            [
+                '@type' => 'WebApplication', 'name' => 'War Creator', 'url' => $config->publicUrl() . '/', 'inLanguage' => 'fr',
+                'applicationCategory' => 'GameApplication', 'operatingSystem' => 'Web',
+                'description' => "Créateur de listes d'armée pour Warhammer Battle, Warhammer 40,000 et Necromunda.",
+                'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR'],
+            ],
+        ]]
+    ) ?>
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo-128.png">
     <link rel="apple-touch-icon" href="assets/img/logo-180.png">

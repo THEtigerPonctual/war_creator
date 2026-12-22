@@ -2123,6 +2123,19 @@ $complete = \WarCreator\SqliteImporter::missingRows($oldDb->pdo(), $pdoAcc);
 $oldUser(9999);
 assertTrue($complete === [] && \WarCreator\SqliteImporter::missingRows($oldDb->pdo(), $pdoAcc) === ['users' => 1], "Ancienne base SQLite : un compte absent de MySQL empêche son effacement");
 
+require_once dirname(__DIR__) . '/src/Seo.php';
+assertTrue(
+    file_get_contents(dirname(__DIR__) . '/public/sitemap.xml') === \WarCreator\Seo::sitemap(new Repository()),
+    "sitemap.xml contient toutes les armées (sinon : php scripts/build_sitemap.php)"
+);
+$_GET = ['roster' => 'x'];
+$sharedHead = \WarCreator\Seo::head('T', 'D', '');
+$_GET = [];
+assertTrue(
+    str_contains($sharedHead, 'noindex') && !str_contains(\WarCreator\Seo::head('T', 'D', ''), 'noindex'),
+    "Référencement : les listes partagées restent hors des moteurs, pas les pages du site"
+);
+
 echo "\n====================================\n";
 echo "RÉSULTAT : {$passed} PASS / {$failed} FAIL\n";
 exit($failed > 0 ? 1 : 0);

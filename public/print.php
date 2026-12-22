@@ -26,6 +26,7 @@ use WarCreator\RosterStore;
 use WarCreator\Analytics;
 
 Http::sendPageHeaders();
+header('X-Robots-Tag: noindex');
 
 $config = new Config();
 $db = new Database($config);

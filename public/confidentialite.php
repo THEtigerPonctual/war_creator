@@ -1,13 +1,20 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__) . '/src/Config.php';
 require_once dirname(__DIR__) . '/src/Http.php';
 require_once dirname(__DIR__) . '/src/LegalInfo.php';
+require_once dirname(__DIR__) . '/src/Seo.php';
 
 use WarCreator\Http;
 use WarCreator\LegalInfo;
+use WarCreator\Seo;
 
 Http::sendPageHeaders();
-echo LegalInfo::pageStart('Confidentialité');
+echo LegalInfo::pageStart('Confidentialité', Seo::head(
+    'Confidentialité | War Creator',
+    'Quelles données War Creator garde, pourquoi, combien de temps, et comment les récupérer ou les supprimer.',
+    'confidentialite.php'
+));
 ?>
 <p class="legal-lead">War Creator garde le minimum pour que vous retrouviez vos listes. Le site n'affiche pas de publicité, ne mesure pas votre navigation et ne vend aucune donnée.</p>
 <section>

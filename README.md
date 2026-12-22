@@ -143,3 +143,9 @@ Vous devez obtenir :
 C:\xampp\php\php.exe tests/run_tests.php
 C:\xampp\php\php.exe tests/necromunda_tests.php
 ```
+
+## Référencement
+
+- `src/Seo.php` écrit le titre, la description, l'adresse canonique et les aperçus de partage de chaque page. Les listes, gangs et campagnes partagés par lien portent `noindex`.
+- `public/armees.php` et `public/armee.php?nom=<identifiant>` présentent les armées aux moteurs de recherche.
+- `public/robots.txt` et `public/sitemap.xml` sont des fichiers fixes. Après l'ajout ou le retrait d'une armée : `php scripts/build_sitemap.php` (un test le vérifie).
