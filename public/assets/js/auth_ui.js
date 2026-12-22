@@ -6,7 +6,8 @@ export function openAuthModal({
     allowRegistration = true,
     reasonMessage = '',
     onLogin,
-    onRegister
+    onRegister,
+    onForgot
 }) {
     const startTab = (initialTab === 'register' && allowRegistration) ? 'register' : 'login';
 
@@ -28,7 +29,8 @@ export function openAuthModal({
                 <label for="loginPassword">Mot de passe</label>
                 <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Votre mot de passe" required>
             </div>
-            <div class="auth-actions">
+            <div class="auth-actions auth-actions-split">
+                <button type="button" class="btn btn-ghost" id="btnForgotPassword">Mot de passe oublié ?</button>
                 <button type="submit" class="btn btn-gold" id="btnSubmitLogin">Se connecter</button>
             </div>
         </form>
@@ -82,6 +84,11 @@ export function openAuthModal({
 
     if (startTab === 'login') document.getElementById('loginIdentifier')?.focus();
     else document.getElementById('regUsername')?.focus();
+
+    document.getElementById('btnForgotPassword').addEventListener('click', () => {
+        const typed = document.getElementById('loginIdentifier').value.trim();
+        openForgotPasswordModal({ email: typed.includes('@') ? typed : '', onForgot });
+    });
 
     document.getElementById('formLogin')?.addEventListener('submit', async e => {
         e.preventDefault();
@@ -147,6 +154,62 @@ export function openAuthModal({
                 btn.textContent = 'Créer mon compte';
             }
         }
+    });
+}
+
+/** Affiche une petite fenêtre à un seul formulaire ; submit reçoit les valeurs saisies et peut lever une erreur. */
+function openPasswordForm(title, fields, submitLabel, submit) {
+    openModal(title, `
+        <div id="authErrorBox" class="auth-error hidden" role="alert"></div>
+        <form id="passwordForm" class="auth-form" novalidate>
+            ${fields}
+            <div class="auth-actions"><button type="submit" class="btn btn-gold">${submitLabel}</button></div>
+        </form>
+    `);
+    const form = document.getElementById('passwordForm');
+    form.querySelector('input').focus();
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const errBox = document.getElementById('authErrorBox');
+        const btn = form.querySelector('[type="submit"]');
+        errBox.classList.add('hidden');
+        btn.disabled = true;
+        try {
+            await submit(Object.fromEntries(new FormData(form)));
+        } catch (err) {
+            errBox.textContent = err.message;
+            errBox.classList.remove('hidden');
+            btn.disabled = false;
+        }
+    });
+}
+
+export function openForgotPasswordModal({ email = '', onForgot }) {
+    openPasswordForm('🔑 Mot de passe oublié', `
+        <p class="auth-hint">Indiquez l'adresse e-mail de votre compte. Vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+        <div class="auth-field">
+            <label for="forgotEmail">Adresse e-mail</label>
+            <input type="email" id="forgotEmail" name="email" value="${escapeHtml(email)}" autocomplete="email" placeholder="vous@exemple.fr" required>
+        </div>`, 'Recevoir le lien', async ({ email: address }) => {
+        await onForgot({ email: address });
+        document.getElementById('modalBody').innerHTML = `<p class="auth-hint" role="status">Si un compte utilise l'adresse
+            <strong>${escapeHtml(address)}</strong>, un e-mail vient de partir. Le lien fonctionne une heure.
+            Rien reçu après quelques minutes ? Regardez dans les courriers indésirables.</p>`;
+    });
+}
+
+export function openResetPasswordModal({ onReset }) {
+    openPasswordForm('🔑 Nouveau mot de passe', `
+        <div class="auth-field">
+            <label for="resetPassword">Nouveau mot de passe (8 caractères min.)</label>
+            <input type="password" id="resetPassword" name="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <div class="auth-field">
+            <label for="resetConfirm">Confirmer le mot de passe</label>
+            <input type="password" id="resetConfirm" name="confirm" autocomplete="new-password" minlength="8" required>
+        </div>`, 'Changer le mot de passe', async ({ password, confirm }) => {
+        if (password !== confirm) throw new Error('Les deux mots de passe ne correspondent pas.');
+        await onReset({ password });
     });
 }
 

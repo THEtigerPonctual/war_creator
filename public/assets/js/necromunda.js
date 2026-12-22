@@ -162,7 +162,8 @@ function login(reason = '', after = null) {
             const res = await call('auth_register', credentials);
             state.csrf = res.csrf_token || state.csrf;
             await done(`Compte créé. Bienvenue, ${res.user.username} !`);
-        }
+        },
+        onForgot: data => call('auth_forgot_password', data)
     });
 }
 

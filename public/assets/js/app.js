@@ -26,6 +26,7 @@ import {
 import { openJournalModal } from './journal.js?v=8.7';
 import {
     openAuthModal,
+    openResetPasswordModal,
     openAccountModal
 } from './auth_ui.js?v=8.7';
 import { openRulesEditorModal } from './rules_ui.js?v=8.7';
@@ -315,6 +316,7 @@ async function init() {
             window.history.replaceState(null, '', window.location.pathname);
             if (state.armiesBySystem[wantedSystem]) await switchGameSystem(wantedSystem);
         }
+        openResetLink();
     } catch (err) {
         showToast(err.message, true);
     }
@@ -396,6 +398,23 @@ function openAuthFlow(initialTab = 'login', reasonMessage = '', afterAuthCallbac
             renderAccountBar();
             showToast(`Compte créé ! Bienvenue, ${state.user.username}.`);
             if (afterAuthCallback) await afterAuthCallback();
+        },
+        onForgot: ({ email }) => apiPost('auth_forgot_password', { email })
+    });
+}
+
+/** Lien reçu par e-mail : index.php#reset=JETON. Le jeton quitte tout de suite la barre d'adresse. */
+function openResetLink() {
+    const token = /^#reset=([0-9a-f]{64})$/.exec(window.location.hash)?.[1];
+    if (!token) return;
+    window.history.replaceState(null, '', window.location.pathname);
+    openResetPasswordModal({
+        onReset: async ({ password }) => {
+            await apiPost('auth_reset_password', { token, password });
+            state.user = null;
+            state.savedRosters = [];
+            renderAccountBar();
+            openAuthFlow('login', 'Mot de passe changé. Connectez-vous avec le nouveau.');
         }
     });
 }
