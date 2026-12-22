@@ -580,7 +580,7 @@ export function openUnitCardsModal(state) {
 
     const cardsHtml = entries.length === 0
         ? `<div class="empty-state">Votre liste est vide. Ajoutez des unités pour générer leurs Cartes de Référence de Table.</div>`
-        : `<div id="unitCardsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px;">
+        : `<div id="unitCardsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:10px;">
             ${entries.map(e => {
                 const profs = [...(e.profiles || [])];
                 (e.resolved_command || []).forEach(c => { if (c.profiles?.length) profs.push(...c.profiles); });
