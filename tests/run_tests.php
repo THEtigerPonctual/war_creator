@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/src/Config.php';
 require_once dirname(__DIR__) . '/src/Database.php';
 require_once dirname(__DIR__) . '/src/Auth.php';
+require_once dirname(__DIR__) . '/src/Mailer.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
 require_once dirname(__DIR__) . '/src/CostCalculator.php';
 require_once dirname(__DIR__) . '/src/V6Validator.php';
@@ -1881,6 +1882,36 @@ $phone = new Auth($dbOnline, false);
 $phone->login('thorgrim@karaz.v6', 'BarbeLongue99');
 $authB->changePassword($uB['id'], 'BarbeLongue99', 'BarbeLongue100');
 assertTrue($authB->currentUser() !== null && $phone->currentUser() === null, "Auth : changer le mot de passe déconnecte les autres appareils");
+
+// Mot de passe oublié
+$failCode = static function (callable $run): int {
+    try { $run(); } catch (\Throwable $e) { return (int)$e->getCode(); }
+    return 0;
+};
+$resetPdo = $dbOnline->pdo();
+assertTrue($authB->createPasswordReset('inconnu@karaz.v6') === null, "Mot de passe oublié : aucune erreur pour une adresse inconnue");
+$oldLink = $authB->createPasswordReset('Thorgrim@Karaz.v6');
+$link = $authB->createPasswordReset('thorgrim@karaz.v6');
+$storedHash = $resetPdo->query('SELECT token_hash FROM password_resets')->fetchAll(PDO::FETCH_COLUMN);
+assertTrue($storedHash === [hash('sha256', $link['token'])], "Mot de passe oublié : un seul lien par compte, gardé sous forme d'empreinte");
+assertTrue($failCode(fn() => $authB->resetPassword($oldLink['token'], 'BarbeLongue101')) === 400, "Mot de passe oublié : l'ancien lien ne marche plus");
+assertTrue($failCode(fn() => $authB->resetPassword($link['token'], 'court')) === 400 && $authB->currentUser() !== null, "Mot de passe oublié : un mot de passe trop court ne consomme pas le lien");
+$authB->resetPassword($link['token'], 'BarbeLongue101');
+assertTrue($authB->currentUser() === null && $phone->login('thorgrim@karaz.v6', 'BarbeLongue101')['id'] === $uB['id'], "Mot de passe oublié : nouveau mot de passe actif, anciennes sessions fermées");
+assertTrue($failCode(fn() => $authB->resetPassword($link['token'], 'BarbeLongue102')) === 400, "Mot de passe oublié : le lien ne sert qu'une fois");
+$link = $authB->createPasswordReset('thorgrim@karaz.v6');
+$resetPdo->exec('UPDATE password_resets SET expires_at = ' . (time() - 1));
+assertTrue($failCode(fn() => $authB->resetPassword($link['token'], 'BarbeLongue102')) === 400, "Mot de passe oublié : lien expiré refusé");
+assertTrue($failCode(fn() => $authB->createPasswordReset('thorgrim@karaz.v6')) === 429, "Mot de passe oublié : demandes limitées par adresse");
+$resetPdo->exec("DELETE FROM auth_attempts");
+$link = $authB->createPasswordReset('thorgrim@karaz.v6');
+$phone->changePassword($uB['id'], 'BarbeLongue101', 'BarbeLongue100');
+assertTrue($failCode(fn() => $authB->resetPassword($link['token'], 'BarbeLongue102')) === 400, "Mot de passe oublié : changer le mot de passe annule le lien");
+$phone->logout();
+$_SERVER['HTTP_HOST'] = 'pirate.example';
+$noUrl = new \WarCreator\Config(sys_get_temp_dir(), ['APP_URL' => '']);
+assertTrue($noUrl->publicUrl() === 'https://war-creator.alwaysdata.net' && (new \WarCreator\Mailer($noUrl))->sender() === 'war-creator@alwaysdata.net', "E-mail : le lien ignore l'en-tête Host du visiteur");
+unset($_SERVER['HTTP_HOST']);
 
 $lastCode = 0;
 for ($i = 0; $i < 52; $i++) {

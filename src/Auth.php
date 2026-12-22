@@ -8,6 +8,9 @@ use RuntimeException;
 
 class Auth
 {
+    /** Durée de validité d'un lien « mot de passe oublié », en secondes. */
+    public const RESET_LIFETIME = 3600;
+
     private Database $db;
     private Config $config;
     private bool $usePhpSession;
@@ -273,6 +276,8 @@ class Auth
         $now = gmdate('Y-m-d H:i:s');
         $upd = $pdo->prepare('UPDATE users SET username = ?, email = ?, updated_at = ? WHERE id = ?');
         $upd->execute([$cleanUsername, $cleanEmail, $now, $userId]);
+        // Un lien envoyé à l'ancienne adresse ne doit plus ouvrir le compte
+        $this->deleteResets($userId);
 
         $user = $this->currentUser();
         if ($user === null) {
@@ -299,8 +304,70 @@ class Auth
         $now = gmdate('Y-m-d H:i:s');
         $upd = $pdo->prepare('UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?');
         $upd->execute([$newHash, $now, $userId]);
+        $this->deleteResets($userId);
         $this->regenerateSession();
         $this->sessionSet('auth_stamp', self::sessionStamp($newHash));
+    }
+
+    /**
+     * Prépare un lien « mot de passe oublié ». L'appelant répond la même chose que le compte existe ou non.
+     *
+     * @return array{email: string, username: string, token: string}|null null si aucun compte n'a cette adresse
+     */
+    public function createPasswordReset(string $email): ?array
+    {
+        $cleanEmail = $this->validateEmail($email);
+        $address = hash('sha256', 'war_creator_reset|' . $cleanEmail);
+        $this->checkRateLimit('reset_request', 6, 900);
+        $this->checkRateLimit('reset_address', 3, 3600, $address);
+        $this->recordAttempt('reset_request');
+        $this->recordAttempt('reset_address', $address);
+
+        $pdo = $this->db->pdo();
+        $pdo->prepare('DELETE FROM password_resets WHERE expires_at < ?')->execute([time()]);
+        $stmt = $pdo->prepare('SELECT id, username, email FROM users WHERE LOWER(email) = ? LIMIT 1');
+        $stmt->execute([$cleanEmail]);
+        $row = $stmt->fetch();
+        if (!$row) {
+            return null;
+        }
+
+        // Seul le dernier lien demandé fonctionne ; la base n'en garde que l'empreinte
+        $this->deleteResets((int)$row['id']);
+        $token = bin2hex(random_bytes(32));
+        $pdo->prepare('INSERT INTO password_resets (token_hash, user_id, expires_at) VALUES (?, ?, ?)')
+            ->execute([hash('sha256', $token), (int)$row['id'], time() + self::RESET_LIFETIME]);
+        return ['email' => (string)$row['email'], 'username' => (string)$row['username'], 'token' => $token];
+    }
+
+    /** Change le mot de passe avec un lien reçu par e-mail et déconnecte tous les appareils. */
+    public function resetPassword(string $token, string $newPassword): void
+    {
+        $this->checkRateLimit('reset_use', 20, 900);
+        $this->validatePassword($newPassword);
+
+        $hash = hash('sha256', $token);
+        $pdo = $this->db->pdo();
+        $stmt = $pdo->prepare('SELECT user_id FROM password_resets WHERE token_hash = ? AND expires_at >= ?');
+        $stmt->execute([$hash, time()]);
+        $userId = (int)$stmt->fetchColumn();
+
+        // La suppression réserve le lien : deux envois simultanés ne peuvent pas l'utiliser tous les deux
+        $claim = $pdo->prepare('DELETE FROM password_resets WHERE token_hash = ?');
+        $claim->execute([$hash]);
+        if ($userId === 0 || $claim->rowCount() !== 1) {
+            $this->recordAttempt('reset_use');
+            throw new RuntimeException("Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.", 400);
+        }
+
+        $pdo->prepare('UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?')
+            ->execute([password_hash($newPassword, PASSWORD_DEFAULT), gmdate('Y-m-d H:i:s'), $userId]);
+        $this->deleteResets($userId);
+    }
+
+    private function deleteResets(int $userId): void
+    {
+        $this->db->pdo()->prepare('DELETE FROM password_resets WHERE user_id = ?')->execute([$userId]);
     }
 
     public function deleteAccount(int $userId, string $password): void
