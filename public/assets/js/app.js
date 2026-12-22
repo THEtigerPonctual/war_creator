@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel } from './unit_editor.js?v=8.7';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel } from './unit_editor.js?v=8.8';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=8.7';
+} from './modals.js?v=8.8';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=8.7';
+} from './features.js?v=8.8';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,14 +22,14 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=8.7';
-import { openJournalModal } from './journal.js?v=8.7';
+} from './battle_tools.js?v=8.8';
+import { openJournalModal } from './journal.js?v=8.8';
 import {
     openAuthModal,
     openResetPasswordModal,
     openAccountModal
-} from './auth_ui.js?v=8.7';
-import { openRulesEditorModal } from './rules_ui.js?v=8.7';
+} from './auth_ui.js?v=8.8';
+import { openRulesEditorModal } from './rules_ui.js?v=8.8';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 
@@ -390,8 +390,8 @@ function openAuthFlow(initialTab = 'login', reasonMessage = '', afterAuthCallbac
             showToast(`Bienvenue, ${state.user.username} !`);
             if (afterAuthCallback) await afterAuthCallback();
         },
-        onRegister: async ({ username, email, password }) => {
-            const res = await apiPost('auth_register', { username, email, password });
+        onRegister: async (account) => {
+            const res = await apiPost('auth_register', account);
             state.user = res.user;
             state.csrfToken = res.csrf_token || state.csrfToken;
             state.savedRosters = res.rosters || [];
@@ -455,7 +455,7 @@ function openAccountSettingsFlow() {
             state.savedRosters = [];
             state.roster.id = null;
             renderAccountBar();
-            showToast('Votre compte et vos listes ont été supprimés.');
+            showToast('Votre compte et son contenu ont été supprimés.');
         },
         onLogout: logoutUser
     });

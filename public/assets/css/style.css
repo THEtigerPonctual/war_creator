@@ -2089,3 +2089,13 @@ body[data-game="w40k"] .toast:not(.error) { background: var(--bg-elevated); }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Liens légaux en bas de page, consentement et information à l'inscription */
+.legal-footer { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 20px; padding: 8px 16px; font-size: 13px; }
+.legal-footer a { color: var(--text-muted); }
+.legal-footer a:hover { color: var(--gold-bright); }
+.auth-check { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.auth-check input { width: 18px; height: 18px; flex: none; }
+.auth-privacy, .auth-field small { font-size: 12.5px; line-height: 1.5; color: var(--text-muted); margin: 0; }
+.auth-privacy a { color: var(--gold-bright); }
+a.btn { text-decoration: none; }

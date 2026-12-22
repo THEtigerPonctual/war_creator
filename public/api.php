@@ -28,6 +28,8 @@ register_shutdown_function(static function (): void {
 require_once dirname(__DIR__) . '/src/Config.php';
 require_once dirname(__DIR__) . '/src/Database.php';
 require_once dirname(__DIR__) . '/src/Auth.php';
+require_once dirname(__DIR__) . '/src/AccountData.php';
+require_once dirname(__DIR__) . '/src/LegalInfo.php';
 require_once dirname(__DIR__) . '/src/Mailer.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
 require_once dirname(__DIR__) . '/src/CostCalculator.php';
@@ -54,6 +56,8 @@ require_once dirname(__DIR__) . '/src/GameJournal.php';
 use WarCreator\Config;
 use WarCreator\Database;
 use WarCreator\Auth;
+use WarCreator\AccountData;
+use WarCreator\LegalInfo;
 use WarCreator\Mailer;
 use WarCreator\Repository;
 use WarCreator\CostCalculator;
@@ -190,6 +194,18 @@ try {
             } catch (\Throwable $e) {
                 $dbError = Http::publicMessage($e);
             }
+            // Ménage quotidien des comptes inactifs, une fois la réponse partie
+            register_shutdown_function(static function () use ($config, $db): void {
+                session_write_close();
+                if (function_exists('fastcgi_finish_request')) {
+                    fastcgi_finish_request();
+                }
+                try {
+                    (new AccountData($db))->dailyCleanup([new Mailer($config), 'send']);
+                } catch (\Throwable $e) {
+                    error_log((string)$e);
+                }
+            });
             $armiesWfb = $repo->getArmiesIndex('wfb');
             $armies40k = $repo->getArmiesIndex('w40k');
             $respond([
@@ -224,6 +240,9 @@ try {
         case 'auth_register':
             $requirePostAndCsrf();
             $payload = $readBody();
+            if (empty($payload['age_confirmed'])) {
+                throw new \RuntimeException('Il faut avoir ' . LegalInfo::MIN_AGE . ' ans ou plus pour créer un compte.', 400);
+            }
             $user = $auth->register(
                 (string)($payload['username'] ?? ''),
                 (string)($payload['email'] ?? ''),
@@ -305,6 +324,11 @@ try {
             $respond([
                 'ok' => true,
             ]);
+
+        case 'auth_export':
+            $user = $auth->requireUser();
+            header('Content-Disposition: attachment; filename="war-creator-mes-donnees.json"');
+            $respond((new AccountData($db))->export($user['id']));
 
         case 'auth_delete_account':
             $requirePostAndCsrf();
