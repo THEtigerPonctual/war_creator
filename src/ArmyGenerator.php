@@ -224,15 +224,17 @@ class ArmyGenerator
         $coreNeeded = $limits['min_core'];
         if ($mode === 'border_patrol') {
             // Au moins 1 infanterie de 10+ figs (max 25) + 1 autre unité Base
-            $infPool = array_values(array_filter($corePool, fn($u) => $u['variable_size'] && $u['max_size'] >= 10 && $u['model_cost'] <= 16 && !$u['is_chariot'] && !$u['is_war_machine']));
+            $isCheapInfantry = fn($u) => $u['variable_size'] && $u['max_size'] >= 10 && $u['model_cost'] <= 16 && !$u['is_chariot'] && !$u['is_war_machine'];
+            // Ogres : seuls les Gnoblars, qui ne comptent pas comme choix de Base, fournissent les 10 figurines exigées
+            $infPool = array_values(array_filter($corePool, $isCheapInfantry) ?: array_filter($bySlot['core'], $isCheapInfantry));
             $firstCore = $infPool[0] ?? $corePool[0] ?? null;
             if ($firstCore) {
-                $sz = max(10, min(15, (int)$firstCore['min_size'] >= 10 ? (int)$firstCore['min_size'] : 12));
+                $sz = max(10, min(15, (int)$firstCore['min_size'] >= 10 ? (int)$firstCore['min_size'] : 12), (int)$firstCore['min_size']);
                 $ce = $makeEntry($firstCore, $sz);
                 $this->addBasicCommand($ce, $firstCore, false);
                 $entries[] = $ce;
             }
-            $secondCore = $corePool[1] ?? $corePool[0] ?? null;
+            $secondCore = in_array($firstCore, $corePool, true) ? ($corePool[1] ?? $corePool[0] ?? null) : ($corePool[0] ?? null);
             if ($secondCore) {
                 $sz = $secondCore['variable_size'] ? max((int)$secondCore['min_size'], min(12, (int)$secondCore['min_size'] + 2)) : 1;
                 $ce2 = $makeEntry($secondCore, $sz);

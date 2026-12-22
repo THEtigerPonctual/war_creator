@@ -1769,6 +1769,8 @@ assertTrue(
     && $repo->getMagicItemsForArmy($repo->getArmy('empire'))['common_war_banner']['cost'] === 25,
     "Battle V6 : équipement compris des personnages spéciaux non refacturé, prix propres aux Hauts Elfes"
 );
+$ogrePatrol = $generator->generate($repo->getArmy('ogre_kingdoms'), 500, 'equilibree', 'border_patrol')['evaluation'];
+assertTrue($ogrePatrol['valid'] && $ogrePatrol['total_points'] <= 500, "Générateur Auto : Patrouille Frontalière Ogre valide ({$ogrePatrol['total_points']} pts)");
 $genV4Ok = 0;
 foreach ($armies40k as $m40k) {
     $gV4 = $genMulti->generate($repoSql->getArmy($m40k['id']), 1500, 'equilibree', 'standard', 'w40k_v4');
