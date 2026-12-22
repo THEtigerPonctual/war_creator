@@ -1478,7 +1478,7 @@
             ],
             "default_equipment": [
                 "Hallebardes",
-                "Lance de cavalerie",
+                "Lance",
                 "Arme de base",
                 "Armure légère",
                 "Bouclier"
@@ -1593,15 +1593,15 @@
                 },
                 {
                     "name": "Pégase",
-                    "M": "8 (20 Vol)",
+                    "M": "8",
                     "CC": "3",
                     "CT": "0",
                     "F": "4",
-                    "E": "4",
-                    "PV": "1",
+                    "E": "-",
+                    "PV": "-",
                     "I": "4",
                     "A": "2",
-                    "Cd": "6",
+                    "Cd": "7",
                     "Svg": "",
                     "Inv": "",
                     "PU": "2",
@@ -1898,7 +1898,7 @@
                 "Arme de base",
                 "Armure légère",
                 "Bouclier",
-                "Grail Reliquae"
+                "Reliquaire du Graal"
             ],
             "option_groups": [],
             "command_group": [],
@@ -2354,9 +2354,9 @@
                     "M": "10",
                     "CC": "5",
                     "CT": "0",
-                    "F": "4",
+                    "F": "4(6)",
                     "E": "4",
-                    "PV": "1",
+                    "PV": "3",
                     "I": "5",
                     "A": "2",
                     "Cd": "8",
@@ -2733,28 +2733,10 @@
             "default_equipment": [
                 "Arme de base",
                 "Bouclier",
-                "Armure lourde"
+                "Armure lourde",
+                "Serment du Graal"
             ],
-            "option_groups": [
-                {
-                    "name": "Serment",
-                    "max": 1,
-                    "options": [
-                        {
-                            "id": "grail_vow",
-                            "name": "Serment du Graal",
-                            "name_en": "Grail Vow",
-                            "cost": 21,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        }
-                    ]
-                }
-            ],
+            "option_groups": [],
             "command_group": [],
             "unit_banner_allowance": 0,
             "mounts": [
@@ -2762,7 +2744,7 @@
                     "id": "bretonnian_warhorse",
                     "name": "Destrier bretonnien",
                     "name_en": "Bretonnian Warhorse",
-                    "cost": 14,
+                    "cost": 0,
                     "cost_per_model": 0,
                     "included": false,
                     "casting_dice": 0,
@@ -2879,28 +2861,10 @@
                 "Arme de base",
                 "Armure lourde",
                 "Bouclier",
-                "Lance de cavalerie"
+                "Lance de cavalerie",
+                "Serment de la Quête"
             ],
-            "option_groups": [
-                {
-                    "name": "Serment",
-                    "max": 1,
-                    "options": [
-                        {
-                            "id": "questing_vow",
-                            "name": "Serment de la Quête",
-                            "name_en": "Questing Vow",
-                            "cost": 21,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        }
-                    ]
-                }
-            ],
+            "option_groups": [],
             "command_group": [],
             "unit_banner_allowance": 0,
             "mounts": [
@@ -2908,7 +2872,7 @@
                     "id": "bretonnian_warhorse",
                     "name": "Destrier bretonnien",
                     "name_en": "Bretonnian Warhorse",
-                    "cost": 14,
+                    "cost": 0,
                     "cost_per_model": 0,
                     "included": false,
                     "casting_dice": 0,

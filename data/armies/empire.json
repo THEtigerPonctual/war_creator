@@ -2677,7 +2677,7 @@
                 }
             ],
             "default_equipment": [
-                "Lance de cavalerie",
+                "Lance",
                 "Arme de base",
                 "Armure légère"
             ],
@@ -3827,28 +3827,10 @@
             "default_equipment": [
                 "Le Faucon",
                 "Arme de base",
-                "Armure de plates complète"
+                "Armure de plates complète",
+                "Croc Runique"
             ],
-            "option_groups": [
-                {
-                    "name": "Équipement",
-                    "max": 99,
-                    "options": [
-                        {
-                            "id": "runefang",
-                            "name": "Croc Runique",
-                            "name_en": "Runefang",
-                            "cost": 100,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        }
-                    ]
-                }
-            ],
+            "option_groups": [],
             "command_group": [],
             "unit_banner_allowance": 0,
             "mounts": [
@@ -4016,28 +3998,10 @@
             "default_equipment": [
                 "Arme de base",
                 "Armure de plates complète",
-                "Bouclier"
+                "Bouclier",
+                "Croc Runique du Middenland"
             ],
-            "option_groups": [
-                {
-                    "name": "Équipement",
-                    "max": 99,
-                    "options": [
-                        {
-                            "id": "middenland_runefang",
-                            "name": "Croc Runique du Middenland",
-                            "name_en": "Middenland Runefang",
-                            "cost": 100,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        }
-                    ]
-                }
-            ],
+            "option_groups": [],
             "command_group": [],
             "unit_banner_allowance": 0,
             "mounts": [
@@ -4045,7 +4009,7 @@
                     "id": "empire_warhorse",
                     "name": "Destrier impérial",
                     "name_en": "Empire Warhorse",
-                    "cost": 21,
+                    "cost": 0,
                     "cost_per_model": 0,
                     "included": false,
                     "casting_dice": 0,
@@ -4109,7 +4073,7 @@
                     "name": "Boris Todbringer",
                     "M": "4",
                     "CC": "6",
-                    "CT": "1",
+                    "CT": "5",
                     "F": "4",
                     "E": "4",
                     "PV": "3",
@@ -4130,28 +4094,10 @@
             ],
             "default_equipment": [
                 "Arme de base",
-                "Armure de plates complète"
+                "Armure de plates complète",
+                "Croc Runique du Middenland"
             ],
-            "option_groups": [
-                {
-                    "name": "Équipement",
-                    "max": 99,
-                    "options": [
-                        {
-                            "id": "middenland_runefang",
-                            "name": "Croc Runique du Middenland",
-                            "name_en": "Middenland Runefang",
-                            "cost": 100,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        }
-                    ]
-                }
-            ],
+            "option_groups": [],
             "command_group": [],
             "unit_banner_allowance": 0,
             "mounts": [
@@ -4159,7 +4105,7 @@
                     "id": "empire_warhorse",
                     "name": "Destrier impérial",
                     "name_en": "Empire Warhorse",
-                    "cost": 15,
+                    "cost": 0,
                     "cost_per_model": 0,
                     "included": false,
                     "casting_dice": 0,
@@ -4188,7 +4134,7 @@
                     "id": "empire_warhorse_barded",
                     "name": "Destrier impérial caparaçonné",
                     "name_en": "Empire Warhorse (Barded)",
-                    "cost": 21,
+                    "cost": 0,
                     "cost_per_model": 0,
                     "included": false,
                     "casting_dice": 0,
@@ -4737,28 +4683,10 @@
             "default_equipment": [
                 "Arme de base",
                 "Armure de plates complète",
-                "Deux armes de base"
+                "Deux armes de base",
+                "Croc Runique"
             ],
-            "option_groups": [
-                {
-                    "name": "Équipement",
-                    "max": 99,
-                    "options": [
-                        {
-                            "id": "runefang",
-                            "name": "Croc Runique",
-                            "name_en": "Runefang",
-                            "cost": 100,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        }
-                    ]
-                }
-            ],
+            "option_groups": [],
             "command_group": [],
             "unit_banner_allowance": 0,
             "mounts": [
@@ -4852,28 +4780,10 @@
             "default_equipment": [
                 "Arme de base",
                 "Armure de plates complète",
-                "Deux armes de base"
+                "Deux armes de base",
+                "Croc Runique"
             ],
-            "option_groups": [
-                {
-                    "name": "Équipement",
-                    "max": 99,
-                    "options": [
-                        {
-                            "id": "runefang",
-                            "name": "Croc Runique",
-                            "name_en": "Runefang",
-                            "cost": 100,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        }
-                    ]
-                }
-            ],
+            "option_groups": [],
             "command_group": [],
             "unit_banner_allowance": 0,
             "mounts": [
@@ -5090,40 +5000,11 @@
             ],
             "default_equipment": [
                 "Arme de base",
-                "Armure de plates complète"
+                "Armure de plates complète",
+                "Croc Runique",
+                "Arc Dragon"
             ],
-            "option_groups": [
-                {
-                    "name": "Équipement",
-                    "max": 99,
-                    "options": [
-                        {
-                            "id": "runefang",
-                            "name": "Croc Runique",
-                            "name_en": "Runefang",
-                            "cost": 100,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        },
-                        {
-                            "id": "dragon_bow",
-                            "name": "Arc Dragon",
-                            "name_en": "Dragon Bow",
-                            "cost": 30,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        }
-                    ]
-                }
-            ],
+            "option_groups": [],
             "command_group": [],
             "unit_banner_allowance": 0,
             "mounts": [
@@ -5223,28 +5104,10 @@
                 }
             ],
             "default_equipment": [
-                "Armure du Heldenhammer (Armure Magique)"
+                "Armure du Heldenhammer (Armure Magique)",
+                "Ghal Maraz (Arme Magique)"
             ],
-            "option_groups": [
-                {
-                    "name": "Équipement",
-                    "max": 99,
-                    "options": [
-                        {
-                            "id": "ghal_maraz_magic_weapon",
-                            "name": "Ghal Maraz (Arme Magique)",
-                            "name_en": "Ghal Maraz (Magic Weapon)",
-                            "cost": 180,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        }
-                    ]
-                }
-            ],
+            "option_groups": [],
             "command_group": [],
             "unit_banner_allowance": 0,
             "mounts": [
@@ -5346,28 +5209,10 @@
             ],
             "default_equipment": [
                 "Armure de plates complète",
-                "Destrier impérial"
+                "Destrier impérial",
+                "Ghal Maraz (Arme Magique)"
             ],
-            "option_groups": [
-                {
-                    "name": "Équipement",
-                    "max": 99,
-                    "options": [
-                        {
-                            "id": "ghal_maraz_magic_weapon",
-                            "name": "Ghal Maraz (Arme Magique)",
-                            "name_en": "Ghal Maraz (Magic Weapon)",
-                            "cost": 180,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        }
-                    ]
-                }
-            ],
+            "option_groups": [],
             "command_group": [],
             "unit_banner_allowance": 0,
             "mounts": [],
@@ -5526,28 +5371,10 @@
             ],
             "default_equipment": [
                 "Arme de base",
-                "Armure de plates complète"
+                "Armure de plates complète",
+                "Épée de Justice"
             ],
-            "option_groups": [
-                {
-                    "name": "Équipement",
-                    "max": 99,
-                    "options": [
-                        {
-                            "id": "sword_of_justice",
-                            "name": "Épée de Justice",
-                            "name_en": "Sword of Justice",
-                            "cost": 25,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        }
-                    ]
-                }
-            ],
+            "option_groups": [],
             "command_group": [],
             "unit_banner_allowance": 0,
             "mounts": [

@@ -1940,7 +1940,7 @@
             "max_per_army": null,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 70,
+            "base_cost": 67,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
@@ -4863,7 +4863,7 @@
                 }
             ],
             "default_equipment": [
-                "Scythed wheels"
+                "Roues à faux"
             ],
             "option_groups": [
                 {
@@ -5836,7 +5836,7 @@
             "profiles": [
                 {
                     "name": "Squig des Cavernes (x3 par équipe)",
-                    "M": "4",
+                    "M": "2D6",
                     "CC": "4",
                     "CT": "0",
                     "F": "5",

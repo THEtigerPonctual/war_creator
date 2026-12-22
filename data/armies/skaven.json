@@ -1332,7 +1332,7 @@
             ],
             "default_equipment": [
                 "Arme de base",
-                "Poisoned Wind Globes"
+                "Globes de Vent Empoisonné"
             ],
             "option_groups": [],
             "command_group": [],
@@ -2357,7 +2357,7 @@
                     "F": "5",
                     "E": "4",
                     "PV": "3",
-                    "I": "4",
+                    "I": "3",
                     "A": "3",
                     "Cd": "5",
                     "Svg": "",
@@ -2367,7 +2367,7 @@
                 },
                 {
                     "name": "Maître de Meute (1 par meute)",
-                    "M": "5",
+                    "M": "6",
                     "CC": "3",
                     "CT": "3",
                     "F": "3",
@@ -2398,7 +2398,7 @@
             ],
             "default_equipment": [
                 "1 Maître de Meute par meute",
-                "Rat Ogre"
+                "Rat-Ogre"
             ],
             "option_groups": [],
             "command_group": [],
@@ -3068,7 +3068,11 @@
                     "description": "Ajoute le bonus de rangs (jusqu'à +3) à son Commandement pour tous les tests de Cd."
                 }
             ],
-            "default_equipment": [],
+            "default_equipment": [
+                "Tueur de Nains",
+                "Arracheur",
+                "Armure de Malepierre"
+            ],
             "option_groups": [
                 {
                     "name": "Équipement",
@@ -3079,54 +3083,6 @@
                             "name": "Le Pendentif Fétide",
                             "name_en": "The Foul Pendant",
                             "cost": 30,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        }
-                    ]
-                },
-                {
-                    "name": "Armes",
-                    "max": 2,
-                    "options": [
-                        {
-                            "id": "dwarf_slayer",
-                            "name": "Tueur de Nains",
-                            "name_en": "Dwarf-Slayer",
-                            "cost": 35,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        },
-                        {
-                            "id": "gouger",
-                            "name": "Arracheur",
-                            "name_en": "Gouger",
-                            "cost": 50,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        }
-                    ]
-                },
-                {
-                    "name": "Armures",
-                    "max": 1,
-                    "options": [
-                        {
-                            "id": "warpstone_armour",
-                            "name": "Armure de Malepierre",
-                            "name_en": "Warpstone Armour",
-                            "cost": 35,
                             "cost_per_model": 0,
                             "included": false,
                             "casting_dice": 0,

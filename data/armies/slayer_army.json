@@ -1119,18 +1119,18 @@
             "max_per_army": null,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 0,
-            "model_cost": 15,
-            "min_size": 5,
+            "base_cost": 30,
+            "model_cost": 14,
+            "min_size": 10,
             "max_size": 30,
             "variable_size": true,
             "profiles": [
                 {
                     "name": "Frère de Grimnir",
                     "M": "3",
-                    "CC": "5",
+                    "CC": "4",
                     "CT": "3",
-                    "F": "4",
+                    "F": "3",
                     "E": "4",
                     "PV": "1",
                     "I": "2",
@@ -1171,7 +1171,7 @@
                     "id": "giant_slayer",
                     "name": "Tueur de Géants",
                     "name_en": "Giant Slayer",
-                    "cost": 15,
+                    "cost": 13,
                     "profiles": [
                         {
                             "name": "Tueur de Géants",

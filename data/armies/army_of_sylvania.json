@@ -1972,7 +1972,7 @@
             "is_war_machine": false,
             "is_chariot": false,
             "base_cost": 0,
-            "model_cost": 6,
+            "model_cost": 8,
             "min_size": 10,
             "max_size": 40,
             "variable_size": true,
@@ -2619,7 +2619,7 @@
             "max_per_army": 1,
             "is_war_machine": false,
             "is_chariot": true,
-            "base_cost": 200,
+            "base_cost": 175,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
@@ -2632,10 +2632,10 @@
                     "CT": "-",
                     "F": "5",
                     "E": "6",
-                    "PV": "4",
+                    "PV": "5",
                     "I": "-",
-                    "A": "-",
-                    "Cd": "-",
+                    "A": "D6",
+                    "Cd": "9",
                     "Svg": "3+",
                     "Inv": "5+",
                     "PU": "4",
@@ -2651,7 +2651,7 @@
                     "PV": "-",
                     "I": "2",
                     "A": "2",
-                    "Cd": "7",
+                    "Cd": "-",
                     "Svg": "",
                     "Inv": "",
                     "PU": "",
@@ -2685,8 +2685,8 @@
                 }
             ],
             "default_equipment": [
-                "Nightmares",
-                "Wraith"
+                "Cauchemars",
+                "Spectre"
             ],
             "option_groups": [],
             "command_group": [],
@@ -2845,28 +2845,10 @@
                 "Appel des Loups",
                 "Appel de la Tempête",
                 "Bâton d'Ébène",
-                "Cape des Ténèbres"
+                "Cape des Ténèbres",
+                "Épée de Pouvoir Impie"
             ],
-            "option_groups": [
-                {
-                    "name": "Équipement",
-                    "max": 99,
-                    "options": [
-                        {
-                            "id": "sword_of_unholy_power",
-                            "name": "Épée de Pouvoir Impie",
-                            "name_en": "Sword of Unholy Power",
-                            "cost": 40,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        }
-                    ]
-                }
-            ],
+            "option_groups": [],
             "command_group": [],
             "unit_banner_allowance": 0,
             "mounts": [],

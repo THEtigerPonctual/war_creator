@@ -1276,7 +1276,7 @@ assertTrue(
     "Mercenaires V6 alliés : Rare Empire (Piquiers + Gotrek & Félix), interdit Bretonnie, Tichi-Huichi Spécial HL, Asarnil 2 Rares, exclusions Chaos/CV"
 );
 
-// 28. Personnages Spéciaux V6 ajoutés & corrigés (Vlad & Isabella 580, Tehenhauin 230, Oxyotl 140, Grom 335, Kurt 370, Ar-Ulric 275, Eltharion 255, Korhil 175, Be'lakor 650, Nurglitch 575, Malakai 130, Gotrek & Félix 475, Marco 165)
+// 28. Personnages Spéciaux V6 ajoutés & corrigés (Vlad & Isabella 580, Tehenhauin 350, Oxyotl 140, Grom 335, Kurt 370, Ar-Ulric 275, Eltharion 255, Korhil 180, Be'lakor 650, Nurglitch 575, Malakai 130, Gotrek & Félix 475, Marco 155)
 $vcUnits3 = $repo->getUnitsById($repo->getArmy('vampire_counts'));
 $lizUnits3 = $repo->getUnitsById($repo->getArmy('lizardmen'));
 $ogUnits3 = $repo->getUnitsById($repo->getArmy('orcs_and_goblins'));
@@ -1289,18 +1289,18 @@ $dowUnits3 = $repo->getUnitsById($repo->getArmy('dogs_of_war'));
 assertTrue(
     $vcUnits3['vampire_counts_vlad_isabella_von_carstein']['base_cost'] === 580 &&
     $vcUnits3['vampire_counts_vlad_isabella_von_carstein']['can_be_general'] === true &&
-    $lizUnits3['lizardmen_tehenhauin']['base_cost'] === 230 &&
+    $lizUnits3['lizardmen_tehenhauin']['base_cost'] === 350 &&
     $lizUnits3['lizardmen_oxyotl']['base_cost'] === 140 &&
     $ogUnits3['orcs_and_goblins_grom_the_paunch']['base_cost'] === 335 &&
     $empUnits3['empire_kurt_helborg']['base_cost'] === 370 &&
     $empUnits3['empire_ar_ulric_emil_valgeir']['base_cost'] === 275 &&
     $heUnits3['high_elves_eltharion_swordmaster']['base_cost'] === 255 &&
-    $heUnits3['high_elves_korhil']['base_cost'] === 175 &&
+    $heUnits3['high_elves_korhil']['base_cost'] === 180 &&
     $focUnits3['forces_of_chaos_belakor']['base_cost'] === 650 &&
     $skUnits3['skaven_nurglitch']['base_cost'] === 575 &&
     $dw06Units3['dwarfs_2006_malakai_goblin_hewer']['base_cost'] === 130 &&
     $dowUnits3['dogs_of_war_gotrek_and_felix']['base_cost'] === 475 &&
-    $dowUnits3['dogs_of_war_marco_colombo']['base_cost'] === 165,
+    $dowUnits3['dogs_of_war_marco_colombo']['base_cost'] === 155,
     "Personnages Spéciaux V6 : Vlad/Isabella corrigés (580) + 13 nouveaux persos vérifiés (Tehenhauin, Oxyotl, Grom, Kurt, Ar-Ulric, Eltharion, Korhil, Be'lakor, Nurglitch, Malakai, Gotrek/Félix, Marco)"
 );
 
@@ -1753,6 +1753,22 @@ $exocrine = $rulesEngine->validate($repoSql->getArmy('w40k_tyranids'), [
     'edition_id' => 'w40k_v4', 'entries' => [['uid' => 'x', 'unit_id' => 'tyr_exocrine', 'size' => 1]],
 ]);
 assertTrue(count(array_filter($exocrine['errors'], fn($e) => str_contains($e, "n'existe pas en"))) === 1, "40K V4/V5 : une unité réservée à la V10 est refusée");
+// Battle : profils et prix recoupés avec les livres d'armée V6
+$battle = fn(string $army, string $unit): array => $repo->getUnitsById($repo->getArmy($army))["{$army}_{$unit}"];
+assertTrue(
+    $battle('high_elves', 'repeater_bolt_thrower')['profiles'][0]['PV'] === '3'
+    && $battle('ogre_kingdoms', 'gorger')['profiles'][0]['I'] === '2'
+    && $battle('orcs_and_goblins', 'savage_orc_shaman')['base_cost'] === 67
+    && $battle('kislev', 'ice_witch')['base_cost'] === 60,
+    "Battle V6 : profils et points corrigés (balistes 3 PV, Cannibale I2, Chaman Orque Sauvage 67, Sorcière de Glace 60)"
+);
+$valten = $battle('empire', 'valten_exalted_of_sigmar');
+assertTrue(
+    in_array('Ghal Maraz (Arme Magique)', $valten['default_equipment'], true) && $valten['option_groups'] === []
+    && $repo->getMagicItemsForArmy($repo->getArmy('high_elves'))['common_war_banner']['cost'] === 20
+    && $repo->getMagicItemsForArmy($repo->getArmy('empire'))['common_war_banner']['cost'] === 25,
+    "Battle V6 : équipement compris des personnages spéciaux non refacturé, prix propres aux Hauts Elfes"
+);
 $genV4Ok = 0;
 foreach ($armies40k as $m40k) {
     $gV4 = $genMulti->generate($repoSql->getArmy($m40k['id']), 1500, 'equilibree', 'standard', 'w40k_v4');
