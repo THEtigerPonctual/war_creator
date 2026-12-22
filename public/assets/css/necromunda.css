@@ -199,3 +199,7 @@ html:has(body.necro), body.necro { height: auto; min-height: 100%; }
     .tag { border: 1px solid #999; color: #000 !important; background: #fff !important; }
     .stats .up, .stats .down { color: #000; text-decoration: underline; }
 }
+
+/* Choix de l'édition dans l'en-tête */
+.necro-editions { display: flex; gap: 4px; }
+.necro-editions a { text-decoration: none; }

@@ -317,6 +317,62 @@ class Database
             ");
 
             $pdo->exec("
+                CREATE TABLE IF NOT EXISTS necro17_campaigns (
+                    id VARCHAR(80) NOT NULL,
+                    owner_id INT UNSIGNED NOT NULL,
+                    name VARCHAR(140) NOT NULL,
+                    join_code VARCHAR(16) NOT NULL,
+                    cycle INT NOT NULL DEFAULT 1,
+                    status VARCHAR(16) NOT NULL DEFAULT 'active',
+                    territories_json LONGTEXT NOT NULL,
+                    notes TEXT NOT NULL,
+                    created_at DATETIME NOT NULL,
+                    updated_at DATETIME NOT NULL,
+                    PRIMARY KEY (id),
+                    UNIQUE KEY uq_necro17_campaigns_code (join_code),
+                    KEY idx_necro17_campaigns_owner (owner_id),
+                    CONSTRAINT fk_necro17_campaigns_owner FOREIGN KEY (owner_id) REFERENCES users (id) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS necro17_gangs (
+                    id VARCHAR(80) NOT NULL,
+                    user_id INT UNSIGNED NOT NULL,
+                    campaign_id VARCHAR(80) NULL DEFAULT NULL,
+                    name VARCHAR(140) NOT NULL,
+                    house_id VARCHAR(40) NOT NULL,
+                    founded TINYINT(1) NOT NULL DEFAULT 0,
+                    credits INT NOT NULL DEFAULT 0,
+                    reputation INT NOT NULL DEFAULT 0,
+                    rating INT NOT NULL DEFAULT 0,
+                    fighter_count INT NOT NULL DEFAULT 0,
+                    version INT NOT NULL DEFAULT 1,
+                    data_json LONGTEXT NOT NULL,
+                    created_at DATETIME NOT NULL,
+                    updated_at DATETIME NOT NULL,
+                    PRIMARY KEY (id),
+                    KEY idx_necro17_gangs_user (user_id, updated_at),
+                    KEY idx_necro17_gangs_campaign (campaign_id),
+                    CONSTRAINT fk_necro17_gangs_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+                    CONSTRAINT fk_necro17_gangs_campaign FOREIGN KEY (campaign_id) REFERENCES necro17_campaigns (id) ON DELETE SET NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS necro17_battles (
+                    id VARCHAR(80) NOT NULL,
+                    campaign_id VARCHAR(80) NOT NULL,
+                    cycle INT NOT NULL DEFAULT 1,
+                    data_json LONGTEXT NOT NULL,
+                    created_at DATETIME NOT NULL,
+                    PRIMARY KEY (id),
+                    KEY idx_necro17_battles_campaign (campaign_id, created_at),
+                    CONSTRAINT fk_necro17_battles_campaign FOREIGN KEY (campaign_id) REFERENCES necro17_campaigns (id) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+
+            $pdo->exec("
                 CREATE TABLE IF NOT EXISTS game_logs (
                     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
                     user_id INT UNSIGNED NOT NULL,
@@ -557,6 +613,59 @@ class Database
                 )
             ");
             $pdo->exec("CREATE INDEX IF NOT EXISTS idx_necro_campaign_matches_campaign ON necro_campaign_matches (campaign_id, cycle)");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS necro17_campaigns (
+                    id TEXT PRIMARY KEY,
+                    owner_id INTEGER NOT NULL,
+                    name TEXT NOT NULL,
+                    join_code TEXT NOT NULL UNIQUE,
+                    cycle INTEGER NOT NULL DEFAULT 1,
+                    status TEXT NOT NULL DEFAULT 'active',
+                    territories_json TEXT NOT NULL,
+                    notes TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL,
+                    FOREIGN KEY (owner_id) REFERENCES users (id) ON DELETE CASCADE
+                )
+            ");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS necro17_gangs (
+                    id TEXT PRIMARY KEY,
+                    user_id INTEGER NOT NULL,
+                    campaign_id TEXT NULL DEFAULT NULL,
+                    name TEXT NOT NULL,
+                    house_id TEXT NOT NULL,
+                    founded INTEGER NOT NULL DEFAULT 0,
+                    credits INTEGER NOT NULL DEFAULT 0,
+                    reputation INTEGER NOT NULL DEFAULT 0,
+                    rating INTEGER NOT NULL DEFAULT 0,
+                    fighter_count INTEGER NOT NULL DEFAULT 0,
+                    version INTEGER NOT NULL DEFAULT 1,
+                    data_json TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL,
+                    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+                    FOREIGN KEY (campaign_id) REFERENCES necro17_campaigns (id) ON DELETE SET NULL
+                )
+            ");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS necro17_battles (
+                    id TEXT PRIMARY KEY,
+                    campaign_id TEXT NOT NULL,
+                    cycle INTEGER NOT NULL DEFAULT 1,
+                    data_json TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    FOREIGN KEY (campaign_id) REFERENCES necro17_campaigns (id) ON DELETE CASCADE
+                )
+            ");
+
+            $pdo->exec("CREATE INDEX IF NOT EXISTS idx_necro17_campaigns_owner ON necro17_campaigns (owner_id)");
+            $pdo->exec("CREATE INDEX IF NOT EXISTS idx_necro17_gangs_user ON necro17_gangs (user_id, updated_at)");
+            $pdo->exec("CREATE INDEX IF NOT EXISTS idx_necro17_gangs_campaign ON necro17_gangs (campaign_id)");
+            $pdo->exec("CREATE INDEX IF NOT EXISTS idx_necro17_battles_campaign ON necro17_battles (campaign_id, created_at)");
 
             $pdo->exec("
                 CREATE TABLE IF NOT EXISTS game_logs (
