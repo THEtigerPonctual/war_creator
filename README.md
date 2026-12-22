@@ -24,6 +24,7 @@ La page `public/necromunda.php` gère les gangs de **Necromunda Skirmish (éditi
 - **Création** : 19 gangs, contrôle du budget, de la composition, des emplacements d'armes et des listes d'équipement.
 - **Campagne** : rapport de bataille (XP, séquelles D66, captures, territoires), après-cycle (actions, revenus, Doc, rançons, Comptoir), avancées, succession du chef, phases Occupation, Trêve et Conquête. Les dés sont saisis par le joueur ou lancés par le serveur.
 - **Suivi** : historique, mémorial, totaux des Triomphes, annulation de la dernière étape, enregistrement sur le compte (table `necro_gangs`), lien public en lecture seule, impression.
+- **Campagnes entre joueurs** (`src/NecromundaLeague.php`, tables `necro_campaigns`, `necro_campaign_gangs`, `necro_campaign_matches`) : l'arbitre crée la campagne et transmet un code, chaque joueur engage son gang. Classement par Triomphes, tirage des rencontres, résultat reporté depuis le rapport de bataille, fil des dernières batailles. Les participants lisent les gangs engagés, sans les notes privées ; seul le propriétaire modifie le sien.
 - **Code** : `src/NecromundaGang.php` (composition et coûts), `src/NecromundaCampaign.php` (actions), `src/NecromundaStore.php` (SQL), `src/NecromundaApi.php` (actions `necro_*`), données dans `data/necromunda/`.
 - **Limites** : les Suiveurs et mercenaires se saisissent comme combattants personnalisés ; les rituels du Chaos et les paliers de combinaison Spyrer ne sont pas automatisés. Profils et coûts viennent de [necromunda-digital](https://github.com/dmitrriykriv/necromunda-digital) ; les textes de règles ne sont pas reproduits.
 
@@ -55,6 +56,7 @@ La page `public/necromunda.php` gère les gangs de **Necromunda Skirmish (éditi
   - Inscription, connexion (pseudo ou e-mail), gestion du profil, changement de mot de passe, protection CSRF, limitation anti-brute-force et sessions sécurisées (`HttpOnly`, `SameSite=Lax`, `Secure` automatique derrière HTTPS/alwaysdata).
   - Sauvegarde des listes d'armée en **base de données MySQL/MariaDB** (production **alwaysdata**) ou **SQLite** (automatique en local sans configuration).
   - **Partage de listes en ligne** : bascule Privée / Publique avec lien direct (`?roster=<id>`) et impression PDF (`print.php?id=<id>`).
+- **📓 Journal de parties** (`src/GameJournal.php`, table `game_logs`) : date, adversaire, score, scénario et notes de chaque partie Battle ou 40K, bilan par armée jouée et affrontée. Le calculateur de Points de Victoire y reporte directement le score.
 - **Exportation** en Texte clair, BBCode (forum), JSON, Code Partage (`WCV6:...`) et **Fiche d'Armée imprimable / PDF** (`public/print.php`).
 
 ## Lancement rapide (Local)
@@ -114,7 +116,7 @@ https://moncompte.alwaysdata.net/api.php?action=health
 ```
 Vous devez obtenir :
 ```json
-{"ok":true,"db_connected":true,"db_driver":"mysql","php_version":"8.x.x","env":"production"}
+{"ok":true,"db_connected":true,"db_driver":"mysql"}
 ```
 
 ## Tests automatisés

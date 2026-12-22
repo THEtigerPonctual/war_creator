@@ -69,7 +69,7 @@ class NecromundaApi
                 return ['items' => $this->gangs->shop($gang, $fighter)];
 
             case 'necro_load':
-                $loaded = $this->store->load((string)($_GET['id'] ?? ''), $this->auth->currentUserId());
+                $loaded = $this->store->load((string)($_GET['id'] ?? ''), $this->auth->currentUser()['id'] ?? null);
                 return $this->state($loaded['gang']) + [
                     'is_owner' => $loaded['is_owner'], 'author' => $loaded['author'], 'revision' => $loaded['revision'],
                     'campaign' => $loaded['is_owner'] ? $this->league->forGang($loaded['gang']['id']) : null,

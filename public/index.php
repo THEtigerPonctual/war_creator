@@ -2,11 +2,15 @@
 declare(strict_types=1);
 require_once dirname(__DIR__) . '/src/Config.php';
 require_once dirname(__DIR__) . '/src/Database.php';
+require_once dirname(__DIR__) . '/src/Http.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
 
 use WarCreator\Config;
 use WarCreator\Database;
+use WarCreator\Http;
 use WarCreator\Repository;
+
+Http::sendPageHeaders();
 
 $config = new Config();
 $db = new Database($config);
@@ -24,10 +28,13 @@ $editions = $repo->getEditions('wfb');
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>War Creator — Warhammer Battle &amp; Warhammer 40,000</title>
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-    <link rel="icon" type="image/png" href="assets/img/logo.png">
-    <link rel="apple-touch-icon" href="assets/img/logo.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=8.3">
+    <link rel="icon" type="image/png" href="assets/img/logo-128.png">
+    <link rel="apple-touch-icon" href="assets/img/logo-180.png">
+    <link rel="stylesheet" href="assets/css/style.css?v=8.4">
     <link rel="stylesheet" href="assets/css/journal.css?v=8.4">
+    <?php foreach (Http::modulePreloads('app.js') as $href): ?>
+    <link rel="modulepreload" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
+    <?php endforeach; ?>
 </head>
 <body data-game="wfb" data-mobile-tab="roster">
 <div class="app-shell">
@@ -35,7 +42,7 @@ $editions = $repo->getEditions('wfb');
     <header class="topbar">
         <div class="brand">
             <div class="brand-crest" id="brandCrest">
-                <img src="assets/img/logo.png" alt="Logo War Creator" class="brand-logo-img" onerror="this.src='assets/img/favicon.svg'">
+                <img src="assets/img/logo-128.png" alt="Logo War Creator" class="brand-logo-img">
             </div>
             <div class="brand-text">
                 <h1>WAR CREATOR <span class="edition-pill" id="headerEditionPill">V6 • 2000–2006</span></h1>
@@ -51,11 +58,10 @@ $editions = $repo->getEditions('wfb');
 
         <div class="topbar-actions">
             <div class="btn-group-inline desktop-only">
-                <button type="button" class="btn btn-ghost btn-compact" id="btnUndo" title="Annuler la dernière modification (Ctrl+Z)" disabled>↩️</button>
-                <button type="button" class="btn btn-ghost btn-compact" id="btnRedo" title="Rétablir (Ctrl+Y)" disabled>↪️</button>
+                <button type="button" class="btn btn-ghost btn-compact" id="btnUndo" title="Annuler la dernière modification (Ctrl+Z)" aria-label="Annuler la dernière modification" disabled>↩️</button>
+                <button type="button" class="btn btn-ghost btn-compact" id="btnRedo" title="Rétablir (Ctrl+Y)" aria-label="Rétablir" disabled>↪️</button>
             </div>
 
-            <button type="button" class="btn btn-ghost desktop-only" id="btnOpenRulesEditor" title="Changer de version ou personnaliser les règles actives">⚙️ Règles</button>
             <button type="button" class="btn btn-ghost desktop-only" id="btnOpenGenerator" title="Générer une liste valide automatiquement">🎲 Auto</button>
 
             <div class="nav-dropdown desktop-only" id="ddBattleTools">
@@ -84,14 +90,14 @@ $editions = $repo->getEditions('wfb');
             </div>
 
             <button type="button" class="btn btn-ghost desktop-only" id="btnOpenRosters" title="Charger ou gérer vos listes sauvegardées">📂 Listes</button>
-            <button type="button" class="btn btn-primary" id="btnSaveRoster" title="Sauvegarder la liste sur votre compte">💾 <span class="btn-label">Sauvegarder</span></button>
-            <button type="button" class="btn btn-accent desktop-only" id="btnExportModal" title="Exporter en texte, BBCode ou JSON">📤 Exporter</button>
-            <button type="button" class="btn btn-gold desktop-only" id="btnPrintSheet" title="Ouvrir la fiche d'armée imprimable / PDF">🖨️ PDF</button>
+            <button type="button" class="btn btn-primary" id="btnSaveRoster" title="Sauvegarder la liste sur votre compte" aria-label="Sauvegarder">💾 <span class="btn-label">Sauvegarder</span></button>
+            <button type="button" class="btn btn-ghost desktop-only" id="btnExportModal" title="Exporter en texte, BBCode ou JSON">📤 Exporter</button>
+            <button type="button" class="btn btn-ghost desktop-only" id="btnPrintSheet" title="Ouvrir la fiche d'armée imprimable / PDF">🖨️ PDF</button>
 
-            <button type="button" class="btn btn-account" id="btnAuthTrigger" title="Se connecter ou créer un compte">👤 <span class="btn-label">Connexion</span></button>
+            <button type="button" class="btn btn-account" id="btnAuthTrigger" title="Se connecter ou créer un compte" aria-label="Connexion">👤 <span class="btn-label">Connexion</span></button>
 
             <div class="nav-dropdown hidden" id="ddAccount">
-                <button type="button" class="btn btn-account nav-dropdown-toggle" aria-expanded="false">
+                <button type="button" class="btn btn-account nav-dropdown-toggle" aria-expanded="false" aria-label="Mon compte">
                     👤 <span id="accountUsernameLabel">Compte</span> <span class="caret">▾</span>
                 </button>
                 <div class="nav-dropdown-menu nav-dropdown-right" role="menu">
@@ -130,7 +136,7 @@ $editions = $repo->getEditions('wfb');
                         </option>
                     <?php endforeach; ?>
                 </select>
-                <button type="button" class="btn btn-sm btn-ghost" id="btnConfigRules" title="Adapter / personnaliser les règles de cette version">⚙️</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="btnConfigRules" title="Adapter / personnaliser les règles de cette version">⚙️ Règles</button>
             </div>
         </div>
 
@@ -155,7 +161,7 @@ $editions = $repo->getEditions('wfb');
                 </select>
                 <label class="inline-check" id="era2003Wrapper" title="Filtrer uniquement les 12 armées publiées entre 2000 et 2003">
                     <input type="checkbox" id="filterEra2003">
-                    <span>2003</span>
+                    <span>2000–03</span>
                 </label>
             </div>
         </div>
@@ -204,7 +210,6 @@ $editions = $repo->getEditions('wfb');
                     <input type="checkbox" id="allowSpecialChars">
                     <span id="specialCharsLabel">Perso. Spéciaux</span>
                 </label>
-                <button type="button" class="btn btn-sm btn-danger-outline" id="btnNewRoster" title="Vider la liste actuelle">🗑️ Vider</button>
             </div>
         </div>
     </section>
@@ -237,7 +242,7 @@ $editions = $repo->getEditions('wfb');
 
         <div class="org-status">
             <span id="customRulesIndicator" class="mini-tag warn hidden" title="Règles personnalisées actives sur cette version">⚙️ Perso</span>
-            <span id="validationBadge" class="status-badge status-warn">Liste vide</span>
+            <button type="button" id="validationBadge" class="status-badge status-warn" title="Voir le détail dans la liste">Liste vide</button>
         </div>
     </section>
 
@@ -250,13 +255,13 @@ $editions = $repo->getEditions('wfb');
                     <h2 id="catalogArmyTitle">L'Empire</h2>
                     <small id="catalogArmyBook">Livre d'Armée V6</small>
                 </div>
-                <button type="button" class="btn-icon" id="btnToggleArmyRules" title="Afficher / masquer les règles spéciales de l'armée">📜</button>
+                <button type="button" class="btn-icon" id="btnToggleArmyRules" title="Afficher / masquer les règles spéciales de l'armée" aria-label="Règles spéciales de l'armée">📜</button>
             </div>
 
             <div class="army-rules-box hidden" id="armyRulesBox"></div>
 
             <div class="catalog-controls">
-                <input type="search" id="catalogSearch" placeholder="Rechercher une unité...">
+                <input type="search" id="catalogSearch" placeholder="Rechercher une unité..." aria-label="Rechercher une unité">
                 <div class="cat-tabs" id="catalogTabs">
                     <!-- Rempli dynamiquement (WFB ou 40K) -->
                 </div>
@@ -276,6 +281,7 @@ $editions = $repo->getEditions('wfb');
                 </div>
                 <div class="roster-header-stats">
                     <button type="button" class="btn btn-sm btn-ghost" id="btnToggleNotes" title="Afficher / masquer les notes tactiques">📝 Notes</button>
+                    <button type="button" class="btn btn-sm btn-danger-outline" id="btnNewRoster" title="Vider la liste actuelle">🗑️ Vider</button>
                     <span id="rosterHeaderStats"></span>
                 </div>
             </div>
@@ -344,7 +350,7 @@ $editions = $repo->getEditions('wfb');
     <div class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu outils mobile">
         <div class="mobile-drawer-header">
             <h3>⚔️ Menu &amp; Outils War Creator</h3>
-            <button type="button" class="btn-icon" id="btnCloseMobileDrawer">✕</button>
+            <button type="button" class="btn-icon" id="btnCloseMobileDrawer" aria-label="Fermer">✕</button>
         </div>
         <div class="mobile-drawer-body">
             <div class="mobile-drawer-section">
@@ -352,10 +358,10 @@ $editions = $repo->getEditions('wfb');
                 <div class="mobile-drawer-grid">
                     <button type="button" class="btn btn-primary" data-drawer-trigger="btnSaveRoster">💾 Sauvegarder</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenRosters">📂 Mes Listes</button>
-                    <button type="button" class="btn btn-gold" data-drawer-trigger="btnOpenRulesEditor">⚙️ Versions &amp; Règles</button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnConfigRules">⚙️ Versions &amp; Règles</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenGenerator">🎲 Armée Auto</button>
-                    <button type="button" class="btn btn-accent" data-drawer-trigger="btnExportModal">📤 Exporter</button>
-                    <button type="button" class="btn btn-gold" data-drawer-trigger="btnPrintSheet">🖨️ Fiche PDF</button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnExportModal">📤 Exporter</button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnPrintSheet">🖨️ Fiche PDF</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnUndo">↩️ Annuler</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnRedo">↪️ Rétablir</button>
                 </div>
@@ -388,17 +394,17 @@ $editions = $repo->getEditions('wfb');
 
 <!-- MODAL BACKDROP -->
 <div class="modal-backdrop hidden" id="modalBackdrop">
-    <div class="modal-dialog" role="dialog" aria-modal="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-header">
             <h3 id="modalTitle">Titre</h3>
-            <button type="button" class="btn-icon modal-close" id="btnCloseModal">✕</button>
+            <button type="button" class="btn-icon modal-close" id="btnCloseModal" aria-label="Fermer">✕</button>
         </div>
         <div class="modal-body" id="modalBody"></div>
     </div>
 </div>
 
 <!-- TOAST NOTIFICATION -->
-<div class="toast-container" id="toastContainer"></div>
+<div class="toast-container" id="toastContainer" role="status"></div>
 
 <!-- HIDDEN FORM FOR PRINTABLE SHEET -->
 <form id="printForm" action="print.php" method="POST" target="_blank" class="hidden">

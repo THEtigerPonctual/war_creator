@@ -55,14 +55,14 @@ function standings(state) {
     const { triumphs } = state.rules;
     const canRemove = s => c.is_arbiter || s.is_mine;
     return `<div class="table-scroll" tabindex="0" role="region" aria-label="Classement de la campagne"><table class="league-table">
-        <thead><tr><th scope="col">Gang</th><th scope="col">Triomphes en tête</th><th scope="col"><abbr title="Victoires, défaites, égalités">V / D / É</abbr></th>
+        <thead><tr><th scope="col">Gang</th><th scope="col">Triomphes en tête</th><th scope="col" class="nowrap"><abbr title="Victoires, défaites, égalités">V / D / É</abbr></th>
             ${triumphs.map(t => `<th scope="col">${esc(t.fr)}</th>`).join('')}<th scope="col">Valeur</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
         <tbody>${c.standings.map((s, i) => `<tr${s.is_mine ? ' class="mine"' : ''}>
             <th scope="row"><div><span class="rank">${i + 1}</span><span>
                 <button type="button" class="link" data-act="open-gang" data-id="${esc(s.id)}">${gangMeta(state, s.gang_id).emblem} ${esc(s.name)}</button>
                 <small>${esc(s.player)} · ${esc(phaseName(state, s.phase))}${['creation', 'ended'].includes(s.phase) ? '' : `, cycle ${s.cycle}`}</small></span></div></th>
             <td><strong>${s.leads.length}</strong></td>
-            <td>${s.wins} / ${s.losses} / ${s.draws}</td>
+            <td class="nowrap">${s.wins} / ${s.losses} / ${s.draws}</td>
             ${triumphs.map(t => `<td${s.leads.includes(t.id) ? ` class="lead" title="En tête : ${esc(t.name)}"` : ''}>${num(s.scores[t.id])}${s.leads.includes(t.id) ? ' ★' : ''}</td>`).join('')}
             <td>${num(s.rating)}</td>
             <td>${canRemove(s) ? button('league-remove', s.is_mine ? 'Quitter' : 'Exclure', { cls: 'btn-danger-outline', data: { gang: s.id, confirm: 1 } }) : ''}</td>

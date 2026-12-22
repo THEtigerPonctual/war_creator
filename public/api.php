@@ -17,9 +17,10 @@ register_shutdown_function(static function (): void {
             http_response_code(500);
             header('Content-Type: application/json; charset=utf-8');
         }
+        error_log($err['message'] . ' (' . $err['file'] . ':' . $err['line'] . ')');
         echo json_encode([
             'ok' => false,
-            'error' => 'Erreur interne serveur PHP : ' . $err['message'],
+            'error' => 'Erreur interne du serveur. Réessayez dans un instant.',
         ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 });
@@ -31,6 +32,8 @@ require_once dirname(__DIR__) . '/src/Repository.php';
 require_once dirname(__DIR__) . '/src/CostCalculator.php';
 require_once dirname(__DIR__) . '/src/V6Validator.php';
 require_once dirname(__DIR__) . '/src/RulesEngine.php';
+require_once dirname(__DIR__) . '/src/Http.php';
+require_once dirname(__DIR__) . '/src/RosterInput.php';
 require_once dirname(__DIR__) . '/src/RosterStore.php';
 require_once dirname(__DIR__) . '/src/Exporter.php';
 require_once dirname(__DIR__) . '/src/Analytics.php';
@@ -51,6 +54,8 @@ use WarCreator\Repository;
 use WarCreator\CostCalculator;
 use WarCreator\V6Validator;
 use WarCreator\RulesEngine;
+use WarCreator\Http;
+use WarCreator\RosterInput;
 use WarCreator\RosterStore;
 use WarCreator\Exporter;
 use WarCreator\Analytics;
@@ -79,14 +84,20 @@ $simulator = new CombatSimulator();
 $action = (string)($_GET['action'] ?? '');
 $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
 
+const MAX_BODY_BYTES = 2000000;
 $readBody = static function (): array {
-    $raw = file_get_contents('php://input');
+    $raw = file_get_contents('php://input', false, null, 0, MAX_BODY_BYTES + 1);
+    if (is_string($raw) && strlen($raw) > MAX_BODY_BYTES) {
+        throw new \RuntimeException('Requête trop volumineuse.', 413);
+    }
     if ($raw === false || trim($raw) === '') {
         return [];
     }
     $decoded = json_decode($raw, true);
     return is_array($decoded) ? $decoded : [];
 };
+
+$readRoster = static fn(): array => RosterInput::roster($readBody());
 
 $getCsrfHeader = static function (): ?string {
     $token = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? null;
@@ -140,20 +151,18 @@ try {
             try {
                 $health = $db->healthCheck();
                 $repo->syncCatalogToDatabase(false);
+                // Page publique : ni version de PHP, ni nombre de comptes
                 $respond([
                     'ok' => true,
                     'db_connected' => $health['connected'],
                     'db_driver' => $health['driver'],
-                    'tables' => $db->tableStats(),
-                    'php_version' => PHP_VERSION,
-                    'env' => $config->isProduction() ? 'production' : 'development',
                 ]);
             } catch (\Throwable $dbErr) {
                 $respond([
                     'ok' => false,
                     'db_connected' => false,
                     'db_driver' => $db->driver(),
-                    'error' => $dbErr->getMessage(),
+                    'error' => Http::publicMessage($dbErr),
                 ], 503);
             }
 
@@ -169,7 +178,7 @@ try {
                 }
                 $repo->syncCatalogToDatabase(false);
             } catch (\Throwable $e) {
-                $dbError = $e->getMessage();
+                $dbError = Http::publicMessage($e);
             }
             $armiesWfb = $repo->getArmiesIndex('wfb');
             $armies40k = $repo->getArmiesIndex('w40k');
@@ -291,7 +300,7 @@ try {
             ]);
 
         case 'evaluate':
-            $payload = $readBody();
+            $payload = $readRoster();
             $armyId = (string)($payload['army_id'] ?? '');
             $army = $repo->getArmy($armyId);
             $eval = $rulesEngine->validate($army, $payload);
@@ -355,7 +364,7 @@ try {
 
         case 'roster':
             $id = (string)($_GET['id'] ?? '');
-            $roster = $store->loadRoster($id, $auth->currentUserId());
+            $roster = $store->loadRoster($id, $auth->currentUser()['id'] ?? null);
             $army = $repo->getArmy((string)$roster['army_id']);
             $eval = $rulesEngine->validate($army, $roster);
             $eval['analytics'] = $analytics->analyze($army, $eval);
@@ -368,7 +377,7 @@ try {
         case 'save_roster':
             $requirePostAndCsrf();
             $user = $auth->requireUser();
-            $payload = $readBody();
+            $payload = $readRoster();
             $army = $repo->getArmy((string)($payload['army_id'] ?? ''));
             $eval = $rulesEngine->validate($army, $payload);
             $saved = $store->saveRoster($user['id'], $payload, $army, $eval);
@@ -410,7 +419,7 @@ try {
             ], $deleted ? 200 : 404);
 
         case 'export':
-            $payload = $readBody();
+            $payload = $readRoster();
             $format = (string)($payload['format'] ?? 'text');
             $army = $repo->getArmy((string)($payload['army_id'] ?? ''));
             $eval = $rulesEngine->validate($army, $payload);
@@ -436,6 +445,7 @@ try {
     }
 } catch (\Throwable $e) {
     $code = (int)$e->getCode();
-    $status = in_array($code, [400, 401, 403, 404, 405, 409, 429, 500, 503], true) ? $code : 400;
-    $respond(['ok' => false, 'error' => $e->getMessage()], $status);
+    $expected = $e instanceof \RuntimeException && !$e instanceof \PDOException;
+    $status = in_array($code, [400, 401, 403, 404, 405, 409, 413, 429, 500, 503], true) ? $code : ($expected ? 400 : 500);
+    $respond(['ok' => false, 'error' => Http::publicMessage($e)], $status);
 }
