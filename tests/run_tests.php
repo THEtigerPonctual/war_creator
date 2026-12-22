@@ -1792,6 +1792,19 @@ assertTrue(str_contains($errorsOf('w40k_space_marines', 'w40k_v8', 'brigade', $t
 $tauV2 = $rulesEngine->validate($repoSql->getArmy('w40k_tau_empire'), ['edition_id' => 'w40k_v2', 'entries' => []]);
 assertTrue(str_contains($tauV2['catalog_notice'], "pas encore de livre"), "40K V2 : signale que les Tau n'existaient pas encore");
 
+// Coût recopié du livre par le joueur
+$costEntry = ['uid' => 'x', 'unit_id' => 'empire_swordsmen', 'size' => 20];
+$costOf = fn(array $extra): array => $rulesEngine->validate($empire, ['edition_id' => 'wfb_v4', 'points_limit' => 1000, 'entries' => \WarCreator\RosterInput::entries([$costEntry + $extra])]);
+$typed = $costOf(['custom_cost' => '333']);
+assertTrue(
+    $typed['total_points'] === 333 && $typed['category_points']['core'] === 333 && $typed['limits']['bands'][1]['points'] === 333
+    && $typed['entries'][0]['costs']['is_custom'] && $typed['entries'][0]['costs']['catalog_total'] === $costOf([])['total_points'],
+    "Coût saisi : repris dans le total, les catégories et les pourcentages"
+);
+assertTrue($costOf(['custom_cost' => 'x'])['total_points'] === $costOf([])['total_points'] && $costOf(['custom_cost' => -5])['total_points'] === 0, "Coût saisi : valeur non numérique ignorée, négative ramenée à 0");
+$savedCost = $storeOnline->saveRoster($uB['id'], \WarCreator\RosterInput::roster(['army_id' => 'empire', 'edition_id' => 'wfb_v4', 'name' => 'V4', 'entries' => [$costEntry + ['custom_cost' => 333]]]), $empire, $typed);
+assertTrue($storeOnline->loadRoster($savedCost['id'], $uB['id'])['entries'][0]['custom_cost'] === 333, "Coût saisi : conservé après sauvegarde");
+
 // Synchronisation du catalogue : rien à faire si les JSON n'ont pas bougé, reprise sinon
 $syncIdle = (new Repository(null, $dbOnline))->syncCatalogToDatabase(false);
 $dbOnline->pdo()->exec("UPDATE armies SET name = 'périmé' WHERE id = 'empire'");

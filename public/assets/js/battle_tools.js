@@ -1,5 +1,5 @@
-import { escapeHtml, usesV10Profiles, slotLabelFr } from './unit_editor.js?v=8.5';
-import { openModal, showToast } from './modals.js?v=8.5';
+import { escapeHtml, usesV10Profiles, slotLabelFr } from './unit_editor.js?v=8.6';
+import { openModal, showToast } from './modals.js?v=8.6';
 
 /**
  * Tableau Officiel des Fiascos V6 (Livre de Règles p. 137 — 2D6).
@@ -659,6 +659,7 @@ export function openUnitCardsModal(state) {
 export function encodeShareCode(roster) {
     const clean = {
         a: roster.army_id,
+        ed: roster.edition_id,
         n: roster.name,
         m: roster.mode || 'standard',
         p: roster.points_limit || 2000,
@@ -669,6 +670,7 @@ export function encodeShareCode(roster) {
             u: x.unit_id,
             cn: x.custom_name || undefined,
             sz: x.size,
+            cc: x.custom_cost,
             o: x.options?.length ? x.options : undefined,
             cm: x.command?.length ? x.command : undefined,
             mt: x.mount || undefined,
@@ -696,6 +698,7 @@ export function decodeShareCode(code) {
     if (!parsed || !parsed.a) throw new Error('Code de partage invalide.');
     return {
         army_id: parsed.a,
+        edition_id: parsed.ed,
         name: parsed.n || 'Liste partagée',
         mode: parsed.m || 'standard',
         points_limit: parsed.p || 2000,
@@ -707,6 +710,7 @@ export function decodeShareCode(code) {
             unit_id: x.u,
             custom_name: x.cn || '',
             size: x.sz || 1,
+            custom_cost: x.cc,
             options: x.o || [],
             command: x.cm || [],
             mount: x.mt || null,

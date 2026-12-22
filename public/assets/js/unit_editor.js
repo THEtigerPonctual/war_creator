@@ -215,6 +215,20 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
         `}
     </div>`;
 
+    // Coût du livre : pour les éditions qui empruntent leurs points, ou si un coût est déjà saisi
+    const hasCustomCost = Number.isFinite(entry.custom_cost);
+    if (hasCustomCost || currentEdition(state)?.catalog_notice) {
+        html += `<div class="editor-block">
+            <h4>Coût d'après ton livre</h4>
+            <div class="size-controls">
+                <input type="number" id="edCustomCost" min="0" max="99999" value="${hasCustomCost ? entry.custom_cost : ''}" placeholder="${evalEntry?.costs.catalog_total ?? ''}" aria-label="Coût total de l'unité en points">
+                <span style="font-size:11.5px;color:var(--text-muted);">pts pour toute l'unité, options comprises</span>
+                ${hasCustomCost ? '<button type="button" class="btn btn-sm" id="btnClearCustomCost">Effacer</button>' : ''}
+            </div>
+            ${hasCustomCost ? `<p style="font-size:11.5px;color:var(--text-muted);margin:6px 0 0;">Calcul du site : ${evalEntry?.costs.catalog_total ?? '-'} pts. Corrige ton coût si tu changes l'effectif ou les options.</p>` : ''}
+        </div>`;
+    }
+
     // 3. CHARACTER ROLES (GENERAL / BSB)
     if (isChar && (def.can_be_general || def.can_be_bsb)) {
         html += `<div class="editor-block">
@@ -532,6 +546,15 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
             onUpdateEntry();
         });
     }
+
+    const setCustomCost = value => {
+        const cost = parseInt(value, 10);
+        if (cost >= 0) entry.custom_cost = Math.min(99999, cost);
+        else delete entry.custom_cost;
+        onUpdateEntry();
+    };
+    document.getElementById('edCustomCost')?.addEventListener('change', e => setCustomCost(e.target.value));
+    document.getElementById('btnClearCustomCost')?.addEventListener('click', () => setCustomCost(''));
 
     const sizeInput = document.getElementById('edUnitSize');
     if (sizeInput) {

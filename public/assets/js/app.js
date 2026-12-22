@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitCostLabel } from './unit_editor.js?v=8.5';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitCostLabel } from './unit_editor.js?v=8.6';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=8.5';
+} from './modals.js?v=8.6';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=8.5';
+} from './features.js?v=8.6';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,13 +22,13 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=8.5';
-import { openJournalModal } from './journal.js?v=8.5';
+} from './battle_tools.js?v=8.6';
+import { openJournalModal } from './journal.js?v=8.6';
 import {
     openAuthModal,
     openAccountModal
-} from './auth_ui.js?v=8.5';
-import { openRulesEditorModal } from './rules_ui.js?v=8.5';
+} from './auth_ui.js?v=8.6';
+import { openRulesEditorModal } from './rules_ui.js?v=8.6';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 
@@ -1518,6 +1518,7 @@ function renderRoster() {
                             ${e.is_general ? `<span class="role-badge role-general">👑 ${is40k ? 'Seign. Guerre' : 'Général'}</span>` : ''}
                             ${e.is_bsb ? '<span class="role-badge role-bsb">🚩 Grande Bannière</span>' : ''}
                             ${e.wizard_level > 0 ? `<span class="role-badge role-wizard">✨ ${is40k ? 'Psyker' : 'Niv.' + e.wizard_level}${e.lore ? ' • ' + escapeHtml(e.lore) : ''}</span>` : ''}
+                            ${e.costs.is_custom ? '<span class="mini-tag">✏️ Coût saisi</span>' : ''}
                             ${e.is_mercenary ? '<span class="mini-tag warn">💰 Mercenaire</span>' : ''}
                             ${multiSlotBadge ? `<span class="mini-tag warn">${escapeHtml(multiSlotBadge)}</span>` : ''}
                         </div>

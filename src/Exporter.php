@@ -58,6 +58,7 @@ class Exporter
             foreach ($bySlot[$slotKey] as $e) {
                 $qty = $e['variable_size'] ? "{$e['size']}× " : "";
                 $tags = [];
+                if ($e['costs']['is_custom']) $tags[] = 'coût saisi';
                 if ($e['is_general']) $tags[] = $is40k ? 'SEIGNEUR DE GUERRE' : 'GÉNÉRAL';
                 if ($e['is_bsb']) $tags[] = 'GRANDE BANNIÈRE';
                 if ($e['wizard_level'] > 0) {
@@ -152,6 +153,7 @@ class Exporter
             foreach ($bySlot[$slotKey] as $e) {
                 $qty = $e['variable_size'] ? "{$e['size']}× " : "";
                 $tags = [];
+                if ($e['costs']['is_custom']) $tags[] = 'coût saisi';
                 if ($e['is_general']) $tags[] = $is40k ? "Seigneur de Guerre" : "Général";
                 if ($e['is_bsb']) $tags[] = "Grande Bannière";
                 if ($e['wizard_level'] > 0) $tags[] = ($is40k ? "Psyker" : "Niv.{$e['wizard_level']}") . ($e['lore'] ? " ({$e['lore']})" : "");

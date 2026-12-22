@@ -302,6 +302,11 @@ class CostCalculator
             }
 
             $entryTotal = $unitBasePts + $optionsCost + $commandCost + $mountCost + $wizardCost + $bsbCost + $magicItemsCost;
+            $catalogTotal = $entryTotal;
+            $hasCustomCost = isset($entry['custom_cost']);
+            if ($hasCustomCost) {
+                $entryTotal = max(0, (int)$entry['custom_cost']);
+            }
 
             // Choix effectif & pondération multi-slots (incluant Générations Slann, Marques Sacrées unités, Doombull, Roi des Tombes, Garde du Lion & montures V6)
             $effectiveSlot = $this->resolveEffectiveSlot($armyId, $def, $chaosGeneralFaction, $hasChaosDoombullGeneral, $hasWoodElfHighbornGeneral, $hasTombKingInArmy, $hasHighElfLionGuard, $resolvedOptions);
@@ -369,6 +374,8 @@ class CostCalculator
                     'bsb' => $bsbCost,
                     'magic_items' => $magicItemsCost,
                     'total' => $entryTotal,
+                    'catalog_total' => $catalogTotal,
+                    'is_custom' => $hasCustomCost,
                 ],
                 'definition' => $def,
             ];

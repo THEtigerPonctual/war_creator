@@ -709,6 +709,7 @@ function formatSlotWeightTag(string $slot, array $weights): string
                             <?php if ($e['wizard_level'] > 0): ?>
                                 <span class="unit-tag tag-wiz">✨ Sorcier Niv. <?= (int)$e['wizard_level'] ?><?= $e['lore'] !== '' ? ' • ' . h($e['lore']) : '' ?></span>
                             <?php endif; ?>
+                            <?php if ($e['costs']['is_custom']): ?><span class="unit-tag">✏️ Coût saisi</span><?php endif; ?>
                             <?php if (!empty($e['is_mercenary'])): ?><span class="unit-tag tag-merc">💰 Mercenaire</span><?php endif; ?>
                             <?php if ($weightTag !== ''): ?><span class="unit-tag"><?= h($weightTag) ?></span><?php endif; ?>
                         </div>
