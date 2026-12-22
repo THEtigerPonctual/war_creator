@@ -6,7 +6,7 @@ namespace WarCreator;
 /** Informations affichées par les pages légales, et leurs liens en bas de chaque page. */
 class LegalInfo
 {
-    public const PUBLISHER = 'TheTIger';
+    public const PUBLISHER = 'Barracuda';
 
     /** Adresse publique pour les demandes sur les données. */
     public const CONTACT_EMAIL = 'war-creator@alwaysdata.net';

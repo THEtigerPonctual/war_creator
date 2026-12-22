@@ -55,7 +55,7 @@ export function openAuthModal({
                 <input type="password" id="regPasswordConfirm" autocomplete="new-password" minlength="8" placeholder="Répétez le mot de passe" required>
             </div>
             <label class="auth-check"><input type="checkbox" id="regAge" required> <span>J'ai 15 ans ou plus.</span></label>
-            <p class="auth-privacy">Ces informations servent à TheTIger, éditeur du site, à gérer votre compte. Tous les champs sont obligatoires. Vous pouvez consulter, corriger ou supprimer vos données à tout moment. <a href="confidentialite.php" target="_blank" rel="noopener">En savoir plus sur vos données et vos droits</a></p>
+            <p class="auth-privacy">Ces informations servent à Barracuda, éditeur du site, à gérer votre compte. Tous les champs sont obligatoires. Vous pouvez consulter, corriger ou supprimer vos données à tout moment. <a href="confidentialite.php" target="_blank" rel="noopener">En savoir plus sur vos données et vos droits</a></p>
             <div class="auth-actions">
                 <button type="submit" class="btn btn-gold" id="btnSubmitRegister">Créer mon compte</button>
             </div>
