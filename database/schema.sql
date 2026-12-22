@@ -286,7 +286,17 @@ CREATE TABLE IF NOT EXISTS auth_attempts (
     KEY idx_auth_attempts_lookup (ip_hash, action, attempted_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 8. Empreintes du schéma et du catalogue (évitent de tout revérifier à chaque requête)
+-- 9. Table SQL des liens « mot de passe oublié » (jeton haché, une heure de validité)
+CREATE TABLE IF NOT EXISTS password_resets (
+    token_hash CHAR(64) NOT NULL,
+    user_id INT UNSIGNED NOT NULL,
+    expires_at INT UNSIGNED NOT NULL,
+    PRIMARY KEY (token_hash),
+    KEY idx_password_resets_user (user_id),
+    CONSTRAINT fk_password_resets_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 10. Empreintes du schéma et du catalogue (évitent de tout revérifier à chaque requête)
 CREATE TABLE IF NOT EXISTS app_meta (
     meta_key VARCHAR(64) NOT NULL PRIMARY KEY,
     meta_value VARCHAR(190) NOT NULL

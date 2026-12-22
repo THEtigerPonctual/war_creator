@@ -4,6 +4,8 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/src/Config.php';
 require_once dirname(__DIR__) . '/src/Database.php';
 require_once dirname(__DIR__) . '/src/Auth.php';
+require_once dirname(__DIR__) . '/src/AccountData.php';
+require_once dirname(__DIR__) . '/src/Mailer.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
 require_once dirname(__DIR__) . '/src/CostCalculator.php';
 require_once dirname(__DIR__) . '/src/V6Validator.php';
@@ -1812,6 +1814,23 @@ foreach ($allEditions as $edition) {
     assertTrue($invalid === [], "Générateur {$edition['name']} : listes valides pour toutes les armées et tous les formats" . ($invalid ? ' — ' . implode(' | ', $invalid) : ''));
 }
 
+// Le générateur dépense le budget et respecte aussi les pourcentages de l'édition
+foreach ([['wfb_v6', 'orcs_and_goblins', 2000, 'standard'], ['wfb_v8', 'lizardmen_southlands', 2500, 'standard'], ['wfb_v8', 'forces_of_chaos', 2500, 'standard'],
+          ['w40k_v10', 'w40k_orks', 2000, 'standard'], ['w40k_v7', 'w40k_tau_empire', 3000, 'double_foc']] as [$edId, $genArmy, $genPts, $genMode]) {
+    foreach (['equilibree', 'magie'] as $genStyle) {
+        $ev = $genMulti->generate($repoSql->getArmy($genArmy), $genPts, $genStyle, $genMode, $edId)['evaluation'];
+        assertTrue($ev['valid'] && $ev['total_points'] >= $genPts * 0.8, "Générateur {$edId} {$genArmy} ({$genStyle}) : liste valide de {$ev['total_points']} / {$genPts} pts");
+    }
+}
+
+assertTrue($repoSql->getEdition('inconnue')['id'] === 'wfb_v6', 'Édition inconnue : repli sur Battle V6');
+$bestiaryById = array_column($bestiary40k, null, 'id');
+assertTrue(
+    CostCalculator::unitForEdition($bestiaryById['sm_assault_intercessors'], 'w40k_v10')['base_cost'] === 75
+    && CostCalculator::unitForEdition($bestiaryById['sm_assault_intercessors'], 'w40k_v4')['slot'] === 'fast_attack',
+    'Bestiaire 40K : points V10 et fiche V4/V5 fournis pour chaque édition'
+);
+
 // Contrôles propres aux éditions ajoutées
 $errorsOf = fn(string $armyId, string $edition, string $mode, array $entries): string => implode(' ', $rulesEngine->validate($repoSql->getArmy($armyId), [
     'edition_id' => $edition, 'mode' => $mode, 'points_limit' => 1000,
@@ -1842,6 +1861,20 @@ assertTrue(
 assertTrue($costOf(['custom_cost' => 'x'])['total_points'] === $costOf([])['total_points'] && $costOf(['custom_cost' => -5])['total_points'] === 0, "Coût saisi : valeur non numérique ignorée, négative ramenée à 0");
 $savedCost = $storeOnline->saveRoster($uB['id'], \WarCreator\RosterInput::roster(['army_id' => 'empire', 'edition_id' => 'wfb_v4', 'name' => 'V4', 'entries' => [$costEntry + ['custom_cost' => 333]]]), $empire, $typed);
 assertTrue($storeOnline->loadRoster($savedCost['id'], $uB['id'])['entries'][0]['custom_cost'] === 333, "Coût saisi : conservé après sauvegarde");
+
+$lostModes = [];
+foreach ($allEditions as $edition) {
+    foreach ($edition['modes'] as $m) {
+        $savedMode = $storeOnline->saveRoster($uB['id'], ['army_id' => 'empire', 'edition_id' => $edition['id'], 'mode' => $m['id'], 'name' => 'Format', 'entries' => []], $empire, $typed);
+        if ($storeOnline->loadRoster($savedMode['id'], $uB['id'])['mode'] !== $m['id']) {
+            $lostModes[] = "{$edition['id']}/{$m['id']}";
+        }
+        $storeOnline->deleteRoster($uB['id'], $savedMode['id']);
+    }
+}
+$savedMode = $storeOnline->saveRoster($uB['id'], ['army_id' => 'empire', 'edition_id' => 'wfb_v6', 'mode' => 'brigade', 'name' => 'Format', 'entries' => []], $empire, $typed);
+assertTrue($lostModes === [] && $savedMode['mode'] === 'standard', 'Format de jeu : conservé à la sauvegarde pour toutes les éditions, inconnu ramené à standard ' . implode(' ', $lostModes));
+$storeOnline->deleteRoster($uB['id'], $savedMode['id']);
 
 // Synchronisation du catalogue : rien à faire si les JSON n'ont pas bougé, reprise sinon
 $syncIdle = (new Repository(null, $dbOnline))->syncCatalogToDatabase(false);
@@ -1882,10 +1915,40 @@ $phone->login('thorgrim@karaz.v6', 'BarbeLongue99');
 $authB->changePassword($uB['id'], 'BarbeLongue99', 'BarbeLongue100');
 assertTrue($authB->currentUser() !== null && $phone->currentUser() === null, "Auth : changer le mot de passe déconnecte les autres appareils");
 
+// Mot de passe oublié
+$failCode = static function (callable $run): int {
+    try { $run(); } catch (\Throwable $e) { return (int)$e->getCode(); }
+    return 0;
+};
+$resetPdo = $dbOnline->pdo();
+assertTrue($authB->createPasswordReset('inconnu@karaz.v6') === null, "Mot de passe oublié : aucune erreur pour une adresse inconnue");
+$oldLink = $authB->createPasswordReset('Thorgrim@Karaz.v6');
+$link = $authB->createPasswordReset('thorgrim@karaz.v6');
+$storedHash = $resetPdo->query('SELECT token_hash FROM password_resets')->fetchAll(PDO::FETCH_COLUMN);
+assertTrue($storedHash === [hash('sha256', $link['token'])], "Mot de passe oublié : un seul lien par compte, gardé sous forme d'empreinte");
+assertTrue($failCode(fn() => $authB->resetPassword($oldLink['token'], 'BarbeLongue101')) === 400, "Mot de passe oublié : l'ancien lien ne marche plus");
+assertTrue($failCode(fn() => $authB->resetPassword($link['token'], 'court')) === 400 && $authB->currentUser() !== null, "Mot de passe oublié : un mot de passe trop court ne consomme pas le lien");
+$authB->resetPassword($link['token'], 'BarbeLongue101');
+assertTrue($authB->currentUser() === null && $phone->login('thorgrim@karaz.v6', 'BarbeLongue101')['id'] === $uB['id'], "Mot de passe oublié : nouveau mot de passe actif, anciennes sessions fermées");
+assertTrue($failCode(fn() => $authB->resetPassword($link['token'], 'BarbeLongue102')) === 400, "Mot de passe oublié : le lien ne sert qu'une fois");
+$link = $authB->createPasswordReset('thorgrim@karaz.v6');
+$resetPdo->exec('UPDATE password_resets SET expires_at = ' . (time() - 1));
+assertTrue($failCode(fn() => $authB->resetPassword($link['token'], 'BarbeLongue102')) === 400, "Mot de passe oublié : lien expiré refusé");
+assertTrue($failCode(fn() => $authB->createPasswordReset('thorgrim@karaz.v6')) === 429, "Mot de passe oublié : demandes limitées par adresse");
+$resetPdo->exec("DELETE FROM auth_attempts");
+$link = $authB->createPasswordReset('thorgrim@karaz.v6');
+$phone->changePassword($uB['id'], 'BarbeLongue101', 'BarbeLongue100');
+assertTrue($failCode(fn() => $authB->resetPassword($link['token'], 'BarbeLongue102')) === 400, "Mot de passe oublié : changer le mot de passe annule le lien");
+$phone->logout();
+$_SERVER['HTTP_HOST'] = 'pirate.example';
+$noUrl = new \WarCreator\Config(sys_get_temp_dir(), ['APP_URL' => '']);
+assertTrue($noUrl->publicUrl() === 'https://war-creator.alwaysdata.net' && (new \WarCreator\Mailer($noUrl))->sender() === 'war-creator@alwaysdata.net', "E-mail : le lien ignore l'en-tête Host du visiteur");
+unset($_SERVER['HTTP_HOST']);
+
 $lastCode = 0;
-for ($i = 0; $i < 52; $i++) {
+for ($i = 0; $i < 11; $i++) {
     $_SERVER['REMOTE_ADDR'] = "10.0.0.{$i}";
-    try { $phone->login('ThorgrimRoi', $i < 51 ? 'x' : 'BarbeLongue100'); } catch (\Throwable $e) { $lastCode = $e->getCode(); }
+    try { $phone->login($i % 2 ? 'ThorgrimRoi' : 'thorgrim@karaz.v6', $i < 10 ? 'x' : 'BarbeLongue100'); } catch (\Throwable $e) { $lastCode = $e->getCode(); }
 }
 unset($_SERVER['REMOTE_ADDR']);
 assertTrue($lastCode === 429 && $phone->currentUser() === null, "Auth : essais limités par compte même en changeant d'adresse IP");
@@ -1928,6 +1991,80 @@ assertTrue(
 $storeOnline->deleteRoster($uB['id'], $saved40k['id']);
 $orphan = $journal->listForUser($uB['id'])[0];
 assertTrue($orphan['roster_id'] === null && $orphan['roster_name'] === 'Ma liste', "Journal : la partie survit à la suppression de la liste");
+
+// =========================================================================
+// DONNÉES PERSONNELLES
+// =========================================================================
+$weak = static function (string $password) use ($authA): bool {
+    try {
+        $authA->register('Faible', 'faible@reikland.v6', $password);
+    } catch (\Throwable $e) {
+        return $e->getCode() === 400;
+    }
+    return false;
+};
+assertTrue($weak('motdepasse') && $weak('Motdepasse') && $weak('motdepasse1'), "Auth : un mot de passe de moins de 3 types de caractères est refusé");
+
+$accounts = new \WarCreator\AccountData($dbOnline);
+$export = $accounts->export($uB['id']);
+assertTrue($export['compte']['email'] === 'thorgrim@karaz.v6' && count($export['journal']) === 1 && !str_contains((string)json_encode($export), '$2y$'), "Compte : l'export contient le profil et le journal, sans le mot de passe");
+
+$pdoAcc = $dbOnline->pdo();
+$now = strtotime('2026-12-22 12:00:00 UTC');
+$addUser = static function (int $id, string $lastLogin) use ($pdoAcc): void {
+    $pdoAcc->prepare('INSERT INTO users (id, username, email, password_hash, created_at, updated_at, last_login_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+        ->execute([$id, "dormeur{$id}", "dormeur{$id}@example.test", 'h', '2020-01-01 00:00:00', '2020-01-01 00:00:00', $lastLogin]);
+};
+$exists = static fn(int $id): bool => (bool)$pdoAcc->query("SELECT COUNT(*) FROM users WHERE id = {$id}")->fetchColumn();
+$pdoAcc->exec("UPDATE users SET created_at = '2026-12-01 00:00:00', last_login_at = '2026-12-01 00:00:00'");
+$addUser(9101, '2020-06-01 00:00:00');
+$addUser(9102, '2025-06-01 00:00:00');
+$mails = [];
+$post = static function (string $to) use (&$mails): bool {
+    $mails[] = $to;
+    return true;
+};
+$accounts->removeInactive(static fn(): bool => false, $now);
+$accounts->removeInactive(static fn(): bool => false, $now + 90 * 86400);
+assertTrue($exists(9101), "Comptes inactifs : rien n'est supprimé si l'avertissement n'est pas parti");
+$accounts->removeInactive($post, $now);
+$accounts->removeInactive($post, $now + 29 * 86400);
+assertTrue($mails === ['dormeur9101@example.test'] && $exists(9101), "Comptes inactifs : un seul avertissement, et 30 jours pour réagir");
+$pdoAcc->exec("UPDATE users SET last_login_at = '2026-12-30 00:00:00' WHERE id = 9101");
+$accounts->removeInactive($post, $now + 31 * 86400);
+assertTrue($exists(9101), "Comptes inactifs : une connexion garde le compte");
+$pdoAcc->exec("UPDATE users SET last_login_at = '2020-06-01 00:00:00' WHERE id = 9101");
+$accounts->removeInactive($post, $now + 31 * 86400);
+assertTrue(!$exists(9101) && $exists(9102) && $exists($uB['id']), "Comptes inactifs : seul le compte averti et resté inactif est supprimé");
+
+$addUser(9201, '2026-12-01 00:00:00');
+$addUser(9202, '2026-12-01 00:00:00');
+$stamp = "'2026-12-01 00:00:00', '2026-12-01 00:00:00'";
+foreach ([9201, 9202] as $uid) {
+    $pdoAcc->exec("INSERT INTO necro_gangs (id, user_id, name, gang_id, data_json, created_at, updated_at) VALUES ('g{$uid}', {$uid}, 'Gang', 'x', '{}', {$stamp})");
+    $pdoAcc->exec("INSERT INTO necro17_gangs (id, user_id, name, house_id, data_json, created_at, updated_at) VALUES ('h{$uid}', {$uid}, 'Gang', 'x', '{}', {$stamp})");
+}
+foreach (['partagee', 'seule'] as $camp) {
+    $pdoAcc->exec("INSERT INTO necro_campaigns (id, owner_id, name, notes, join_code, status, created_at, updated_at) VALUES ('{$camp}', 9201, 'C', '', '{$camp}', 'open', {$stamp})");
+    $pdoAcc->exec("INSERT INTO necro17_campaigns (id, owner_id, name, join_code, territories_json, notes, created_at, updated_at) VALUES ('{$camp}', 9201, 'C', '{$camp}', '[]', '', {$stamp})");
+}
+$pdoAcc->exec("INSERT INTO necro_campaign_gangs (gang_id, campaign_id, joined_at, arbiter_writes) VALUES ('g9201', 'partagee', '2026-12-01', 1), ('g9202', 'partagee', '2026-12-02', 1)");
+$pdoAcc->exec("UPDATE necro17_gangs SET campaign_id = 'partagee' WHERE id IN ('h9201', 'h9202')");
+$accounts->delete(9201);
+$owners = static fn(string $table): array => $pdoAcc->query("SELECT id, owner_id FROM {$table} WHERE id IN ('partagee', 'seule')")->fetchAll(PDO::FETCH_KEY_PAIR);
+assertTrue(
+    $owners('necro_campaigns') == ['partagee' => 9202] && $owners('necro17_campaigns') == ['partagee' => 9202] && !$exists(9201)
+        && (int)$pdoAcc->query("SELECT arbiter_writes FROM necro_campaign_gangs WHERE gang_id = 'g9202'")->fetchColumn() === 0,
+    "Suppression de compte : la campagne partagée passe à un autre joueur, sans hériter de l'accord d'écriture"
+);
+
+require_once dirname(__DIR__) . '/src/SqliteImporter.php';
+$oldDb = new Database(new Config(null, ['DB_DRIVER' => 'sqlite', 'DB_SQLITE_PATH' => ':memory:']));
+$oldUser = static fn(int $id) => $oldDb->pdo()->exec("INSERT INTO users (id, username, email, password_hash, created_at, updated_at) VALUES ({$id}, 'u{$id}', 'u{$id}@example.test', 'h', '2026', '2026')");
+$oldUser(9102);
+$complete = \WarCreator\SqliteImporter::missingRows($oldDb->pdo(), $pdoAcc);
+$oldUser(9999);
+assertTrue($complete === [] && \WarCreator\SqliteImporter::missingRows($oldDb->pdo(), $pdoAcc) === ['users' => 1], "Ancienne base SQLite : un compte absent de MySQL empêche son effacement");
 
 echo "\n====================================\n";
 echo "RÉSULTAT : {$passed} PASS / {$failed} FAIL\n";

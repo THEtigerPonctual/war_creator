@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel } from './unit_editor.js?v=8.7';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel } from './unit_editor.js?v=8.8';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=8.7';
+} from './modals.js?v=8.8';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=8.7';
+} from './features.js?v=8.8';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,13 +22,14 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=8.7';
-import { openJournalModal } from './journal.js?v=8.7';
+} from './battle_tools.js?v=8.8';
+import { openJournalModal } from './journal.js?v=8.8';
 import {
     openAuthModal,
+    openResetPasswordModal,
     openAccountModal
-} from './auth_ui.js?v=8.7';
-import { openRulesEditorModal } from './rules_ui.js?v=8.7';
+} from './auth_ui.js?v=8.8';
+import { openRulesEditorModal } from './rules_ui.js?v=8.8';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 
@@ -87,7 +88,7 @@ function isMobileViewport() {
 
 function getActiveEdition() {
     return (state.editions || []).find(e => e.id === state.roster.edition_id)
-        || (state.editions || []).find(e => e.game_system === state.roster.game_system)
+        || (state.editions || []).find(e => e.id === (state.roster.game_system === 'w40k' ? 'w40k_v10' : 'wfb_v6'))
         || state.editions[0]
         || { id: 'wfb_v6', game_system: 'wfb', name: 'Warhammer Battle V6', short_label: 'V6 • 2000–2006', presets: [], modes: [] };
 }
@@ -315,6 +316,7 @@ async function init() {
             window.history.replaceState(null, '', window.location.pathname);
             if (state.armiesBySystem[wantedSystem]) await switchGameSystem(wantedSystem);
         }
+        openResetLink();
     } catch (err) {
         showToast(err.message, true);
     }
@@ -396,6 +398,23 @@ function openAuthFlow(initialTab = 'login', reasonMessage = '', afterAuthCallbac
             renderAccountBar();
             showToast(`Compte créé ! Bienvenue, ${state.user.username}.`);
             if (afterAuthCallback) await afterAuthCallback();
+        },
+        onForgot: ({ email }) => apiPost('auth_forgot_password', { email })
+    });
+}
+
+/** Lien reçu par e-mail : index.php#reset=JETON. Le jeton quitte tout de suite la barre d'adresse. */
+function openResetLink() {
+    const token = /^#reset=([0-9a-f]{64})$/.exec(window.location.hash)?.[1];
+    if (!token) return;
+    window.history.replaceState(null, '', window.location.pathname);
+    openResetPasswordModal({
+        onReset: async ({ password }) => {
+            await apiPost('auth_reset_password', { token, password });
+            state.user = null;
+            state.savedRosters = [];
+            renderAccountBar();
+            openAuthFlow('login', 'Mot de passe changé. Connectez-vous avec le nouveau.');
         }
     });
 }
@@ -964,7 +983,7 @@ function bindStaticEvents() {
         });
     });
 
-    document.getElementById('btnOpenCombatRes').addEventListener('click', () => openCombatResModal());
+    document.getElementById('btnOpenCombatRes').addEventListener('click', () => openCombatResModal(state));
     document.getElementById('btnOpenMagicAssist').addEventListener('click', () => openMagicAssistantModal(state));
     document.getElementById('btnOpenDeployment').addEventListener('click', () => {
         openDeploymentModal(state, (planText) => {
@@ -980,7 +999,7 @@ function bindStaticEvents() {
     document.getElementById('btnOpenVictoryPts').addEventListener('click', () => openVictoryPointsModal(state, openJournal));
     document.getElementById('btnOpenJournal').addEventListener('click', () => openJournal());
     document.getElementById('btnOpenBestiary').addEventListener('click', () => openBestiaryModal({ state, ensureBestiary }));
-    document.getElementById('btnOpenReference').addEventListener('click', () => openReferenceModal());
+    document.getElementById('btnOpenReference').addEventListener('click', () => openReferenceModal(state));
     document.getElementById('btnOpenGrimoire').addEventListener('click', () => openGrimoireModal(getActiveRules(), state.lores));
     document.getElementById('btnOpenMagicLib').addEventListener('click', () => openMagicLibraryModal(state.army, state.magicItems));
 

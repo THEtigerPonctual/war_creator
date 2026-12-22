@@ -1,5 +1,5 @@
-import { escapeHtml, slotLabelFr } from './unit_editor.js?v=8.7';
-import { openModal, closeModal, showToast } from './modals.js?v=8.7';
+import { escapeHtml, slotLabelFr, catalogEditionId, unitCostLabel, unitForEdition, unitInEdition, usesV10Profiles } from './unit_editor.js?v=8.8';
+import { battleV6Notice, openModal, closeModal, showToast } from './modals.js?v=8.8';
 
 /**
  * 1. ANALYSE TACTIQUE & TABLEAU DE BORD V6
@@ -11,20 +11,21 @@ export function openAnalyticsModal(army, evalData) {
     }
     const an = evalData.analytics;
     const totalPts = Math.max(1, evalData.total_points || 0);
+    const is40k = evalData.game_system === 'w40k';
 
-    openModal(`📊 Analyse Tactique V6 — ${army?.name || ''}`, `
+    openModal(`📊 Analyse Tactique — ${army?.name || ''}`, `
         <div class="analytics-grid">
             <div class="kpi-card"><small>Total Points</small><strong>${evalData.total_points} / ${evalData.limits.points_limit}</strong></div>
-            <div class="kpi-card"><small>Puissance d'Unité (PU)</small><strong>${an.total_unit_strength}</strong></div>
+            ${is40k ? '' : `<div class="kpi-card"><small>Puissance d'Unité (PU)</small><strong>${an.total_unit_strength}</strong></div>`}
             <div class="kpi-card"><small>Poses de Déploiement</small><strong>${an.deployment_drops}</strong></div>
             <div class="kpi-card"><small>Coût moyen / fig</small><strong>${an.avg_points_per_model} pts</strong></div>
-            <div class="kpi-card"><small>Unités de Tir / Mach.</small><strong>${an.ranged_units}</strong></div>
-            <div class="kpi-card"><small>Budget Objets Mag.</small><strong>${an.magic_items_points} pts</strong></div>
+            ${is40k ? '' : `<div class="kpi-card"><small>Unités de Tir / Mach.</small><strong>${an.ranged_units}</strong></div>`}
+            <div class="kpi-card"><small>${is40k ? 'Améliorations' : 'Budget Objets Mag.'}</small><strong>${an.magic_items_points} pts</strong></div>
         </div>
 
         <div class="sim-grid">
             <div class="sim-box">
-                <h4>Répartition par Catégorie V6</h4>
+                <h4>Répartition par Catégorie</h4>
                 ${(an.category_breakdown || []).map(c => `
                     <div class="bar-row">
                         <div class="bar-row-head">
@@ -52,7 +53,7 @@ export function openAnalyticsModal(army, evalData) {
         </div>
 
         <div class="sim-box">
-            <h4>Diagnostic Tactique Warhammer Battle V6</h4>
+            <h4>Diagnostic Tactique</h4>
             ${(an.insights || []).length === 0 ? `<p style="color:var(--text-muted);margin:0;">Ajoutez des unités pour obtenir un diagnostic complet.</p>` : (an.insights || []).map(ins => `
                 <div class="val-box ${ins.type === 'ok' ? 'ok' : (ins.type === 'warn' ? 'warn' : '')}" style="${ins.type === 'info' ? 'background:#1e2633;border:1px solid #3c5478;color:#c2dafc;' : ''}">
                     ${ins.type === 'ok' ? '✓ ' : (ins.type === 'warn' ? '⚠️ ' : '💡 ')}${escapeHtml(ins.text)}
@@ -66,26 +67,29 @@ export function openAnalyticsModal(army, evalData) {
  * 2 & 4. GÉNÉRATEUR AUTOMATIQUE D'ARMÉE V6 + MODÈLES PRÉDÉFINIS
  */
 export function openGeneratorModal({ state, onGenerate, onLoadTemplate }) {
-    const templates = state.templates || [];
-    openModal('🎲 Armée Rapide & Modèles Officiels V6', `
+    const is40k = state.roster.game_system === 'w40k';
+    const templates = is40k ? [] : state.templates || []; // Les modèles sont des listes de Battle V6
+    const edition = state.editions.find(e => e.id === state.roster.edition_id);
+    const mode = edition?.modes?.find(m => m.id === state.roster.mode);
+    openModal('🎲 Armée Rapide', `
         <div class="sim-box" style="margin-bottom:14px;">
-            <h4>✨ Générateur Automatique 100 % Conforme V6</h4>
+            <h4>✨ Générateur Automatique</h4>
             <p style="font-size:12px;color:var(--text-muted);margin:0 0 10px;">
-                Génère instantanément une liste d'armée <strong>${escapeHtml(state.army?.name || '')}</strong> valide pour <strong>${state.roster.points_limit} pts</strong> (${state.roster.mode === 'border_patrol' ? 'Patrouille Frontalière' : 'Format Standard V6'}).
+                Génère instantanément une liste d'armée <strong>${escapeHtml(state.army?.name || '')}</strong> valide pour <strong>${state.roster.points_limit} pts</strong> (${escapeHtml([edition?.name, mode?.name].filter(Boolean).join(', '))}).
             </p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                 <select id="genStyleSelect" style="background:#141210;border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:6px;">
                     <option value="equilibree">⚖️ Armée Équilibrée (polyvalente)</option>
                     <option value="assaut">⚔️ Assaut & Corps à Corps</option>
                     <option value="tir">🏹 Tir & Artillerie</option>
-                    <option value="magie">✨ Magie Puissante</option>
+                    <option value="magie">✨ ${is40k ? 'Psykers' : 'Magie Puissante'}</option>
                 </select>
-                <button type="button" class="btn btn-gold" id="btnRunGenerate">🎲 Générer cette armée V6</button>
+                <button type="button" class="btn btn-gold" id="btnRunGenerate">🎲 Générer cette armée</button>
             </div>
         </div>
 
-        <div>
-            <h4 style="margin:0 0 10px;color:var(--gold);text-transform:uppercase;font-size:12.5px;">📋 Modèles Prédéfinis Iconiques V6 (100 % Valides)</h4>
+        <div${templates.length ? '' : ' hidden'}>
+            <h4 style="margin:0 0 10px;color:var(--gold);text-transform:uppercase;font-size:12.5px;">📋 Modèles Prédéfinis de Battle V6</h4>
             ${templates.map(tpl => `
                 <div class="tpl-card">
                     <div>
@@ -119,8 +123,8 @@ export function openGeneratorModal({ state, onGenerate, onLoadTemplate }) {
  * 3. SIMULATEUR OFFICIEL DE CORPS À CORPS & TIR V6
  */
 export async function openSimulatorModal({ state, ensureBestiary, apiSimulate }) {
-    openModal('⚔️ Simulateur Officiel de Combat & Tir V6', `<div class="empty-state">Chargement du bestiaire V6...</div>`);
-    const bestiary = await ensureBestiary();
+    openModal('⚔️ Simulateur Officiel de Combat & Tir V6', `<div class="empty-state">Chargement du bestiaire...</div>`);
+    const bestiary = editionBestiary(state, await ensureBestiary());
     const myUnits = state.evaluation?.entries || [];
 
     const parseNum = (v, fallback) => {
@@ -129,6 +133,7 @@ export async function openSimulatorModal({ state, ensureBestiary, apiSimulate })
     };
 
     const html = `
+        ${battleV6Notice(state)}
         <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center;flex-wrap:wrap;">
             <strong style="font-size:12px;color:var(--gold);">Phase :</strong>
             <select id="simMode" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:5px 9px;border-radius:6px;">
@@ -175,7 +180,7 @@ export async function openSimulatorModal({ state, ensureBestiary, apiSimulate })
             <div class="sim-box">
                 <h4>🛡️ Défenseur</h4>
                 <div class="sim-field">
-                    <span>Unité adverse V6 :</span>
+                    <span>Unité adverse :</span>
                     <select id="simPickDef">
                         <option value="">— Profil personnalisé —</option>
                         ${bestiary.filter(u => !u.is_special_character).map(u => `<option value="${escapeHtml(u.id)}">${escapeHtml(`${u.army_name} — ${u.name}`)}</option>`).join('')}
@@ -287,13 +292,32 @@ export async function openSimulatorModal({ state, ensureBestiary, apiSimulate })
     await runSim();
 }
 
+/** Bestiaire tel qu'il se joue dans l'édition affichée : unités existantes, points et profil. */
+function editionBestiary(state, bestiary) {
+    const catalogId = catalogEditionId(state);
+    return bestiary.filter(u => unitInEdition(u, catalogId)).map(u => unitForEdition(u, catalogId));
+}
+
+/** Colonnes de caractéristiques : [titre, valeur]. */
+function statColumns(state, short) {
+    if (usesV10Profiles(state)) {
+        return [['M', 'M_v10'], ['E', 'E_v10'], ['Svg', 'Svg_v10'], ['PV', 'PV_v10'], ['Cd', 'Cd_v10'], ['CO', 'CO_v10']];
+    }
+    const keys = short ? ['M', 'CC', 'F', 'E', 'PV', 'A', 'Cd'] : ['M', 'CC', 'CT', 'F', 'E', 'PV', 'I', 'A', 'Cd', 'Svg'];
+    return keys.map(k => [k, k]);
+}
+
 /**
  * 6. BESTIAIRE GLOBAL & COMPARATEUR DE PROFILS MULTI-ARMÉES
  */
 export async function openBestiaryModal({ state, ensureBestiary }) {
     openModal('🔎 Bestiaire & Comparateur', `<div class="empty-state">Chargement des unités...</div>`, { wide: true });
-    const bestiary = await ensureBestiary();
+    const bestiary = editionBestiary(state, await ensureBestiary());
     const comparedIds = [];
+    const fullStats = statColumns(state, false);
+    const shortStats = statColumns(state, true);
+    const heads = cols => cols.map(([title]) => `<th>${title}</th>`).join('');
+    const cells = (p, cols) => cols.map(([, key]) => `<td>${escapeHtml(p[key] || '-')}</td>`).join('');
 
     const renderBody = () => {
         const modalBody = document.getElementById('modalBody');
@@ -322,19 +346,15 @@ export async function openBestiaryModal({ state, ensureBestiary }) {
                 </div>
                 <div class="table-wrap">
                 <table class="stat-table">
-                    <thead><tr><th>Unité</th><th>Armée</th><th>Coût</th><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th><th>Svg</th></tr></thead>
+                    <thead><tr><th>Unité</th><th>Armée</th><th>Coût</th>${heads(fullStats)}</tr></thead>
                     <tbody>
                         ${compUnits.map(u => {
                             const p = u.profile || {};
-                            const cost = u.variable_size ? `${u.model_cost} pts/fig` : `${u.base_cost} pts`;
                             return `<tr>
                                 <td><strong>${escapeHtml(u.name)}</strong></td>
                                 <td>${escapeHtml(u.army_name)}</td>
-                                <td style="color:var(--gold);">${cost}</td>
-                                <td>${escapeHtml(p.M || '-')}</td><td>${escapeHtml(p.CC || '-')}</td><td>${escapeHtml(p.CT || '-')}</td>
-                                <td>${escapeHtml(p.F || '-')}</td><td>${escapeHtml(p.E || '-')}</td><td>${escapeHtml(p.PV || '-')}</td>
-                                <td>${escapeHtml(p.I || '-')}</td><td>${escapeHtml(p.A || '-')}</td><td>${escapeHtml(p.Cd || '-')}</td>
-                                <td>${escapeHtml(p.Svg || '-')}</td>
+                                <td style="color:var(--gold);">${escapeHtml(unitCostLabel(u))}</td>
+                                ${cells(p, fullStats)}
                             </tr>`;
                         }).join('')}
                     </tbody>
@@ -350,20 +370,18 @@ export async function openBestiaryModal({ state, ensureBestiary }) {
         const listEl = document.getElementById('bstList');
         listEl.innerHTML = `${matches.length > filtered.length ? `<p class="bst-count">${filtered.length} unités affichées sur ${matches.length}. Précisez la recherche pour voir les autres.</p>` : ''}
         <div class="table-wrap"><table class="stat-table bst-table">
-            <thead><tr><th style="width:28px;">Cmp</th><th>Unité</th><th>Armée</th><th>Choix</th><th>Coût</th><th>M</th><th>CC</th><th>F</th><th>E</th><th>PV</th><th>A</th><th>Cd</th></tr></thead>
+            <thead><tr><th style="width:28px;">Cmp</th><th>Unité</th><th>Armée</th><th>Choix</th><th>Coût</th>${heads(shortStats)}</tr></thead>
             <tbody>
                 ${filtered.map(u => {
                     const p = u.profile || {};
-                    const cost = u.variable_size ? `${u.model_cost} pts/fig` : `${u.base_cost} pts`;
                     const checked = comparedIds.includes(u.id);
                     return `<tr>
                         <td><input type="checkbox" class="bst-cmp-cb" value="${escapeHtml(u.id)}" ${checked ? 'checked' : ''}></td>
                         <td><strong>${escapeHtml(u.name)}</strong></td>
                         <td>${escapeHtml(u.army_emblem + ' ' + u.army_name)}</td>
                         <td><span class="mini-tag slot-${u.slot}">${slotLabelFr(u.slot)}</span></td>
-                        <td style="color:var(--gold);white-space:nowrap;">${cost}</td>
-                        <td>${escapeHtml(p.M || '-')}</td><td>${escapeHtml(p.CC || '-')}</td><td>${escapeHtml(p.F || '-')}</td>
-                        <td>${escapeHtml(p.E || '-')}</td><td>${escapeHtml(p.PV || '-')}</td><td>${escapeHtml(p.A || '-')}</td><td>${escapeHtml(p.Cd || '-')}</td>
+                        <td style="color:var(--gold);white-space:nowrap;">${escapeHtml(unitCostLabel(u))}</td>
+                        ${cells(p, shortStats)}
                     </tr>`;
                 }).join('')}
             </tbody>
@@ -418,8 +436,9 @@ export async function openBestiaryModal({ state, ensureBestiary }) {
 /**
  * 7. AIDE-MÉMOIRE & TABLES OFFICIELLES WARHAMMER BATTLE V6
  */
-export function openReferenceModal() {
+export function openReferenceModal(state) {
     openModal('⚖️ Aide-Mémoire Officiel — Warhammer Battle 6e édition (V6)', `
+        ${battleV6Notice(state)}
         <h4 style="color:var(--gold-bright);margin:0 0 8px;">1. Schéma d'Organisation d'Armée V6 (Livre de Règles p. 240)</h4>
         <div class="table-wrap">
         <table class="ref-table">

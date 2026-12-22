@@ -78,6 +78,7 @@ class AccountData
         }
         $this->db->setMeta(self::META_KEY, $today);
         $this->db->pdo()->prepare('DELETE FROM auth_attempts WHERE attempted_at < ?')->execute([$now - 3600]);
+        $this->db->pdo()->prepare('DELETE FROM password_resets WHERE expires_at < ?')->execute([$now]);
         $this->removeInactive($sendMail, $now);
     }
 
@@ -108,7 +109,7 @@ class AccountData
               AND (inactivity_notice_at IS NULL OR inactivity_notice_at < COALESCE(last_login_at, created_at))
             ORDER BY id LIMIT ' . self::BATCH, [$date($deadline + self::NOTICE_DAYS * 86400)]);
         foreach ($sleeping as $user) {
-            $url = rtrim((string)$this->db->config()->get('APP_URL', ''), '/');
+            $url = $this->db->config()->publicUrl();
             $sent = $sendMail((string)$user['email'], 'Votre compte War Creator va être supprimé', "Bonjour {$user['username']},\n\n"
                 . "Vous ne vous êtes pas connecté à War Creator depuis presque deux ans.\n"
                 . 'Sans connexion de votre part dans les ' . self::NOTICE_DAYS . " jours, votre compte et son contenu seront supprimés.\n\n"

@@ -1,5 +1,5 @@
-import { escapeHtml, usesV10Profiles, slotLabelFr } from './unit_editor.js?v=8.7';
-import { openModal, showToast } from './modals.js?v=8.7';
+import { escapeHtml, usesV10Profiles, slotLabelFr } from './unit_editor.js?v=8.8';
+import { battleV6Notice, openModal, showToast } from './modals.js?v=8.8';
 
 /**
  * Tableau Officiel des Fiascos V6 (Livre de Règles p. 137 — 2D6).
@@ -25,7 +25,7 @@ export function openMagicAssistantModal(state) {
     const ev = state.evaluation;
     const ms = ev?.magic_summary || { total_casting_dice: 2, total_dispel_dice: 2 };
     const wizards = (ev?.entries || []).filter(e => e.is_wizard || e.wizard_level > 0);
-    const allLores = state.rules?.lores_of_magic || [];
+    const allLores = state.rulesBySystem[state.roster.game_system]?.lores_of_magic || [];
 
     const findLore = (loreName) => {
         if (!loreName) return state.lores?.[0] || allLores[0] || null;
@@ -78,7 +78,7 @@ export function openMagicAssistantModal(state) {
                         <span class="mini-tag slot-rare">${escapeHtml(w.loreName)}</span>
                     </div>
                     <div style="display:flex;gap:5px;">
-                        <button type="button" class="btn btn-sm btn-gold btn-reroll-wiz" data-widx="${idx}">🎲 Retirer sorts</button>
+                        <button type="button" class="btn btn-sm btn-gold btn-reroll-wiz" data-widx="${idx}">🎲 Relancer les sorts</button>
                         ${w.rollable.length > 0 && state.army?.id !== 'tomb_kings' ? `<button type="button" class="btn btn-sm btn-ghost btn-swap-sig" data-widx="${idx}" title="Échanger le dernier sort contre le sort n°1 (règle V6)">⇄ Sort n°1</button>` : ''}
                     </div>
                 </div>
@@ -88,6 +88,7 @@ export function openMagicAssistantModal(state) {
         `).join('');
 
     const renderBody = () => `
+        ${battleV6Notice(state)}
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
             <div class="slot-pill ok" style="flex:1;"><span class="slot-label">Réserve Pouvoir V6</span><strong class="slot-val">${ms.is_khemri_incantations ? 'Incantations Auto' : ms.total_casting_dice + ' Dés'}</strong></div>
             <div class="slot-pill ok" style="flex:1;"><span class="slot-label">Réserve Dissipation V6</span><strong class="slot-val">${ms.total_dispel_dice} Dés</strong></div>
@@ -215,6 +216,7 @@ export function openVictoryPointsModal(state, onLogGame) {
     };
 
     openModal('🏆 Calculateur de Points de Victoire V6 (BRB p. 198)', `
+        ${battleV6Notice(state)}
         <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
             Cochez l'état de fin de bataille de vos unités et les objectifs V6 pour calculer les <strong>Points de Victoire (PV)</strong> et le résultat officiel (Format ${ptsLimit} pts).
         </div>
@@ -320,8 +322,9 @@ export function openVictoryPointsModal(state, onLogGame) {
 /**
  * 3. RÉSOLVEUR DE RÉSULTAT DE COMBAT & PROBABILITÉS DE TEST DE MORAL V6 (BRB p. 73)
  */
-export function openCombatResModal() {
+export function openCombatResModal(state) {
     openModal('⚖️ Résolveur de Combat & Test de Moral V6 (BRB p. 73)', `
+        ${battleV6Notice(state)}
         <div class="sim-grid" style="margin-bottom:12px;">
             <div class="sim-box">
                 <h4>⚔️ Camp A (Votre camp)</h4>
@@ -499,6 +502,7 @@ export function openDeploymentModal(state, onCopyToNotes) {
         const effectiveDrops = Math.max(0, drops - Math.max(0, machines - 1));
 
         return `
+            ${battleV6Notice(state)}
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
                 <div style="font-size:12px;color:var(--text-muted);">
                     Poses de déploiement V6 estimées : <strong style="color:var(--gold-bright);">${effectiveDrops}</strong> (machines groupées = 1 pose, personnages posés en dernier).
@@ -666,6 +670,7 @@ export function encodeShareCode(roster) {
         s: roster.allow_special_characters ? 1 : 0,
         c: roster.chaos_general_faction || 'mortal',
         no: roster.notes || '',
+        r: Object.keys(roster.custom_rules || {}).length ? roster.custom_rules : undefined,
         e: (roster.entries || []).map(x => ({
             u: x.unit_id,
             cn: x.custom_name || undefined,
@@ -705,6 +710,7 @@ export function decodeShareCode(code) {
         allow_special_characters: !!parsed.s,
         chaos_general_faction: parsed.c || 'mortal',
         notes: parsed.no || '',
+        custom_rules: parsed.r || {},
         entries: (parsed.e || []).map((x, i) => ({
             uid: `sh_${Date.now().toString(36)}_${i}`,
             unit_id: x.u,

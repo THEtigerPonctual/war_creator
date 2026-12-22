@@ -30,6 +30,7 @@ require_once dirname(__DIR__) . '/src/Database.php';
 require_once dirname(__DIR__) . '/src/Auth.php';
 require_once dirname(__DIR__) . '/src/AccountData.php';
 require_once dirname(__DIR__) . '/src/LegalInfo.php';
+require_once dirname(__DIR__) . '/src/Mailer.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
 require_once dirname(__DIR__) . '/src/CostCalculator.php';
 require_once dirname(__DIR__) . '/src/V6Validator.php';
@@ -57,6 +58,7 @@ use WarCreator\Database;
 use WarCreator\Auth;
 use WarCreator\AccountData;
 use WarCreator\LegalInfo;
+use WarCreator\Mailer;
 use WarCreator\Repository;
 use WarCreator\CostCalculator;
 use WarCreator\V6Validator;
@@ -192,6 +194,18 @@ try {
             } catch (\Throwable $e) {
                 $dbError = Http::publicMessage($e);
             }
+            // Ménage quotidien des comptes inactifs, une fois la réponse partie
+            register_shutdown_function(static function () use ($config, $db): void {
+                session_write_close();
+                if (function_exists('fastcgi_finish_request')) {
+                    fastcgi_finish_request();
+                }
+                try {
+                    (new AccountData($db))->dailyCleanup([new Mailer($config), 'send']);
+                } catch (\Throwable $e) {
+                    error_log((string)$e);
+                }
+            });
             $armiesWfb = $repo->getArmiesIndex('wfb');
             $armies40k = $repo->getArmiesIndex('w40k');
             $respond([
@@ -262,6 +276,27 @@ try {
                 'csrf_token' => $auth->getCsrfToken(),
                 'rosters' => [],
             ]);
+
+        case 'auth_forgot_password':
+            $requirePostAndCsrf();
+            $reset = $auth->createPasswordReset((string)($readBody()['email'] ?? ''));
+            if ($reset !== null) {
+                // L'envoi suit la réponse : sa durée ne révèle pas que le compte existe
+                register_shutdown_function(static function () use ($config, $reset): void {
+                    session_write_close();
+                    if (function_exists('fastcgi_finish_request')) {
+                        fastcgi_finish_request();
+                    }
+                    (new Mailer($config))->sendPasswordReset($reset['email'], $reset['username'], $reset['token']);
+                });
+            }
+            $respond(['ok' => true]);
+
+        case 'auth_reset_password':
+            $requirePostAndCsrf();
+            $payload = $readBody();
+            $auth->resetPassword((string)($payload['token'] ?? ''), (string)($payload['password'] ?? ''));
+            $respond(['ok' => true]);
 
         case 'auth_update_profile':
             $requirePostAndCsrf();
