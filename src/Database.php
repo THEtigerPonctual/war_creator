@@ -409,9 +409,21 @@ class Database
                 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
             ");
 
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS password_resets (
+                    token_hash CHAR(64) NOT NULL,
+                    user_id INT UNSIGNED NOT NULL,
+                    expires_at INT UNSIGNED NOT NULL,
+                    PRIMARY KEY (token_hash),
+                    KEY idx_password_resets_user (user_id),
+                    CONSTRAINT fk_password_resets_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+
             // Migrations non-destructives pour bases existantes
             $this->ensureColumnMysql($pdo, 'users', 'preferred_game', "VARCHAR(16) NOT NULL DEFAULT 'wfb'");
             $this->ensureColumnMysql($pdo, 'users', 'preferred_edition', "VARCHAR(32) NOT NULL DEFAULT 'wfb_v6'");
+            $this->ensureColumnMysql($pdo, 'users', 'inactivity_notice_at', "DATETIME NULL DEFAULT NULL");
             $this->ensureColumnMysql($pdo, 'rosters', 'game_system', "VARCHAR(16) NOT NULL DEFAULT 'wfb'");
             $this->ensureColumnMysql($pdo, 'rosters', 'edition_id', "VARCHAR(32) NOT NULL DEFAULT 'wfb_v6'");
             $this->ensureColumnMysql($pdo, 'rosters', 'custom_rules_json', "TEXT NULL DEFAULT NULL");
@@ -702,9 +714,19 @@ class Database
             ");
             $pdo->exec("CREATE INDEX IF NOT EXISTS idx_auth_attempts_lookup ON auth_attempts (ip_hash, action, attempted_at)");
 
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS password_resets (
+                    token_hash TEXT NOT NULL PRIMARY KEY,
+                    user_id INTEGER NOT NULL,
+                    expires_at INTEGER NOT NULL,
+                    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+                )
+            ");
+
             // Migrations non-destructives pour SQLite existant
             $this->ensureColumnSqlite($pdo, 'users', 'preferred_game', "TEXT NOT NULL DEFAULT 'wfb'");
             $this->ensureColumnSqlite($pdo, 'users', 'preferred_edition', "TEXT NOT NULL DEFAULT 'wfb_v6'");
+            $this->ensureColumnSqlite($pdo, 'users', 'inactivity_notice_at', "TEXT NULL");
             $this->ensureColumnSqlite($pdo, 'rosters', 'game_system', "TEXT NOT NULL DEFAULT 'wfb'");
             $this->ensureColumnSqlite($pdo, 'rosters', 'edition_id', "TEXT NOT NULL DEFAULT 'wfb_v6'");
             $this->ensureColumnSqlite($pdo, 'rosters', 'custom_rules_json', "TEXT NULL");

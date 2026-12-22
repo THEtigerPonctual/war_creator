@@ -1,12 +1,13 @@
-import { escapeHtml } from './unit_editor.js?v=8.8';
-import { openModal, closeModal, showToast } from './modals.js?v=8.8';
+import { escapeHtml } from './unit_editor.js?v=8.9';
+import { openModal, closeModal, showToast } from './modals.js?v=8.9';
 
 export function openAuthModal({
     initialTab = 'login',
     allowRegistration = true,
     reasonMessage = '',
     onLogin,
-    onRegister
+    onRegister,
+    onForgot
 }) {
     const startTab = (initialTab === 'register' && allowRegistration) ? 'register' : 'login';
 
@@ -28,7 +29,8 @@ export function openAuthModal({
                 <label for="loginPassword">Mot de passe</label>
                 <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Votre mot de passe" required>
             </div>
-            <div class="auth-actions">
+            <div class="auth-actions auth-actions-split">
+                <button type="button" class="btn btn-ghost" id="btnForgotPassword">Mot de passe oublié ?</button>
                 <button type="submit" class="btn btn-gold" id="btnSubmitLogin">Se connecter</button>
             </div>
         </form>
@@ -45,12 +47,15 @@ export function openAuthModal({
             </div>
             <div class="auth-field">
                 <label for="regPassword">Mot de passe</label>
-                <input type="password" id="regPassword" autocomplete="new-password" minlength="8" placeholder="8 caractères minimum" required>
+                <input type="password" id="regPassword" autocomplete="new-password" minlength="8" aria-describedby="regPasswordHelp" required>
+                <small id="regPasswordHelp">8 caractères minimum, avec 3 types parmi : minuscule, majuscule, chiffre, caractère spécial.</small>
             </div>
             <div class="auth-field">
                 <label for="regPasswordConfirm">Confirmer le mot de passe</label>
                 <input type="password" id="regPasswordConfirm" autocomplete="new-password" minlength="8" placeholder="Répétez le mot de passe" required>
             </div>
+            <label class="auth-check"><input type="checkbox" id="regAge" required> <span>J'ai 15 ans ou plus.</span></label>
+            <p class="auth-privacy">Ces informations servent à Barracuda, éditeur du site, à gérer votre compte. Tous les champs sont obligatoires. Vous pouvez consulter, corriger ou supprimer vos données à tout moment. <a href="confidentialite.php" target="_blank" rel="noopener">En savoir plus sur vos données et vos droits</a></p>
             <div class="auth-actions">
                 <button type="submit" class="btn btn-gold" id="btnSubmitRegister">Créer mon compte</button>
             </div>
@@ -82,6 +87,11 @@ export function openAuthModal({
 
     if (startTab === 'login') document.getElementById('loginIdentifier')?.focus();
     else document.getElementById('regUsername')?.focus();
+
+    document.getElementById('btnForgotPassword').addEventListener('click', () => {
+        const typed = document.getElementById('loginIdentifier').value.trim();
+        openForgotPasswordModal({ email: typed.includes('@') ? typed : '', onForgot });
+    });
 
     document.getElementById('formLogin')?.addEventListener('submit', async e => {
         e.preventDefault();
@@ -133,11 +143,16 @@ export function openAuthModal({
             return;
         }
 
+        if (!document.getElementById('regAge')?.checked) {
+            showErr('Il faut avoir 15 ans ou plus pour créer un compte.');
+            return;
+        }
+
         const btn = document.getElementById('btnSubmitRegister');
         btn.disabled = true;
         btn.textContent = 'Création du compte...';
         try {
-            await onRegister({ username, email, password });
+            await onRegister({ username, email, password, age_confirmed: true });
             closeModal();
         } catch (err) {
             showErr(err.message || "Échec de l'inscription.");
@@ -147,6 +162,62 @@ export function openAuthModal({
                 btn.textContent = 'Créer mon compte';
             }
         }
+    });
+}
+
+/** Affiche une petite fenêtre à un seul formulaire ; submit reçoit les valeurs saisies et peut lever une erreur. */
+function openPasswordForm(title, fields, submitLabel, submit) {
+    openModal(title, `
+        <div id="authErrorBox" class="auth-error hidden" role="alert"></div>
+        <form id="passwordForm" class="auth-form" novalidate>
+            ${fields}
+            <div class="auth-actions"><button type="submit" class="btn btn-gold">${submitLabel}</button></div>
+        </form>
+    `);
+    const form = document.getElementById('passwordForm');
+    form.querySelector('input').focus();
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const errBox = document.getElementById('authErrorBox');
+        const btn = form.querySelector('[type="submit"]');
+        errBox.classList.add('hidden');
+        btn.disabled = true;
+        try {
+            await submit(Object.fromEntries(new FormData(form)));
+        } catch (err) {
+            errBox.textContent = err.message;
+            errBox.classList.remove('hidden');
+            btn.disabled = false;
+        }
+    });
+}
+
+export function openForgotPasswordModal({ email = '', onForgot }) {
+    openPasswordForm('🔑 Mot de passe oublié', `
+        <p class="auth-hint">Indiquez l'adresse e-mail de votre compte. Vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+        <div class="auth-field">
+            <label for="forgotEmail">Adresse e-mail</label>
+            <input type="email" id="forgotEmail" name="email" value="${escapeHtml(email)}" autocomplete="email" placeholder="vous@exemple.fr" required>
+        </div>`, 'Recevoir le lien', async ({ email: address }) => {
+        await onForgot({ email: address });
+        document.getElementById('modalBody').innerHTML = `<p class="auth-hint" role="status">Si un compte utilise l'adresse
+            <strong>${escapeHtml(address)}</strong>, un e-mail vient de partir. Le lien fonctionne une heure.
+            Rien reçu après quelques minutes ? Regardez dans les courriers indésirables.</p>`;
+    });
+}
+
+export function openResetPasswordModal({ onReset }) {
+    openPasswordForm('🔑 Nouveau mot de passe', `
+        <div class="auth-field">
+            <label for="resetPassword">Nouveau mot de passe (8 caractères, 3 types parmi minuscule, majuscule, chiffre, spécial)</label>
+            <input type="password" id="resetPassword" name="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <div class="auth-field">
+            <label for="resetConfirm">Confirmer le mot de passe</label>
+            <input type="password" id="resetConfirm" name="confirm" autocomplete="new-password" minlength="8" required>
+        </div>`, 'Changer le mot de passe', async ({ password, confirm }) => {
+        if (password !== confirm) throw new Error('Les deux mots de passe ne correspondent pas.');
+        await onReset({ password });
     });
 }
 
@@ -198,7 +269,7 @@ export function openAccountModal(user, { onUpdateProfile, onChangePassword, onDe
                     <input type="password" id="curPassword" autocomplete="current-password" required>
                 </div>
                 <div class="auth-field">
-                    <label for="newPassword">Nouveau mot de passe (8 caractères min.)</label>
+                    <label for="newPassword">Nouveau mot de passe (8 caractères, 3 types parmi minuscule, majuscule, chiffre, spécial)</label>
                     <input type="password" id="newPassword" autocomplete="new-password" minlength="8" required>
                 </div>
                 <div class="auth-field">
@@ -211,10 +282,16 @@ export function openAccountModal(user, { onUpdateProfile, onChangePassword, onDe
             </form>
         </div>
 
+        <div class="account-section">
+            <h4>Mes données</h4>
+            <p class="auth-privacy">Un fichier avec votre profil, vos listes, vos gangs, vos campagnes et votre journal. <a href="confidentialite.php" target="_blank" rel="noopener">Confidentialité</a></p>
+            <div class="auth-actions"><a class="btn btn-primary" href="api.php?action=auth_export" download>Télécharger mes données</a></div>
+        </div>
+
         <div class="account-section danger-zone">
             <h4>Zone de danger</h4>
             <p style="font-size:12px;color:var(--text-muted);margin:0 0 8px;">
-                La suppression de votre compte efface définitivement votre profil ainsi que toutes vos listes d'armée sauvegardées.
+                La suppression de votre compte efface définitivement votre profil, vos listes, vos gangs et votre journal de parties. Une campagne que vous arbitrez passe à un autre participant ; s'il n'y en a pas, elle est effacée aussi.
             </p>
             <form id="formDeleteAccount" class="auth-form" novalidate>
                 <div class="auth-field">
@@ -300,7 +377,7 @@ export function openAccountModal(user, { onUpdateProfile, onChangePassword, onDe
             showErr('Saisissez votre mot de passe pour confirmer la suppression.');
             return;
         }
-        if (!confirm('Êtes-vous sûr de vouloir supprimer définitivement votre compte et toutes vos listes sauvegardées ?')) {
+        if (!confirm('Êtes-vous sûr de vouloir supprimer définitivement votre compte et tout son contenu ?')) {
             return;
         }
         const btn = document.getElementById('btnDeleteAccount');

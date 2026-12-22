@@ -65,6 +65,23 @@ class Config
         return in_array($env, ['prod', 'production'], true);
     }
 
+    /**
+     * Adresse publique du site, sans barre finale. Elle ne vient jamais de l'en-tête Host envoyé par le visiteur,
+     * sauf en local : sinon un lien envoyé par e-mail pourrait mener vers un autre site.
+     */
+    public function publicUrl(): string
+    {
+        $url = rtrim(trim((string)$this->get('APP_URL', '')), '/');
+        if (preg_match('#^https?://[\w.-]+(:\d+)?(/[\w./-]*)?$#', $url) === 1 && !str_contains($url, 'VOTRE_COMPTE')) {
+            return $url;
+        }
+        $host = (string)($_SERVER['HTTP_HOST'] ?? '');
+        if (preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/', $host) === 1) {
+            return "http://{$host}";
+        }
+        return 'https://war-creator.alwaysdata.net';
+    }
+
     public function isHttpsRequest(): bool
     {
         $secureCfg = strtolower(trim((string)($this->get('SESSION_SECURE', 'auto') ?? 'auto')));

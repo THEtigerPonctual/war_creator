@@ -15,7 +15,7 @@ class SqliteImporter
     private const META_KEY = 'sqlite_import';
 
     /** Recréées depuis data/ ou sans valeur durable. */
-    private const SKIPPED_TABLES = ['game_editions', 'armies', 'army_units', 'army_magic_items', 'app_meta', 'auth_attempts'];
+    private const SKIPPED_TABLES = ['game_editions', 'armies', 'army_units', 'army_magic_items', 'app_meta', 'auth_attempts', 'password_resets'];
 
     public function __construct(private Database $db)
     {
@@ -69,6 +69,53 @@ class SqliteImporter
             $target->exec('SET FOREIGN_KEY_CHECKS = 1');
         }
         return ['status' => 'imported', 'tables' => $copied];
+    }
+
+    /**
+     * Efface l'ancien fichier SQLite et ses fichiers annexes, si chaque compte et chaque contenu qu'il garde est bien dans MySQL.
+     *
+     * @return array{status: string, missing: array<string, int>} status : nothing | kept | deleted
+     */
+    public function retire(): array
+    {
+        $path = $this->db->config()->dbConfig()['sqlite_path'];
+        if ($this->db->driver() !== 'mysql' || !is_file($path) || $this->db->getMeta(self::META_KEY) === null) {
+            return ['status' => 'nothing', 'missing' => []];
+        }
+        $source = new PDO('sqlite:' . $path, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+        $missing = self::missingRows($source, $this->db->pdo());
+        $source = null;
+        if ($missing !== []) {
+            return ['status' => 'kept', 'missing' => $missing];
+        }
+        foreach (['-wal', '-shm', '-journal', ''] as $suffix) {
+            if (is_file($path . $suffix) && !unlink($path . $suffix)) {
+                throw new RuntimeException('Impossible d\'effacer l\'ancien fichier SQLite.');
+            }
+        }
+        return ['status' => 'deleted', 'missing' => []];
+    }
+
+    /** @return array<string, int> nombre de lignes de $source absentes de $target, par table */
+    public static function missingRows(PDO $source, PDO $target): array
+    {
+        $tables = array_diff(
+            $source->query("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")->fetchAll(PDO::FETCH_COLUMN),
+            self::SKIPPED_TABLES
+        );
+        $missing = [];
+        foreach ($tables as $table) {
+            $key = $table === 'necro_campaign_gangs' ? 'gang_id' : 'id';
+            $find = null;
+            foreach ($source->query("SELECT \"{$key}\" FROM \"{$table}\"")->fetchAll(PDO::FETCH_COLUMN) as $id) {
+                $find ??= $target->prepare("SELECT COUNT(*) FROM {$table} WHERE {$key} = ?");
+                $find->execute([$id]);
+                if ((int)$find->fetchColumn() === 0) {
+                    $missing[$table] = ($missing[$table] ?? 0) + 1;
+                }
+            }
+        }
+        return $missing;
     }
 
     private function copyTable(PDO $source, PDO $target, string $table): int

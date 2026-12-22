@@ -1,6 +1,6 @@
-import { closeModal, openModal, showToast } from './modals.js?v=8.8';
-import { escapeHtml as esc } from './unit_editor.js?v=8.8';
-import { button, check, field, gangMeta, num, option, phaseName, territory } from './necromunda_views.js?v=8.8';
+import { closeModal, openModal, showToast } from './modals.js?v=8.9';
+import { escapeHtml as esc } from './unit_editor.js?v=8.9';
+import { button, check, field, gangMeta, num, option, phaseName, territory } from './necromunda_views.js?v=8.9';
 
 // Campagnes partagées : page de la campagne, invitation, classement et rencontres.
 
@@ -125,8 +125,8 @@ function joinForm({ code, name, arbiter, gangs, available }) {
     return `<form data-form="league-join" data-code="${esc(code)}">
         ${name ? `<p><strong>${esc(name)}</strong>, arbitrée par ${esc(arbiter)}. ${gangs.length ? `Gangs engagés : ${esc(gangs.join(', '))}.` : 'Vous serez le premier gang engagé.'}</p>` : ''}
         ${field('Gang à engager', `<select name="gang_id" required>${available.map(g => option(g.id, g.name)).join('')}</select>`)}
-        <p class="muted">Les participants et l'arbitre pourront consulter ce gang, même s'il est privé. Vos notes de gang restent invisibles.</p>
-        ${check('name="arbiter_writes" value="1"', 'Autoriser l\'arbitre à porter le résultat des rencontres dans ce gang : crédits, réputation, territoires et totaux. Vous notez vous-même l\'XP et les blessures. Modifiable à tout moment.', true)}
+        <p class="muted">Les participants et l'arbitre verront votre pseudo et pourront consulter ce gang, même s'il est privé. Vos notes de gang restent invisibles.</p>
+        ${check('name="arbiter_writes" value="1"', 'Autoriser l\'arbitre à porter le résultat des rencontres dans ce gang : crédits, réputation, territoires et totaux. Vous notez vous-même l\'XP et les blessures. Modifiable à tout moment.', false)}
         ${submit('Engager ce gang')}</form>`;
 }
 

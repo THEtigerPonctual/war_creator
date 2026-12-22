@@ -1,5 +1,5 @@
-import { escapeHtml as esc } from './unit_editor.js?v=8.8';
-import { openModal, showToast } from './modals.js?v=8.8';
+import { escapeHtml as esc } from './unit_editor.js?v=8.9';
+import { openModal, showToast } from './modals.js?v=8.9';
 
 // Journal des parties Battle et 40K : bilan, historique et saisie d'un résultat.
 
@@ -92,7 +92,7 @@ export async function openJournalModal({ state, apiGet, apiPost, prefill = null 
                 ${field('Mon armée', input('army_name', 'type="text" maxlength="120" list="journalArmies" required'))}
                 ${field('Version', `<select name="edition_id">${editions}</select>`)}
                 ${field('Format (pts)', input('points', 'type="number" min="0" max="50000"'))}
-                ${field('Adversaire', input('opponent', 'type="text" maxlength="80"'))}
+                ${field('Adversaire (pseudo plutôt que nom complet)', input('opponent', 'type="text" maxlength="80"'))}
                 ${field('Armée adverse', input('opponent_army', 'type="text" maxlength="120" list="journalArmies"'))}
                 ${field('Scénario', input('scenario', 'type="text" maxlength="120"'))}
             </div>

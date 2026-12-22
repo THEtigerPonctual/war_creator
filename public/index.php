@@ -3,11 +3,13 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/src/Config.php';
 require_once dirname(__DIR__) . '/src/Database.php';
 require_once dirname(__DIR__) . '/src/Http.php';
+require_once dirname(__DIR__) . '/src/LegalInfo.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
 
 use WarCreator\Config;
 use WarCreator\Database;
 use WarCreator\Http;
+use WarCreator\LegalInfo;
 use WarCreator\Repository;
 
 Http::sendPageHeaders();
@@ -30,8 +32,8 @@ $editions = $repo->getEditions('wfb');
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo-128.png">
     <link rel="apple-touch-icon" href="assets/img/logo-180.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=8.8">
-    <link rel="stylesheet" href="assets/css/journal.css?v=8.8">
+    <link rel="stylesheet" href="assets/css/style.css?v=8.9">
+    <link rel="stylesheet" href="assets/css/journal.css?v=8.9">
     <?php foreach (Http::modulePreloads('app.js') as $href): ?>
     <link rel="modulepreload" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
     <?php endforeach; ?>
@@ -327,6 +329,8 @@ $editions = $repo->getEditions('wfb');
         </aside>
     </main>
 
+    <?= LegalInfo::footer() ?>
+
     <!-- MOBILE BOTTOM NAVIGATION BAR -->
     <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Navigation mobile">
         <button type="button" class="mobile-nav-btn" data-mobile-nav="catalog">
@@ -415,6 +419,6 @@ $editions = $repo->getEditions('wfb');
     <input type="hidden" name="payload" id="printPayloadInput">
 </form>
 
-<script type="module" src="assets/js/app.js?v=8.8"></script>
+<script type="module" src="assets/js/app.js?v=8.9"></script>
 </body>
 </html>

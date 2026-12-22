@@ -1,9 +1,9 @@
-import { closeModal, openModal, showToast } from './modals.js?v=8.8';
-import { openAuthModal } from './auth_ui.js?v=8.8';
-import { escapeHtml as esc } from './unit_editor.js?v=8.8';
-import { createLeague, homeSection, leaguePage } from './necromunda_league.js?v=8.8';
-import * as views from './necromunda_views.js?v=8.8';
-import * as forms from './necromunda_forms.js?v=8.8';
+import { closeModal, openModal, showToast } from './modals.js?v=8.9';
+import { openAuthModal } from './auth_ui.js?v=8.9';
+import { escapeHtml as esc } from './unit_editor.js?v=8.9';
+import { createLeague, homeSection, leaguePage } from './necromunda_league.js?v=8.9';
+import * as views from './necromunda_views.js?v=8.9';
+import * as forms from './necromunda_forms.js?v=8.9';
 
 const DRAFT_KEY = 'war_creator_necro_draft_v1';
 const AUTOSAVE_DELAY = 1200;
@@ -162,7 +162,8 @@ function login(reason = '', after = null) {
             const res = await call('auth_register', credentials);
             state.csrf = res.csrf_token || state.csrf;
             await done(`Compte créé. Bienvenue, ${res.user.username} !`);
-        }
+        },
+        onForgot: data => call('auth_forgot_password', data)
     });
 }
 
