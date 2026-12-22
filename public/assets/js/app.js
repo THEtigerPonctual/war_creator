@@ -101,6 +101,14 @@ function setMobileTab(tab) {
     document.querySelectorAll('[data-mobile-nav]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.mobileNav === valid);
     });
+    if (isMobileViewport()) scrollToWorkspace();
+}
+
+/** Remonte au début du panneau affiché, sans re-dérouler l'en-tête déjà passé. */
+function scrollToWorkspace() {
+    const bar = document.getElementById('mobileSummaryBar');
+    const top = document.querySelector('.workspace').getBoundingClientRect().top + window.scrollY - (bar?.offsetHeight || 0);
+    if (window.scrollY > top) window.scrollTo(0, top);
 }
 
 function closeMobileDrawer() {
@@ -175,6 +183,8 @@ function pushUndoSnapshot(explicitPrev = null) {
     if (state.undoStack[state.undoStack.length - 1] === snap) return;
     state.undoStack.push(snap);
     if (state.undoStack.length > 40) state.undoStack.shift();
+    // « Annuler » d'une notification ne vaut que pour la toute dernière action
+    document.querySelectorAll('.toast-action').forEach(b => b.closest('.toast').remove());
     state.redoStack = [];
     updateUndoRedoButtons();
 }
@@ -184,6 +194,8 @@ function updateUndoRedoButtons() {
     const r = document.getElementById('btnRedo');
     if (u) u.disabled = state.undoStack.length === 0;
     if (r) r.disabled = state.redoStack.length === 0;
+    document.querySelectorAll('[data-drawer-trigger="btnUndo"]').forEach(b => { b.disabled = state.undoStack.length === 0; });
+    document.querySelectorAll('[data-drawer-trigger="btnRedo"]').forEach(b => { b.disabled = state.redoStack.length === 0; });
 }
 
 async function performUndo() {
@@ -231,6 +243,7 @@ async function ensureBestiary() {
 
 async function init() {
     bindStaticEvents();
+    updateUndoRedoButtons();
     try {
         const boot = await apiGet('action=bootstrap');
         state.user = boot.user || null;
@@ -294,6 +307,13 @@ async function init() {
         syncConfigInputs();
         await loadArmy(state.roster.army_id, false);
         await evaluateNow();
+
+        // Lien « Battle » ou « 40K » de la page Necromunda : index.php?jeu=wfb|w40k
+        const wantedSystem = params.get('jeu');
+        if (wantedSystem && !loadedFromUrl) {
+            window.history.replaceState(null, '', window.location.pathname);
+            if (state.armiesBySystem[wantedSystem]) await switchGameSystem(wantedSystem);
+        }
     } catch (err) {
         showToast(err.message, true);
     }
@@ -702,6 +722,8 @@ function bindStaticEvents() {
     const cfgBar = document.getElementById('configBar');
     btnMobCfg?.addEventListener('click', () => {
         const expanded = cfgBar.classList.toggle('mobile-open');
+        // La barre reste collée en haut : si la page est défilée, on revient à la configuration
+        if (expanded) window.scrollTo(0, Math.max(0, cfgBar.getBoundingClientRect().top + window.scrollY - btnMobCfg.parentElement.offsetHeight));
         btnMobCfg.setAttribute('aria-expanded', expanded ? 'true' : 'false');
         const caret = btnMobCfg.querySelector('.mobile-caret');
         if (caret) caret.textContent = expanded ? '⚙️ ▴' : '⚙️ ▾';
@@ -713,6 +735,10 @@ function bindStaticEvents() {
             setMobileTab(btn.dataset.mobileNav);
             cfgBar?.classList.remove('mobile-open');
         });
+    });
+    document.getElementById('validationBadge')?.addEventListener('click', () => {
+        if (isMobileViewport()) setMobileTab('roster');
+        document.getElementById('validationPanel').scrollIntoView({ block: 'nearest' });
     });
     document.getElementById('btnMobileBackToRoster')?.addEventListener('click', () => setMobileTab('roster'));
 
@@ -1185,7 +1211,7 @@ function addUnitToRoster(unitId) {
     state.editorMagicSearch = '';
     evaluateNow();
     if (isMobileViewport()) {
-        showToast(`+ ${def.name} ajoutée à la liste`);
+        showToast(`${def.name} : ajouté à la liste`);
     }
 }
 
@@ -1218,12 +1244,14 @@ function duplicateEntry(uid) {
 }
 
 function removeEntry(uid) {
+    const removed = state.evaluation?.entries?.find(e => e.uid === uid);
     pushUndoSnapshot();
     state.roster.entries = state.roster.entries.filter(e => e.uid !== uid);
     if (state.selectedUid === uid) {
         state.selectedUid = state.roster.entries[0]?.uid || null;
     }
     evaluateNow();
+    showToast(`${removed?.custom_name || removed?.name || 'Unité'} : retiré de la liste`, false, { label: 'Annuler', onClick: performUndo });
 }
 
 function saveDraft() {
@@ -1391,9 +1419,13 @@ function renderRoster() {
             <div class="empty-icon">${escapeHtml(state.army?.emblem || '⚔️')}</div>
             <h3>Votre armée attend ses ordres</h3>
             <p>Ajoutez des unités depuis le catalogue ou cliquez sur <strong>🎲 Auto</strong> pour générer une liste valide.</p>
-            <button type="button" class="btn btn-gold mobile-only-inline" id="btnEmptyGoCatalog" style="margin-top:10px;">📖 Ouvrir le Catalogue</button>
+            <div class="empty-actions">
+                <button type="button" class="btn btn-gold mobile-only-inline" id="btnEmptyGoCatalog">📖 Ouvrir le Catalogue</button>
+                <button type="button" class="btn" id="btnEmptyAuto">🎲 Générer une liste</button>
+            </div>
         </div>`;
         document.getElementById('btnEmptyGoCatalog')?.addEventListener('click', () => setMobileTab('catalog'));
+        document.getElementById('btnEmptyAuto')?.addEventListener('click', () => document.getElementById('btnOpenGenerator').click());
         return;
     }
 
@@ -1422,6 +1454,11 @@ function renderRoster() {
         if (bySlot[e.slot]) bySlot[e.slot].push(e);
     });
 
+    // La liste est redessinée à chaque action : on rend le focus au même bouton (navigation au clavier)
+    const focused = sectionsEl.contains(document.activeElement) ? document.activeElement : null;
+    const focusUid = focused?.closest('[data-select-uid]')?.dataset.selectUid;
+    const focusClass = focused?.classList[focused.classList.length - 1];
+
     sectionsEl.innerHTML = slotDefs.map(([sk, label]) => {
         const list = bySlot[sk];
         if (!list.length) return '';
@@ -1442,7 +1479,7 @@ function renderRoster() {
                 return `<div class="roster-entry ${e.uid === state.selectedUid ? 'selected' : ''}" data-select-uid="${escapeHtml(e.uid)}">
                     <div class="roster-entry-top">
                         <div class="roster-entry-title">
-                            <span>${e.variable_size ? `${e.size}× ` : ''}${escapeHtml(title)}</span>
+                            <button type="button" class="entry-open" title="Modifier cette unité">${e.variable_size ? `${e.size}× ` : ''}${escapeHtml(title)}</button>
                             ${e.is_general ? `<span class="role-badge role-general">👑 ${is40k ? 'Seign. Guerre' : 'Général'}</span>` : ''}
                             ${e.is_bsb ? '<span class="role-badge role-bsb">🚩 Grande Bannière</span>' : ''}
                             ${e.wizard_level > 0 ? `<span class="role-badge role-wizard">✨ ${is40k ? 'Psyker' : 'Niv.' + e.wizard_level}${e.lore ? ' • ' + escapeHtml(e.lore) : ''}</span>` : ''}
@@ -1451,10 +1488,10 @@ function renderRoster() {
                         </div>
                         <div class="roster-entry-right">
                             <span class="roster-entry-pts">${e.costs.total} pts</span>
-                            <button type="button" class="btn-icon btn-up-entry" data-uid="${escapeHtml(e.uid)}" title="Monter">↑</button>
-                            <button type="button" class="btn-icon btn-down-entry" data-uid="${escapeHtml(e.uid)}" title="Descendre">↓</button>
-                            <button type="button" class="btn-icon btn-dup-entry" data-uid="${escapeHtml(e.uid)}" title="Dupliquer">⧉</button>
-                            <button type="button" class="btn-icon btn-del-entry" data-uid="${escapeHtml(e.uid)}" title="Supprimer">✕</button>
+                            <button type="button" class="btn-icon btn-up-entry" data-uid="${escapeHtml(e.uid)}" title="Monter" aria-label="Monter">↑</button>
+                            <button type="button" class="btn-icon btn-down-entry" data-uid="${escapeHtml(e.uid)}" title="Descendre" aria-label="Descendre">↓</button>
+                            <button type="button" class="btn-icon btn-dup-entry" data-uid="${escapeHtml(e.uid)}" title="Dupliquer" aria-label="Dupliquer">⧉</button>
+                            <button type="button" class="btn-icon btn-del-entry" data-uid="${escapeHtml(e.uid)}" title="Supprimer" aria-label="Supprimer">✕</button>
                         </div>
                     </div>
                     ${summaryParts.length > 0 ? `<div class="roster-entry-summary">${escapeHtml(summaryParts.join(' • '))}</div>` : ''}
@@ -1464,6 +1501,9 @@ function renderRoster() {
     }).join('');
 
     if (keepRosterScroll) sectionsEl.scrollTop = prevRosterScroll;
+    if (focusUid) {
+        sectionsEl.querySelector(`[data-select-uid="${CSS.escape(focusUid)}"] .${focusClass}`)?.focus({ preventScroll: true });
+    }
 
     sectionsEl.querySelectorAll('[data-select-uid]').forEach(el => {
         el.addEventListener('click', () => {
@@ -1474,6 +1514,8 @@ function renderRoster() {
             renderEditor();
             if (isMobileViewport()) {
                 setMobileTab('editor');
+            } else {
+                document.getElementById('editorPanel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
             }
         });
     });

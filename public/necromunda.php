@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-$version = '8.3';
+$version = '8.4';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -12,7 +12,7 @@ $version = '8.3';
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo.png">
     <link rel="apple-touch-icon" href="assets/img/logo.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=8.3">
+    <link rel="stylesheet" href="assets/css/style.css?v=8.4">
     <link rel="stylesheet" href="assets/css/necromunda.css?v=<?= $version ?>">
 </head>
 <body class="necro">
@@ -27,7 +27,8 @@ $version = '8.3';
         </div>
     </div>
     <nav class="game-switch-group" aria-label="Système de jeu">
-        <a class="game-switch-btn" href="index.php">⚔️ Battle &amp; 40K</a>
+        <a class="game-switch-btn" href="index.php?jeu=wfb">⚔️ Battle</a>
+        <a class="game-switch-btn" href="index.php?jeu=w40k">🦅 40K</a>
         <a class="game-switch-btn active" href="necromunda.php" aria-current="page">🏭 Necromunda</a>
     </nav>
     <div class="topbar-actions" id="topbarActions"></div>
