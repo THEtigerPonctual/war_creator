@@ -11,6 +11,9 @@ class Seo
 
     private const SHARE_IMAGE = 'assets/img/partage.png';
 
+    /** Preuve de propriété demandée par Google Search Console : la retirer annule la validation. */
+    private const GOOGLE_VERIFICATION = 'zMccsU1K-LvgroJtEnzttqJoYfXimH1JpB6GFPJSlB0';
+
     /**
      * Balises de l'en-tête d'une page. Une page partagée par un joueur ne se retrouve pas dans les moteurs.
      *
@@ -36,6 +39,9 @@ class Seo
             '<meta property="og:image:height" content="630">',
             '<meta name="twitter:card" content="summary_large_image">',
         ];
+        if ($path === '') {
+            $lines[] = '<meta name="google-site-verification" content="' . self::GOOGLE_VERIFICATION . '">';
+        }
         if ($jsonLd !== null) {
             // Bloc de données, pas un script : la politique de sécurité (CSP) ne le bloque pas
             $json = json_encode(['@context' => 'https://schema.org'] + $jsonLd, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_THROW_ON_ERROR);
