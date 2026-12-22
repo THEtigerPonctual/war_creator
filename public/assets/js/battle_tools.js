@@ -1,5 +1,5 @@
-import { escapeHtml, slotLabelFr } from './unit_editor.js';
-import { openModal, showToast } from './modals.js';
+import { escapeHtml, slotLabelFr } from './unit_editor.js?v=8.2';
+import { openModal, showToast } from './modals.js?v=8.2';
 
 /**
  * Tableau Officiel des Fiascos V6 (Livre de Règles p. 137 — 2D6).
@@ -566,6 +566,7 @@ export function openDeploymentModal(state, onCopyToNotes) {
  * 5. CARTES D'UNITÉS DE TABLE (AIDE DE JEU COMPACTE & IMPRIMABLE V6)
  */
 export function openUnitCardsModal(state) {
+    const isV10 = state.roster.edition_id === 'w40k_v10';
     const ev = state.evaluation;
     const entries = ev?.entries || [];
 
@@ -591,8 +592,13 @@ export function openUnitCardsModal(state) {
                         <strong style="color:var(--gold);white-space:nowrap;">${e.costs.total} pts</strong>
                     </div>
                     ${profs.length ? `<div class="table-wrap"><table class="stat-table" style="font-size:10.5px;margin-bottom:6px;">
-                        <thead><tr><th>Profil</th><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th><th>Svg</th></tr></thead>
-                        <tbody>${profs.map(p => `<tr>
+                        <thead><tr><th>Profil</th>${isV10 ? '<th>M</th><th>E</th><th>Svg</th><th>PV</th><th>Cd</th><th>CO</th>' : '<th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th><th>Svg</th>'}</tr></thead>
+                        <tbody>${profs.map(p => isV10 ? `<tr>
+                            <td><strong>${escapeHtml(p.name)}</strong></td>
+                            <td>${escapeHtml(p.M_v10)}</td><td>${escapeHtml(p.E_v10)}</td>
+                            <td>${escapeHtml((p.Svg_v10 || '-') + (p.Inv_v10 ? '/' + p.Inv_v10 + 'i' : ''))}</td>
+                            <td>${escapeHtml(p.PV_v10)}</td><td>${escapeHtml(p.Cd_v10)}</td><td>${escapeHtml(p.CO_v10)}</td>
+                        </tr>` : `<tr>
                             <td><strong>${escapeHtml(p.name)}</strong></td>
                             <td>${escapeHtml(p.M)}</td><td>${escapeHtml(p.CC)}</td><td>${escapeHtml(p.CT)}</td>
                             <td>${escapeHtml(p.F)}</td><td>${escapeHtml(p.E)}</td><td>${escapeHtml(p.PV)}</td>

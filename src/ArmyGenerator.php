@@ -646,6 +646,7 @@ class ArmyGenerator
         $pointsLimit = $isPatrol ? max(300, min(1000, $pointsLimit)) : max(500, min(6000, $pointsLimit));
 
         $units = array_values(array_filter($army['units'] ?? [], fn($u) => empty($u['is_special_character'])));
+        $units = array_map(fn($u) => CostCalculator::unitForEdition($u, $edId), $units);
         $bySlot = ['hq' => [], 'troops' => [], 'elites' => [], 'fast_attack' => [], 'heavy_support' => [], 'transport' => []];
         foreach ($units as $u) {
             if (isset($bySlot[$u['slot']])) {

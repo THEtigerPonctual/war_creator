@@ -1478,7 +1478,7 @@
             "default_equipment": [
                 "Armure légère",
                 "Lances",
-                "Dark steed"
+                "Coursier Noir"
             ],
             "option_groups": [
                 {
@@ -1617,7 +1617,7 @@
             "default_equipment": [
                 "Armure légère",
                 "Deux armes de base",
-                "Sea Dragon Coat"
+                "Cape en Peau de Dragon des Mers"
             ],
             "option_groups": [],
             "command_group": [
@@ -2024,7 +2024,7 @@
                 "Armure lourde",
                 "Bouclier",
                 "Lance de cavalerie",
-                "Cold one"
+                "Sang-Froid"
             ],
             "option_groups": [],
             "command_group": [
@@ -2185,7 +2185,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Dark Elf elite champion",
+                            "name": "Champion d'élite Elfe Noir",
                             "M": "5",
                             "CC": "5",
                             "CT": "4",
@@ -2284,7 +2284,7 @@
                 }
             ],
             "default_equipment": [
-                "Two Poisoned Hand Weapons"
+                "Deux armes de base empoisonnées"
             ],
             "option_groups": [],
             "command_group": [
@@ -2406,7 +2406,7 @@
                 }
             ],
             "default_equipment": [
-                "Claws (counts as two hand weapons)"
+                "Griffes (comptent comme deux armes de base)"
             ],
             "option_groups": [],
             "command_group": [],
@@ -2509,7 +2509,7 @@
                             "dispel_dice": 0,
                             "profiles": [
                                 {
-                                    "name": "Dark Elf champion BS",
+                                    "name": "Champion Elfe Noir (CT améliorée)",
                                     "M": "5",
                                     "CC": "4",
                                     "CT": "5",

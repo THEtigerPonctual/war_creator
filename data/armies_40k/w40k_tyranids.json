@@ -114,7 +114,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": -25
                         }
                     ]
                 }
@@ -136,7 +137,13 @@
             "allowed_magic_categories": [
                 "enhancements"
             ],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 195
+                }
+            ]
         },
         {
             "id": "tyr_swarmlord",
@@ -210,7 +217,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 220
+                }
+            ]
         },
         {
             "id": "tyr_termagants",
@@ -284,7 +297,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 10,
+                    "cost": 60
+                },
+                {
+                    "models": 20,
+                    "cost": 120
+                }
+            ]
         },
         {
             "id": "tyr_hormagaunts",
@@ -357,7 +380,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 10,
+                    "cost": 65
+                },
+                {
+                    "models": 20,
+                    "cost": 130
+                }
+            ]
         },
         {
             "id": "tyr_warriors",
@@ -431,7 +464,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 3,
+                    "cost": 75
+                },
+                {
+                    "models": 6,
+                    "cost": 150
+                }
+            ]
         },
         {
             "id": "tyr_zoanthropes",
@@ -505,7 +548,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 3,
+                    "cost": 100
+                },
+                {
+                    "models": 6,
+                    "cost": 200
+                }
+            ]
         },
         {
             "id": "tyr_gargoyles",
@@ -579,7 +632,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 10,
+                    "cost": 85
+                },
+                {
+                    "models": 20,
+                    "cost": 170
+                }
+            ]
         },
         {
             "id": "tyr_carnifex",
@@ -653,7 +716,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 90
+                },
+                {
+                    "models": 2,
+                    "cost": 180
+                }
+            ]
         },
         {
             "id": "tyr_exocrine",
@@ -726,7 +799,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 140
+                }
+            ]
         }
     ]
 }

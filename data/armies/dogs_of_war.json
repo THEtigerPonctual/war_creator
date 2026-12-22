@@ -3856,7 +3856,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Oerl the Young",
+                            "name": "Oerl le Jeune",
                             "M": "4",
                             "CC": "4",
                             "CT": "3",
@@ -5723,7 +5723,7 @@
                                     "Socle": ""
                                 },
                                 {
-                                    "name": "Gun (Bronzino's)",
+                                    "name": "Canon (de Bronzino)",
                                     "M": "8",
                                     "CC": "-",
                                     "CT": "-",

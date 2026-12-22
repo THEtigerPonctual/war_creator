@@ -15,6 +15,18 @@ DirectoryIndex index.php
     Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
 </IfModule>
 
+# Scripts et styles : revalidés à chaque visite, pour ne jamais mélanger deux versions après un déploiement
+<IfModule mod_headers.c>
+    <FilesMatch "\.(js|css)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
+# Compression des réponses texte (les armées pèsent jusqu'à 250 Ko en JSON)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE application/json text/html text/css text/javascript application/javascript image/svg+xml
+</IfModule>
+
 # Redirection automatique HTTP -> HTTPS derrière le reverse proxy alwaysdata
 <IfModule mod_rewrite.c>
     RewriteEngine On

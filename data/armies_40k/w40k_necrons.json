@@ -115,7 +115,13 @@
             "allowed_magic_categories": [
                 "enhancements"
             ],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 85
+                }
+            ]
         },
         {
             "id": "nec_technomancer",
@@ -191,7 +197,13 @@
             "allowed_magic_categories": [
                 "enhancements"
             ],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 80
+                }
+            ]
         },
         {
             "id": "nec_imotekh",
@@ -265,7 +277,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 100
+                }
+            ]
         },
         {
             "id": "nec_warriors",
@@ -338,7 +356,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 10,
+                    "cost": 90
+                },
+                {
+                    "models": 20,
+                    "cost": 200
+                }
+            ]
         },
         {
             "id": "nec_immortals",
@@ -411,7 +439,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 5,
+                    "cost": 70
+                },
+                {
+                    "models": 10,
+                    "cost": 150
+                }
+            ]
         },
         {
             "id": "nec_wraiths",
@@ -485,7 +523,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 3,
+                    "cost": 110
+                },
+                {
+                    "models": 6,
+                    "cost": 220
+                }
+            ]
         },
         {
             "id": "nec_doomsday_ark",
@@ -511,18 +559,18 @@
             "variable_size": false,
             "profiles": [
                 {
-                    "name": "Arche du Jugement",
+                    "name": "Arche du Jugement (Bl. 11/11/11)",
                     "M": "10\"",
                     "CC": "-",
                     "CT": "4",
-                    "F": "6",
-                    "E": "8",
-                    "PV": "14",
+                    "F": "-",
+                    "E": "-",
+                    "PV": "-",
                     "I": "-",
                     "A": "-",
-                    "Cd": "10",
-                    "Svg": "3+",
-                    "Inv": "4+",
+                    "Cd": "-",
+                    "Svg": "",
+                    "Inv": "",
                     "PU": "1",
                     "M_v10": "10\"",
                     "E_v10": "9",
@@ -559,7 +607,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 200
+                }
+            ]
         },
         {
             "id": "nec_monolith",
@@ -589,13 +643,13 @@
                     "M": "8\"",
                     "CC": "-",
                     "CT": "4",
-                    "F": "8",
-                    "E": "10",
-                    "PV": "20",
+                    "F": "-",
+                    "E": "-",
+                    "PV": "-",
                     "I": "-",
                     "A": "-",
-                    "Cd": "10",
-                    "Svg": "2+",
+                    "Cd": "-",
+                    "Svg": "",
                     "Inv": "",
                     "PU": "1",
                     "M_v10": "8\"",
@@ -634,7 +688,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 400
+                }
+            ]
         }
     ]
 }

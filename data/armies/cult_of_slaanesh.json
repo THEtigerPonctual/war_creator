@@ -2073,7 +2073,7 @@
                             "dispel_dice": 0,
                             "profiles": [
                                 {
-                                    "name": "Dark Elf champion BS",
+                                    "name": "Champion Elfe Noir (CT améliorée)",
                                     "M": "5",
                                     "CC": "4",
                                     "CT": "5",
@@ -2476,7 +2476,7 @@
             "default_equipment": [
                 "Armure légère",
                 "Lances",
-                "Dark steed"
+                "Coursier Noir"
             ],
             "option_groups": [
                 {
@@ -2644,7 +2644,7 @@
                 "Armure lourde",
                 "Bouclier",
                 "Lance de cavalerie",
-                "Cold one"
+                "Sang-Froid"
             ],
             "option_groups": [],
             "command_group": [
@@ -2770,7 +2770,7 @@
                 }
             ],
             "default_equipment": [
-                "Mount of Slaanesh"
+                "Monture de Slaanesh"
             ],
             "option_groups": [],
             "command_group": [],

@@ -804,7 +804,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Skeleton Heavy Horsemen Champion",
+                            "name": "Champion de Cavalerie Lourde Squelette",
                             "M": "4",
                             "CC": "2",
                             "CT": "2",
@@ -955,7 +955,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Skeleton Light Horsemen Champion",
+                            "name": "Champion de Cavalerie Légère Squelette",
                             "M": "4",
                             "CC": "2",
                             "CT": "2",
@@ -1112,7 +1112,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Skeleton Warriors Champion",
+                            "name": "Champion des Guerriers Squelettes",
                             "M": "4",
                             "CC": "2",
                             "CT": "2",
@@ -1369,7 +1369,7 @@
                 }
             ],
             "default_equipment": [
-                "Armour Save 5+"
+                "Sauvegarde d'armure 5+"
             ],
             "option_groups": [],
             "command_group": [
@@ -1408,7 +1408,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Chariot Skeleton Crew Champion",
+                            "name": "Champion d'équipage de char squelette",
                             "M": "",
                             "CC": "2",
                             "CT": "2",
@@ -1508,7 +1508,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Tomb Guard Champion",
+                            "name": "Champion des Gardiens des Tombes",
                             "M": "4",
                             "CC": "3",
                             "CT": "3",

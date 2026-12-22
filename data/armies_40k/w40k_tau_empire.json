@@ -80,7 +80,7 @@
                     "M_v10": "12\"",
                     "E_v10": "5",
                     "Svg_v10": "3+",
-                    "Inv_v10": "4+",
+                    "Inv_v10": "",
                     "PV_v10": "6",
                     "Cd_v10": "7+",
                     "CO_v10": "2"
@@ -112,7 +112,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "tau_plasma",
@@ -124,7 +125,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "tau_missile",
@@ -136,7 +138,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 }
@@ -158,7 +161,13 @@
             "allowed_magic_categories": [
                 "enhancements"
             ],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 95
+                }
+            ]
         },
         {
             "id": "tau_ethereal",
@@ -234,7 +243,13 @@
             "allowed_magic_categories": [
                 "enhancements"
             ],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 50
+                }
+            ]
         },
         {
             "id": "tau_shadowsun",
@@ -308,7 +323,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 100
+                }
+            ]
         },
         {
             "id": "tau_breachers",
@@ -382,7 +403,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 10,
+                    "cost": 90
+                }
+            ]
         },
         {
             "id": "tau_strike",
@@ -456,7 +483,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 10,
+                    "cost": 70
+                }
+            ]
         },
         {
             "id": "tau_crisis",
@@ -498,7 +531,7 @@
                     "M_v10": "10\"",
                     "E_v10": "5",
                     "Svg_v10": "3+",
-                    "Inv_v10": "4+",
+                    "Inv_v10": "",
                     "PV_v10": "4",
                     "Cd_v10": "7+",
                     "CO_v10": "2"
@@ -530,7 +563,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 3,
+                    "cost": 200
+                },
+                {
+                    "models": 6,
+                    "cost": 400
+                }
+            ]
         },
         {
             "id": "tau_pathfinders",
@@ -571,7 +614,7 @@
                     "PU": "1",
                     "M_v10": "7\"",
                     "E_v10": "3",
-                    "Svg_v10": "5+",
+                    "Svg_v10": "4+",
                     "Inv_v10": "",
                     "PV_v10": "1",
                     "Cd_v10": "7+",
@@ -605,7 +648,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 10,
+                    "cost": 90
+                }
+            ]
         },
         {
             "id": "tau_broadside",
@@ -679,7 +728,21 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 80
+                },
+                {
+                    "models": 2,
+                    "cost": 170
+                },
+                {
+                    "models": 3,
+                    "cost": 270
+                }
+            ]
         },
         {
             "id": "tau_hammerhead",
@@ -709,13 +772,13 @@
                     "M": "10\"",
                     "CC": "-",
                     "CT": "4",
-                    "F": "6",
-                    "E": "9",
-                    "PV": "14",
+                    "F": "-",
+                    "E": "-",
+                    "PV": "-",
                     "I": "-",
                     "A": "-",
-                    "Cd": "8",
-                    "Svg": "3+",
+                    "Cd": "-",
+                    "Svg": "",
                     "Inv": "",
                     "PU": "1",
                     "M_v10": "10\"",
@@ -753,7 +816,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 145
+                }
+            ]
         },
         {
             "id": "tau_devilfish",
@@ -783,13 +852,13 @@
                     "M": "12\"",
                     "CC": "-",
                     "CT": "3",
-                    "F": "6",
-                    "E": "7",
-                    "PV": "13",
+                    "F": "-",
+                    "E": "-",
+                    "PV": "-",
                     "I": "-",
                     "A": "-",
-                    "Cd": "8",
-                    "Svg": "3+",
+                    "Cd": "-",
+                    "Svg": "",
                     "Inv": "",
                     "PU": "1",
                     "M_v10": "12\"",
@@ -828,7 +897,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 85
+                }
+            ]
         }
     ]
 }

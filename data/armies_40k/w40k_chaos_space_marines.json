@@ -125,7 +125,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "csm_m_n",
@@ -137,7 +138,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "csm_m_s",
@@ -149,7 +151,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "csm_m_t",
@@ -161,7 +164,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 }
@@ -183,7 +187,13 @@
             "allowed_magic_categories": [
                 "enhancements"
             ],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 90
+                }
+            ]
         },
         {
             "id": "csm_sorcerer",
@@ -259,7 +269,13 @@
             "allowed_magic_categories": [
                 "enhancements"
             ],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 60
+                }
+            ]
         },
         {
             "id": "csm_abaddon",
@@ -334,7 +350,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 270
+                }
+            ]
         },
         {
             "id": "csm_legionaries",
@@ -408,7 +430,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "csm_reaper",
@@ -420,7 +443,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "csm_plasma",
@@ -432,7 +456,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "csm_heavy_melee",
@@ -444,7 +469,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 }
@@ -481,7 +507,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 5,
+                    "cost": 90
+                },
+                {
+                    "models": 10,
+                    "cost": 170
+                }
+            ]
         },
         {
             "id": "csm_cultists",
@@ -555,7 +591,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 10,
+                    "cost": 50
+                },
+                {
+                    "models": 20,
+                    "cost": 100
+                }
+            ]
         },
         {
             "id": "csm_terminators",
@@ -629,7 +675,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "csm_t_reaper",
@@ -641,7 +688,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 }
@@ -661,7 +709,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 5,
+                    "cost": 180
+                },
+                {
+                    "models": 10,
+                    "cost": 360
+                }
+            ]
         },
         {
             "id": "csm_raptors",
@@ -736,7 +794,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 5,
+                    "cost": 110
+                },
+                {
+                    "models": 10,
+                    "cost": 210
+                }
+            ]
         },
         {
             "id": "csm_obliterators",
@@ -810,7 +878,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 2,
+                    "cost": 160
+                }
+            ]
         },
         {
             "id": "csm_forgefiend",
@@ -836,18 +910,18 @@
             "variable_size": false,
             "profiles": [
                 {
-                    "name": "Ferrocentaurus",
+                    "name": "Ferrocentaurus (Bl. 12/12/10)",
                     "M": "8\"",
                     "CC": "3",
                     "CT": "3",
                     "F": "6",
-                    "E": "8",
-                    "PV": "12",
+                    "E": "-",
+                    "PV": "-",
                     "I": "3",
                     "A": "3",
-                    "Cd": "8",
-                    "Svg": "3+",
-                    "Inv": "5+",
+                    "Cd": "-",
+                    "Svg": "",
+                    "Inv": "",
                     "PU": "1",
                     "M_v10": "8\"",
                     "E_v10": "10",
@@ -884,7 +958,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 170
+                }
+            ]
         },
         {
             "id": "csm_rhino",
@@ -910,17 +990,17 @@
             "variable_size": false,
             "profiles": [
                 {
-                    "name": "Rhino du Chaos",
+                    "name": "Rhino du Chaos (Bl. 11/11/10)",
                     "M": "12\"",
                     "CC": "-",
                     "CT": "4",
-                    "F": "6",
-                    "E": "7",
-                    "PV": "10",
+                    "F": "-",
+                    "E": "-",
+                    "PV": "-",
                     "I": "-",
                     "A": "-",
-                    "Cd": "8",
-                    "Svg": "3+",
+                    "Cd": "-",
+                    "Svg": "",
                     "Inv": "",
                     "PU": "1",
                     "M_v10": "12\"",
@@ -958,7 +1038,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 75
+                }
+            ]
         }
     ]
 }

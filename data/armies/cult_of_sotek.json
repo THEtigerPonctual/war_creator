@@ -1466,7 +1466,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Saurus Warrior Champion",
+                            "name": "Champion des Guerriers Saurus",
                             "M": "4",
                             "CC": "3",
                             "CT": "0",

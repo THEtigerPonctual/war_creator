@@ -1,4 +1,4 @@
-import { escapeHtml } from './unit_editor.js';
+import { escapeHtml } from './unit_editor.js?v=8.2';
 
 export function openModal(title, htmlContent, opts = {}) {
     document.getElementById('modalTitle').textContent = title;

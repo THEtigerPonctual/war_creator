@@ -8,6 +8,9 @@ use RuntimeException;
 
 class Repository
 {
+    /** Colonnes de l'index : sans data_json, qui contient l'armée complète (plusieurs Mo au total). */
+    private const INDEX_COLUMNS = 'id, game_system, name, name_en, book, year, era_2003, is_special_army, accent, emblem, description, unit_count, magic_item_count, counts_json';
+
     private string $dataDir;
     private ?Database $db;
     private bool $dbSynced = false;
@@ -92,9 +95,9 @@ class Repository
                 $this->ensureCatalogSynced();
                 $pdo = $this->db->pdo();
                 if ($key === 'all') {
-                    $stmt = $pdo->query('SELECT * FROM armies ORDER BY game_system ASC, is_special_army ASC, sort_order ASC');
+                    $stmt = $pdo->query('SELECT ' . self::INDEX_COLUMNS . ' FROM armies ORDER BY game_system ASC, is_special_army ASC, sort_order ASC');
                 } else {
-                    $stmt = $pdo->prepare('SELECT * FROM armies WHERE game_system = ? ORDER BY is_special_army ASC, sort_order ASC');
+                    $stmt = $pdo->prepare('SELECT ' . self::INDEX_COLUMNS . ' FROM armies WHERE game_system = ? ORDER BY is_special_army ASC, sort_order ASC');
                     $stmt->execute([$key]);
                 }
                 $rows = $stmt->fetchAll();
@@ -199,20 +202,17 @@ class Repository
         $pdo = $this->db->pdo();
         $this->db->ensureSchema();
 
+        // Les JSON de data/ font foi : on ne resynchronise que s'ils ont changé
+        $fingerprint = $this->catalogFingerprint();
+        if (!$force && $this->db->getMeta('catalog_fingerprint') === $fingerprint) {
+            $this->dbSynced = true;
+            return ['synced' => false];
+        }
+
         $editions = $this->getEditions();
         $wfbIndex = $this->readIndexFile('armies_index.json', 'wfb');
         $w40kIndex = $this->readIndexFile('armies_40k_index.json', 'w40k');
         $allIndex = array_merge($wfbIndex, $w40kIndex);
-
-        if (!$force) {
-            $edCount = (int)$pdo->query('SELECT COUNT(*) FROM game_editions')->fetchColumn();
-            $armyCount = (int)$pdo->query('SELECT COUNT(*) FROM armies')->fetchColumn();
-            $unitCount = (int)$pdo->query('SELECT COUNT(*) FROM army_units')->fetchColumn();
-            if ($edCount >= count($editions) && $armyCount >= count($allIndex) && $unitCount > 0) {
-                $this->dbSynced = true;
-                return ['synced' => false, 'editions' => $edCount, 'armies' => $armyCount, 'units' => $unitCount];
-            }
-        }
 
         $now = gmdate('Y-m-d H:i:s');
         $isMysql = ($this->db->driver() === 'mysql');
@@ -336,6 +336,7 @@ class Repository
                 }
             }
 
+            $this->db->setMeta('catalog_fingerprint', $fingerprint);
             $pdo->commit();
             $this->dbSynced = true;
             $this->indexCache = [];
@@ -354,6 +355,23 @@ class Repository
             'units' => $unitsInserted,
             'magic_items' => $itemsInserted,
         ];
+    }
+
+    /**
+     * Empreinte du catalogue (nom, taille et date de chaque JSON, plus le code de synchronisation).
+     */
+    public function catalogFingerprint(): string
+    {
+        $files = array_merge(
+            glob($this->dataDir . '/*.json') ?: [],
+            glob($this->dataDir . '/*/*.json') ?: [],
+            [__FILE__]
+        );
+        $parts = [];
+        foreach ($files as $file) {
+            $parts[] = basename($file) . '|' . filesize($file) . '|' . filemtime($file);
+        }
+        return md5(implode("\n", $parts));
     }
 
     private function ensureCatalogSynced(): void

@@ -1717,6 +1717,41 @@ foreach ($armies40k as $m40k) {
 }
 assertTrue($gen40kOk === 8, "Générateur Auto 40K V10 : {$gen40kOk}/8 factions génèrent une liste 100 % valide");
 
+// Coûts V10 : paliers officiels et équipement gratuit, sans effet sur V4/V5
+$cost40k = function (string $armyId, string $unitId, int $size, string $edition, array $options = []) use ($repoSql, $rulesEngine): int {
+    return $rulesEngine->validate($repoSql->getArmy($armyId), [
+        'edition_id' => $edition, 'points_limit' => 2000,
+        'entries' => [['uid' => 'x', 'unit_id' => $unitId, 'size' => $size, 'options' => $options]],
+    ])['total_points'];
+};
+assertTrue(
+    $cost40k('w40k_orks', 'ork_boyz', 10, 'w40k_v10') === 80
+    && $cost40k('w40k_orks', 'ork_boyz', 11, 'w40k_v10') === 170
+    && $cost40k('w40k_orks', 'ork_boyz', 20, 'w40k_v10') === 170,
+    "40K V10 : une escouade incomplète paie le palier supérieur"
+);
+assertTrue(
+    $cost40k('w40k_space_marines', 'sm_intercessors', 5, 'w40k_v10', ['sm_plasma']) === 80
+    && $cost40k('w40k_space_marines', 'sm_intercessors', 5, 'w40k_v4', ['sm_plasma']) === 90
+    && $cost40k('w40k_tyranids', 'tyr_hive_tyrant', 1, 'w40k_v10', ['tyr_wings']) === 170,
+    "40K V10 : équipement gratuit sauf écart officiel, V4/V5 inchangé"
+);
+assertTrue($cost40k('w40k_astra_militarum', 'am_kasrkin', 10, 'w40k_v4') === 110, "40K : les Kasrkin ne sont plus comptés deux fois (110 pts, pas 220)");
+$oblits = $rulesEngine->validate($repoSql->getArmy('w40k_chaos_space_marines'), [
+    'edition_id' => 'w40k_v10', 'entries' => [['uid' => 'x', 'unit_id' => 'csm_obliterators', 'size' => 4]],
+]);
+assertTrue(count(array_filter($oblits['errors'], fn($e) => str_contains($e, 'effectif maximal'))) === 1, "40K V10 : effectif maximal de la fiche technique appliqué");
+
+// Synchronisation du catalogue : rien à faire si les JSON n'ont pas bougé, reprise sinon
+$syncIdle = (new Repository(null, $dbOnline))->syncCatalogToDatabase(false);
+$dbOnline->pdo()->exec("UPDATE armies SET name = 'périmé' WHERE id = 'empire'");
+$dbOnline->setMeta('catalog_fingerprint', 'ancienne');
+$repoStale = new Repository(null, $dbOnline);
+assertTrue(
+    $syncIdle['synced'] === false && $repoStale->getArmiesIndex('wfb')[0]['name'] !== 'périmé' && $repoStale->syncCatalogToDatabase(false)['synced'] === false,
+    "SQL catalogue : resynchronisé uniquement quand les fichiers JSON changent"
+);
+
 // Sauvegarde en SQL liée au compte avec game_system, edition_id et custom_rules
 $saved40k = $storeOnline->saveRoster($uB['id'], array_merge($smRoster, ['edition_id' => 'w40k_v10', 'custom_rules' => ['max_enhancements' => 4]]), $smArmy, $ev40kV4);
 $loaded40k = $storeOnline->loadRoster($saved40k['id'], $uB['id']);
