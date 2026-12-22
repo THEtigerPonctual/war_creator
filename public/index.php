@@ -67,14 +67,13 @@ $editions = $repo->getEditions('wfb');
             <div class="nav-dropdown desktop-only" id="ddBattleTools">
                 <button type="button" class="btn btn-ghost nav-dropdown-toggle" aria-expanded="false">⚔️ Outils <span class="caret">▾</span></button>
                 <div class="nav-dropdown-menu" role="menu">
-                    <button type="button" class="dropdown-item" id="btnOpenSimulator">⚔️ Simulateur Combat &amp; Tir</button>
-                    <button type="button" class="dropdown-item" id="btnOpenCombatRes">🛡️ Résultat Combat &amp; Moral</button>
-                    <button type="button" class="dropdown-item" id="btnOpenMagicAssist">🔮 Assistant Magie / Psychique</button>
-                    <button type="button" class="dropdown-item" id="btnOpenDeployment">🗺️ Déploiement &amp; Socles</button>
-                    <button type="button" class="dropdown-item" id="btnOpenVictoryPts">🏆 Points de Victoire</button>
+                    <button type="button" class="dropdown-item" id="btnOpenSimulator" data-only-game="wfb">⚔️ Simulateur Combat &amp; Tir</button>
+                    <button type="button" class="dropdown-item" id="btnOpenCombatRes" data-only-game="wfb">🛡️ Résultat Combat &amp; Moral</button>
+                    <button type="button" class="dropdown-item" id="btnOpenMagicAssist" data-only-game="wfb">🔮 Assistant Magie</button>
+                    <button type="button" class="dropdown-item" id="btnOpenDeployment" data-only-game="wfb">🗺️ Déploiement &amp; Socles</button>
+                    <button type="button" class="dropdown-item" id="btnOpenVictoryPts" data-only-game="wfb">🏆 Points de Victoire</button>
                     <button type="button" class="dropdown-item" id="btnOpenJournal">📓 Journal de parties</button>
-                    <button type="button" class="dropdown-item" id="btnOpenUnitCards">🃏 Cartes d'Unités</button>
-                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-divider" data-only-game="wfb"></div>
                     <button type="button" class="dropdown-item" id="btnOpenAnalytics">📊 Analyse Tactique</button>
                 </div>
             </div>
@@ -82,17 +81,23 @@ $editions = $repo->getEditions('wfb');
             <div class="nav-dropdown desktop-only" id="ddCodex">
                 <button type="button" class="btn btn-ghost nav-dropdown-toggle" aria-expanded="false">📚 Codex <span class="caret">▾</span></button>
                 <div class="nav-dropdown-menu" role="menu">
-                    <button type="button" class="dropdown-item" id="btnOpenGrimoire">📖 Grimoire / Pouvoirs</button>
-                    <button type="button" class="dropdown-item" id="btnOpenMagicLib">✨ Objets / Reliques</button>
+                    <button type="button" class="dropdown-item" id="btnOpenGrimoire"><span data-only-game="wfb">📖 Grimoire</span><span data-only-game="w40k">🧠 Pouvoirs psychiques</span></button>
+                    <button type="button" class="dropdown-item" id="btnOpenMagicLib"><span data-only-game="wfb">✨ Objets magiques</span><span data-only-game="w40k">✨ Améliorations / Reliques</span></button>
                     <button type="button" class="dropdown-item" id="btnOpenBestiary">🔎 Bestiaire &amp; Comparateur</button>
-                    <button type="button" class="dropdown-item" id="btnOpenReference">⚖️ Tables de Règles</button>
+                    <button type="button" class="dropdown-item" id="btnOpenReference" data-only-game="wfb">⚖️ Tables de Règles</button>
                 </div>
             </div>
 
-            <button type="button" class="btn btn-ghost desktop-only" id="btnOpenRosters" title="Charger ou gérer vos listes sauvegardées">📂 Listes</button>
+            <button type="button" class="btn btn-ghost desktop-only" id="btnOpenRosters" title="Charger ou gérer vos listes sauvegardées">📂 Mes listes <span id="accountRosterCount"></span></button>
             <button type="button" class="btn btn-primary" id="btnSaveRoster" title="Sauvegarder la liste sur votre compte" aria-label="Sauvegarder">💾 <span class="btn-label">Sauvegarder</span></button>
-            <button type="button" class="btn btn-ghost desktop-only" id="btnExportModal" title="Exporter en texte, BBCode ou JSON">📤 Exporter</button>
-            <button type="button" class="btn btn-ghost desktop-only" id="btnPrintSheet" title="Ouvrir la fiche d'armée imprimable / PDF">🖨️ PDF</button>
+            <div class="nav-dropdown desktop-only" id="ddExport">
+                <button type="button" class="btn btn-ghost nav-dropdown-toggle" aria-expanded="false">📤 Exporter <span class="caret">▾</span></button>
+                <div class="nav-dropdown-menu" role="menu">
+                    <button type="button" class="dropdown-item" id="btnPrintSheet">🖨️ Fiche d'armée (PDF)</button>
+                    <button type="button" class="dropdown-item" id="btnOpenUnitCards">🃏 Cartes d'unités</button>
+                    <button type="button" class="dropdown-item" id="btnExportModal">📋 Texte, forum, JSON ou code</button>
+                </div>
+            </div>
 
             <button type="button" class="btn btn-account" id="btnAuthTrigger" title="Se connecter ou créer un compte" aria-label="Connexion">👤 <span class="btn-label">Connexion</span></button>
 
@@ -106,7 +111,6 @@ $editions = $repo->getEditions('wfb');
                         <small id="accountMenuEmail"></small>
                     </div>
                     <div class="dropdown-divider"></div>
-                    <button type="button" class="dropdown-item" id="btnAccountRosters">📂 Mes Listes (<span id="accountRosterCount">0</span>)</button>
                     <button type="button" class="dropdown-item" id="btnAccountSettings">⚙️ Mon compte &amp; sécurité</button>
                     <div class="dropdown-divider"></div>
                     <button type="button" class="dropdown-item dropdown-item-danger" id="btnAccountLogout">🚪 Déconnexion</button>
@@ -362,6 +366,7 @@ $editions = $repo->getEditions('wfb');
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenGenerator">🎲 Armée Auto</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnExportModal">📤 Exporter</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnPrintSheet">🖨️ Fiche PDF</button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenUnitCards">🃏 Cartes</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnUndo">↩️ Annuler</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnRedo">↪️ Rétablir</button>
                 </div>
@@ -370,22 +375,21 @@ $editions = $repo->getEditions('wfb');
                 <div class="mobile-drawer-title">Outils de Bataille</div>
                 <div class="mobile-drawer-grid">
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenAnalytics">📊 Analyse</button>
-                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenSimulator">⚔️ Simulateur</button>
-                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenCombatRes">🛡️ Combat &amp; Moral</button>
-                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenMagicAssist">🔮 Magie</button>
-                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenDeployment">🗺️ Déploiement</button>
-                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenVictoryPts">🏆 Pts Victoire</button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenSimulator" data-only-game="wfb">⚔️ Simulateur</button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenCombatRes" data-only-game="wfb">🛡️ Combat &amp; Moral</button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenMagicAssist" data-only-game="wfb">🔮 Magie</button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenDeployment" data-only-game="wfb">🗺️ Déploiement</button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenVictoryPts" data-only-game="wfb">🏆 Pts Victoire</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenJournal">📓 Journal</button>
-                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenUnitCards">🃏 Cartes</button>
                 </div>
             </div>
             <div class="mobile-drawer-section">
                 <div class="mobile-drawer-title">Codex &amp; Références</div>
                 <div class="mobile-drawer-grid">
-                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenGrimoire">📖 Grimoire</button>
-                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenMagicLib">✨ Objets / Reliques</button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenGrimoire"><span data-only-game="wfb">📖 Grimoire</span><span data-only-game="w40k">🧠 Pouvoirs psychiques</span></button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenMagicLib"><span data-only-game="wfb">✨ Objets magiques</span><span data-only-game="w40k">✨ Améliorations / Reliques</span></button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenBestiary">🔎 Bestiaire</button>
-                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenReference">⚖️ Tables</button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenReference" data-only-game="wfb">⚖️ Tables</button>
                 </div>
             </div>
         </div>
