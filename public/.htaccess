@@ -39,6 +39,7 @@ DirectoryIndex index.php
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
-    RewriteCond %{HTTP:X-Forwarded-Proto} =http
+    # Le proxy n'envoie « https » que pour les visites sécurisées ; en HTTP l'en-tête peut manquer
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 </IfModule>
