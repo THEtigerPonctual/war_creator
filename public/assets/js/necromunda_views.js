@@ -143,14 +143,22 @@ function nextStep(state) {
         return box('Désignez un nouveau chef', 'Le chef est mort ou parti. Les candidats prioritaires sont proposés.',
             ev.leader_candidates.map(uid => button('promote-leader', esc(byUid(gang, uid).name), { cls: 'btn-gold', data: { uid } })).join(''));
     }
+    const bonus = carriedBonus(state);
+    const heirs = ev.veterans.filter(v => v.heir);
+    if (heirs.length) {
+        return box('Choisissez le nouveau chef', `L'ancien chef s'est retiré. Un vétéran prend sa place, puis vous reprenez les autres ou recrutez du sang neuf.${bonus}`,
+            heirs.map(v => button('rehire', `👑 ${esc(v.name)} (${num(v.cost)} créd.)`, { cls: 'btn-gold', data: { uid: v.uid, leader: 1 } })).join(''));
+    }
     if (gang.phase === 'creation') {
         return ev.valid
-            ? box('Le gang est prêt', 'Lancez la campagne quand votre liste est terminée. Le recrutement passera alors par les après-cycles.', button('start-form', 'Lancer la campagne', { cls: 'btn-gold' }))
-            : box('Composez votre gang', 'Recrutez un chef et ses combattants, puis équipez-les.', button('recruit', '➕ Recruter', { cls: 'btn-gold' }));
+            ? box('Le gang est prêt', 'Lancez la campagne quand votre liste est terminée. Le recrutement passera alors par les après-cycles.' + bonus, button('start-form', 'Lancer la campagne', { cls: 'btn-gold' }))
+            : box('Composez votre gang', 'Recrutez un chef et ses combattants, puis équipez-les.' + bonus, button('recruit', '➕ Recruter', { cls: 'btn-gold' }));
     }
     if (gang.phase === 'ended') {
-        return box('Campagne terminée', 'Comparez les totaux de l\'onglet Campagne avec ceux des autres joueurs pour attribuer les Triomphes.', '');
+        return box('Campagne terminée', 'Comparez les totaux de l\'onglet Campagne avec ceux des autres joueurs pour attribuer les Triomphes. Le gang peut ensuite repartir dans une nouvelle campagne avec son histoire.',
+            button('next-campaign-form', '⏭️ Nouvelle campagne', { cls: 'btn-gold' }));
     }
+    const legacy = gang.carry?.xp ? button('legacy-form', `⭐ Répartir ${gang.carry.xp} XP de Triomphe`, { cls: 'btn-accent' }) : '';
     if (gang.market) {
         const waiting = gang.fighters.filter(f => ev.fighters[f.uid].pending);
         const funds = [`${num(gang.credits)} crédits`];
@@ -163,12 +171,18 @@ function nextStep(state) {
             + button('close-cycle', `Clôturer le cycle ${gang.cycle}`, { cls: waiting.length ? 'btn-ghost' : 'btn-gold', data: waiting.length ? { confirm: 1 } : {} }));
     }
     if (gang.phase === 'downtime') {
-        return box('Trêve', `Aucun combat pendant ce cycle. L'après-cycle apporte ${state.rules.campaign.downtime_grant} crédits à dépenser aussitôt.`, button('cycle-form', 'Ouvrir l\'après-cycle', { cls: 'btn-gold' }));
+        return box('Trêve', `Aucun combat pendant ce cycle. L'après-cycle apporte ${state.rules.campaign.downtime_grant} crédits à dépenser aussitôt.`, legacy + button('cycle-form', 'Ouvrir l\'après-cycle', { cls: 'btn-gold' }));
     }
     const fought = gang.log.some(l => l.type === 'battle' && l.cycle === gang.cycle);
     return box(`Cycle ${gang.cycle}`, fought ? 'Bataille enregistrée. Passez à l\'après-cycle, ou saisissez une autre bataille.' : 'Jouez votre partie, puis saisissez son résultat.',
-        button('battle-form', '⚔️ Saisir une bataille', { cls: fought ? 'btn-ghost' : 'btn-gold' })
+        legacy + button('battle-form', '⚔️ Saisir une bataille', { cls: fought ? 'btn-ghost' : 'btn-gold' })
         + button('cycle-form', 'Passer à l\'après-cycle', { cls: fought ? 'btn-gold' : 'btn-ghost' }));
+}
+
+/** Bonus du Triomphe choisi à la fin de la campagne précédente. */
+function carriedBonus(state) {
+    const triumph = state.rules.triumphs.find(t => t.id === state.gang.carry?.triumph);
+    return triumph ? ` Bonus ${esc(triumph.name)} : ${esc(triumph.bonus)}.` : '';
 }
 
 /** Bataille saisie par l'arbitre dont le joueur n'a pas encore noté l'XP et les blessures. */
@@ -185,9 +199,24 @@ function fighters(state) {
         ${button('recruit', '➕ Recruter', { cls: 'btn-primary', disabled: !shop })}
         ${button('equip', '📦 Réserve et achats', { data: { uid: 'stash' } })}
         ${shop ? '' : '<span class="muted">Recrutement et achats ouverts pendant l\'après-cycle.</span>'}</div>` : '';
-    return `${bar}
+    return `${bar}${veterans(state)}
         ${gang.fighters.length ? `<div class="cards">${gang.fighters.map(f => fighterCard(state, f)).join('')}</div>` : '<p class="empty">Aucun combattant pour l\'instant.</p>'}
         ${gang.stash.length ? `<section class="stash"><h3>Réserve</h3>${itemsTable(state, gang.stash)}</section>` : ''}`;
+}
+
+/** Combattants de la campagne précédente, à reprendre pendant la refondation. */
+function veterans(state) {
+    const { gang, ev } = state;
+    if (!ev.veterans.length) return '';
+    const waiting = ev.veterans.some(v => v.heir);
+    const detail = (label, list) => list.length ? `<small>${label} : ${esc(list.join(', '))}</small>` : '';
+    return `<section class="veterans"><h3>Vétérans de « ${esc(gang.chapters.at(-1)?.name || '')} »</h3>
+        <p class="muted">Chacun revient à sa valeur, avec son équipement, son XP, ses compétences et ses séquelles. Ceux que vous laissez entrent au mémorial au lancement de la campagne.</p>
+        <ul class="rows">${ev.veterans.map(v => `<li class="split"><div><strong>${esc(v.name)}</strong> <span class="muted">${esc(v.type_name)}, ${v.xp} XP</span>
+            ${detail('Équipement', v.gear)}${detail('Compétences', v.skills.map(s => skillLabel(state, s)))}${detail('Séquelles', v.injuries)}</div>
+            ${v.hired ? '<span class="tag tag-win">Repris</span>'
+                : !state.owner ? `<b>${num(v.cost)} créd.</b>`
+                : button('rehire', `Reprendre (${num(v.cost)} créd.)`, { cls: 'btn-primary', data: { uid: v.uid }, disabled: waiting, title: waiting ? 'Choisissez d\'abord le nouveau chef' : '' })}</li>`).join('')}</ul></section>`;
 }
 
 function fighterCard(state, f) {
@@ -198,6 +227,7 @@ function fighterCard(state, f) {
     const spec = rules.specializations.find(s => s.id === f.specialization);
     const badges = [
         f.status !== 'active' ? `<span class="tag tag-${f.status}">${STATUS[f.status]}${f.status === 'captured' ? `, rançon ${f.ransom}` : ''}</span>` : '',
+        f.veteran ? '<span class="tag">Vétéran</span>' : '',
         row.pending ? `<span class="tag tag-pending">${row.pending.count > 1 ? `${row.pending.count} avancées` : 'Avancée'} à résoudre</span>` : ''
     ].join('');
     const extras = [
@@ -225,7 +255,7 @@ function fighterCard(state, f) {
             ${row.pending && (gang.market || gang.settings.free_edit) ? button('advance-form', '⭐ Avancée', { cls: 'btn-accent', data: { uid: f.uid } }) : ''}
             ${button('equip', '🔧 Équiper', { data: { uid: f.uid } })}
             ${button('edit', '✏️ Modifier', { data: { uid: f.uid } })}
-            ${campaign || f.subtypes.includes('Leader') || f.subtypes.includes('Pet') ? '' : button('clone', '⧉ Copier', { data: { uid: f.uid } })}
+            ${campaign || f.veteran || f.subtypes.includes('Leader') || f.subtypes.includes('Pet') ? '' : button('clone', '⧉ Copier', { data: { uid: f.uid } })}
             ${button('remove', campaign ? 'Retraite' : 'Retirer', { cls: 'btn-danger-outline', data: { uid: f.uid, confirm: 1 } })}
         </footer>` : ''}
     </article>`;
@@ -275,7 +305,7 @@ const itemsTable = (state, items) => `<ul class="plain">${items.map(o => {
 
 function campaign(state) {
     const { gang, ev, rules } = state;
-    if (gang.phase === 'creation') return '<p class="empty">La campagne démarre une fois la liste validée. Territoires, tactiques et totaux apparaîtront ici.</p>';
+    if (gang.phase === 'creation') return `<p class="empty">La campagne démarre une fois la liste validée. Territoires, tactiques et totaux apparaîtront ici.</p>${chapters(state)}`;
     const totals = { dominator: gang.territories.length, slaughterer: gang.totals.ooa, creditor: num(ev.wealth), warmonger: gang.totals.battles, powerbroker: ev.reputation };
     return `<div class="columns">
         <section><h3>Territoires</h3><ul class="rows">${gang.territories.map(t => {
@@ -286,9 +316,20 @@ function campaign(state) {
         <section><h3>Tactiques</h3>${gang.tactics.length ? `<ul class="rows">${gang.tactics.map(t => `<li class="split"><strong>${esc(t)}</strong>${state.owner ? button('use-tactic', 'Utilisée', { data: { name: t } }) : ''}</li>`).join('')}</ul>` : '<p class="empty">Aucune tactique. Un Chef ou un Champion peut en préparer une pendant l\'après-cycle.</p>'}</section>
         <section><h3>Course aux Triomphes</h3><ul class="rows">${rules.triumphs.map(t => `<li class="split"><span><strong>${esc(t.name)}</strong><small>${esc(t.fr)}</small></span><b>${totals[t.id]}</b></li>`).join('')}</ul>
             <p class="muted">${gang.totals.wins} victoires, ${gang.totals.losses} défaites, ${gang.totals.draws} égalités.</p></section>
-        <section><h3>Mémorial</h3>${gang.memorial.length ? `<ul class="rows">${gang.memorial.map(m => `<li><strong>${esc(m.name)}</strong> <span class="muted">${esc(m.type)}</span><small>Cycle ${m.cycle} · ${esc(m.cause)} · ${m.xp} XP, ${m.kills} mis Hors de Combat</small></li>`).join('')}</ul>` : '<p class="empty">Personne n\'est tombé. Pour l\'instant.</p>'}</section>
+        <section><h3>Mémorial</h3>${gang.memorial.length ? `<ul class="rows">${gang.memorial.map(m => `<li><strong>${esc(m.name)}</strong> <span class="muted">${esc(m.type)}</span><small>${m.campaign ? `${esc(m.campaign)}, cycle` : 'Cycle'} ${m.cycle} · ${esc(m.cause)} · ${m.xp} XP, ${m.kills} mis Hors de Combat</small></li>`).join('')}</ul>` : '<p class="empty">Personne n\'est tombé. Pour l\'instant.</p>'}</section>
     </div>
+    ${chapters(state)}
     ${state.owner ? `<div class="toolbar">${button('adjust-form', '🛠️ Ajustement manuel')}</div>` : ''}`;
+}
+
+/** Bilan des campagnes déjà terminées par ce gang, la plus récente d'abord. */
+function chapters({ gang, rules }) {
+    if (!gang.chapters.length) return '';
+    const names = ids => ids.map(id => rules.triumphs.find(t => t.id === id)?.name || id).join(', ');
+    return `<section class="chapters"><h3>Campagnes passées</h3><ul class="rows">${gang.chapters.map(c => `<li>
+        <div class="split"><strong>${esc(c.name)}</strong><span class="muted">${new Date(c.at).toLocaleDateString('fr-FR')}</span></div>
+        <small>${c.battles} bataille${c.battles > 1 ? 's' : ''} : ${c.wins} V, ${c.losses} D, ${c.draws} É · ${c.ooa} mis Hors de Combat · ${c.territories} territoire${c.territories > 1 ? 's' : ''} · réputation ${c.reputation} · richesse ${num(c.wealth)}</small>
+        ${c.triumphs.length ? `<small>🏆 ${esc(names(c.triumphs))}</small>` : ''}</li>`).reverse().join('')}</ul></section>`;
 }
 
 function history(state) {

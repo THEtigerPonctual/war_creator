@@ -45,6 +45,9 @@ class NecromundaCampaign
             'advance' => $this->advance($gang, $p),
             'promote_leader' => $this->promoteLeader($gang, $p),
             'adjust' => $this->adjust($gang, $p),
+            'new_campaign' => $this->newCampaign($gang, $p),
+            'rehire' => $this->rehire($gang, $p),
+            'legacy_xp' => $this->legacyXp($gang, $p),
             'undo' => $this->undo($gang),
             default => throw new RuntimeException("Action Necromunda inconnue : {$op}", 400),
         };
@@ -78,6 +81,7 @@ class NecromundaCampaign
             throw new RuntimeException("Un animal s'achète depuis l'armurerie de son propriétaire.", 400);
         }
         $fighter = $this->newFighter($gang, $type['id'], $p);
+        $this->requireHeir($gang, $fighter);
         $cost = $this->gangs->baseCost($gang, $fighter);
         $this->payRecruit($gang, $fighter, $cost);
         $gang['fighters'][] = $fighter;
@@ -88,6 +92,7 @@ class NecromundaCampaign
     {
         $custom = $this->gangs->normalizeCustom($p);
         $fighter = $this->newFighter($gang, 'custom', ['custom' => $custom, 'name' => $custom['name']]);
+        $this->requireHeir($gang, $fighter);
         $this->payRecruit($gang, $fighter, $custom['cost']);
         $gang['fighters'][] = $fighter;
         return "{$fighter['name']} rejoint le gang ({$custom['cost']} crédits).";
@@ -128,6 +133,7 @@ class NecromundaCampaign
         if (NecromundaGang::is($copy, 'Leader')) {
             throw new RuntimeException('Un gang ne peut avoir qu\'un seul Chef.', 400);
         }
+        $this->requireOwnChoice($gang, $copy);
         $copy['uid'] = NecromundaGang::uid('f');
         $copy['name'] .= ' (copie)';
         foreach ($copy['equipment'] as &$item) {
@@ -141,16 +147,22 @@ class NecromundaCampaign
     private function updateFighter(array &$gang, array $p): string
     {
         $fighter = &$gang['fighters'][$this->indexOf($gang, $p)];
-        foreach (['name', 'notes', 'owner'] as $key) {
+        foreach (['name', 'notes'] as $key) {
             if (isset($p[$key])) {
                 $fighter[$key] = $p[$key];
             }
         }
         $creation = $gang['phase'] === 'creation';
+        if (array_intersect_key($p, array_flip(['profile', 'legacy', 'archetype', 'specialization', 'start_skill', 'owner'])) !== []) {
+            $this->requireOwnChoice($gang, $fighter);
+        }
         foreach (['profile', 'legacy', 'archetype'] as $key) {
             if (isset($p[$key]) && ($creation || $gang['market'] !== null)) {
                 $fighter[$key] = $p[$key];
             }
+        }
+        if (isset($p['owner'])) {
+            $fighter['owner'] = $p['owner'];
         }
         if (isset($p['specialization']) && ($creation || $fighter['specialization'] === null)) {
             $fighter['specialization'] = $p['specialization'];
@@ -169,6 +181,9 @@ class NecromundaCampaign
         $index = $this->indexOf($gang, $p);
         $fighter = $gang['fighters'][$index];
         if ($gang['phase'] === 'creation') {
+            if ($fighter['owner'] !== null) {
+                $this->requireOwnChoice($gang, $fighter);
+            }
             array_splice($gang['fighters'], $index, 1);
             $gang['fighters'] = array_values(array_filter($gang['fighters'], static fn(array $f): bool => $f['owner'] !== $fighter['uid']));
             return "{$fighter['name']} retiré de la liste.";
@@ -181,6 +196,7 @@ class NecromundaCampaign
     {
         $fighter = &$gang['fighters'][$this->indexOf($gang, $p)];
         $id = (string)($p['id'] ?? '');
+        $this->requireOwnChoice($gang, $fighter);
         $before = $this->gangs->baseCost($gang, $fighter);
         if (in_array($id, $fighter[$key], true)) {
             if ($gang['phase'] !== 'creation') {
@@ -233,7 +249,7 @@ class NecromundaCampaign
             return "{$item['name']} acheté pour {$fighter['name']}.";
         }
 
-        $owned = ['uid' => NecromundaGang::uid('i'), 'id' => $item['id'], 'list' => $listId, 'upgrades' => NecromundaGang::list($p['upgrades'] ?? [], false), 'fresh' => !$creation];
+        $owned = ['uid' => NecromundaGang::uid('i'), 'id' => $item['id'], 'list' => $listId, 'upgrades' => NecromundaGang::list($p['upgrades'] ?? [], false), 'fresh' => !$creation || NecromundaGang::refounding($gang)];
         if (!$creation) {
             if ($listId === 'trading_post') {
                 $this->spendTp($gang, $this->gangs->itemTp($owned));
@@ -257,6 +273,7 @@ class NecromundaCampaign
             if ($gang['phase'] !== 'creation') {
                 throw new RuntimeException('Cette munition est déjà achetée.', 400);
             }
+            $this->requireNewItem($gang, $item);
             $item['upgrades'] = array_values(array_diff($item['upgrades'], [$upgrade]));
             return 'Option retirée.';
         }
@@ -295,6 +312,7 @@ class NecromundaCampaign
         foreach ($gang['fighters'] as &$fighter) {
             foreach ($fighter['equipment'] as $i => $owned) {
                 if ($owned['uid'] === $uid) {
+                    $this->requireNewItem($gang, $owned);
                     array_splice($fighter['equipment'], $i, 1);
                     return $this->itemName($owned) . ' retiré.';
                 }
@@ -312,8 +330,9 @@ class NecromundaCampaign
             $this->requireMarket($gang);
         }
         $owned = $this->itemRef($gang, $uid);
+        $this->requireNewItem($gang, $owned);
         $item = $this->repo->item($owned['id'], $owned['list']);
-        if ($to === 'stash' && $owned['fresh'] && !$gang['settings']['free_edit']) {
+        if ($to === 'stash' && $owned['fresh'] && $gang['phase'] !== 'creation' && !$gang['settings']['free_edit']) {
             throw new RuntimeException("{$item['name']} vient d'être acheté : il ne peut pas aller dans la réserve pendant cet après-cycle (FAQ 09/2026).", 400);
         }
         if ($to !== 'stash') {
@@ -350,19 +369,32 @@ class NecromundaCampaign
         }
         $this->checkpoint($gang, 'Lancement de la campagne');
         $left = $this->gangs->creditsLeft($gang);
+        $this->lines[] = "{$left} crédits non dépensés versés à la réserve.";
+        $this->leaveVeterans($gang);
+        $this->clearFresh($gang);
+        $this->openCampaign($gang, $p, $left);
+        return 'La campagne commence !';
+    }
+
+    /** Premier cycle : réglages, crédits et territoires de départ. */
+    private function openCampaign(array &$gang, array $p, int $credits): void
+    {
         $settings = is_array($p['settings'] ?? null) ? $p['settings'] : [];
         $gang['settings'] = array_merge($gang['settings'], array_intersect_key($settings, array_flip(['campaign_name', 'occupation_cycles', 'takeover_cycles'])));
         $gang['phase'] = 'occupation';
         $gang['cycle'] = 1;
-        $gang['credits'] = $left;
+        $gang['credits'] = $credits;
         $home = $gang['gang_id'] === 'spyre_hunting' ? 'spyrer_base_camp' : 'settlement';
         $gang['territories'] = [['uid' => NecromundaGang::uid('t'), 'id' => $home]];
-        $this->lines[] = "{$left} crédits non dépensés versés à la réserve.";
         $second = $this->territoryFrom((string)($p['territory'] ?? 'random'));
         $gang['territories'][] = ['uid' => NecromundaGang::uid('t'), 'id' => $second['id']];
         $this->lines[] = "Territoires de départ : {$this->repo->territory($home)['name']} et {$second['name']}.";
+        if (($gang['carry']['triumph'] ?? '') === 'dominator') {
+            $extra = $this->territoryFrom('random');
+            $gang['territories'][] = ['uid' => NecromundaGang::uid('t'), 'id' => $extra['id']];
+            $this->lines[] = "Bonus Dominator : territoire supplémentaire, {$extra['name']}.";
+        }
         $this->log($gang, 'start', 'Début de campagne', '');
-        return 'La campagne commence !';
     }
 
     private function battle(array &$gang, array $p): string
@@ -513,6 +545,9 @@ class NecromundaCampaign
     public function cancelArbiterBattle(array $rawGang, int $ref, array $delta): array
     {
         $gang = $this->gangs->normalize($rawGang);
+        if ($gang['chapters'] !== [] && !in_array($ref, array_column($gang['log'], 'ref'), true)) {
+            throw new RuntimeException("{$gang['name']} est passé à une autre campagne : cette bataille ne peut plus être annulée.", 409);
+        }
         foreach ($delta['gained'] as $uid => $id) {
             $index = array_search($uid, array_column($gang['territories'], 'uid'), true);
             if ($index === false) {
@@ -930,16 +965,9 @@ class NecromundaCampaign
         $this->checkpoint($gang, "Clôture du cycle {$gang['cycle']}");
         foreach ($gang['fighters'] as &$fighter) {
             $fighter['status'] = $fighter['status'] === 'recovery' ? 'active' : $fighter['status'];
-            foreach ($fighter['equipment'] as &$item) {
-                $item['fresh'] = false;
-            }
-            unset($item);
         }
         unset($fighter);
-        foreach ($gang['stash'] as &$item) {
-            $item['fresh'] = false;
-        }
-        unset($item);
+        $this->clearFresh($gang);
         $closed = $gang['cycle'];
         $gang['market'] = null;
         $gang['cycle']++;
@@ -1059,6 +1087,14 @@ class NecromundaCampaign
         if (!in_array($fighter['uid'], $this->gangs->leaderCandidates($gang), true)) {
             throw new RuntimeException('Un autre combattant est prioritaire pour devenir chef.', 400);
         }
+        $this->crown($gang, $fighter);
+        $this->lines[] = "{$fighter['name']} prend la tête du gang.";
+        $this->log($gang, 'leader', 'Nouveau chef', '');
+        return "{$fighter['name']} est le nouveau chef.";
+    }
+
+    private function crown(array $gang, array &$fighter): void
+    {
         $fighter['subtypes'] = array_values(array_unique(array_merge(
             array_diff($fighter['subtypes'], ['Loner', 'Champion', 'Ganger', 'Prospect']),
             ['Leader']
@@ -1070,9 +1106,6 @@ class NecromundaCampaign
                 break;
             }
         }
-        $this->lines[] = "{$fighter['name']} prend la tête du gang.";
-        $this->log($gang, 'leader', 'Nouveau chef', '');
-        return "{$fighter['name']} est le nouveau chef.";
     }
 
     /** Correction manuelle (arbitre, objet spécial, erreur de saisie), toujours notée dans l'historique. */
@@ -1134,7 +1167,227 @@ class NecromundaCampaign
         return "Étape annulée : {$label}.";
     }
 
+    // ------------------------------------------------------------------ Campagne suivante
+
+    /**
+     * Passe à la campagne suivante en archivant celle qui s'achève.
+     * « enduring » : règle officielle, le gang est refondé et reprend ses anciens au prix fort.
+     * « keep » : règle maison, combattants, réserve et crédits restent en place.
+     */
+    private function newCampaign(array &$gang, array $p): string
+    {
+        if ($gang['phase'] !== 'ended') {
+            throw new RuntimeException('Terminez d\'abord la campagne en cours.', 400);
+        }
+        $rules = $this->repo->rules();
+        $bonus = (string)($p['bonus'] ?? '');
+        $known = array_column($rules['triumphs'], 'name', 'id');
+        if ($bonus !== '' && !isset($known[$bonus])) {
+            throw new RuntimeException('Triomphe inconnu.', 400);
+        }
+        $won = array_values(array_unique(array_intersect([...NecromundaGang::list($p['triumphs'] ?? [], false), $bonus], array_keys($known))));
+        $keep = ($p['mode'] ?? '') === 'keep';
+        $evaluation = $this->gangs->evaluate($gang);
+        if ($keep && $evaluation['errors'] !== []) {
+            throw new RuntimeException('Corrigez le gang avant de continuer : ' . $evaluation['errors'][0], 400);
+        }
+        $this->checkpoint($gang, 'Passage à une nouvelle campagne');
+
+        $name = $gang['settings']['campaign_name'] ?: 'Campagne ' . (count($gang['chapters']) + 1);
+        $gang['chapters'][] = [
+            'name' => $name, 'at' => gmdate('Y-m-d\TH:i:s\Z'), 'cycles' => $gang['cycle'], 'triumphs' => $won,
+            'territories' => count($gang['territories']), 'reputation' => $evaluation['reputation'],
+            'wealth' => $evaluation['wealth'], 'rating' => $evaluation['rating'],
+        ] + $gang['totals'];
+        $this->lines[] = $won === [] ? 'Aucun Triomphe.' : 'Triomphes : ' . implode(', ', array_map(static fn(string $id): string => $known[$id], $won)) . '.';
+        $this->log($gang, 'chapter', "Fin de « {$name} »", '');
+        foreach ($gang['log'] as &$entry) {
+            // L'arbitre de l'ancienne campagne n'a plus la main sur ces batailles.
+            unset($entry['ref'], $entry['reported']);
+        }
+        unset($entry);
+        $this->stampMemorial($gang, $name);
+
+        $start = $rules['next_campaign'];
+        $gang['carry'] = ['triumph' => $bonus, 'xp' => $bonus === 'slaughterer' ? $start['xp'] : 0];
+        $gang['reputation'] = $rules['creation']['reputation'] + ($bonus === 'warmonger' ? $start['reputation'] : 0);
+        $gang['totals'] = [];
+        $gang['tactics'] = [];
+        $gang['territories'] = [];
+        $gang['settings']['campaign_name'] = '';
+        foreach ($gang['fighters'] as &$fighter) {
+            $fighter = ['status' => 'active', 'ransom' => 0, 'veteran' => true] + $fighter;
+        }
+        unset($fighter);
+        $extra = $bonus === 'creditor' ? $start['credits'] : 0;
+        $this->lines = $bonus === '' ? [] : ["Bonus {$known[$bonus]} retenu pour cette campagne."];
+        if ($keep) {
+            $this->lines[] = 'Combattants, réserve et crédits conservés.';
+            $this->openCampaign($gang, $p, $gang['credits'] + $extra);
+            return 'La nouvelle campagne commence !';
+        }
+
+        $gang['phase'] = 'creation';
+        $gang['cycle'] = 1;
+        $gang['credits'] = 0;
+        $gang['stash'] = [];
+        $gang['settings']['budget'] = $rules['creation']['budget'] + $extra;
+        $gone = [];
+        foreach ($gang['fighters'] as $fighter) {
+            if (NecromundaGang::is($fighter, 'Leader')) {
+                $gone[] = $fighter['uid'];
+                $this->remember($gang, $fighter, 'Se retire, son histoire est écrite', $name);
+                $this->lines[] = "{$fighter['name']} se retire. Un vétéran doit prendre sa place.";
+            }
+        }
+        // Un animal suit son propriétaire ; sans propriétaire présent, il ne peut pas être repris.
+        $staying = array_diff(array_column($gang['fighters'], 'uid'), $gone);
+        $gang['veterans'] = array_values(array_filter($gang['fighters'], static fn(array $f): bool =>
+            in_array($f['uid'], $staying, true)
+            && (NecromundaGang::is($f, 'Pet') ? in_array($f['owner'], $staying, true) : true)));
+        $gang['fighters'] = [];
+        return 'Le gang se refonde : reprenez ses vétérans.';
+    }
+
+    /** Reprend un vétéran à sa valeur, avec son équipement, ses compétences, son XP et ses séquelles. */
+    private function rehire(array &$gang, array $p): string
+    {
+        if (!NecromundaGang::refounding($gang)) {
+            throw new RuntimeException('Les vétérans se reprennent pendant la refondation du gang.', 400);
+        }
+        $uid = (string)($p['uid'] ?? '');
+        $asLeader = !empty($p['leader']);
+        if ($asLeader && !in_array($uid, $this->gangs->heirs($gang), true)) {
+            throw new RuntimeException('Un autre combattant est prioritaire pour devenir chef.', 400);
+        }
+        $present = array_column($gang['fighters'], 'uid');
+        if (!in_array($uid, $present, true)) {
+            $veteran = $gang['veterans'][$this->indexOf(['fighters' => $gang['veterans']], ['uid' => $uid])];
+            if ($veteran['owner'] !== null) {
+                throw new RuntimeException('Un animal revient avec son propriétaire.', 400);
+            }
+            $gang['fighters'][] = $veteran;
+            foreach ($gang['veterans'] as $other) {
+                if ($other['owner'] === $uid) {
+                    $gang['fighters'][] = $other;
+                }
+            }
+        } elseif (!$asLeader) {
+            throw new RuntimeException('Ce vétéran a déjà rejoint le gang.', 400);
+        }
+        $fighter = &$gang['fighters'][$this->indexOf($gang, ['uid' => $uid])];
+        if ($asLeader) {
+            $this->crown($gang, $fighter);
+            return "{$fighter['name']} prend la tête du gang.";
+        }
+        return "{$fighter['name']} reprend du service.";
+    }
+
+    /** Bonus Slaughterer : XP répartie entre les vétérans une fois le gang refondé. */
+    private function legacyXp(array &$gang, array $p): string
+    {
+        $left = $gang['carry']['xp'] ?? 0;
+        if ($left === 0 || in_array($gang['phase'], ['creation', 'ended'], true)) {
+            throw new RuntimeException('Aucune XP de Triomphe à répartir.', 400);
+        }
+        $max = $this->repo->rules()['next_campaign']['xp_each'];
+        $given = [];
+        foreach (NecromundaGang::list($p['fighters'] ?? []) as $row) {
+            $xp = (int)($row['xp'] ?? 0);
+            $index = $this->indexOf($gang, $row);
+            if ($xp < 0 || $xp > $max || isset($given[$index])) {
+                throw new RuntimeException("Entre 0 et {$max} XP par vétéran.", 400);
+            }
+            if ($xp > 0 && !$gang['fighters'][$index]['veteran']) {
+                throw new RuntimeException("{$gang['fighters'][$index]['name']} n'est pas un vétéran.", 400);
+            }
+            $given[$index] = $xp;
+        }
+        $sum = array_sum($given);
+        if ($sum === 0 || $sum > $left) {
+            throw new RuntimeException("Répartissez entre 1 et {$left} XP.", 400);
+        }
+        $this->checkpoint($gang, 'XP de Triomphe');
+        foreach (array_filter($given) as $index => $xp) {
+            $gang['fighters'][$index]['xp'] += $xp;
+            $this->lines[] = "{$gang['fighters'][$index]['name']} gagne {$xp} XP.";
+        }
+        $gang['carry']['xp'] = 0;
+        $this->log($gang, 'legacy', 'XP du Triomphe Slaughterer', '');
+        return "{$sum} XP réparties.";
+    }
+
+    /** Les vétérans qui n'ont pas été repris entrent au mémorial. */
+    private function leaveVeterans(array &$gang): void
+    {
+        $present = array_column($gang['fighters'], 'uid');
+        $names = [];
+        foreach ($gang['veterans'] as $veteran) {
+            if (!in_array($veteran['uid'], $present, true) && $veteran['owner'] === null) {
+                $this->remember($gang, $veteran, 'N\'a pas suivi le gang', end($gang['chapters'])['name'] ?? '');
+                $names[] = $veteran['name'];
+            }
+        }
+        if ($names !== []) {
+            $this->lines[] = 'Ont quitté le gang : ' . implode(', ', $names) . '.';
+        }
+        $gang['veterans'] = [];
+    }
+
+    private function remember(array &$gang, array $fighter, string $cause, string $campaign): void
+    {
+        $last = end($gang['chapters']);
+        $gang['memorial'][] = [
+            'name' => $fighter['name'], 'type' => $this->gangs->typeOf($gang, $fighter)['name'], 'xp' => $fighter['xp'],
+            'kills' => $fighter['kills'], 'cycle' => $campaign !== '' && $last !== false ? $last['cycles'] : $gang['cycle'],
+            'cause' => $cause, 'campaign' => $campaign,
+        ];
+    }
+
+    private function stampMemorial(array &$gang, string $campaign): void
+    {
+        foreach ($gang['memorial'] as &$entry) {
+            $entry['campaign'] = $entry['campaign'] ?: $campaign;
+        }
+    }
+
+    private function requireHeir(array $gang, array $fighter): void
+    {
+        if (NecromundaGang::is($fighter, 'Leader') && $this->gangs->heirs($gang) !== []) {
+            throw new RuntimeException('Le chef d\'un gang refondé se choisit parmi ses vétérans.', 400);
+        }
+    }
+
+    /** Un vétéran revient tel quel : ses choix passés ne se refont pas pendant la refondation. */
+    private function requireOwnChoice(array $gang, array $fighter): void
+    {
+        if ($fighter['veteran'] && NecromundaGang::refounding($gang)) {
+            throw new RuntimeException("{$fighter['name']} est un vétéran : il revient tel quel.", 400);
+        }
+    }
+
+    private function requireNewItem(array $gang, array $owned): void
+    {
+        if (!$owned['fresh'] && NecromundaGang::refounding($gang)) {
+            throw new RuntimeException('Un vétéran garde son équipement jusqu\'au premier après-cycle.', 400);
+        }
+    }
+
     // ------------------------------------------------------------------ Outils
+
+    private function clearFresh(array &$gang): void
+    {
+        foreach ($gang['fighters'] as &$fighter) {
+            foreach ($fighter['equipment'] as &$item) {
+                $item['fresh'] = false;
+            }
+            unset($item);
+        }
+        unset($fighter);
+        foreach ($gang['stash'] as &$item) {
+            $item['fresh'] = false;
+        }
+    }
 
     private function checkpoint(array &$gang, string $label): void
     {
@@ -1197,10 +1450,7 @@ class NecromundaCampaign
                 $gang['stash'][] = $item;
             }
         }
-        $gang['memorial'][] = [
-            'name' => $fighter['name'], 'type' => $this->gangs->typeOf($gang, $fighter)['name'], 'xp' => $fighter['xp'],
-            'kills' => $fighter['kills'], 'cycle' => $gang['cycle'], 'cause' => $cause,
-        ];
+        $this->remember($gang, $fighter, $cause, '');
         array_splice($gang['fighters'], $index, 1);
         $this->lines[] = "{$fighter['name']} quitte le gang : {$cause}.";
     }

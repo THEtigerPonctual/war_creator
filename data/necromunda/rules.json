@@ -1426,29 +1426,40 @@
   {
    "id": "dominator",
    "name": "Dominator",
-   "fr": "Territoires tenus"
+   "fr": "Territoires tenus",
+   "bonus": "un territoire de plus au départ"
   },
   {
    "id": "slaughterer",
    "name": "Slaughterer",
-   "fr": "Ennemis mis Hors de Combat"
+   "fr": "Ennemis mis Hors de Combat",
+   "bonus": "9 XP à répartir entre les vétérans, 3 au plus chacun"
   },
   {
    "id": "creditor",
    "name": "Creditor",
-   "fr": "Richesse"
+   "fr": "Richesse",
+   "bonus": "100 crédits de plus"
   },
   {
    "id": "warmonger",
    "name": "Warmonger",
-   "fr": "Batailles livrées"
+   "fr": "Batailles livrées",
+   "bonus": "+2 réputation, et choix d'attaquer ou de défendre à la première bataille"
   },
   {
    "id": "powerbroker",
    "name": "Powerbroker",
-   "fr": "Réputation"
+   "fr": "Réputation",
+   "bonus": "un Suiveur gratuit : Ammo-Jack, Dome Runner, Hive Watcher, Rogue Doc ou Slopper"
   }
  ],
+ "next_campaign": {
+  "credits": 100,
+  "reputation": 2,
+  "xp": 9,
+  "xp_each": 3
+ },
  "wyrd_powers": {
   "generic": [
    "Force Blast",

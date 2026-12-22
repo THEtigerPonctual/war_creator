@@ -283,6 +283,14 @@ async function equipOp(name, params) {
 
 // ------------------------------------------------------------------ Actions
 
+/** Le gang ouvert devient une copie, enregistrée à part ; l'original reste tel quel sur le compte. */
+function detach() {
+    state.gang.id = '';
+    state.gang.is_public = false;
+    Object.assign(state, { revision: 0, owner: true, author: '', sync: 'dirty', campaign: null });
+    return save();
+}
+
 /** Enregistre puis referme le gang ouvert. */
 async function leaveGang() {
     if (state.gang) {
@@ -315,13 +323,7 @@ const actions = {
     },
     'open-gang': d => openGang(d.id),
     'reload-gang': async () => { closeModal(); clearDraft(); await openGang(state.gang.id); },
-    'copy-gang': () => {
-        closeModal();
-        state.gang.id = '';
-        state.gang.is_public = false;
-        Object.assign(state, { revision: 0, owner: true, author: '', sync: 'dirty', campaign: null });
-        return save();
-    },
+    'copy-gang': () => { closeModal(); return detach(); },
     'delete-gang': async d => {
         state.gangs = (await call('necro_delete', { id: d.id })).gangs;
         showToast('Gang supprimé.');
@@ -364,6 +366,9 @@ const actions = {
     'advance-form': d => advanceModal(d.uid),
     'roll-advance': d => advanceModal(d.uid, String(d6() + d6())),
     'promote-leader': d => op('promote_leader', { uid: d.uid }),
+    rehire: d => op('rehire', { uid: d.uid, leader: !!d.leader }),
+    'next-campaign-form': () => openModal('Nouvelle campagne', forms.nextCampaignForm(state)),
+    'legacy-form': () => openModal('XP de Triomphe', forms.legacyForm(state)),
     'adjust-form': () => openModal('Ajustement manuel', forms.adjustForm(state)),
     'use-tactic': d => op('adjust', { use_tactic: d.name, reason: 'tactique jouée' }),
     undo: () => op('undo'),
@@ -418,6 +423,13 @@ const changes = {
             row.querySelector('.action-extra').innerHTML = forms.actionExtra(state, row.dataset.uid, 'bionics', el.value);
         }
     },
+    'next-mode': el => { el.form.querySelector('[data-start]').hidden = el.value !== 'keep'; },
+    'next-triumph': el => {
+        const won = new FormData(el.form).getAll('triumphs');
+        const { bonus } = el.form;
+        bonus.innerHTML = forms.bonusOptions(state, won, bonus.value || won[0]);
+        el.form.querySelector('[data-bonus]').hidden = !won.length;
+    },
     advance: el => {
         const form = el.closest('form');
         advanceModal(form.dataset.uid, form.roll.value, el.name === 'choice' ? el.value : '');
@@ -457,6 +469,24 @@ const submits = {
         const { uid } = form.dataset;
         if (!await op('advance', { uid, ...Object.fromEntries(new FormData(form)) })) return;
         if (state.ev.fighters[uid].pending) advanceModal(uid); else closeModal();
+    },
+    'next-campaign': async form => {
+        const values = new FormData(form);
+        const { mode, bonus, territory, campaign_name, occupation_cycles, takeover_cycles, copy } = Object.fromEntries(values);
+        // La copie part de l'état enregistré : l'original garde ses derniers changements.
+        if (copy && state.sync === 'dirty') await save(true);
+        if (copy && state.sync !== 'saved') return;
+        const settings = { campaign_name, occupation_cycles, takeover_cycles };
+        const data = await op('new_campaign', { mode, bonus: bonus || '', triumphs: values.getAll('triumphs'), territory, settings });
+        if (!data) return;
+        report(data.message, data);
+        state.tab = 'fighters';
+        if (copy) await detach(); else render();
+    },
+    legacy: async form => {
+        const fighters = [...new FormData(form)].map(([uid, xp]) => ({ uid, xp: Number(xp) }));
+        const data = await op('legacy_xp', { fighters });
+        if (data) closeModal();
     },
     adjust: async form => {
         if (await op('adjust', Object.fromEntries(new FormData(form)))) closeModal();
