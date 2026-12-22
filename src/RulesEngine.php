@@ -388,6 +388,9 @@ class RulesEngine
             $uid = $e['unit_id'];
             $unitCounts[$uid] = ($unitCounts[$uid] ?? 0) + 1;
 
+            if (!CostCalculator::unitInEdition($def, (string)($edition['id'] ?? ''))) {
+                $errors[] = "« {$e['name']} » n'existe pas en {$edition['name']} : retirez cette unité ou changez de version.";
+            }
             if ($e['is_special_character'] && !$allowSpecialChars) {
                 $errors[] = "Héros Épique « {$e['name']} » : cochez « Héros Épiques » pour l'autoriser dans la force.";
             }

@@ -4,7 +4,8 @@ declare(strict_types=1);
 /**
  * Génère les 8 armées officielles Warhammer 40,000 dans data/armies_40k/
  * ainsi que data/armies_40k_index.json.
- * Chaque unité comporte un profil classique (V4/V5) et un profil moderne (V10).
+ * Chaque unité comporte un profil moderne (V10) et, si elle existait, sa fiche V4/V5
+ * (clé « classic », voir data_40k_classic.php).
  */
 
 $baseDir = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data';
@@ -156,7 +157,7 @@ $armies = [
         'game_system' => 'w40k',
         'name' => 'Space Marines (Adeptus Astartes)',
         'name_en' => 'Space Marines',
-        'book' => 'Codex : Space Marines (V4/V5 & V10)',
+        'book' => 'Codex : Space Marines (V5 — 2008, V10 — 2023)',
         'year' => 2023,
         'era_2003' => false,
         'is_special_army' => false,
@@ -318,7 +319,7 @@ $armies = [
         'game_system' => 'w40k',
         'name' => 'Astra Militarum (Garde Impériale)',
         'name_en' => 'Astra Militarum',
-        'book' => 'Codex : Astra Militarum / Garde Impériale',
+        'book' => 'Codex : Garde Impériale (V5 — 2009), Astra Militarum (V10)',
         'year' => 2023,
         'era_2003' => false,
         'is_special_army' => false,
@@ -429,7 +430,7 @@ $armies = [
         'game_system' => 'w40k',
         'name' => 'Space Marines du Chaos',
         'name_en' => 'Chaos Space Marines',
-        'book' => 'Codex : Space Marines du Chaos',
+        'book' => 'Codex : Space Marines du Chaos (V4 — 2007, V10 — 2024)',
         'year' => 2024,
         'era_2003' => false,
         'is_special_army' => false,
@@ -531,7 +532,7 @@ $armies = [
         'game_system' => 'w40k',
         'name' => 'Orks (La Waaagh!)',
         'name_en' => 'Orks',
-        'book' => 'Codex : Orks',
+        'book' => 'Codex : Orks (V5 — 2008, V10 — 2024)',
         'year' => 2024,
         'era_2003' => false,
         'is_special_army' => false,
@@ -625,7 +626,7 @@ $armies = [
         'game_system' => 'w40k',
         'name' => 'Aeldari (Eldars des Vaisseaux-Mondes)',
         'name_en' => 'Aeldari',
-        'book' => 'Codex : Aeldari / Eldars',
+        'book' => 'Codex : Eldars (V4 — 2006), Aeldari (V10)',
         'year' => 2023,
         'era_2003' => false,
         'is_special_army' => false,
@@ -718,7 +719,7 @@ $armies = [
         'game_system' => 'w40k',
         'name' => 'Tyranides (Flottes-Ruches)',
         'name_en' => 'Tyranids',
-        'book' => 'Codex : Tyranides',
+        'book' => 'Codex : Tyranides (V5 — 2010, V10 — 2023)',
         'year' => 2023,
         'era_2003' => false,
         'is_special_army' => false,
@@ -810,7 +811,7 @@ $armies = [
         'game_system' => 'w40k',
         'name' => 'Nécrons (Dynasties Éveillées)',
         'name_en' => 'Necrons',
-        'book' => 'Codex : Nécrons',
+        'book' => 'Codex : Nécrons (V5 — 2011, V10 — 2023)',
         'year' => 2023,
         'era_2003' => false,
         'is_special_army' => false,
@@ -892,7 +893,7 @@ $armies = [
         'game_system' => 'w40k',
         'name' => "Empire T'au (Le Bien Suprême)",
         'name_en' => "T'au Empire",
-        'book' => "Codex : Empire T'au",
+        'book' => "Codex : Empire Tau (V4 — 2006), T'au (V10 — 2024)",
         'year' => 2024,
         'era_2003' => false,
         'is_special_army' => false,
@@ -1079,15 +1080,8 @@ $v10Data = [
     'tyr_exocrine' => ['points' => [1 => 140]],
 ];
 
-// En V4/V5 un véhicule n'a ni Endurance, ni PV, ni Commandement, ni sauvegarde : seul son Blindage compte.
-$classicWalkers = ['sm_dreadnought', 'am_sentinels', 'csm_forgefiend'];
-$classicArmour = [
-    'sm_dreadnought' => '12/12/10',
-    'csm_forgefiend' => '12/12/10',
-    'csm_rhino' => '11/11/10',
-    'nec_doomsday_ark' => '11/11/11',
-    'ork_battlewagon' => '14/12/10',
-];
+$classicData = require __DIR__ . DIRECTORY_SEPARATOR . 'data_40k_classic.php';
+$classicFields = ['CC', 'CT', 'F', 'E', 'PV', 'I', 'A', 'Cd', 'Svg', 'Inv'];
 
 foreach ($armies as &$armyRef) {
     foreach ($armyRef['units'] as &$unitRef) {
@@ -1116,24 +1110,61 @@ foreach ($armies as &$armyRef) {
             throw new RuntimeException("Option V10 inconnue : {$uid}");
         }
 
-        $isVehicle = $unitRef['is_war_machine'] || $unitRef['profiles'][0]['CC'] === '-';
-        if ($isVehicle) {
-            $blank = in_array($uid, $classicWalkers, true)
-                ? ['E', 'PV', 'Cd']
-                : ['CC', 'F', 'E', 'PV', 'I', 'A', 'Cd'];
-            foreach ($blank as $field) {
+        $classic = $classicData[$uid] ?? null;
+        $unitRef['profiles'][0]['name'] = preg_replace('/ \(Bl\. [^)]*\)/', '', $unitRef['profiles'][0]['name']);
+        if ($classic === null) {
+            // Unité postérieure à la V5 : V10 uniquement, sans profil classique
+            $unitRef['editions'] = ['w40k_v10'];
+            $unitRef['base_cost'] = $tiers[0]['cost'];
+            $unitRef['model_cost'] = 0;
+            foreach ($classicFields as $field) {
                 $unitRef['profiles'][0][$field] = '-';
             }
-            $unitRef['profiles'][0]['Svg'] = '';
-            $unitRef['profiles'][0]['Inv'] = '';
-            if (isset($classicArmour[$uid])) {
-                $unitRef['profiles'][0]['name'] .= " (Bl. {$classicArmour[$uid]})";
-            }
+            continue;
         }
+        unset($classicData[$uid]);
+
+        $slot = $classic['slot'] ?? $unitRef['slot'];
+        $size = $classic['size'] ?? [1, 1];
+        $move = $classic['move'] ?? (isset($classic['armour']) ? '12"' : '6"');
+        $unitRef['base_cost'] = $classic['base'] ?? 0;
+        $unitRef['model_cost'] = $classic['model'] ?? 0;
+        $unitRef['profiles'][0] = ['M' => $move] + array_combine($classicFields, $classic['profile']) + $unitRef['profiles'][0];
+        $unitRef['profiles'][0] = ['name' => $unitRef['profiles'][0]['name']] + $unitRef['profiles'][0];
+
+        $profiles = [$unitRef['profiles'][0]];
+        $profiles[0]['name'] = $classic['name'] . (isset($classic['armour']) ? " (Bl. {$classic['armour']})" : '');
+        foreach ($classic['extra_profiles'] ?? [] as $extraName => $extra) {
+            $profiles[] = ['name' => $extraName, 'M' => '6"'] + array_combine($classicFields, $extra) + ['PU' => '1'];
+        }
+        $magic = $unitRef['magic'];
+        $magic['max_level'] = isset($classic['psyker_upgrade']) ? 2 : $magic['base_level'];
+        $magic['level_upgrade_cost'] = $classic['psyker_upgrade'] ?? 0;
+        $unitRef['classic'] = [
+            'name' => $classic['name'],
+            'slot' => $slot,
+            'slot_weights' => [$slot => 1],
+            'counts_toward_core' => $slot === 'troops',
+            'min_size' => $size[0],
+            'max_size' => $size[1],
+            'variable_size' => $size[0] !== $size[1],
+            'profiles' => $profiles,
+            'rules' => $classic['rules'] ?? [],
+            'default_equipment' => $classic['equipment'],
+            'option_groups' => $classic['options'] ?? [],
+            'command_group' => $classic['command'] ?? [],
+            'magic' => $magic,
+            // Les Améliorations du catalogue sont des règles V10
+            'magic_allowance' => 0,
+            'allowed_magic_categories' => [],
+        ];
     }
     unset($unitRef);
 }
 unset($armyRef);
+if ($classicData !== []) {
+    throw new RuntimeException('Fiches V4/V5 sans unité : ' . implode(', ', array_keys($classicData)));
+}
 
 $index = [];
 foreach ($armies as $army) {

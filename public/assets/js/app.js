@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, unitCostLabel } from './unit_editor.js?v=8.2';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, unitInEdition, unitCostLabel } from './unit_editor.js?v=8.2';
 import {
     closeModal,
     showToast,
@@ -1109,7 +1109,7 @@ function renderCatalog() {
         ? (state.mercenaries || [])
         : (q.length >= 2 && filter === 'all' ? [...state.army.units, ...(state.mercenaries || [])] : state.army.units);
 
-    const units = sourcePool.filter(u => {
+    const units = sourcePool.filter(u => unitInEdition(u, state.roster.edition_id)).map(u => unitForEdition(u, state.roster.edition_id)).filter(u => {
         const effSlot = effectiveCatalogSlot(u);
         if (filter === 'mercenary') {
             if (u.is_special_character && !state.roster.allow_special_characters) return false;
@@ -1126,7 +1126,7 @@ function renderCatalog() {
             if (!hay.includes(q)) return false;
         }
         return true;
-    }).map(u => unitForEdition(u, state.roster.edition_id));
+    });
 
     if (units.length === 0) {
         listEl.innerHTML = `<div class="empty-state">Aucune unité dans ce filtre. ${filter === 'mercenary' ? '(Cette armée interdit les Mercenaires.)' : (filter === 'special_char' ? '' : `(Activez « ${is40k ? 'Héros Épiques' : 'Perso. Spéciaux'} » pour voir les héros nommés.)`)}</div>`;

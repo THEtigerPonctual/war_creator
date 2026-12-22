@@ -475,7 +475,7 @@
             "max_per_army": 1,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 230,
+            "base_cost": 350,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
@@ -985,7 +985,7 @@
             "is_chariot": false,
             "base_cost": 0,
             "model_cost": 7,
-            "min_size": 10,
+            "min_size": 15,
             "max_size": 40,
             "variable_size": true,
             "profiles": [
@@ -999,7 +999,7 @@
                     "PV": "1",
                     "I": "4",
                     "A": "1",
-                    "Cd": "6",
+                    "Cd": "5",
                     "Svg": "5+",
                     "Inv": "",
                     "PU": "1",
@@ -1028,21 +1028,21 @@
                     "id": "musician",
                     "name": "Musicien",
                     "name_en": "Musician",
-                    "cost": 5,
+                    "cost": 6,
                     "profiles": []
                 },
                 {
                     "id": "standard",
                     "name": "Porte-Étendard",
                     "name_en": "Standard Bearer",
-                    "cost": 10,
+                    "cost": 8,
                     "profiles": []
                 },
                 {
                     "id": "champion",
                     "name": "Brave à Crête Rouge",
                     "name_en": "Red Crested Brave",
-                    "cost": 10,
+                    "cost": 8,
                     "profiles": [
                         {
                             "name": "Brave à Crête Rouge",

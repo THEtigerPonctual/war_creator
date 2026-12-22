@@ -224,15 +224,17 @@ class ArmyGenerator
         $coreNeeded = $limits['min_core'];
         if ($mode === 'border_patrol') {
             // Au moins 1 infanterie de 10+ figs (max 25) + 1 autre unité Base
-            $infPool = array_values(array_filter($corePool, fn($u) => $u['variable_size'] && $u['max_size'] >= 10 && $u['model_cost'] <= 16 && !$u['is_chariot'] && !$u['is_war_machine']));
+            $isCheapInfantry = fn($u) => $u['variable_size'] && $u['max_size'] >= 10 && $u['model_cost'] <= 16 && !$u['is_chariot'] && !$u['is_war_machine'];
+            // Ogres : seuls les Gnoblars, qui ne comptent pas comme choix de Base, fournissent les 10 figurines exigées
+            $infPool = array_values(array_filter($corePool, $isCheapInfantry) ?: array_filter($bySlot['core'], $isCheapInfantry));
             $firstCore = $infPool[0] ?? $corePool[0] ?? null;
             if ($firstCore) {
-                $sz = max(10, min(15, (int)$firstCore['min_size'] >= 10 ? (int)$firstCore['min_size'] : 12));
+                $sz = max(10, min(15, (int)$firstCore['min_size'] >= 10 ? (int)$firstCore['min_size'] : 12), (int)$firstCore['min_size']);
                 $ce = $makeEntry($firstCore, $sz);
                 $this->addBasicCommand($ce, $firstCore, false);
                 $entries[] = $ce;
             }
-            $secondCore = $corePool[1] ?? $corePool[0] ?? null;
+            $secondCore = in_array($firstCore, $corePool, true) ? ($corePool[1] ?? $corePool[0] ?? null) : ($corePool[0] ?? null);
             if ($secondCore) {
                 $sz = $secondCore['variable_size'] ? max((int)$secondCore['min_size'], min(12, (int)$secondCore['min_size'] + 2)) : 1;
                 $ce2 = $makeEntry($secondCore, $sz);
@@ -645,7 +647,7 @@ class ArmyGenerator
         $isPatrol = ($mode === 'patrol_40k');
         $pointsLimit = $isPatrol ? max(300, min(1000, $pointsLimit)) : max(500, min(6000, $pointsLimit));
 
-        $units = array_values(array_filter($army['units'] ?? [], fn($u) => empty($u['is_special_character'])));
+        $units = array_values(array_filter($army['units'] ?? [], fn($u) => empty($u['is_special_character']) && CostCalculator::unitInEdition($u, $edId)));
         $units = array_map(fn($u) => CostCalculator::unitForEdition($u, $edId), $units);
         $bySlot = ['hq' => [], 'troops' => [], 'elites' => [], 'fast_attack' => [], 'heavy_support' => [], 'transport' => []];
         foreach ($units as $u) {
@@ -724,7 +726,7 @@ class ArmyGenerator
                 : $hqList[0];
             $tryAdd($pick, true);
             // Ajouter 1 Amélioration si budget dispo
-            if (!empty($entries) && !empty($magicItems)) {
+            if (!empty($entries) && !empty($magicItems) && $edId === 'w40k_v10') {
                 $test = $entries;
                 $test[0]['magic_items'][] = $magicItems[0]['id'];
                 if ($validate($test)['total_points'] <= $pointsLimit) {

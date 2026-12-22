@@ -1556,7 +1556,7 @@
             ],
             "default_equipment": [
                 "Arme de base",
-                "Lance de cavalerie",
+                "Lance",
                 "Armure légère",
                 "Bouclier"
             ],
@@ -2460,10 +2460,10 @@
                     "CT": "-",
                     "F": "5",
                     "E": "6",
-                    "PV": "4",
+                    "PV": "5",
                     "I": "-",
-                    "A": "-",
-                    "Cd": "-",
+                    "A": "D6",
+                    "Cd": "9",
                     "Svg": "3+",
                     "Inv": "5+",
                     "PU": "4",
@@ -2479,7 +2479,7 @@
                     "PV": "-",
                     "I": "2",
                     "A": "2",
-                    "Cd": "7",
+                    "Cd": "-",
                     "Svg": "",
                     "Inv": "",
                     "PU": "",
@@ -2513,8 +2513,8 @@
                 }
             ],
             "default_equipment": [
-                "Nightmares",
-                "Wraith"
+                "Cauchemars",
+                "Spectre"
             ],
             "option_groups": [],
             "command_group": [],
@@ -2688,28 +2688,10 @@
                 "Appel des Loups",
                 "Appel de la Tempête",
                 "Bâton d'Ébène",
-                "Cape des Ténèbres"
+                "Cape des Ténèbres",
+                "Épée de Pouvoir Impie"
             ],
-            "option_groups": [
-                {
-                    "name": "Équipement",
-                    "max": 99,
-                    "options": [
-                        {
-                            "id": "sword_of_unholy_power",
-                            "name": "Épée de Pouvoir Impie",
-                            "name_en": "Sword of Unholy Power",
-                            "cost": 40,
-                            "cost_per_model": 0,
-                            "included": false,
-                            "casting_dice": 0,
-                            "dispel_dice": 0,
-                            "profiles": [],
-                            "banner_allowance": 0
-                        }
-                    ]
-                }
-            ],
+            "option_groups": [],
             "command_group": [],
             "unit_banner_allowance": 0,
             "mounts": [],
