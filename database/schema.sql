@@ -163,3 +163,9 @@ CREATE TABLE IF NOT EXISTS auth_attempts (
     PRIMARY KEY (id),
     KEY idx_auth_attempts_lookup (ip_hash, action, attempted_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 8. Empreintes du schéma et du catalogue (évitent de tout revérifier à chaque requête)
+CREATE TABLE IF NOT EXISTS app_meta (
+    meta_key VARCHAR(64) NOT NULL PRIMARY KEY,
+    meta_value VARCHAR(190) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

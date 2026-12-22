@@ -16,7 +16,7 @@ $repo = new Repository(null, $db);
 
 try {
     $health = $db->healthCheck();
-    $db->ensureSchema();
+    $db->ensureSchema(true);
     $sync = $repo->syncCatalogToDatabase(true);
     $stats = $db->tableStats();
     echo sprintf(

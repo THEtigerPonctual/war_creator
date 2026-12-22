@@ -2130,11 +2130,11 @@
             ],
             "default_equipment": [
                 "Destrier impérial",
-                "Order of the Gold Lion",
-                "Order of the Black Bear",
-                "Templars of the Everlasting Light",
-                "Order of the Blazing Sun",
-                "Knights of the White Wolf",
+                "Ordre du Lion d'Or",
+                "Ordre de l'Ours Noir",
+                "Templiers de la Lumière Éternelle",
+                "Ordre du Soleil Ardent",
+                "Chevaliers du Loup Blanc",
                 "Bouclier",
                 "Lance de cavalerie",
                 "Arme de base",
@@ -2195,7 +2195,7 @@
                         },
                         {
                             "id": "reiksguard_knights",
-                            "name": "Reiksguard Knights",
+                            "name": "Chevaliers de la Reiksguard",
                             "name_en": "Reiksguard Knights",
                             "cost": 5,
                             "cost_per_model": 0,
@@ -2219,7 +2219,7 @@
                         },
                         {
                             "id": "knights_jaguar",
-                            "name": "Knights Jaguar",
+                            "name": "Chevaliers Jaguar",
                             "name_en": "Knights Jaguar",
                             "cost": 8,
                             "cost_per_model": 0,
@@ -2231,7 +2231,7 @@
                         },
                         {
                             "id": "black_knights_of_morr",
-                            "name": "Black Knights of Morr",
+                            "name": "Chevaliers Noirs de Morr",
                             "name_en": "Black Knights of Morr",
                             "cost": 6,
                             "cost_per_model": 0,
@@ -2255,7 +2255,7 @@
                         },
                         {
                             "id": "sons_of_mannan",
-                            "name": "Sons of Mannan",
+                            "name": "Fils de Manann",
                             "name_en": "Sons of Mannan",
                             "cost": 12,
                             "cost_per_model": 0,
@@ -2322,7 +2322,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Elite Champion",
+                            "name": "Champion d'élite",
                             "M": "4",
                             "CC": "4",
                             "CT": "3",
@@ -2979,7 +2979,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Elite Champion",
+                            "name": "Champion d'élite",
                             "M": "4",
                             "CC": "4",
                             "CT": "3",
@@ -3177,7 +3177,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Elite Champion",
+                            "name": "Champion d'élite",
                             "M": "4",
                             "CC": "4",
                             "CT": "3",
@@ -3466,7 +3466,7 @@
                 }
             ],
             "default_equipment": [
-                "3 Crew"
+                "3 servants"
             ],
             "option_groups": [],
             "command_group": [],
@@ -3688,7 +3688,7 @@
                 }
             ],
             "default_equipment": [
-                "Tank commanders repeater pistol"
+                "Pistolet à répétition du commandant de char"
             ],
             "option_groups": [
                 {
@@ -3697,7 +3697,7 @@
                     "options": [
                         {
                             "id": "main_cannon",
-                            "name": "Main Cannon",
+                            "name": "Canon principal",
                             "name_en": "Main Cannon",
                             "cost": 25,
                             "cost_per_model": 0,
@@ -3709,7 +3709,7 @@
                         },
                         {
                             "id": "volley_gun",
-                            "name": "Volley Gun",
+                            "name": "Canon à répétition",
                             "name_en": "Volley Gun",
                             "cost": 50,
                             "cost_per_model": 0,
@@ -3721,7 +3721,7 @@
                         },
                         {
                             "id": "mortar_no_turret",
-                            "name": "Mortar (no turret)",
+                            "name": "Mortier (sans tourelle)",
                             "name_en": "Mortar (no turret)",
                             "cost": -50,
                             "cost_per_model": 0,
@@ -3739,7 +3739,7 @@
                     "options": [
                         {
                             "id": "fighting_platform",
-                            "name": "Fighting Platform",
+                            "name": "Plateforme de combat",
                             "name_en": "Fighting Platform",
                             "cost": 120,
                             "cost_per_model": 0,
@@ -3751,7 +3751,7 @@
                         },
                         {
                             "id": "steam_gun",
-                            "name": "Steam Gun",
+                            "name": "Canon à vapeur",
                             "name_en": "Steam Gun",
                             "cost": 25,
                             "cost_per_model": 0,
@@ -5736,7 +5736,7 @@
                 "Armure de plates complète",
                 "Bouclier",
                 "Destrier caparaçonné",
-                "Laurels of Victory / Lauriers de la Victoire"
+                "Lauriers de la Victoire"
             ],
             "option_groups": [],
             "command_group": [],

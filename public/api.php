@@ -100,6 +100,19 @@ $requirePostAndCsrf = static function () use ($method, $auth, $getCsrfHeader): v
     $auth->verifyCsrfToken($getCsrfHeader());
 };
 
+// Données de catalogue : le navigateur les garde et ne les retélécharge que si elles ont changé
+$catalogCache = static function () use ($repo): void {
+    $tag = $repo->catalogFingerprint();
+    header('Cache-Control: private, no-cache');
+    header('ETag: "' . $tag . '"');
+    // Comparaison souple : mod_deflate ajoute « -gzip » à l'ETag
+    if (str_contains((string)($_SERVER['HTTP_IF_NONE_MATCH'] ?? ''), $tag)) {
+        ob_clean();
+        http_response_code(304);
+        exit;
+    }
+};
+
 $respond = static function (array $data, int $status = 200): void {
     if (ob_get_level() > 0) {
         @ob_clean();
@@ -142,14 +155,12 @@ try {
             $user = null;
             $rosters = [];
             $dbError = null;
-            $tableStats = null;
             try {
                 $user = $auth->currentUser();
                 if ($user !== null) {
                     $rosters = $store->listRostersForUser($user['id']);
                 }
                 $repo->syncCatalogToDatabase(false);
-                $tableStats = $db->tableStats();
             } catch (\Throwable $e) {
                 $dbError = $e->getMessage();
             }
@@ -163,19 +174,13 @@ try {
                 'db_driver' => $db->driver(),
                 'db_ready' => $dbError === null,
                 'db_error' => $dbError,
-                'db_tables' => $tableStats,
                 'game_systems' => $repo->getGameSystems(),
                 'editions' => $repo->getEditions(),
-                'rules' => $repo->getRules('wfb'),
                 'rules_by_system' => [
                     'wfb' => $repo->getRules('wfb'),
                     'w40k' => $repo->getRules('w40k'),
                 ],
                 'armies' => array_merge($armiesWfb, $armies40k),
-                'armies_by_system' => [
-                    'wfb' => $armiesWfb,
-                    'w40k' => $armies40k,
-                ],
                 'rosters' => $rosters,
                 'templates' => $generator->getTemplates(),
             ]);
@@ -269,6 +274,7 @@ try {
         case 'army':
             $armyId = (string)($_GET['id'] ?? '');
             $army = $repo->getArmy($armyId);
+            $catalogCache();
             $respond([
                 'ok' => true,
                 'army' => $army,
@@ -312,6 +318,7 @@ try {
 
         case 'bestiary':
             $gameSystem = isset($_GET['game_system']) ? (string)$_GET['game_system'] : null;
+            $catalogCache();
             $respond([
                 'ok' => true,
                 'units' => $repo->getBestiary($gameSystem),

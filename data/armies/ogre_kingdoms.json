@@ -1460,7 +1460,7 @@
                 }
             ],
             "default_equipment": [
-                "Armour Save 5+"
+                "Sauvegarde d'armure 5+"
             ],
             "option_groups": [],
             "command_group": [],
@@ -1780,7 +1780,7 @@
                 }
             ],
             "default_equipment": [
-                "Manacles, chains and bad Attitude"
+                "Menottes, chaînes et sale caractère"
             ],
             "option_groups": [],
             "command_group": [],

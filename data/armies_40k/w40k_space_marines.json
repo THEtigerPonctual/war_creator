@@ -138,7 +138,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_psword",
@@ -150,7 +151,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_relic_blade",
@@ -162,7 +164,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 },
@@ -180,7 +183,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_combi_melta",
@@ -192,7 +196,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_storm_shield",
@@ -204,7 +209,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 },
@@ -222,7 +228,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": -5
                         },
                         {
                             "id": "sm_tda",
@@ -234,7 +241,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 15
                         }
                     ]
                 }
@@ -256,7 +264,13 @@
             "allowed_magic_categories": [
                 "enhancements"
             ],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 80
+                }
+            ]
         },
         {
             "id": "sm_librarian",
@@ -331,7 +345,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 10
                         },
                         {
                             "id": "sm_lib_jp",
@@ -343,7 +358,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 10
                         }
                     ]
                 }
@@ -365,7 +381,13 @@
             "allowed_magic_categories": [
                 "enhancements"
             ],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 65
+                }
+            ]
         },
         {
             "id": "sm_chaplain",
@@ -440,7 +462,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 15
                         },
                         {
                             "id": "sm_chap_bike",
@@ -452,7 +475,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 15
                         }
                     ]
                 }
@@ -474,7 +498,13 @@
             "allowed_magic_categories": [
                 "enhancements"
             ],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 60
+                }
+            ]
         },
         {
             "id": "sm_calgar",
@@ -530,8 +560,7 @@
             ],
             "default_equipment": [
                 "Armure d'Antilochus",
-                "Gantelets d'Ultramar",
-                "2× Gardes d'Honneur Victrix"
+                "Gantelets d'Ultramar"
             ],
             "option_groups": [],
             "command_group": [],
@@ -549,7 +578,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 140
+                }
+            ]
         },
         {
             "id": "sm_intercessors",
@@ -624,7 +659,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_melta",
@@ -636,7 +672,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_flamer",
@@ -648,7 +685,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_missile",
@@ -660,7 +698,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_lascannon",
@@ -672,7 +711,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_grenade_l",
@@ -684,7 +724,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 },
@@ -702,7 +743,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_sgt_ps",
@@ -714,7 +756,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 }
@@ -743,7 +786,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 5,
+                    "cost": 80
+                },
+                {
+                    "models": 10,
+                    "cost": 160
+                }
+            ]
         },
         {
             "id": "sm_assault_intercessors",
@@ -817,7 +870,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_asgt_th",
@@ -829,7 +883,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 }
@@ -858,7 +913,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 5,
+                    "cost": 75
+                },
+                {
+                    "models": 10,
+                    "cost": 150
+                }
+            ]
         },
         {
             "id": "sm_terminators",
@@ -932,7 +997,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_cyclone",
@@ -944,7 +1010,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_hflamer",
@@ -956,7 +1023,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 },
@@ -974,7 +1042,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 }
@@ -1003,7 +1072,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 5,
+                    "cost": 170
+                },
+                {
+                    "models": 10,
+                    "cost": 340
+                }
+            ]
         },
         {
             "id": "sm_dreadnought",
@@ -1029,17 +1108,17 @@
             "variable_size": false,
             "profiles": [
                 {
-                    "name": "Dreadnought",
+                    "name": "Dreadnought (Bl. 12/12/10)",
                     "M": "8\"",
                     "CC": "4",
                     "CT": "4",
                     "F": "6",
-                    "E": "7",
-                    "PV": "8",
+                    "E": "-",
+                    "PV": "-",
                     "I": "4",
                     "A": "4",
-                    "Cd": "10",
-                    "Svg": "2+",
+                    "Cd": "-",
+                    "Svg": "",
                     "Inv": "",
                     "PU": "1",
                     "M_v10": "8\"",
@@ -1077,7 +1156,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_twin_las",
@@ -1089,7 +1169,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 }
@@ -1109,7 +1190,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 205
+                }
+            ]
         },
         {
             "id": "sm_outriders",
@@ -1183,7 +1270,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 60
                         }
                     ]
                 }
@@ -1203,7 +1291,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 3,
+                    "cost": 80
+                },
+                {
+                    "models": 6,
+                    "cost": 160
+                }
+            ]
         },
         {
             "id": "sm_devastators",
@@ -1276,7 +1374,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_dev_mm",
@@ -1288,7 +1387,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_dev_hb",
@@ -1300,7 +1400,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_dev_pc",
@@ -1312,7 +1413,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 }
@@ -1332,7 +1434,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 5,
+                    "cost": 120
+                },
+                {
+                    "models": 10,
+                    "cost": 200
+                }
+            ]
         },
         {
             "id": "sm_predator",
@@ -1362,13 +1474,13 @@
                     "M": "10\"",
                     "CC": "-",
                     "CT": "4",
-                    "F": "6",
-                    "E": "8",
-                    "PV": "10",
+                    "F": "-",
+                    "E": "-",
+                    "PV": "-",
                     "I": "-",
                     "A": "-",
-                    "Cd": "10",
-                    "Svg": "3+",
+                    "Cd": "-",
+                    "Svg": "",
                     "Inv": "",
                     "PU": "1",
                     "M_v10": "10\"",
@@ -1405,7 +1517,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": -5
                         }
                     ]
                 },
@@ -1423,7 +1536,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_spons_las",
@@ -1435,7 +1549,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 }
@@ -1455,7 +1570,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 140
+                }
+            ]
         },
         {
             "id": "sm_land_raider",
@@ -1485,13 +1606,13 @@
                     "M": "10\"",
                     "CC": "-",
                     "CT": "4",
-                    "F": "8",
-                    "E": "10",
-                    "PV": "16",
+                    "F": "-",
+                    "E": "-",
+                    "PV": "-",
                     "I": "-",
                     "A": "-",
-                    "Cd": "10",
-                    "Svg": "2+",
+                    "Cd": "-",
+                    "Svg": "",
                     "Inv": "",
                     "PU": "1",
                     "M_v10": "10\"",
@@ -1529,7 +1650,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_lr_hk",
@@ -1541,7 +1663,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 }
@@ -1561,7 +1684,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 220
+                }
+            ]
         },
         {
             "id": "sm_rhino",
@@ -1591,13 +1720,13 @@
                     "M": "12\"",
                     "CC": "-",
                     "CT": "4",
-                    "F": "6",
-                    "E": "7",
-                    "PV": "10",
+                    "F": "-",
+                    "E": "-",
+                    "PV": "-",
                     "I": "-",
                     "A": "-",
-                    "Cd": "10",
-                    "Svg": "3+",
+                    "Cd": "-",
+                    "Svg": "",
                     "Inv": "",
                     "PU": "1",
                     "M_v10": "12\"",
@@ -1635,7 +1764,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "sm_imp_dome",
@@ -1647,7 +1777,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 }
@@ -1667,7 +1798,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 80
+                }
+            ]
         }
     ]
 }

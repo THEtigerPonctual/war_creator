@@ -13,6 +13,56 @@ class CostCalculator
     }
 
     /**
+     * Adapte une unité 40K à l'édition jouée. En V10 : coût par palier d'effectif,
+     * équipement gratuit (sauf écart officiel) et taille bornée par la fiche technique.
+     * Doit rester identique à unitForEdition() dans public/assets/js/unit_editor.js.
+     */
+    public static function unitForEdition(array $unit, string $editionId): array
+    {
+        $tiers = $unit['points_v10'] ?? [];
+        if ($editionId !== 'w40k_v10' || $tiers === []) {
+            return $unit;
+        }
+        $unit['base_cost'] = (int)$tiers[0]['cost'];
+        $unit['model_cost'] = 0;
+        $unit['cost_tiers'] = $tiers;
+        if (!empty($unit['variable_size'])) {
+            $unit['min_size'] = (int)$tiers[0]['models'];
+            $unit['max_size'] = (int)$tiers[count($tiers) - 1]['models'];
+        }
+        foreach ($unit['option_groups'] ?? [] as $g => $group) {
+            foreach ($group['options'] ?? [] as $o => $option) {
+                $unit['option_groups'][$g]['options'][$o]['cost'] = (int)($option['cost_v10'] ?? 0);
+                $unit['option_groups'][$g]['options'][$o]['cost_per_model'] = 0;
+            }
+        }
+        foreach (array_keys($unit['command_group'] ?? []) as $c) {
+            $unit['command_group'][$c]['cost'] = 0;
+        }
+        $unit['magic']['level_upgrade_cost'] = 0;
+        foreach (array_keys($unit['profiles'] ?? []) as $p) {
+            $unit['profiles'][$p]['name'] = preg_replace('/ \(Bl\. [^)]*\)/', '', (string)$unit['profiles'][$p]['name']);
+        }
+        return $unit;
+    }
+
+    private static function unitBaseCost(array $def, int $size): int
+    {
+        if (empty($def['cost_tiers'])) {
+            return (int)$def['base_cost'] + ((int)$def['model_cost'] * $size);
+        }
+        // V10 : une escouade incomplète paie le palier supérieur
+        foreach ($def['cost_tiers'] as $tier) {
+            if ($size <= (int)$tier['models']) {
+                return (int)$tier['cost'];
+            }
+        }
+        // Effectif au-delà du maximum : signalé en erreur par RulesEngine, coût extrapolé
+        $last = $def['cost_tiers'][count($def['cost_tiers']) - 1];
+        return (int)ceil((int)$last['cost'] * $size / (int)$last['models']);
+    }
+
+    /**
      * Calcule les coûts, dés de magie, choix d'armée effectifs et détails complets V6.
      */
     public function evaluate(array $army, array $roster): array
@@ -77,7 +127,7 @@ class CostCalculator
             if (!isset($unitsById[$unitId])) {
                 continue;
             }
-            $def = $unitsById[$unitId];
+            $def = self::unitForEdition($unitsById[$unitId], (string)($roster['edition_id'] ?? ''));
 
             $size = (int)($entry['size'] ?? $def['min_size'] ?? 1);
             if (!$def['variable_size']) {
@@ -87,7 +137,7 @@ class CostCalculator
             }
 
             // Coût de base + par figurine
-            $unitBasePts = (int)$def['base_cost'] + ((int)$def['model_cost'] * $size);
+            $unitBasePts = self::unitBaseCost($def, $size);
 
             // Options d'équipement sélectionnées
             $selectedOptIds = array_values(array_unique(array_map('strval', $entry['options'] ?? [])));

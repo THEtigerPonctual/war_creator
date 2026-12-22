@@ -9,6 +9,40 @@ export function escapeHtml(str) {
 
 let lastRenderedUid = null;
 
+/**
+ * Adapte une unité 40K à l'édition jouée (paliers de points et équipement gratuit en V10).
+ * Doit rester identique à CostCalculator::unitForEdition().
+ */
+export function unitForEdition(unit, editionId) {
+    const tiers = unit?.points_v10 || [];
+    if (editionId !== 'w40k_v10' || tiers.length === 0) return unit;
+    return {
+        ...unit,
+        base_cost: tiers[0].cost,
+        model_cost: 0,
+        cost_tiers: tiers,
+        min_size: unit.variable_size ? tiers[0].models : unit.min_size,
+        max_size: unit.variable_size ? tiers[tiers.length - 1].models : unit.max_size,
+        option_groups: (unit.option_groups || []).map(g => ({
+            ...g,
+            options: g.options.map(o => ({ ...o, cost: o.cost_v10 || 0, cost_per_model: 0 }))
+        })),
+        command_group: (unit.command_group || []).map(c => ({ ...c, cost: 0 })),
+        magic: { ...unit.magic, level_upgrade_cost: 0 },
+        profiles: (unit.profiles || []).map(p => ({ ...p, name: p.name.replace(/ \(Bl\. [^)]*\)/, '') }))
+    };
+}
+
+/** Coût affiché d'une unité : paliers V10, points par figurine ou coût fixe. */
+export function unitCostLabel(unit) {
+    if (unit.cost_tiers && unit.variable_size) {
+        return `${unit.cost_tiers.map(t => t.cost).join(' / ')} pts (${unit.cost_tiers.map(t => t.models).join(' / ')} fig.)`;
+    }
+    return unit.variable_size
+        ? `${unit.model_cost} pts/fig (${unit.min_size}+)`
+        : `${unit.base_cost} pts`;
+}
+
 export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
     const titleEl = document.getElementById('editorTitle');
     const subEl = document.getElementById('editorSubtitle');
@@ -37,8 +71,8 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
     const preserveSelEnd = (preserveFocusId && typeof activeEl.selectionEnd === 'number') ? activeEl.selectionEnd : null;
     lastRenderedUid = entry.uid;
 
-    const def = state.army.units.find(u => u.id === entry.unit_id)
-        || (state.mercenaries || []).find(u => u.id === entry.unit_id);
+    const def = unitForEdition(state.army.units.find(u => u.id === entry.unit_id)
+        || (state.mercenaries || []).find(u => u.id === entry.unit_id), state.roster.edition_id);
     const evalEntry = state.evaluation?.entries?.find(e => e.uid === entry.uid);
     if (!def) return;
 
@@ -104,7 +138,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
                                 <td><strong>${escapeHtml(p.name)}</strong></td>
                                 <td>${escapeHtml(p.M_v10 || p.M)}</td>
                                 <td>${escapeHtml(p.E_v10 || p.E)}</td>
-                                <td>${escapeHtml((p.Svg_v10 || p.Svg || '-') + ((p.Inv_v10 || p.Inv) ? '/' + (p.Inv_v10 || p.Inv) + 'i' : ''))}</td>
+                                <td>${escapeHtml((p.Svg_v10 || '-') + (p.Inv_v10 ? '/' + p.Inv_v10 + 'i' : ''))}</td>
                                 <td>${escapeHtml(p.PV_v10 || p.PV)}</td>
                                 <td>${escapeHtml(p.Cd_v10 || p.Cd)}</td>
                                 <td>${escapeHtml(p.CO_v10 || '1')}</td>
@@ -159,7 +193,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
                 <input type="number" id="edUnitSize" value="${entry.size}" min="${def.min_size}" max="${def.max_size}">
                 <button type="button" class="btn btn-sm" data-size-delta="1">+1</button>
                 <button type="button" class="btn btn-sm" data-size-delta="5">+5</button>
-                <span style="font-size:11.5px;color:var(--text-muted);">${def.model_cost} pts/fig (${def.min_size}–${def.max_size})</span>
+                <span style="font-size:11.5px;color:var(--text-muted);">${def.cost_tiers ? unitCostLabel(def) : `${def.model_cost} pts/fig (${def.min_size}–${def.max_size})`}</span>
             </div>
         ` : `
             <div style="font-size:12px;color:var(--text-muted);">
@@ -202,7 +236,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
             const curLvl = entry.wizard_level || def.magic.base_level;
             const levels = [];
             for (let l = def.magic.base_level; l <= def.magic.max_level; l++) {
-                const extraCost = (l - def.magic.base_level) * (def.magic.level_upgrade_cost || 35);
+                const extraCost = (l - def.magic.base_level) * (def.magic.level_upgrade_cost ?? 35);
                 levels.push(`<option value="${l}" ${curLvl === l ? 'selected' : ''}>Sorcier Niveau ${l} ${extraCost > 0 ? `(+${extraCost} pts)` : '(base)'}</option>`);
             }
             levelHtml = `<select id="edWizardLevel">${levels.join('')}</select>`;
@@ -255,7 +289,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
                 const checked = selectedOpts.has(opt.id);
                 const costLabel = opt.cost_per_model > 0
                     ? `+${opt.cost_per_model} pts/fig (${opt.cost_per_model * entry.size} pts)`
-                    : (opt.cost > 0 ? `+${opt.cost} pts` : 'Gratuit');
+                    : (opt.cost ? `${opt.cost > 0 ? '+' : ''}${opt.cost} pts` : 'Gratuit');
                 if (isRadio) {
                     return `<div class="opt-row">
                         <label>

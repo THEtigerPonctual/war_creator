@@ -330,8 +330,8 @@ class RulesEngine
 
     private function validate40k(array $army, array $roster, array $edition, array $rules, bool $hasOverrides): array
     {
-        $eval = $this->calculator->evaluate($army, $roster);
         $editionId = (string)$edition['id'];
+        $eval = $this->calculator->evaluate($army, array_merge($roster, ['edition_id' => $editionId]));
         $mode = (string)($roster['mode'] ?? 'standard');
         $pointsLimit = max(100, (int)($roster['points_limit'] ?? ($edition['default_points'] ?? 2000)));
         $allowSpecialChars = !empty($roster['allow_special_characters']);

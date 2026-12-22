@@ -26,7 +26,7 @@ $editions = $repo->getEditions('wfb');
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo.png">
     <link rel="apple-touch-icon" href="assets/img/logo.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=8.1">
+    <link rel="stylesheet" href="assets/css/style.css?v=8.2">
 </head>
 <body data-game="wfb" data-mobile-tab="roster">
 <div class="app-shell">
@@ -401,6 +401,6 @@ $editions = $repo->getEditions('wfb');
     <input type="hidden" name="payload" id="printPayloadInput">
 </form>
 
-<script type="module" src="assets/js/app.js?v=8.1"></script>
+<script type="module" src="assets/js/app.js?v=8.2"></script>
 </body>
 </html>

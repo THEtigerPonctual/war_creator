@@ -73,7 +73,7 @@ class Exporter
                     $details[] = "Équipement de base : " . implode(', ', $e['default_equipment']);
                 }
                 if (!empty($e['resolved_options'])) {
-                    $opts = array_map(fn($o) => "{$o['name']} (+{$o['cost']} pts)", $e['resolved_options']);
+                    $opts = array_map(fn($o) => sprintf('%s (%+d pts)', $o['name'], $o['cost']), $e['resolved_options']);
                     $details[] = "Options : " . implode(', ', $opts);
                 }
                 if (!empty($e['resolved_command'])) {
