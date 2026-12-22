@@ -32,7 +32,7 @@ $editions = $repo->getEditions('wfb');
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <?= Seo::head(
         "Créateur de liste d'armée Warhammer Battle et 40K | War Creator",
-        "Créez vos listes d'armée Warhammer Battle, The Old World et Warhammer 40,000 en ligne : points calculés, règles vérifiées, fiche PDF. Gratuit, en français, sans compte.",
+        "Créez vos listes d'armée Warhammer Battle, The Old World et 40K, et vos gangs Necromunda : points calculés, règles vérifiées, fiche PDF. Gratuit, en français.",
         '',
         ['@graph' => [
             ['@type' => 'WebSite', 'name' => 'War Creator', 'url' => $config->publicUrl() . '/', 'inLanguage' => 'fr'],
