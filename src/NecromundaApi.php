@@ -20,7 +20,7 @@ class NecromundaApi
         $this->repo = new NecromundaRepository();
         $this->gangs = new NecromundaGang($this->repo);
         $this->store = new NecromundaStore($db, $this->gangs);
-        $this->league = new NecromundaLeague($db, $this->repo);
+        $this->league = new NecromundaLeague($db, $this->repo, $this->store, new NecromundaCampaign($this->repo, $this->gangs));
     }
 
     /**
@@ -110,6 +110,7 @@ class NecromundaApi
     {
         $id = (string)($p['id'] ?? '');
         $rest = null;
+        $notes = [];
         switch ((string)($p['op'] ?? '')) {
             case 'create':
                 $id = $this->league->create($userId, (string)($p['name'] ?? ''));
@@ -117,8 +118,8 @@ class NecromundaApi
             case 'join':
                 $gangId = (string)($p['gang_id'] ?? '');
                 $id = !empty($p['engage'])
-                    ? $this->league->joinAsMember($userId, $id, $gangId)
-                    : $this->league->join($userId, (string)($p['code'] ?? ''), $gangId);
+                    ? $this->league->joinAsMember($userId, $id, $gangId, !empty($p['arbiter_writes']))
+                    : $this->league->join($userId, (string)($p['code'] ?? ''), $gangId, !empty($p['arbiter_writes']));
                 break;
             case 'update':
                 $this->league->update($userId, $id, $p);
@@ -139,6 +140,21 @@ class NecromundaApi
             case 'set_result':
                 $this->league->setResult($userId, $id, (int)($p['match'] ?? 0), (string)($p['result'] ?? ''), !empty($p['first_only']));
                 break;
+            case 'enter_battle':
+                $this->league->enterBattle($userId, $id, (int)($p['match'] ?? 0), $p);
+                break;
+            case 'cancel_battle':
+                $notes = $this->league->cancelBattle($userId, $id, (int)($p['match'] ?? 0));
+                break;
+            case 'consent':
+                $this->league->setConsent($userId, $id, (string)($p['gang_id'] ?? ''), !empty($p['allowed']));
+                break;
+            case 'add_territory':
+                $this->league->addTerritory($userId, $id, (string)($p['territory'] ?? ''));
+                break;
+            case 'remove_territory':
+                $this->league->removeTerritory($userId, $id, (string)($p['territory'] ?? ''));
+                break;
             case 'delete_match':
                 $this->league->deleteMatch($userId, $id, (int)($p['match'] ?? 0));
                 break;
@@ -147,7 +163,7 @@ class NecromundaApi
         }
         $campaigns = $this->league->listForUser($userId);
         $visible = in_array($id, array_column($campaigns, 'id'), true);
-        return ['campaign' => $visible ? $this->league->get($userId, $id) : null, 'campaigns' => $campaigns, 'rest' => $rest];
+        return ['campaign' => $visible ? $this->league->get($userId, $id) : null, 'campaigns' => $campaigns, 'rest' => $rest, 'notes' => $notes];
     }
 
     private function state(array $gang): array

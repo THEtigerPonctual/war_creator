@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitCostLabel } from './unit_editor.js?v=8.6';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel } from './unit_editor.js?v=8.7';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=8.6';
+} from './modals.js?v=8.7';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=8.6';
+} from './features.js?v=8.7';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,13 +22,13 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=8.6';
-import { openJournalModal } from './journal.js?v=8.6';
+} from './battle_tools.js?v=8.7';
+import { openJournalModal } from './journal.js?v=8.7';
 import {
     openAuthModal,
     openAccountModal
-} from './auth_ui.js?v=8.6';
-import { openRulesEditorModal } from './rules_ui.js?v=8.6';
+} from './auth_ui.js?v=8.7';
+import { openRulesEditorModal } from './rules_ui.js?v=8.7';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 
@@ -1111,7 +1111,8 @@ function renderCatalog() {
         ? (state.mercenaries || [])
         : (q.length >= 2 && filter === 'all' ? [...state.army.units, ...(state.mercenaries || [])] : state.army.units);
 
-    const units = sourcePool.filter(u => {
+    const catalogId = catalogEditionId(state);
+    const units = sourcePool.filter(u => unitInEdition(u, catalogId)).map(u => unitForEdition(u, catalogId)).filter(u => {
         const effSlot = effectiveCatalogSlot(u);
         if (filter === 'mercenary') {
             if (u.is_special_character && !state.roster.allow_special_characters) return false;
@@ -1128,7 +1129,7 @@ function renderCatalog() {
             if (!hay.includes(q)) return false;
         }
         return true;
-    }).map(u => unitForEdition(u, catalogEditionId(state)));
+    });
 
     if (units.length === 0) {
         listEl.innerHTML = `<div class="empty-state">Aucune unité dans ce filtre. ${filter === 'mercenary' ? '(Cette armée interdit les Mercenaires.)' : (filter === 'special_char' ? '' : `(Activez « ${is40k ? 'Héros Épiques' : 'Perso. Spéciaux'} » pour voir les héros nommés.)`)}</div>`;

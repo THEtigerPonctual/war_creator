@@ -1,4 +1,4 @@
-import { escapeHtml as esc } from './unit_editor.js?v=8.6';
+import { escapeHtml as esc } from './unit_editor.js?v=8.7';
 
 // Rendu HTML de la page Necromunda. Aucune fonction ici ne modifie l'état.
 
@@ -112,7 +112,7 @@ export function gangPage(state) {
             ${state.campaign ? button('open-campaign', `🏆 ${esc(state.campaign.name)}`, { data: { id: state.campaign.id }, title: 'Voir la campagne' }) : ''}
         </header>
         <dl class="tiles">${tiles.map(([label, value, bad]) => `<div${bad ? ' class="bad"' : ''}><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
-        ${state.owner ? nextStep(state) : ''}
+        ${state.owner ? pendingBox(gang) + nextStep(state) : ''}
         ${messages(ev)}
         <nav class="tabs" aria-label="Sections du gang">${TABS.filter(([id]) => state.owner || id !== 'settings').map(([id, label]) => `
             <button type="button" class="tab${tab === id ? ' active' : ''}" data-act="tab" data-id="${id}"${tab === id ? ' aria-current="true"' : ''}>${label}</button>`).join('')}</nav>
@@ -124,6 +124,13 @@ function messages(ev) {
     const list = (items, cls, title) => items.length
         ? `<div class="notice ${cls}"><strong>${title}</strong><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>` : '';
     return list(ev.errors, 'error', 'À corriger') + list(ev.warnings, 'warn', 'À vérifier');
+}
+
+/** Rappel affiché tant que le joueur n'a pas complété une bataille saisie par l'arbitre. */
+function pendingBox(gang) {
+    const pending = pendingReport(gang);
+    return pending ? `<section class="next-step"><div><h2>Notez vos combattants</h2><p>L'arbitre a saisi « ${esc(pending.title)} ». Il reste l'XP et les blessures à noter, de préférence avant l'après-cycle.</p></div>
+        <div class="actions">${button('report-form', '📝 Noter XP et blessures', { cls: 'btn-gold' })}</div></section>` : '';
 }
 
 /** Bandeau unique qui dit quoi faire maintenant : une seule action principale par étape. */
@@ -164,6 +171,8 @@ function nextStep(state) {
         + button('cycle-form', 'Passer à l\'après-cycle', { cls: fought ? 'btn-gold' : 'btn-ghost' }));
 }
 
+/** Bataille saisie par l'arbitre dont le joueur n'a pas encore noté l'XP et les blessures. */
+export const pendingReport = gang => gang.log.find(l => l.ref && !l.reported);
 export const byUid = (gang, uid) => gang.fighters.find(f => f.uid === uid);
 export const canShop = gang => gang.phase === 'creation' || !!gang.market || gang.settings.free_edit;
 

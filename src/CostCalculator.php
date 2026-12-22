@@ -13,12 +13,25 @@ class CostCalculator
     }
 
     /**
-     * Adapte une unité 40K à l'édition jouée. En V10 : coût par palier d'effectif,
-     * équipement gratuit (sauf écart officiel) et taille bornée par la fiche technique.
+     * Une unité sans clé « editions » existe dans toutes les éditions de son jeu.
+     * Doit rester identique à unitInEdition() dans public/assets/js/unit_editor.js.
+     */
+    public static function unitInEdition(array $unit, string $editionId): bool
+    {
+        return empty($unit['editions']) || $editionId === '' || in_array($editionId, $unit['editions'], true);
+    }
+
+    /**
+     * Adapte une unité 40K à l'édition jouée. En V4/V5 : fiche du codex de l'époque.
+     * En V10 : coût par palier d'effectif, équipement gratuit (sauf écart officiel)
+     * et taille bornée par la fiche technique.
      * Doit rester identique à unitForEdition() dans public/assets/js/unit_editor.js.
      */
     public static function unitForEdition(array $unit, string $editionId): array
     {
+        if ($editionId === 'w40k_v4' && !empty($unit['classic'])) {
+            return array_merge($unit, $unit['classic']);
+        }
         $tiers = $unit['points_v10'] ?? [];
         if ($editionId !== 'w40k_v10' || $tiers === []) {
             return $unit;
@@ -40,9 +53,6 @@ class CostCalculator
             $unit['command_group'][$c]['cost'] = 0;
         }
         $unit['magic']['level_upgrade_cost'] = 0;
-        foreach (array_keys($unit['profiles'] ?? []) as $p) {
-            $unit['profiles'][$p]['name'] = preg_replace('/ \(Bl\. [^)]*\)/', '', (string)$unit['profiles'][$p]['name']);
-        }
         return $unit;
     }
 

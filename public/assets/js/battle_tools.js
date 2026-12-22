@@ -1,5 +1,5 @@
-import { escapeHtml, usesV10Profiles, slotLabelFr } from './unit_editor.js?v=8.6';
-import { openModal, showToast } from './modals.js?v=8.6';
+import { escapeHtml, usesV10Profiles, slotLabelFr } from './unit_editor.js?v=8.7';
+import { openModal, showToast } from './modals.js?v=8.7';
 
 /**
  * Tableau Officiel des Fiascos V6 (Livre de Règles p. 137 — 2D6).
@@ -580,7 +580,7 @@ export function openUnitCardsModal(state) {
 
     const cardsHtml = entries.length === 0
         ? `<div class="empty-state">Votre liste est vide. Ajoutez des unités pour générer leurs Cartes de Référence de Table.</div>`
-        : `<div id="unitCardsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px;">
+        : `<div id="unitCardsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:10px;">
             ${entries.map(e => {
                 const profs = [...(e.profiles || [])];
                 (e.resolved_command || []).forEach(c => { if (c.profiles?.length) profs.push(...c.profiles); });

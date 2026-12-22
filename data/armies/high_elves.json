@@ -1278,7 +1278,7 @@
                 }
             ],
             "default_equipment": [
-                "Lance de cavalerie",
+                "Lance",
                 "Arme de base",
                 "Armure légère",
                 "Arc long"
@@ -1436,7 +1436,7 @@
             "default_equipment": [
                 "Lance de cavalerie",
                 "Arme de base",
-                "First Among Equals",
+                "Premier parmi ses pairs",
                 "Coursier elfique",
                 "Armure légère"
             ],
@@ -1597,11 +1597,11 @@
                 }
             ],
             "default_equipment": [
-                "Lance de cavalerie",
+                "Lance",
                 "Arme de base",
                 "Armure légère",
                 "Bouclier",
-                "First Among Equals"
+                "Premier parmi ses pairs"
             ],
             "option_groups": [],
             "command_group": [
@@ -2361,7 +2361,7 @@
                     "CT": "-",
                     "F": "-",
                     "E": "7",
-                    "PV": "2",
+                    "PV": "3",
                     "I": "-",
                     "A": "-",
                     "Cd": "-",
@@ -2474,7 +2474,7 @@
             "default_equipment": [
                 "Arme de base",
                 "Armure lourde",
-                "Lance de cavalerie",
+                "Lance",
                 "Arc long"
             ],
             "option_groups": [],
@@ -2777,7 +2777,7 @@
                 "Arme de base",
                 "Arme lourde",
                 "Armure légère",
-                "Lion Cloak"
+                "Pelisse de Lion"
             ],
             "option_groups": [],
             "command_group": [
@@ -3424,7 +3424,7 @@
             "max_per_army": 1,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 175,
+            "base_cost": 180,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
@@ -3433,12 +3433,12 @@
                 {
                     "name": "Korhil",
                     "M": "5",
-                    "CC": "6",
+                    "CC": "7",
                     "CT": "6",
-                    "F": "4",
+                    "F": "4(7)",
                     "E": "3",
                     "PV": "2",
-                    "I": "7",
+                    "I": "8",
                     "A": "3",
                     "Cd": "9",
                     "Svg": "4+",
@@ -4126,6 +4126,39 @@
             "common": false,
             "multiple_allowed": false,
             "description": "Le porteur peut relancer ses jets pour blesser ratés au corps à corps et ignore les sauvegardes d'armure."
+        },
+        {
+            "id": "common_talisman_of_protection",
+            "name": "Talisman de Protection",
+            "name_en": "Talisman of Protection",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 10,
+            "common": true,
+            "multiple_allowed": false,
+            "description": "Confère une sauvegarde invulnérable de 6+."
+        },
+        {
+            "id": "common_staff_of_sorcery",
+            "name": "Bâton de Sorcellerie",
+            "name_en": "Staff of Sorcery",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 40,
+            "common": true,
+            "multiple_allowed": false,
+            "description": "Confère +1 à tous les jets de dissipation effectués par le porteur."
+        },
+        {
+            "id": "common_war_banner",
+            "name": "Bannière de Guerre",
+            "name_en": "War Banner",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 20,
+            "common": true,
+            "multiple_allowed": false,
+            "description": "Ajoute +1 au résultat de combat de l'unité portant cet étendard."
         }
     ]
 }

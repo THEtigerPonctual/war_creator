@@ -276,6 +276,11 @@ class NecromundaGang
         foreach (array_slice(self::list($in['lines'] ?? [], false), 0, 120) as $line) {
             $entry['lines'][] = self::text($line, 300);
         }
+        if (!empty($in['ref'])) {
+            // Bataille saisie par l'arbitre d'une campagne partagée ; « reported » : XP et blessures notées par le joueur.
+            $entry['ref'] = self::int($in['ref'], 1, PHP_INT_MAX);
+            $entry['reported'] = !empty($in['reported']);
+        }
         return $entry;
     }
 

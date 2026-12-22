@@ -1,6 +1,6 @@
-import { closeModal, openModal, showToast } from './modals.js?v=8.6';
-import { escapeHtml as esc } from './unit_editor.js?v=8.6';
-import { button, field, gangMeta, num, option, phaseName } from './necromunda_views.js?v=8.6';
+import { closeModal, openModal, showToast } from './modals.js?v=8.7';
+import { escapeHtml as esc } from './unit_editor.js?v=8.7';
+import { button, check, field, gangMeta, num, option, phaseName, territory } from './necromunda_views.js?v=8.7';
 
 // Campagnes partagées : page de la campagne, invitation, classement et rencontres.
 
@@ -40,8 +40,10 @@ export function leaguePage(state) {
             ${open ? button('engage-form', '➕ Engager un gang') : ''}
             ${c.is_arbiter ? button('league-settings', '⚙️ Gérer la campagne') : ''}
         </div>
+        ${open && !c.is_arbiter ? mine.map(s => check(`data-change="league-consent" data-gang="${esc(s.id)}"`, `L'arbitre peut porter les résultats de campagne dans <strong>${esc(s.name)}</strong> (crédits, réputation, territoires)`, s.arbiter_writes)).join('') : ''}
         <section><h3>Classement</h3>${standings(state)}</section>
         <section><h3>Rencontres</h3>${matches(c)}</section>
+        <section><h3>Territoires</h3>${territories(state)}</section>
         <section><h3>Dernières batailles</h3>${feed(c)}</section>`;
 }
 
@@ -81,13 +83,28 @@ function matches(c) {
         const list = c.matches.filter(m => m.cycle === cycle);
         const left = list.filter(m => m.result === 'planned').length;
         return `<details class="cycle-matches"${i === 0 || left ? ' open' : ''}><summary>Cycle ${cycle} · ${left ? `${left} à jouer` : 'terminé'}</summary><ul class="rows">${list.map(m => `<li class="split">
-            <span><strong>${esc(m.name_a)}</strong> contre <strong>${esc(m.name_b)}</strong>${m.scenario ? `<small>${esc(m.scenario)}</small>` : ''}</span>
+            <span><strong>${esc(m.name_a)}</strong> contre <strong>${esc(m.name_b)}</strong>${m.scenario ? `<small>${esc(m.scenario)}</small>` : ''}${c.is_arbiter && open && m.result === 'planned' && m.waiting.length ? `<small>Saisie par l'arbitre : accord attendu pour ${esc(m.waiting.join(' et '))}.</small>` : ''}</span>
             <span class="actions">${m.can_report && open
                 ? `<select data-change="match-result" data-match="${m.id}" aria-label="Résultat de ${esc(m.name_a)} contre ${esc(m.name_b)}">${Object.entries(label(m)).map(([v, l]) => option(v, l, v === m.result)).join('')}</select>`
                 : `<span class="tag">${esc(label(m)[m.result])}</span>`}
-            ${c.is_arbiter && open ? button('delete-match', 'Supprimer', { cls: 'btn-danger-outline', data: { match: m.id, confirm: 1 } }) : ''}</span>
+            ${c.is_arbiter && open && m.result === 'planned' && !m.waiting.length ? button('battle-entry', '⚔️ Saisir la bataille', { cls: 'btn-gold', data: { match: m.id } }) : ''}
+            ${m.applied ? '<span class="muted">Portée dans les deux gangs</span>' : ''}
+            ${m.applied && c.is_arbiter && open ? button('cancel-battle', '↩️ Annuler la bataille', { data: { match: m.id, confirm: 1 } }) : ''}
+            ${c.is_arbiter && open && !m.applied ? button('delete-match', 'Supprimer', { cls: 'btn-danger-outline', data: { match: m.id, confirm: 1 } }) : ''}</span>
         </li>`).join('')}</ul></details>`;
     }).join('');
+}
+
+function territories(state) {
+    const c = state.league;
+    const edit = c.is_arbiter && c.status === 'open';
+    const name = id => { const t = territory(state, id); return t.name === t.fr ? t.name : `${t.name} (${t.fr})`; };
+    return `<ul class="rows">
+        <li class="split"><span><strong>Libres</strong><small>${c.territories.length ? '' : 'Aucun territoire à conquérir pour l\'instant.'}</small></span>
+            <span class="actions">${c.territories.map(id => `<span class="tag">${esc(name(id))}</span>${edit ? button('remove-territory', '✕', { cls: 'btn-danger-outline', data: { territory: id, confirm: 1 }, title: `Retirer ${name(id)}` }) : ''}`).join('')}
+            ${edit ? button('territory-form', '➕ Ajouter') : ''}</span></li>
+        ${c.standings.filter(s => s.territories.length).map(s => `<li class="split"><strong>${esc(s.name)}</strong><span class="actions">${s.territories.map(id => `<span class="tag">${esc(name(id))}</span>`).join('')}</span></li>`).join('')}</ul>
+        <p class="muted">Un territoire libre, ou tenu par le perdant, passe au vainqueur quand l'arbitre saisit la bataille.</p>`;
 }
 
 const feed = c => c.feed.length
@@ -108,8 +125,30 @@ function joinForm({ code, name, arbiter, gangs, available }) {
     return `<form data-form="league-join" data-code="${esc(code)}">
         ${name ? `<p><strong>${esc(name)}</strong>, arbitrée par ${esc(arbiter)}. ${gangs.length ? `Gangs engagés : ${esc(gangs.join(', '))}.` : 'Vous serez le premier gang engagé.'}</p>` : ''}
         ${field('Gang à engager', `<select name="gang_id" required>${available.map(g => option(g.id, g.name)).join('')}</select>`)}
-        <p class="muted">Les participants et l'arbitre pourront consulter ce gang, même s'il est privé. Vos notes de gang restent invisibles et personne d'autre que vous ne peut le modifier.</p>
+        <p class="muted">Les participants et l'arbitre pourront consulter ce gang, même s'il est privé. Vos notes de gang restent invisibles.</p>
+        ${check('name="arbiter_writes" value="1"', 'Autoriser l\'arbitre à porter le résultat des rencontres dans ce gang : crédits, réputation, territoires et totaux. Vous notez vous-même l\'XP et les blessures. Modifiable à tout moment.', true)}
         ${submit('Engager ce gang')}</form>`;
+}
+
+/** Saisie unique d'une rencontre pour les deux gangs. */
+function battleEntry(state, m) {
+    const c = state.league;
+    const gangOf = side => c.standings.find(s => s.id === m[`gang_${side}`]);
+    const stakes = (from, ids) => ids.map(id => territory(state, id)).filter(t => !t.fixed).map(t => option(`${from}:${t.id}`, `${t.name} (${t.fr})`)).join('');
+    const side = s => {
+        const gang = gangOf(s);
+        const reward = state.rules.campaign.rewards[gang.phase === 'takeover' ? 'takeover' : 'occupation'];
+        return `<fieldset class="report"><legend><strong>${esc(gang.name)}</strong></legend>
+            ${field('Ennemis mis Hors de Combat', `<input type="number" name="ooa_${s}" min="0" max="99" value="0">`)}
+            ${field('Récompense en crédits', `<input type="number" name="credits_${s}" min="10" max="120" step="10" placeholder="Lancer pour moi">`, `Victoire ${reward.win}, défaite ou égalité ${reward.loss}`)}
+            ${check(`name="side_job_${s}" value="1"`, `Mission secondaire réussie (${reward.side_job} crédits)`)}</fieldset>`;
+    };
+    return `<form data-form="league-battle" data-match="${m.id}">
+        ${field('Résultat', `<select name="result" required>${option('', 'À choisir', true, true)}${option('a', `Victoire de ${m.name_a}`)}${option('b', `Victoire de ${m.name_b}`)}${option('draw', 'Égalité')}</select>`)}
+        ${field('Territoire remporté par le vainqueur', `<select name="stake">${option('', 'Aucun')}<optgroup label="Libres">${stakes('free', c.territories)}</optgroup><optgroup label="Tenus par ${esc(m.name_a)}">${stakes('a', gangOf('a').territories)}</optgroup><optgroup label="Tenus par ${esc(m.name_b)}">${stakes('b', gangOf('b').territories)}</optgroup></select>`)}
+        <div class="form-grid battle-sides">${side('a')}${side('b')}</div>
+        <p class="muted">Crédits, réputation et territoire sont portés dans les deux gangs. Chaque joueur n'a plus qu'à noter l'XP et les blessures de ses combattants.</p>
+        ${submit('Porter dans les deux gangs')}</form>`;
 }
 
 const settingsForm = c => `<form data-form="league-settings">
@@ -203,10 +242,18 @@ export function createLeague({ state, call, render, login, leaveGang, setUrl }) 
                 <p class="muted">Les gangs sans rencontre à ce cycle sont associés au hasard, en évitant les revanches. Si leur nombre est impair, celui qui a le plus joué se repose.</p>${submit('Tirer les rencontres')}</form>`),
             'match-form': () => openModal('Ajouter une rencontre', `<form data-form="league-match"><div class="form-grid">${gangSelect(state.league, 'gang_a', 'Premier gang')}${gangSelect(state.league, 'gang_b', 'Second gang')}
                 ${cycleField(state.league)}${field('Scénario (facultatif)', '<input type="text" name="scenario" maxlength="90">')}</div>${submit('Ajouter')}</form>`),
+            'battle-entry': d => openModal('Saisir la bataille', battleEntry(state, state.league.matches.find(m => m.id === Number(d.match)))),
+            'cancel-battle': async d => {
+                const { notes } = await run('cancel_battle', { match: d.match }, 'Bataille annulée dans les deux gangs.');
+                if (notes.length) openModal('Bataille annulée', `<p>À corriger par les joueurs dans leur gang :</p><ul class="plain">${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`);
+            },
+            'territory-form': () => openModal('Ajouter un territoire libre', `<form data-form="league-territory">${field('Territoire', `<select name="territory" required>${state.rules.territories.filter(t => !t.fixed).map(t => option(t.id, `${t.name} (${t.fr})`)).join('')}</select>`)}${submit('Ajouter')}</form>`),
+            'remove-territory': d => run('remove_territory', { territory: d.territory }, 'Territoire retiré.'),
             'delete-match': d => run('delete_match', { match: d.match }, 'Rencontre supprimée.')
         },
 
         changes: {
+            'league-consent': el => run('consent', { gang_id: el.dataset.gang, allowed: el.checked }, el.checked ? 'L\'arbitre peut saisir vos batailles.' : 'L\'arbitre ne peut plus modifier ce gang.'),
             'match-result': async el => {
                 try {
                     await run('set_result', { match: el.dataset.match, result: el.value }, 'Résultat enregistré.');
@@ -226,13 +273,15 @@ export function createLeague({ state, call, render, login, leaveGang, setUrl }) 
             'league-join': form => {
                 // Depuis la page de la campagne, un participant n'a pas besoin de retaper le code.
                 const code = form.dataset.code;
-                return run('join', { ...(code ? { code } : { engage: true }), gang_id: form.elements.gang_id.value }, 'Gang engagé dans la campagne.');
+                return run('join', { ...(code ? { code } : { engage: true }), gang_id: form.elements.gang_id.value, arbiter_writes: form.elements.arbiter_writes.checked }, 'Gang engagé dans la campagne.');
             },
             'league-settings': form => run('update', { name: form.elements.name.value, notes: form.elements.notes.value }, 'Campagne mise à jour.'),
             'league-draw': async form => {
                 const { rest } = await run('draw_matches', { cycle: form.elements.cycle.value });
                 showToast(rest ? `Rencontres tirées. ${rest} est au repos.` : 'Rencontres tirées.');
             },
+            'league-battle': form => run('enter_battle', { match: form.dataset.match, ...Object.fromEntries(new FormData(form)) }, 'Bataille portée dans les deux gangs.'),
+            'league-territory': form => run('add_territory', { territory: form.elements.territory.value }, 'Territoire ajouté.'),
             'league-match': form => run('add_match', Object.fromEntries(new FormData(form)), 'Rencontre ajoutée.')
         }
     };

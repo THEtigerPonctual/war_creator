@@ -1,5 +1,5 @@
-import { escapeHtml, slotLabelFr } from './unit_editor.js?v=8.6';
-import { openModal, closeModal, showToast } from './modals.js?v=8.6';
+import { escapeHtml, slotLabelFr } from './unit_editor.js?v=8.7';
+import { openModal, closeModal, showToast } from './modals.js?v=8.7';
 
 /**
  * 1. ANALYSE TACTIQUE & TABLEAU DE BORD V6
@@ -288,10 +288,10 @@ export async function openSimulatorModal({ state, ensureBestiary, apiSimulate })
 }
 
 /**
- * 6. BESTIAIRE GLOBAL & COMPARATEUR DE PROFILS MULTI-ARMÉES (470 UNITÉS V6)
+ * 6. BESTIAIRE GLOBAL & COMPARATEUR DE PROFILS MULTI-ARMÉES
  */
 export async function openBestiaryModal({ state, ensureBestiary }) {
-    openModal('🔎 Bestiaire & Comparateur V6 (470 unités)', `<div class="empty-state">Chargement des 17 Livres d'Armée...</div>`, { wide: true });
+    openModal('🔎 Bestiaire & Comparateur', `<div class="empty-state">Chargement des unités...</div>`, { wide: true });
     const bestiary = await ensureBestiary();
     const comparedIds = [];
 
@@ -302,17 +302,18 @@ export async function openBestiaryModal({ state, ensureBestiary }) {
         const armyF = document.getElementById('bstArmy')?.value || 'all';
         const slotF = document.getElementById('bstSlot')?.value || 'all';
 
-        const filtered = bestiary.filter(u => {
+        const matches = bestiary.filter(u => {
             if (armyF !== 'all' && u.army_id !== armyF) return false;
             if (slotF !== 'all' && u.slot !== slotF) return false;
             if (q && !u.name.toLowerCase().includes(q) && !u.army_name.toLowerCase().includes(q)) return false;
             return true;
-        }).slice(0, 60);
+        });
+        const filtered = matches.slice(0, 60);
 
         const compUnits = comparedIds.map(id => bestiary.find(u => u.id === id)).filter(Boolean);
         const compEl = document.getElementById('bstCompare');
         if (compUnits.length === 0) {
-            compEl.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">Cochez jusqu'à <strong>4 unités</strong> ci-dessous pour comparer leurs caractéristiques V6 côte à côte.</div>`;
+            compEl.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">Cochez jusqu'à <strong>4 unités</strong> ci-dessous pour comparer leurs caractéristiques côte à côte.</div>`;
         } else {
             compEl.innerHTML = `
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -347,7 +348,8 @@ export async function openBestiaryModal({ state, ensureBestiary }) {
         }
 
         const listEl = document.getElementById('bstList');
-        listEl.innerHTML = `<div class="table-wrap"><table class="stat-table">
+        listEl.innerHTML = `${matches.length > filtered.length ? `<p class="bst-count">${filtered.length} unités affichées sur ${matches.length}. Précisez la recherche pour voir les autres.</p>` : ''}
+        <div class="table-wrap"><table class="stat-table bst-table">
             <thead><tr><th style="width:28px;">Cmp</th><th>Unité</th><th>Armée</th><th>Choix</th><th>Coût</th><th>M</th><th>CC</th><th>F</th><th>E</th><th>PV</th><th>A</th><th>Cd</th></tr></thead>
             <tbody>
                 ${filtered.map(u => {
@@ -387,21 +389,21 @@ export async function openBestiaryModal({ state, ensureBestiary }) {
         });
     };
 
-    openModal('🔎 Bestiaire & Comparateur V6 (470 unités)', `
+    // Armées et catégories du système de jeu affiché (Battle ou 40K)
+    const armies = state.armiesBySystem[state.roster.game_system] || state.armiesIndex || [];
+    const slots = [...new Set(bestiary.map(u => u.slot))];
+
+    openModal('🔎 Bestiaire & Comparateur', `
         <div class="compare-tray" id="bstCompare"></div>
         <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-            <input type="text" id="bstSearch" placeholder="Rechercher parmi les 470 unités V6..." style="flex:1;min-width:180px;background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:6px 9px;border-radius:6px;">
+            <input type="text" id="bstSearch" placeholder="Rechercher parmi ${bestiary.length} unités..." style="flex:1;min-width:180px;background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:6px 9px;border-radius:6px;">
             <select id="bstArmy" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:6px 9px;border-radius:6px;">
-                <option value="all">Toutes les 17 armées</option>
-                ${(state.armiesIndex || []).map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.emblem + ' ' + a.name)}</option>`).join('')}
+                <option value="all">Toutes les armées (${armies.length})</option>
+                ${armies.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.emblem + ' ' + a.name)}</option>`).join('')}
             </select>
             <select id="bstSlot" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:6px 9px;border-radius:6px;">
                 <option value="all">Tous choix</option>
-                <option value="lord">Seigneurs</option>
-                <option value="hero">Héros</option>
-                <option value="core">Base</option>
-                <option value="special">Spécial</option>
-                <option value="rare">Rare</option>
+                ${slots.map(sl => `<option value="${escapeHtml(sl)}">${slotLabelFr(sl)}</option>`).join('')}
             </select>
         </div>
         <div id="bstList"></div>

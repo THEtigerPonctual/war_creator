@@ -3,7 +3,7 @@
     "game_system": "w40k",
     "name": "Orks (La Waaagh!)",
     "name_en": "Orks",
-    "book": "Codex : Orks",
+    "book": "Codex : Orks (V5 — 2008, V10 — 2024)",
     "year": 2024,
     "era_2003": false,
     "is_special_army": false,
@@ -70,7 +70,7 @@
             "max_per_army": null,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 65,
+            "base_cost": 60,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
@@ -87,7 +87,7 @@
                     "I": "4",
                     "A": "4",
                     "Cd": "9",
-                    "Svg": "4+",
+                    "Svg": "6+",
                     "Inv": "",
                     "PU": "1",
                     "M_v10": "6\"",
@@ -154,7 +154,192 @@
                     "models": 1,
                     "cost": 75
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Big Boss",
+                "slot": "hq",
+                "slot_weights": {
+                    "hq": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Big Boss",
+                        "M": "6\"",
+                        "CC": "5",
+                        "CT": "2",
+                        "F": "5",
+                        "E": "5",
+                        "PV": "3",
+                        "I": "4",
+                        "A": "4",
+                        "Cd": "9",
+                        "Svg": "6+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "6\"",
+                        "E_v10": "5",
+                        "Svg_v10": "4+",
+                        "Inv_v10": "5+",
+                        "PV_v10": "6",
+                        "Cd_v10": "6+",
+                        "CO_v10": "1"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Waaagh! & La Loi du Nombre",
+                        "description": "Charge Furieuse. Le Commandement peut être remplacé par l'effectif de la bande."
+                    }
+                ],
+                "default_equipment": [
+                    "Automatik",
+                    "Kikoup'",
+                    "Bâtons Bang"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Armes",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "ork_wb_shoota",
+                                "name": "Fling' jumelé",
+                                "name_en": "Fling' jumelé",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_wb_big",
+                                "name": "Gros Kikoup'",
+                                "name_en": "Gros Kikoup'",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_wb_klaw",
+                                "name": "Pince énergétique",
+                                "name_en": "Pince énergétique",
+                                "cost": 25,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Armure & Mobilité",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "ork_wb_eavy",
+                                "name": "'Armure Lourde (4+)",
+                                "name_en": "'Armure Lourde (4+)",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_wb_bike",
+                                "name": "Moto de guerre",
+                                "name_en": "Moto de guerre",
+                                "cost": 40,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_mega",
+                                "name": "Méga-armure (Svg 2+, pince énergétique et fling' jumelé)",
+                                "name_en": "Méga-armure (Svg 2+, pince énergétique et fling' jumelé)",
+                                "cost": 40,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Matos",
+                        "max": 3,
+                        "options": [
+                            {
+                                "id": "ork_wb_pole",
+                                "name": "Perche d'Boss",
+                                "name_en": "Perche d'Boss",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_wb_cybork",
+                                "name": "Korps Kiborg (5+ Inv.)",
+                                "name_en": "Korps Kiborg (5+ Inv.)",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_wb_squig",
+                                "name": "Squig d'attaque",
+                                "name_en": "Squig d'attaque",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "ork_weirdboy",
@@ -188,8 +373,8 @@
                     "E": "4",
                     "PV": "2",
                     "I": "3",
-                    "A": "2",
-                    "Cd": "8",
+                    "A": "3",
+                    "Cd": "7",
                     "Svg": "6+",
                     "Inv": "",
                     "PU": "1",
@@ -235,7 +420,67 @@
                     "models": 1,
                     "cost": 65
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Bizarboy",
+                "slot": "hq",
+                "slot_weights": {
+                    "hq": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Bizarboy",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "2",
+                        "F": "4",
+                        "E": "4",
+                        "PV": "2",
+                        "I": "3",
+                        "A": "3",
+                        "Cd": "7",
+                        "Svg": "6+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "6\"",
+                        "E_v10": "5",
+                        "Svg_v10": "6+",
+                        "Inv_v10": "",
+                        "PV_v10": "4",
+                        "Cd_v10": "7+",
+                        "CO_v10": "1"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Waaagh! & La Loi du Nombre",
+                        "description": "Charge Furieuse. Le Commandement peut être remplacé par l'effectif de la bande."
+                    },
+                    {
+                        "name": "Bizarboy",
+                        "description": "Son pouvoir est tiré au dé à chaque tour. Le niveau 2 représente la Tête d'Warp, qui peut relancer ce dé."
+                    }
+                ],
+                "default_equipment": [
+                    "Bâton d'Bizarboy"
+                ],
+                "option_groups": [],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": true,
+                    "base_level": 1,
+                    "max_level": 2,
+                    "level_upgrade_cost": 30,
+                    "base_casting_dice": 1,
+                    "base_dispel_dice": 1
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "ork_ghazghkull",
@@ -254,7 +499,7 @@
             "max_per_army": 1,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 235,
+            "base_cost": 225,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
@@ -262,17 +507,17 @@
             "profiles": [
                 {
                     "name": "Ghazghkull",
-                    "M": "5\"",
+                    "M": "6\"",
                     "CC": "6",
                     "CT": "2",
-                    "F": "6",
-                    "E": "6",
-                    "PV": "6",
+                    "F": "5",
+                    "E": "5",
+                    "PV": "4",
                     "I": "4",
-                    "A": "6",
-                    "Cd": "10",
+                    "A": "5",
+                    "Cd": "9",
                     "Svg": "2+",
-                    "Inv": "4+",
+                    "Inv": "5+",
                     "PU": "1",
                     "M_v10": "5\"",
                     "E_v10": "6",
@@ -316,7 +561,71 @@
                     "models": 1,
                     "cost": 235
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Ghazghkull Mag Uruk Thraka",
+                "slot": "hq",
+                "slot_weights": {
+                    "hq": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Ghazghkull Mag Uruk Thraka",
+                        "M": "6\"",
+                        "CC": "6",
+                        "CT": "2",
+                        "F": "5",
+                        "E": "5",
+                        "PV": "4",
+                        "I": "4",
+                        "A": "5",
+                        "Cd": "9",
+                        "Svg": "2+",
+                        "Inv": "5+",
+                        "PU": "1",
+                        "M_v10": "5\"",
+                        "E_v10": "6",
+                        "Svg_v10": "2+",
+                        "Inv_v10": "4+",
+                        "PV_v10": "10",
+                        "Cd_v10": "6+",
+                        "CO_v10": "4"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Waaagh! & La Loi du Nombre",
+                        "description": "Charge Furieuse. Le Commandement peut être remplacé par l'effectif de la bande."
+                    },
+                    {
+                        "name": "Prophète de la Waaagh!",
+                        "description": "Une fois par partie, ses Orks courent de 6 ps et il gagne une sauvegarde invulnérable de 2+."
+                    }
+                ],
+                "default_equipment": [
+                    "Méga-armure",
+                    "Pince énergétique",
+                    "Gros fling' jumelé",
+                    "Korps Kiborg",
+                    "Perche d'Boss"
+                ],
+                "option_groups": [],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "ork_boyz",
@@ -336,7 +645,7 @@
             "is_war_machine": false,
             "is_chariot": false,
             "base_cost": 0,
-            "model_cost": 8,
+            "model_cost": 6,
             "min_size": 10,
             "max_size": 20,
             "variable_size": true,
@@ -346,13 +655,13 @@
                     "M": "6\"",
                     "CC": "4",
                     "CT": "2",
-                    "F": "4",
+                    "F": "3",
                     "E": "4",
                     "PV": "1",
                     "I": "2",
                     "A": "2",
                     "Cd": "7",
-                    "Svg": "5+",
+                    "Svg": "6+",
                     "Inv": "",
                     "PU": "1",
                     "M_v10": "6\"",
@@ -442,7 +751,223 @@
                     "models": 20,
                     "cost": 170
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Bande d'Boyz",
+                "slot": "troops",
+                "slot_weights": {
+                    "troops": 1
+                },
+                "counts_toward_core": true,
+                "min_size": 10,
+                "max_size": 30,
+                "variable_size": true,
+                "profiles": [
+                    {
+                        "name": "Bande d'Boyz",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "2",
+                        "F": "3",
+                        "E": "4",
+                        "PV": "1",
+                        "I": "2",
+                        "A": "2",
+                        "Cd": "7",
+                        "Svg": "6+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "6\"",
+                        "E_v10": "5",
+                        "Svg_v10": "5+",
+                        "Inv_v10": "",
+                        "PV_v10": "1",
+                        "Cd_v10": "7+",
+                        "CO_v10": "2"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Waaagh! & La Loi du Nombre",
+                        "description": "Charge Furieuse. Le Commandement peut être remplacé par l'effectif de la bande."
+                    }
+                ],
+                "default_equipment": [
+                    "Automatik et kikoup', ou fling'"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Arme lourde (1 par 10 Boyz) n°1",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "ork_bigshoota",
+                                "name": "Gros fling'",
+                                "name_en": "Gros fling'",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_rokkit",
+                                "name": "Lance-rokettes",
+                                "name_en": "Lance-rokettes",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Arme lourde (1 par 10 Boyz) n°2",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "ork_bigshoota_2",
+                                "name": "Gros fling'",
+                                "name_en": "Gros fling'",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_rokkit_2",
+                                "name": "Lance-rokettes",
+                                "name_en": "Lance-rokettes",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Arme lourde (1 par 10 Boyz) n°3",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "ork_bigshoota_3",
+                                "name": "Gros fling'",
+                                "name_en": "Gros fling'",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_rokkit_3",
+                                "name": "Lance-rokettes",
+                                "name_en": "Lance-rokettes",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Équipement du Nob",
+                        "max": 3,
+                        "options": [
+                            {
+                                "id": "ork_nob_eavy",
+                                "name": "'Armure Lourde (4+)",
+                                "name_en": "'Armure Lourde (4+)",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_nob_pole",
+                                "name": "Perche d'Boss",
+                                "name_en": "Perche d'Boss",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_nob_klaw",
+                                "name": "Pince énergétique",
+                                "name_en": "Pince énergétique",
+                                "cost": 25,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Grenades",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "ork_boyz_stikk",
+                                "name": "Bâtons Bang (toute la bande)",
+                                "name_en": "Bâtons Bang (toute la bande)",
+                                "cost": 0,
+                                "cost_per_model": 1,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [
+                    {
+                        "id": "ork_nob",
+                        "name": "Nob",
+                        "name_en": "Nob",
+                        "cost": 10,
+                        "included": false,
+                        "profiles": []
+                    }
+                ],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "ork_gretchin",
@@ -461,8 +986,8 @@
             "max_per_army": null,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 0,
-            "model_cost": 4,
+            "base_cost": 10,
+            "model_cost": 3,
             "min_size": 10,
             "max_size": 20,
             "variable_size": true,
@@ -478,7 +1003,7 @@
                     "I": "2",
                     "A": "1",
                     "Cd": "5",
-                    "Svg": "7+",
+                    "Svg": "-",
                     "Inv": "",
                     "PU": "1",
                     "M_v10": "6\"",
@@ -526,7 +1051,105 @@
                     "models": 20,
                     "cost": 80
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Gretchins",
+                "slot": "troops",
+                "slot_weights": {
+                    "troops": 1
+                },
+                "counts_toward_core": true,
+                "min_size": 10,
+                "max_size": 30,
+                "variable_size": true,
+                "profiles": [
+                    {
+                        "name": "Gretchins",
+                        "M": "6\"",
+                        "CC": "2",
+                        "CT": "3",
+                        "F": "2",
+                        "E": "2",
+                        "PV": "1",
+                        "I": "2",
+                        "A": "1",
+                        "Cd": "5",
+                        "Svg": "-",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "6\"",
+                        "E_v10": "2",
+                        "Svg_v10": "7+",
+                        "Inv_v10": "",
+                        "PV_v10": "1",
+                        "Cd_v10": "8+",
+                        "CO_v10": "2"
+                    },
+                    {
+                        "name": "Fouettard",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "2",
+                        "F": "3",
+                        "E": "4",
+                        "PV": "1",
+                        "I": "2",
+                        "A": "2",
+                        "Cd": "7",
+                        "Svg": "6+",
+                        "Inv": "",
+                        "PU": "1"
+                    }
+                ],
+                "rules": [],
+                "default_equipment": [
+                    "Fling'grots",
+                    "Fouettard (inclus)"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Fouettards supplémentaires (1 par 10 Gretchins)",
+                        "max": 2,
+                        "options": [
+                            {
+                                "id": "ork_gr_herd2",
+                                "name": "2e Fouettard (20 Gretchins)",
+                                "name_en": "2e Fouettard (20 Gretchins)",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_gr_herd3",
+                                "name": "3e Fouettard (30 Gretchins)",
+                                "name_en": "3e Fouettard (30 Gretchins)",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "ork_meganobz",
@@ -546,22 +1169,22 @@
             "is_war_machine": false,
             "is_chariot": false,
             "base_cost": 0,
-            "model_cost": 35,
+            "model_cost": 40,
             "min_size": 3,
             "max_size": 6,
             "variable_size": true,
             "profiles": [
                 {
                     "name": "Méganob",
-                    "M": "5\"",
+                    "M": "6\"",
                     "CC": "4",
                     "CT": "2",
-                    "F": "5",
-                    "E": "5",
+                    "F": "4",
+                    "E": "4",
                     "PV": "2",
-                    "I": "2",
+                    "I": "3",
                     "A": "3",
-                    "Cd": "8",
+                    "Cd": "7",
                     "Svg": "2+",
                     "Inv": "",
                     "PU": "1",
@@ -619,7 +1242,65 @@
                     "models": 6,
                     "cost": 190
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Méganobz",
+                "slot": "elites",
+                "slot_weights": {
+                    "elites": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 3,
+                "max_size": 10,
+                "variable_size": true,
+                "profiles": [
+                    {
+                        "name": "Méganobz",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "2",
+                        "F": "4",
+                        "E": "4",
+                        "PV": "2",
+                        "I": "3",
+                        "A": "3",
+                        "Cd": "7",
+                        "Svg": "2+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "5\"",
+                        "E_v10": "6",
+                        "Svg_v10": "2+",
+                        "Inv_v10": "",
+                        "PV_v10": "3",
+                        "Cd_v10": "7+",
+                        "CO_v10": "1"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Waaagh! & La Loi du Nombre",
+                        "description": "Charge Furieuse. Le Commandement peut être remplacé par l'effectif de la bande."
+                    }
+                ],
+                "default_equipment": [
+                    "Méga-armure",
+                    "Pince énergétique",
+                    "Fling' jumelé"
+                ],
+                "option_groups": [],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "ork_deffkoptas",
@@ -639,7 +1320,7 @@
             "is_war_machine": false,
             "is_chariot": false,
             "base_cost": 0,
-            "model_cost": 33,
+            "model_cost": 35,
             "min_size": 3,
             "max_size": 6,
             "variable_size": true,
@@ -649,10 +1330,10 @@
                     "M": "12\"",
                     "CC": "4",
                     "CT": "2",
-                    "F": "4",
-                    "E": "5",
-                    "PV": "3",
-                    "I": "3",
+                    "F": "3",
+                    "E": "4(5)",
+                    "PV": "2",
+                    "I": "2",
                     "A": "2",
                     "Cd": "7",
                     "Svg": "4+",
@@ -703,7 +1384,129 @@
                     "models": 6,
                     "cost": 160
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Koptas",
+                "slot": "fast_attack",
+                "slot_weights": {
+                    "fast_attack": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 5,
+                "variable_size": true,
+                "profiles": [
+                    {
+                        "name": "Koptas",
+                        "M": "12\"",
+                        "CC": "4",
+                        "CT": "2",
+                        "F": "3",
+                        "E": "4(5)",
+                        "PV": "2",
+                        "I": "2",
+                        "A": "2",
+                        "Cd": "7",
+                        "Svg": "4+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "12\"",
+                        "E_v10": "6",
+                        "Svg_v10": "4+",
+                        "Inv_v10": "6+",
+                        "PV_v10": "4",
+                        "Cd_v10": "7+",
+                        "CO_v10": "2"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Waaagh! & La Loi du Nombre",
+                        "description": "Charge Furieuse. Le Commandement peut être remplacé par l'effectif de la bande."
+                    },
+                    {
+                        "name": "Éclaireurs & Désengagement",
+                        "description": "Mouvement avant le premier tour, et retrait possible après un corps à corps."
+                    }
+                ],
+                "default_equipment": [
+                    "Gros fling' jumelé",
+                    "Kikoup'"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Armement (tout l'escadron)",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "ork_dk_kmb",
+                                "name": "Méga-blasta kustom",
+                                "name_en": "Méga-blasta kustom",
+                                "cost": 0,
+                                "cost_per_model": 5,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_dk_rokkit",
+                                "name": "Lance-rokettes jumelés",
+                                "name_en": "Lance-rokettes jumelés",
+                                "cost": 0,
+                                "cost_per_model": 10,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Matos",
+                        "max": 2,
+                        "options": [
+                            {
+                                "id": "ork_dk_bomb",
+                                "name": "Grosse bombe (une)",
+                                "name_en": "Grosse bombe (une)",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_dk_saw",
+                                "name": "Scie circulaire (une)",
+                                "name_en": "Scie circulaire (une)",
+                                "cost": 25,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "ork_battlewagon",
@@ -722,15 +1525,15 @@
             "max_per_army": null,
             "is_war_machine": true,
             "is_chariot": false,
-            "base_cost": 160,
+            "base_cost": 90,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
             "variable_size": false,
             "profiles": [
                 {
-                    "name": "Chariot de Guerre (Bl. 14/12/10)",
-                    "M": "10\"",
+                    "name": "Chariot de Guerre",
+                    "M": "12\"",
                     "CC": "-",
                     "CT": "2",
                     "F": "-",
@@ -784,7 +1587,168 @@
                     "models": 1,
                     "cost": 160
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Chariot de Guerre",
+                "slot": "heavy_support",
+                "slot_weights": {
+                    "heavy_support": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Chariot de Guerre (Bl. 14/12/10)",
+                        "M": "12\"",
+                        "CC": "-",
+                        "CT": "2",
+                        "F": "-",
+                        "E": "-",
+                        "PV": "-",
+                        "I": "-",
+                        "A": "-",
+                        "Cd": "-",
+                        "Svg": "",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "10\"",
+                        "E_v10": "10",
+                        "Svg_v10": "3+",
+                        "Inv_v10": "6+",
+                        "PV_v10": "16",
+                        "Cd_v10": "7+",
+                        "CO_v10": "5"
+                    }
+                ],
+                "rules": [],
+                "default_equipment": [
+                    "Transport 20",
+                    "Véhicule découvert"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Canon",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "ork_bw_kannon",
+                                "name": "Kanon",
+                                "name_en": "Kanon",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_bw_lobba",
+                                "name": "Lobba",
+                                "name_en": "Lobba",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_bw_zzap",
+                                "name": "Fling'Zzap",
+                                "name_en": "Fling'Zzap",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_bw_kill",
+                                "name": "Kanon Tueur",
+                                "name_en": "Kanon Tueur",
+                                "cost": 60,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Matos",
+                        "max": 4,
+                        "options": [
+                            {
+                                "id": "ork_bw_red",
+                                "name": "Peinture rouge",
+                                "name_en": "Peinture rouge",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_bw_plates",
+                                "name": "Plaques de blindage",
+                                "name_en": "Plaques de blindage",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_bw_case",
+                                "name": "Karapace blindée",
+                                "name_en": "Karapace blindée",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_bw_roll",
+                                "name": "Rouleau Compresseur",
+                                "name_en": "Rouleau Compresseur",
+                                "cost": 20,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "ork_trukk",
@@ -803,14 +1767,14 @@
             "max_per_army": null,
             "is_war_machine": true,
             "is_chariot": false,
-            "base_cost": 65,
+            "base_cost": 35,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
             "variable_size": false,
             "profiles": [
                 {
-                    "name": "Truk (Bl. 10/10/10)",
+                    "name": "Truk",
                     "M": "12\"",
                     "CC": "-",
                     "CT": "2",
@@ -866,7 +1830,121 @@
                     "models": 1,
                     "cost": 70
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Truk",
+                "slot": "transport",
+                "slot_weights": {
+                    "transport": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Truk (Bl. 10/10/10)",
+                        "M": "12\"",
+                        "CC": "-",
+                        "CT": "2",
+                        "F": "-",
+                        "E": "-",
+                        "PV": "-",
+                        "I": "-",
+                        "A": "-",
+                        "Cd": "-",
+                        "Svg": "",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "12\"",
+                        "E_v10": "8",
+                        "Svg_v10": "4+",
+                        "Inv_v10": "6+",
+                        "PV_v10": "10",
+                        "Cd_v10": "7+",
+                        "CO_v10": "2"
+                    }
+                ],
+                "rules": [],
+                "default_equipment": [
+                    "Gros fling'",
+                    "Transport 12",
+                    "Véhicule découvert et rapide"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Arme",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "ork_tr_rokkit",
+                                "name": "Lance-rokettes",
+                                "name_en": "Lance-rokettes",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Matos",
+                        "max": 3,
+                        "options": [
+                            {
+                                "id": "ork_tr_red",
+                                "name": "Peinture rouge",
+                                "name_en": "Peinture rouge",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_tr_ram",
+                                "name": "Bélier renforcé",
+                                "name_en": "Bélier renforcé",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "ork_tr_plates",
+                                "name": "Plaques de blindage",
+                                "name_en": "Plaques de blindage",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         }
     ]
 }

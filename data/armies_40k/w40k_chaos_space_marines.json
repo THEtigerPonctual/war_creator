@@ -3,7 +3,7 @@
     "game_system": "w40k",
     "name": "Space Marines du Chaos",
     "name_en": "Chaos Space Marines",
-    "book": "Codex : Space Marines du Chaos",
+    "book": "Codex : Space Marines du Chaos (V4 — 2007, V10 — 2024)",
     "year": 2024,
     "era_2003": false,
     "is_special_army": false,
@@ -85,10 +85,10 @@
                     "E": "4",
                     "PV": "3",
                     "I": "5",
-                    "A": "4",
+                    "A": "3",
                     "Cd": "10",
                     "Svg": "3+",
-                    "Inv": "4+",
+                    "Inv": "",
                     "PU": "1",
                     "M_v10": "6\"",
                     "E_v10": "4",
@@ -193,7 +193,217 @@
                     "models": 1,
                     "cost": 90
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Seigneur du Chaos",
+                "slot": "hq",
+                "slot_weights": {
+                    "hq": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Seigneur du Chaos",
+                        "M": "6\"",
+                        "CC": "6",
+                        "CT": "5",
+                        "F": "4",
+                        "E": "4",
+                        "PV": "3",
+                        "I": "5",
+                        "A": "3",
+                        "Cd": "10",
+                        "Svg": "3+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "6\"",
+                        "E_v10": "4",
+                        "Svg_v10": "3+",
+                        "Inv_v10": "4+",
+                        "PV_v10": "5",
+                        "Cd_v10": "6+",
+                        "CO_v10": "1"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Sans Peur",
+                        "description": "Réussit d'office ses tests de moral et de pilonnage."
+                    }
+                ],
+                "default_equipment": [
+                    "Armure énergétique",
+                    "Pistolet bolter",
+                    "Arme de corps à corps",
+                    "Grenades Frag & Antichars"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Marque du Chaos",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "csm_m_s",
+                                "name": "Marque de Slaanesh",
+                                "name_en": "Marque de Slaanesh",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_m_k",
+                                "name": "Marque de Khorne",
+                                "name_en": "Marque de Khorne",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_m_t",
+                                "name": "Marque de Tzeentch",
+                                "name_en": "Marque de Tzeentch",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_m_n",
+                                "name": "Marque de Nurgle",
+                                "name_en": "Marque de Nurgle",
+                                "cost": 20,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Armes",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "csm_l_pw",
+                                "name": "Arme énergétique",
+                                "name_en": "Arme énergétique",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_l_pf",
+                                "name": "Gantelet énergétique",
+                                "name_en": "Gantelet énergétique",
+                                "cost": 25,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_l_claws",
+                                "name": "Paire de griffes éclair",
+                                "name_en": "Paire de griffes éclair",
+                                "cost": 30,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_l_daemon",
+                                "name": "Arme démon",
+                                "name_en": "Arme démon",
+                                "cost": 40,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Mobilité",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "csm_l_jp",
+                                "name": "Réacteur dorsal",
+                                "name_en": "Réacteur dorsal",
+                                "cost": 20,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_l_wings",
+                                "name": "Ailes",
+                                "name_en": "Ailes",
+                                "cost": 20,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_l_bike",
+                                "name": "Moto",
+                                "name_en": "Moto",
+                                "cost": 30,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "csm_sorcerer",
@@ -212,7 +422,7 @@
             "max_per_army": null,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 60,
+            "base_cost": 100,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
@@ -222,11 +432,11 @@
                     "name": "Sorcier du Chaos",
                     "M": "6\"",
                     "CC": "5",
-                    "CT": "4",
+                    "CT": "5",
                     "F": "4",
                     "E": "4",
-                    "PV": "2",
-                    "I": "4",
+                    "PV": "3",
+                    "I": "5",
                     "A": "3",
                     "Cd": "10",
                     "Svg": "3+",
@@ -275,7 +485,205 @@
                     "models": 1,
                     "cost": 60
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Sorcier du Chaos",
+                "slot": "hq",
+                "slot_weights": {
+                    "hq": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Sorcier du Chaos",
+                        "M": "6\"",
+                        "CC": "5",
+                        "CT": "5",
+                        "F": "4",
+                        "E": "4",
+                        "PV": "3",
+                        "I": "5",
+                        "A": "3",
+                        "Cd": "10",
+                        "Svg": "3+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "6\"",
+                        "E_v10": "4",
+                        "Svg_v10": "3+",
+                        "Inv_v10": "",
+                        "PV_v10": "4",
+                        "Cd_v10": "6+",
+                        "CO_v10": "1"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Sorcier",
+                        "description": "Choisit au moins un pouvoir psychique. La Marque de Tzeentch permet d'en employer deux par tour."
+                    }
+                ],
+                "default_equipment": [
+                    "Armure énergétique",
+                    "Arme de force",
+                    "Pistolet bolter",
+                    "Grenades Frag & Antichars"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Marque du Chaos",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "csm_so_s",
+                                "name": "Marque de Slaanesh",
+                                "name_en": "Marque de Slaanesh",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_so_n",
+                                "name": "Marque de Nurgle",
+                                "name_en": "Marque de Nurgle",
+                                "cost": 20,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_so_t",
+                                "name": "Marque de Tzeentch",
+                                "name_en": "Marque de Tzeentch",
+                                "cost": 30,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Pouvoirs psychiques",
+                        "max": 2,
+                        "options": [
+                            {
+                                "id": "csm_so_doom",
+                                "name": "Éclair Fatal",
+                                "name_en": "Éclair Fatal",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_so_warptime",
+                                "name": "Distorsion Temporelle",
+                                "name_en": "Distorsion Temporelle",
+                                "cost": 25,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_so_wind",
+                                "name": "Vent du Chaos",
+                                "name_en": "Vent du Chaos",
+                                "cost": 30,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_so_gift",
+                                "name": "Don du Chaos",
+                                "name_en": "Don du Chaos",
+                                "cost": 30,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Mobilité",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "csm_so_jp",
+                                "name": "Réacteur dorsal",
+                                "name_en": "Réacteur dorsal",
+                                "cost": 20,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_so_wings",
+                                "name": "Ailes",
+                                "name_en": "Ailes",
+                                "cost": 20,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_so_bike",
+                                "name": "Moto",
+                                "name_en": "Moto",
+                                "cost": 30,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": true,
+                    "base_level": 1,
+                    "max_level": 1,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 1,
+                    "base_dispel_dice": 1
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "csm_abaddon",
@@ -294,7 +702,7 @@
             "max_per_army": 1,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 295,
+            "base_cost": 275,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
@@ -302,14 +710,14 @@
             "profiles": [
                 {
                     "name": "Abaddon",
-                    "M": "5\"",
+                    "M": "6\"",
                     "CC": "7",
                     "CT": "5",
-                    "F": "5",
-                    "E": "5",
-                    "PV": "5",
+                    "F": "4(8)",
+                    "E": "4(5)",
+                    "PV": "4",
                     "I": "6",
-                    "A": "5",
+                    "A": "4",
                     "Cd": "10",
                     "Svg": "2+",
                     "Inv": "4+",
@@ -356,7 +764,69 @@
                     "models": 1,
                     "cost": 270
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Abaddon le Fléau",
+                "slot": "hq",
+                "slot_weights": {
+                    "hq": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Abaddon le Fléau",
+                        "M": "6\"",
+                        "CC": "7",
+                        "CT": "5",
+                        "F": "4(8)",
+                        "E": "4(5)",
+                        "PV": "4",
+                        "I": "6",
+                        "A": "4",
+                        "Cd": "10",
+                        "Svg": "2+",
+                        "Inv": "4+",
+                        "PU": "1",
+                        "M_v10": "5\"",
+                        "E_v10": "5",
+                        "Svg_v10": "2+",
+                        "Inv_v10": "4+",
+                        "PV_v10": "9",
+                        "Cd_v10": "5+",
+                        "CO_v10": "4"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Marque du Chaos Absolu",
+                        "description": "Cumule les effets des quatre Marques du Chaos (déjà comptés dans le profil)."
+                    },
+                    {
+                        "name": "Sans Peur",
+                        "description": "Réussit d'office ses tests de moral et de pilonnage."
+                    }
+                ],
+                "default_equipment": [
+                    "Armure Terminator",
+                    "Drach'nyen (Arme démon)",
+                    "Griffe d'Horus"
+                ],
+                "option_groups": [],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "csm_legionaries",
@@ -376,7 +846,7 @@
             "is_war_machine": false,
             "is_chariot": false,
             "base_cost": 0,
-            "model_cost": 18,
+            "model_cost": 15,
             "min_size": 5,
             "max_size": 10,
             "variable_size": true,
@@ -390,8 +860,8 @@
                     "E": "4",
                     "PV": "1",
                     "I": "4",
-                    "A": "2",
-                    "Cd": "8",
+                    "A": "1",
+                    "Cd": "9",
                     "Svg": "3+",
                     "Inv": "",
                     "PU": "1",
@@ -517,7 +987,300 @@
                     "models": 10,
                     "cost": 170
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Space Marines du Chaos",
+                "slot": "troops",
+                "slot_weights": {
+                    "troops": 1
+                },
+                "counts_toward_core": true,
+                "min_size": 5,
+                "max_size": 20,
+                "variable_size": true,
+                "profiles": [
+                    {
+                        "name": "Space Marines du Chaos",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "4",
+                        "F": "4",
+                        "E": "4",
+                        "PV": "1",
+                        "I": "4",
+                        "A": "1",
+                        "Cd": "9",
+                        "Svg": "3+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "6\"",
+                        "E_v10": "4",
+                        "Svg_v10": "3+",
+                        "Inv_v10": "",
+                        "PV_v10": "2",
+                        "Cd_v10": "6+",
+                        "CO_v10": "2"
+                    }
+                ],
+                "rules": [],
+                "default_equipment": [
+                    "Armure énergétique",
+                    "Bolter",
+                    "Pistolet bolter",
+                    "Arme de corps à corps",
+                    "Grenades Frag & Antichars"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Icône",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "csm_icon_glory",
+                                "name": "Icône de Gloire du Chaos",
+                                "name_en": "Icône de Gloire du Chaos",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_icon_s",
+                                "name": "Icône de Slaanesh",
+                                "name_en": "Icône de Slaanesh",
+                                "cost": 20,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_icon_k",
+                                "name": "Icône de Khorne",
+                                "name_en": "Icône de Khorne",
+                                "cost": 30,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_icon_t",
+                                "name": "Icône de Tzeentch",
+                                "name_en": "Icône de Tzeentch",
+                                "cost": 40,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_icon_n",
+                                "name": "Icône de Nurgle",
+                                "name_en": "Icône de Nurgle",
+                                "cost": 50,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Arme spéciale",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "csm_sp_flamer",
+                                "name": "Lance-flammes",
+                                "name_en": "Lance-flammes",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_sp_melta",
+                                "name": "Fuseur",
+                                "name_en": "Fuseur",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_plasma",
+                                "name": "Fusil à plasma",
+                                "name_en": "Fusil à plasma",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "2e arme spéciale ou arme lourde (10 figurines)",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "csm_sp_flamer_2",
+                                "name": "Lance-flammes",
+                                "name_en": "Lance-flammes",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_sp_melta_2",
+                                "name": "Fuseur",
+                                "name_en": "Fuseur",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_plasma_2",
+                                "name": "Fusil à plasma",
+                                "name_en": "Fusil à plasma",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_autocannon",
+                                "name": "Autocanon",
+                                "name_en": "Autocanon",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_hbolter",
+                                "name": "Bolter lourd",
+                                "name_en": "Bolter lourd",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_missile",
+                                "name": "Lance-missiles",
+                                "name_en": "Lance-missiles",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_las",
+                                "name": "Canon laser",
+                                "name_en": "Canon laser",
+                                "cost": 20,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Équipement du Champion",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "csm_ch_pw",
+                                "name": "Arme énergétique",
+                                "name_en": "Arme énergétique",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_ch_pf",
+                                "name": "Gantelet énergétique",
+                                "name_en": "Gantelet énergétique",
+                                "cost": 25,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [
+                    {
+                        "id": "csm_champ",
+                        "name": "Aspirant Champion",
+                        "name_en": "Aspirant Champion",
+                        "cost": 15,
+                        "included": false,
+                        "profiles": []
+                    }
+                ],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "csm_cultists",
@@ -536,8 +1299,8 @@
             "max_per_army": null,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 0,
-            "model_cost": 5,
+            "base_cost": 50,
+            "model_cost": 0,
             "min_size": 10,
             "max_size": 20,
             "variable_size": true,
@@ -545,16 +1308,16 @@
                 {
                     "name": "Cultiste",
                     "M": "6\"",
-                    "CC": "3",
-                    "CT": "3",
-                    "F": "3",
-                    "E": "3",
-                    "PV": "1",
-                    "I": "3",
-                    "A": "1",
-                    "Cd": "7",
-                    "Svg": "6+",
-                    "Inv": "",
+                    "CC": "-",
+                    "CT": "-",
+                    "F": "-",
+                    "E": "-",
+                    "PV": "-",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "-",
+                    "Svg": "-",
+                    "Inv": "-",
                     "PU": "1",
                     "M_v10": "6\"",
                     "E_v10": "3",
@@ -601,6 +1364,9 @@
                     "models": 20,
                     "cost": 100
                 }
+            ],
+            "editions": [
+                "w40k_v10"
             ]
         },
         {
@@ -621,24 +1387,24 @@
             "is_war_machine": false,
             "is_chariot": false,
             "base_cost": 0,
-            "model_cost": 37,
+            "model_cost": 30,
             "min_size": 5,
             "max_size": 10,
             "variable_size": true,
             "profiles": [
                 {
                     "name": "Terminator Chaos",
-                    "M": "5\"",
+                    "M": "6\"",
                     "CC": "4",
                     "CT": "4",
                     "F": "4",
                     "E": "4",
-                    "PV": "2",
+                    "PV": "1",
                     "I": "4",
                     "A": "2",
-                    "Cd": "9",
+                    "Cd": "10",
                     "Svg": "2+",
-                    "Inv": "4+",
+                    "Inv": "5+",
                     "PU": "1",
                     "M_v10": "5\"",
                     "E_v10": "5",
@@ -719,7 +1485,243 @@
                     "models": 10,
                     "cost": 360
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Terminators du Chaos",
+                "slot": "elites",
+                "slot_weights": {
+                    "elites": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 3,
+                "max_size": 10,
+                "variable_size": true,
+                "profiles": [
+                    {
+                        "name": "Terminators du Chaos",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "4",
+                        "F": "4",
+                        "E": "4",
+                        "PV": "1",
+                        "I": "4",
+                        "A": "2",
+                        "Cd": "10",
+                        "Svg": "2+",
+                        "Inv": "5+",
+                        "PU": "1",
+                        "M_v10": "5\"",
+                        "E_v10": "5",
+                        "Svg_v10": "2+",
+                        "Inv_v10": "4+",
+                        "PV_v10": "3",
+                        "Cd_v10": "6+",
+                        "CO_v10": "1"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Frappe en Profondeur",
+                        "description": "L'unité peut arriver de la réserve par téléportation ou par les airs."
+                    }
+                ],
+                "default_equipment": [
+                    "Armure Terminator (2+/5+i)",
+                    "Bolters jumelés",
+                    "Arme énergétique"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Icône",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "csm_ti_glory",
+                                "name": "Icône de Gloire du Chaos",
+                                "name_en": "Icône de Gloire du Chaos",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_ti_s",
+                                "name": "Icône de Slaanesh",
+                                "name_en": "Icône de Slaanesh",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_ti_k",
+                                "name": "Icône de Khorne",
+                                "name_en": "Icône de Khorne",
+                                "cost": 30,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_ti_t",
+                                "name": "Icône de Tzeentch",
+                                "name_en": "Icône de Tzeentch",
+                                "cost": 35,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_ti_n",
+                                "name": "Icône de Nurgle",
+                                "name_en": "Icône de Nurgle",
+                                "cost": 40,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Arme lourde (1 par 5 figurines) n°1",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "csm_t_hf",
+                                "name": "Lance-flammes lourd",
+                                "name_en": "Lance-flammes lourd",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_t_reaper",
+                                "name": "Autocanon Faucheur",
+                                "name_en": "Autocanon Faucheur",
+                                "cost": 25,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Arme lourde (1 par 5 figurines) n°2",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "csm_t_hf_2",
+                                "name": "Lance-flammes lourd",
+                                "name_en": "Lance-flammes lourd",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_t_reaper_2",
+                                "name": "Autocanon Faucheur",
+                                "name_en": "Autocanon Faucheur",
+                                "cost": 25,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Armes de mêlée (toute l'escouade)",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "csm_t_fists",
+                                "name": "Gantelets énergétiques",
+                                "name_en": "Gantelets énergétiques",
+                                "cost": 0,
+                                "cost_per_model": 10,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_t_claws",
+                                "name": "Paires de griffes éclair",
+                                "name_en": "Paires de griffes éclair",
+                                "cost": 0,
+                                "cost_per_model": 10,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_t_chain",
+                                "name": "Poings tronçonneurs",
+                                "name_en": "Poings tronçonneurs",
+                                "cost": 0,
+                                "cost_per_model": 15,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [
+                    {
+                        "id": "csm_tchamp",
+                        "name": "Champion Terminator",
+                        "name_en": "Champion Terminator",
+                        "cost": 10,
+                        "included": false,
+                        "profiles": []
+                    }
+                ],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "csm_raptors",
@@ -739,7 +1741,7 @@
             "is_war_machine": false,
             "is_chariot": false,
             "base_cost": 0,
-            "model_cost": 18,
+            "model_cost": 20,
             "min_size": 5,
             "max_size": 10,
             "variable_size": true,
@@ -753,8 +1755,8 @@
                     "E": "4",
                     "PV": "1",
                     "I": "4",
-                    "A": "2",
-                    "Cd": "8",
+                    "A": "1",
+                    "Cd": "9",
                     "Svg": "3+",
                     "Inv": "",
                     "PU": "1",
@@ -804,7 +1806,161 @@
                     "models": 10,
                     "cost": 210
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Raptors",
+                "slot": "fast_attack",
+                "slot_weights": {
+                    "fast_attack": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 5,
+                "max_size": 20,
+                "variable_size": true,
+                "profiles": [
+                    {
+                        "name": "Raptors",
+                        "M": "12\"",
+                        "CC": "4",
+                        "CT": "4",
+                        "F": "4",
+                        "E": "4",
+                        "PV": "1",
+                        "I": "4",
+                        "A": "1",
+                        "Cd": "9",
+                        "Svg": "3+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "12\"",
+                        "E_v10": "4",
+                        "Svg_v10": "3+",
+                        "Inv_v10": "",
+                        "PV_v10": "2",
+                        "Cd_v10": "6+",
+                        "CO_v10": "1"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Frappe en Profondeur",
+                        "description": "L'unité peut arriver de la réserve par téléportation ou par les airs."
+                    }
+                ],
+                "default_equipment": [
+                    "Armure énergétique",
+                    "Réacteur dorsal",
+                    "Pistolet bolter",
+                    "Arme de corps à corps",
+                    "Grenades Frag & Antichars"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Arme spéciale n°1",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "csm_r_flamer",
+                                "name": "Lance-flammes",
+                                "name_en": "Lance-flammes",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_r_melta",
+                                "name": "Fuseur",
+                                "name_en": "Fuseur",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_r_plasma",
+                                "name": "Fusil à plasma",
+                                "name_en": "Fusil à plasma",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Arme spéciale n°2",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "csm_r_flamer_2",
+                                "name": "Lance-flammes",
+                                "name_en": "Lance-flammes",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_r_melta_2",
+                                "name": "Fuseur",
+                                "name_en": "Fuseur",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_r_plasma_2",
+                                "name": "Fusil à plasma",
+                                "name_en": "Fusil à plasma",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [
+                    {
+                        "id": "csm_rchamp",
+                        "name": "Aspirant Champion",
+                        "name_en": "Aspirant Champion",
+                        "cost": 15,
+                        "included": false,
+                        "profiles": []
+                    }
+                ],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "csm_obliterators",
@@ -824,21 +1980,21 @@
             "is_war_machine": false,
             "is_chariot": false,
             "base_cost": 0,
-            "model_cost": 85,
+            "model_cost": 75,
             "min_size": 2,
             "max_size": 4,
             "variable_size": true,
             "profiles": [
                 {
                     "name": "Obliterator",
-                    "M": "4\"",
+                    "M": "6\"",
                     "CC": "4",
                     "CT": "4",
-                    "F": "5",
-                    "E": "5",
-                    "PV": "3",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "2",
                     "I": "4",
-                    "A": "3",
+                    "A": "2",
                     "Cd": "9",
                     "Svg": "2+",
                     "Inv": "5+",
@@ -884,7 +2040,68 @@
                     "models": 2,
                     "cost": 160
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Oblitérators",
+                "slot": "heavy_support",
+                "slot_weights": {
+                    "heavy_support": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 3,
+                "variable_size": true,
+                "profiles": [
+                    {
+                        "name": "Oblitérators",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "4",
+                        "F": "4",
+                        "E": "4",
+                        "PV": "2",
+                        "I": "4",
+                        "A": "2",
+                        "Cd": "9",
+                        "Svg": "2+",
+                        "Inv": "5+",
+                        "PU": "1",
+                        "M_v10": "4\"",
+                        "E_v10": "7",
+                        "Svg_v10": "2+",
+                        "Inv_v10": "5+",
+                        "PV_v10": "5",
+                        "Cd_v10": "6+",
+                        "CO_v10": "2"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Lent et Méthodique",
+                        "description": "Se déplace comme en terrain difficile et compte toujours comme immobile pour tirer."
+                    },
+                    {
+                        "name": "Frappe en Profondeur",
+                        "description": "L'unité peut arriver de la réserve par téléportation ou par les airs."
+                    }
+                ],
+                "default_equipment": [
+                    "Armes oblitérator (une arme lourde au choix chaque tour)",
+                    "Gantelet énergétique"
+                ],
+                "option_groups": [],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "csm_forgefiend",
@@ -903,25 +2120,25 @@
             "max_per_army": null,
             "is_war_machine": true,
             "is_chariot": false,
-            "base_cost": 190,
+            "base_cost": 170,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
             "variable_size": false,
             "profiles": [
                 {
-                    "name": "Ferrocentaurus (Bl. 12/12/10)",
+                    "name": "Ferrocentaurus",
                     "M": "8\"",
-                    "CC": "3",
-                    "CT": "3",
-                    "F": "6",
+                    "CC": "-",
+                    "CT": "-",
+                    "F": "-",
                     "E": "-",
                     "PV": "-",
-                    "I": "3",
-                    "A": "3",
+                    "I": "-",
+                    "A": "-",
                     "Cd": "-",
-                    "Svg": "",
-                    "Inv": "",
+                    "Svg": "-",
+                    "Inv": "-",
                     "PU": "1",
                     "M_v10": "8\"",
                     "E_v10": "10",
@@ -964,6 +2181,9 @@
                     "models": 1,
                     "cost": 170
                 }
+            ],
+            "editions": [
+                "w40k_v10"
             ]
         },
         {
@@ -983,14 +2203,14 @@
             "max_per_army": null,
             "is_war_machine": true,
             "is_chariot": false,
-            "base_cost": 75,
+            "base_cost": 35,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
             "variable_size": false,
             "profiles": [
                 {
-                    "name": "Rhino du Chaos (Bl. 11/11/10)",
+                    "name": "Rhino du Chaos",
                     "M": "12\"",
                     "CC": "-",
                     "CT": "4",
@@ -1044,7 +2264,92 @@
                     "models": 1,
                     "cost": 75
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Rhino du Chaos",
+                "slot": "transport",
+                "slot_weights": {
+                    "transport": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Rhino du Chaos (Bl. 11/11/10)",
+                        "M": "12\"",
+                        "CC": "-",
+                        "CT": "4",
+                        "F": "-",
+                        "E": "-",
+                        "PV": "-",
+                        "I": "-",
+                        "A": "-",
+                        "Cd": "-",
+                        "Svg": "",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "12\"",
+                        "E_v10": "9",
+                        "Svg_v10": "3+",
+                        "Inv_v10": "",
+                        "PV_v10": "10",
+                        "Cd_v10": "6+",
+                        "CO_v10": "2"
+                    }
+                ],
+                "rules": [],
+                "default_equipment": [
+                    "Bolters jumelés",
+                    "Fumigènes",
+                    "Projecteur",
+                    "Transport 10"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Options",
+                        "max": 2,
+                        "options": [
+                            {
+                                "id": "csm_rh_havoc",
+                                "name": "Lanceur Havoc",
+                                "name_en": "Lanceur Havoc",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "csm_rh_poss",
+                                "name": "Possession démoniaque",
+                                "name_en": "Possession démoniaque",
+                                "cost": 20,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         }
     ]
 }

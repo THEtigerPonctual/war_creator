@@ -2854,7 +2854,7 @@
                 }
             ],
             "default_equipment": [
-                "Flaming attacks"
+                "Attaques enflammées"
             ],
             "option_groups": [],
             "command_group": [],
@@ -3425,7 +3425,7 @@
                     "id": "0_1_anvil_of_doom",
                     "name": "Enclume du Destin (0-1)",
                     "name_en": "0-1 Anvil of Doom",
-                    "cost": 175,
+                    "cost": 0,
                     "cost_per_model": 0,
                     "included": false,
                     "casting_dice": 0,

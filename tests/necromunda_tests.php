@@ -280,7 +280,7 @@ $denied = static function (callable $task): int {
     return 0;
 };
 $db->pdo()->exec("INSERT INTO users (id, username, email, password_hash, created_at, updated_at) VALUES (3, 'c', 'c@x', 'h', '2026', '2026'), (4, 'd', 'd@x', 'h', '2026', '2026')");
-$league = new NecromundaLeague($db, $repo);
+$league = new NecromundaLeague($db, $repo, $store, $campaign);
 $cid = $league->create(1, 'Sous-ruche');
 $code = $league->get(1, $cid)['join_code'];
 $g['notes'] = 'plan secret';
@@ -325,6 +325,62 @@ $league->update(1, $cid, ['status' => 'open', 'new_code' => true]);
 check($denied(fn() => $league->preview(4, $code)) === 404, 'Nouveau code : l\'ancien ne marche plus');
 $league->removeGang(2, $cid, $strong);
 check($denied(fn() => $league->get(2, $cid)) === 403 && $denied(fn() => $store->load($strong, 4)) === 403, 'Gang retiré : accès refermé dans les deux sens');
+
+// Bataille saisie une seule fois par l'arbitre
+$make = static function (int $user, string $name) use ($gangs, $do, $store): string {
+    $x = $gangs->create('house_escher', $name);
+    $x['phase'] = 'takeover';
+    $x['credits'] = 100;
+    $x['reputation'] = 5;
+    $x['territories'] = [['uid' => 't1', 'id' => 'settlement'], ['uid' => 't2', 'id' => 'tunnels']];
+    $do($x, 'set', ['settings' => ['free_edit' => true]]);
+    $do($x, 'add_fighter', ['type_id' => 'escher_gang_sister']);
+    return $store->save($user, $x, 0)['gang']['id'];
+};
+[$one, $two] = [$make(2, 'Rouges'), $make(3, 'Bleus')];
+$newCode = $league->get(1, $cid)['join_code'];
+$league->join(2, $newCode, $one, true);
+$league->join(3, $newCode, $two);
+$league->addMatch(1, $cid, ['cycle' => 9, 'gang_a' => $one, 'gang_b' => $two]);
+$mid = $league->get(1, $cid)['matches'][0]['id'];
+$read = static fn(string $id, int $user): array => $store->load($id, $user)['gang'];
+$entry = ['result' => 'a', 'stake' => 'b:tunnels', 'credits_a' => 70, 'credits_b' => 30, 'ooa_a' => 2, 'ooa_b' => 1];
+$start = [$read($one, 2), $read($two, 3)];
+check($denied(fn() => $league->enterBattle(1, $cid, $mid, $entry)) === 403 && $read($one, 2) === $start[0], 'Arbitre : refusé sans l\'accord des deux joueurs, rien n\'est écrit');
+check($denied(fn() => $league->setConsent(1, $cid, $two, true)) === 403, 'Arbitre : ne peut pas donner l\'accord à la place du joueur');
+$league->setConsent(3, $cid, $two, true);
+check($denied(fn() => $league->enterBattle(2, $cid, $mid, $entry)) === 403, 'Arbitre : saisie réservée à l\'arbitre');
+check($denied(fn() => $league->enterBattle(1, $cid, $mid, ['stake' => 'a:tunnels'] + $entry)) === 400 && $denied(fn() => $league->enterBattle(1, $cid, $mid, ['credits_b' => 35] + $entry)) === 400
+    && $read($one, 2) === $start[0] && $read($two, 3) === $start[1], 'Arbitre : une saisie refusée ne modifie aucun des deux gangs');
+$league->enterBattle(1, $cid, $mid, $entry);
+[$r, $b] = [$read($one, 2), $read($two, 3)];
+check($r['credits'] === $start[0]['credits'] + 70 && $b['credits'] === $start[1]['credits'] + 30 && $r['reputation'] === 7 && $b['reputation'] === 4, 'Arbitre : crédits et réputation versés aux deux gangs');
+check(count($r['territories']) === 3 && array_column($b['territories'], 'id') === ['settlement'] && $r['totals']['wins'] === 1 && $b['totals']['losses'] === 1 && $r['totals']['ooa'] === 2, 'Arbitre : le territoire passe au vainqueur, totaux à jour');
+check($denied(fn() => $league->enterBattle(1, $cid, $mid, $entry)) === 409 && $denied(fn() => $league->setResult(2, $cid, $mid, 'draw')) === 409 && $denied(fn() => $league->deleteMatch(1, $cid, $mid)) === 409, 'Arbitre : ni double saisie, ni résultat modifié en douce');
+$sister = $r['fighters'][0]['uid'];
+$do($r, 'fighter_reports', ['ref' => $mid, 'fighters' => [['uid' => $sister, 'ooa' => 2]]]);
+check($r['fighters'][0]['xp'] > $start[0]['fighters'][0]['xp'] && $r['totals']['ooa'] === 2 && $r['totals']['battles'] === 1 && $refuses($r, 'fighter_reports', ['ref' => $mid, 'fighters' => [['uid' => $sister]]], 'Aucune bataille'), 'Joueur : XP notée une fois, sans compter la bataille deux fois');
+$store->save(2, $r, $store->load($one, 2)['revision']);
+$notes = $league->cancelBattle(1, $cid, $mid);
+[$r2, $b2] = [$read($one, 2), $read($two, 3)];
+check($r2['credits'] === $start[0]['credits'] && $b2['credits'] === $start[1]['credits'] && $r2['reputation'] === 5 && $b2['reputation'] === 5 && $r2['territories'] === $start[0]['territories'] && $b2['territories'] === $start[1]['territories']
+    && $r2['totals'] === $start[0]['totals'] && $b2['log'] === $start[1]['log'], 'Annulation : les deux gangs retrouvent leur état');
+check(count($notes) === 1 && str_contains($notes[0], 'Rouges'), 'Annulation : signale l\'XP déjà notée');
+$league->addTerritory(1, $cid, 'tunnels');
+$league->enterBattle(1, $cid, $mid, ['result' => 'b', 'stake' => 'free:tunnels']);
+$log = $read($one, 2)['log'];
+check(count($read($two, 3)['territories']) === 3 && count($read($one, 2)['territories']) === 2 && $league->get(1, $cid)['territories'] === [] && end($log)['reported'], 'Territoire libre conquis ; l\'XP déjà notée n\'est pas redemandée');
+$league->addMatch(1, $cid, ['cycle' => 10, 'gang_a' => $one, 'gang_b' => $two]);
+$mid2 = $league->get(1, $cid)['matches'][0]['id'];
+$league->enterBattle(1, $cid, $mid2, ['result' => 'a', 'stake' => 'b:tunnels']);
+$league->enterBattle(1, $cid, (function () use ($league, $cid, $one, $two): int {
+    $league->addMatch(1, $cid, ['cycle' => 11, 'gang_a' => $one, 'gang_b' => $two]);
+    return $league->get(1, $cid)['matches'][0]['id'];
+})(), ['result' => 'a', 'stake' => 'b:tunnels']);
+check($denied(fn() => $league->cancelBattle(1, $cid, $mid)) === 409 && $league->get(1, $cid)['territories'] === [], 'Annulation refusée si le territoire a encore changé de main');
+$league->setConsent(2, $cid, $one, false);
+check($denied(fn() => $league->cancelBattle(1, $cid, $mid2)) === 403, 'Accord retiré : l\'arbitre n\'écrit plus dans le gang');
+
 $league->delete(1, $cid);
 check($league->listForUser(1) === [] && $store->load($strong, 2)['gang']['id'] === $strong, 'Campagne supprimée : les gangs restent');
 

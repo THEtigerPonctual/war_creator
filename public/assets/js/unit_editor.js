@@ -22,11 +22,18 @@ export function usesV10Profiles(state) {
     return currentEdition(state)?.profile_format === '40k_v10';
 }
 
+/** Unité jouable dans cette édition ? Doit rester identique à CostCalculator::unitInEdition(). */
+export function unitInEdition(unit, editionId) {
+    return !unit?.editions?.length || !editionId || unit.editions.includes(editionId);
+}
+
 /**
- * Adapte une unité 40K à l'édition jouée (paliers de points et équipement gratuit en V10).
+ * Adapte une unité 40K à l'édition jouée : fiche du codex en V4/V5, paliers de points
+ * et équipement gratuit en V10.
  * Doit rester identique à CostCalculator::unitForEdition().
  */
 export function unitForEdition(unit, editionId) {
+    if (editionId === 'w40k_v4' && unit?.classic) return { ...unit, ...unit.classic };
     const tiers = unit?.points_v10 || [];
     if (editionId !== 'w40k_v10' || tiers.length === 0) return unit;
     return {
@@ -41,8 +48,7 @@ export function unitForEdition(unit, editionId) {
             options: g.options.map(o => ({ ...o, cost: o.cost_v10 || 0, cost_per_model: 0 }))
         })),
         command_group: (unit.command_group || []).map(c => ({ ...c, cost: 0 })),
-        magic: { ...unit.magic, level_upgrade_cost: 0 },
-        profiles: (unit.profiles || []).map(p => ({ ...p, name: p.name.replace(/ \(Bl\. [^)]*\)/, '') }))
+        magic: { ...unit.magic, level_upgrade_cost: 0 }
     };
 }
 
@@ -52,7 +58,7 @@ export function unitCostLabel(unit) {
         return `${unit.cost_tiers.map(t => t.cost).join(' / ')} pts (${unit.cost_tiers.map(t => t.models).join(' / ')} fig.)`;
     }
     return unit.variable_size
-        ? `${unit.model_cost} pts/fig (${unit.min_size}+)`
+        ? `${unit.base_cost ? `${unit.base_cost} + ` : ''}${unit.model_cost} pts/fig (${unit.min_size}+)`
         : `${unit.base_cost} pts`;
 }
 
@@ -206,7 +212,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
                 <input type="number" id="edUnitSize" value="${escapeHtml(entry.size)}" min="${def.min_size}" max="${def.max_size}">
                 <button type="button" class="btn btn-sm" data-size-delta="1">+1</button>
                 <button type="button" class="btn btn-sm" data-size-delta="5">+5</button>
-                <span style="font-size:11.5px;color:var(--text-muted);">${def.cost_tiers ? unitCostLabel(def) : `${def.model_cost} pts/fig (${def.min_size}–${def.max_size})`}</span>
+                <span style="font-size:11.5px;color:var(--text-muted);">${def.cost_tiers ? unitCostLabel(def) : `${def.base_cost ? `${def.base_cost} + ` : ''}${def.model_cost} pts/fig (${def.min_size}–${def.max_size})`}</span>
             </div>
         ` : `
             <div style="font-size:12px;color:var(--text-muted);">

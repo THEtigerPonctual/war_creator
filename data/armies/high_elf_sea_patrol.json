@@ -599,6 +599,39 @@
             "common": false,
             "multiple_allowed": false,
             "description": "Le porteur peut relancer ses jets pour blesser ratés au corps à corps et ignore les sauvegardes d'armure."
+        },
+        {
+            "id": "common_talisman_of_protection",
+            "name": "Talisman de Protection",
+            "name_en": "Talisman of Protection",
+            "category": "talismans",
+            "category_fr": "Talismans",
+            "cost": 10,
+            "common": true,
+            "multiple_allowed": false,
+            "description": "Confère une sauvegarde invulnérable de 6+."
+        },
+        {
+            "id": "common_staff_of_sorcery",
+            "name": "Bâton de Sorcellerie",
+            "name_en": "Staff of Sorcery",
+            "category": "arcane",
+            "category_fr": "Objets Cabalistiques",
+            "cost": 40,
+            "common": true,
+            "multiple_allowed": false,
+            "description": "Confère +1 à tous les jets de dissipation effectués par le porteur."
+        },
+        {
+            "id": "common_war_banner",
+            "name": "Bannière de Guerre",
+            "name_en": "War Banner",
+            "category": "banners",
+            "category_fr": "Bannières Magiques",
+            "cost": 20,
+            "common": true,
+            "multiple_allowed": false,
+            "description": "Ajoute +1 au résultat de combat de l'unité portant cet étendard."
         }
     ],
     "units": [
@@ -1368,7 +1401,7 @@
                 }
             ],
             "default_equipment": [
-                "Lance de cavalerie",
+                "Lance",
                 "Arme de base",
                 "Armure légère",
                 "Arc long"
@@ -1479,7 +1512,7 @@
             "is_war_machine": false,
             "is_chariot": false,
             "base_cost": 0,
-            "model_cost": 7,
+            "model_cost": 9,
             "min_size": 10,
             "max_size": 30,
             "variable_size": true,
@@ -1545,21 +1578,21 @@
                     "id": "musician",
                     "name": "Musicien",
                     "name_en": "Musician",
-                    "cost": 5,
+                    "cost": 6,
                     "profiles": []
                 },
                 {
                     "id": "standard",
                     "name": "Porte-Étendard",
                     "name_en": "Standard Bearer",
-                    "cost": 10,
+                    "cost": 12,
                     "profiles": []
                 },
                 {
                     "id": "champion",
                     "name": "Maître d'Équipage",
                     "name_en": "Bosun",
-                    "cost": 10,
+                    "cost": 12,
                     "profiles": [
                         {
                             "name": "Maître d'Équipage",
@@ -1737,7 +1770,7 @@
                     "CT": "-",
                     "F": "-",
                     "E": "7",
-                    "PV": "2",
+                    "PV": "3",
                     "I": "-",
                     "A": "-",
                     "Cd": "-",
@@ -1815,7 +1848,7 @@
                     "CT": "-",
                     "F": "-",
                     "E": "7",
-                    "PV": "2",
+                    "PV": "3",
                     "I": "-",
                     "A": "-",
                     "Cd": "-",

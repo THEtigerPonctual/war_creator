@@ -3897,7 +3897,7 @@
                     "M": "7",
                     "CC": "3",
                     "CT": "0",
-                    "F": "3",
+                    "F": "4",
                     "E": "3",
                     "PV": "1",
                     "I": "3",
@@ -4090,7 +4090,7 @@
                 {
                     "name": "Chien du Chaos",
                     "M": "7",
-                    "CC": "3",
+                    "CC": "4",
                     "CT": "0",
                     "F": "3",
                     "E": "3",
@@ -4806,9 +4806,9 @@
             ],
             "default_equipment": [
                 "Marque du Chaos Universel",
-                "Tuskgor beasts",
+                "Sangleboucs",
                 "Sauvegarde d'armure 4+",
-                "Ungor Driver",
+                "Aurige Ungor",
                 "Équipage Bestigor"
             ],
             "option_groups": [],
@@ -5168,7 +5168,7 @@
                 "Arme de base",
                 "Deux armes de base",
                 "Bouclier",
-                "Lance de cavalerie"
+                "Lance"
             ],
             "option_groups": [
                 {
