@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitCostLabel } from './unit_editor.js?v=8.2';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitCostLabel } from './unit_editor.js?v=8.5';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=8.2';
+} from './modals.js?v=8.5';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=8.2';
+} from './features.js?v=8.5';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,13 +22,13 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=8.4';
-import { openJournalModal } from './journal.js?v=8.4';
+} from './battle_tools.js?v=8.5';
+import { openJournalModal } from './journal.js?v=8.5';
 import {
     openAuthModal,
     openAccountModal
-} from './auth_ui.js?v=8.2';
-import { openRulesEditorModal } from './rules_ui.js?v=8.2';
+} from './auth_ui.js?v=8.5';
+import { openRulesEditorModal } from './rules_ui.js?v=8.5';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 
@@ -1444,7 +1444,7 @@ function renderRoster() {
         </div>`;
     }
     if (ev.valid && hasEntries) {
-        valHtml += `<div class="val-box ok"><strong>✓ Votre liste respecte intégralement les règles ${escapeHtml(ev.edition_name || '')}${ev.has_custom_rules ? ' (règles personnalisées)' : ''} !</strong></div>`;
+        valHtml += `<div class="val-box ok"><strong>✓ ${ev.catalog_notice ? 'La composition de votre liste est permise en' : 'Votre liste respecte intégralement les règles'} ${escapeHtml(ev.edition_name || '')}${ev.has_custom_rules ? ' (règles personnalisées)' : ''} !</strong></div>`;
     }
     valPanel.innerHTML = valHtml;
 

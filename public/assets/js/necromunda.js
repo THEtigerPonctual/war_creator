@@ -1,9 +1,9 @@
-import { closeModal, openModal, showToast } from './modals.js?v=8.2';
-import { openAuthModal } from './auth_ui.js?v=8.2';
-import { escapeHtml as esc } from './unit_editor.js?v=8.2';
-import { createLeague, homeSection, leaguePage } from './necromunda_league.js?v=8.4';
-import * as views from './necromunda_views.js?v=8.4';
-import * as forms from './necromunda_forms.js?v=8.4';
+import { closeModal, openModal, showToast } from './modals.js?v=8.5';
+import { openAuthModal } from './auth_ui.js?v=8.5';
+import { escapeHtml as esc } from './unit_editor.js?v=8.5';
+import { createLeague, homeSection, leaguePage } from './necromunda_league.js?v=8.5';
+import * as views from './necromunda_views.js?v=8.5';
+import * as forms from './necromunda_forms.js?v=8.5';
 
 const DRAFT_KEY = 'war_creator_necro_draft_v1';
 const AUTOSAVE_DELAY = 1200;

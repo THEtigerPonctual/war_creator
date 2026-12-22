@@ -1,5 +1,5 @@
-import { escapeHtml, usesV10Profiles, slotLabelFr } from './unit_editor.js?v=8.2';
-import { openModal, showToast } from './modals.js?v=8.2';
+import { escapeHtml, usesV10Profiles, slotLabelFr } from './unit_editor.js?v=8.5';
+import { openModal, showToast } from './modals.js?v=8.5';
 
 /**
  * Tableau Officiel des Fiascos V6 (Livre de Règles p. 137 — 2D6).

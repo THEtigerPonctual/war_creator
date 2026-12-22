@@ -17,7 +17,7 @@ $version = '8.4';
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo-128.png">
     <link rel="apple-touch-icon" href="assets/img/logo-180.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=8.4">
+    <link rel="stylesheet" href="assets/css/style.css?v=8.5">
     <link rel="stylesheet" href="assets/css/necromunda.css?v=<?= $version ?>">
     <?php foreach (Http::modulePreloads('necromunda.js') as $href): ?>
     <link rel="modulepreload" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
