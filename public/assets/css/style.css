@@ -1955,7 +1955,13 @@ body.modal-open { overflow: hidden; }
 
 /* Barre de configuration sur une seule ligne */
 .edition-picker-row .btn { white-space: nowrap; min-height: 31px; }
-.inline-check span { white-space: nowrap; }
+.config-bar .inline-check span { white-space: nowrap; }
+:where(.modal-body) :where(input, select, textarea) { max-width: 100%; }
+.inline-check input { flex-shrink: 0; }
+.bst-count { margin: 0 0 8px; font-size: 12px; color: var(--text-muted); }
+.stat-table.bst-table :is(th, td):first-child { min-width: 28px; text-align: center; }
+.bst-table :is(th, td):nth-child(2) { min-width: 130px; text-align: left; white-space: normal; }
+.rule-control { min-width: 0; }
 .toggles-row { min-height: 31px; }
 button.status-badge { cursor: pointer; }
 button.status-badge:hover { filter: brightness(1.2); }
