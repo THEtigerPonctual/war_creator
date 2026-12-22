@@ -114,8 +114,20 @@ jobs:
               "$(esc "$DB_USER")" \
               "$(esc "$DB_PASS")" \
               "$ALLOW_REGISTRATION" \
-              | ssh -o BatchMode=yes "${SSH_USER}@${SSH_HOST}" "cat > ~/${REMOTE_DIR}/.env && chmod 600 ~/${REMOTE_DIR}/.env"
-            echo "Fichier .env de production synchronisé sur alwaysdata (chmod 600)."
+              | ssh -o BatchMode=yes "${SSH_USER}@${SSH_HOST}" "
+                  set -e
+                  cd ~/${REMOTE_DIR}
+                  mkdir -p storage/env_check
+                  umask 077
+                  cat > storage/env_check/.env
+                  if php scripts/check_db.php storage/env_check; then
+                    mv storage/env_check/.env .env
+                  else
+                    rm -f storage/env_check/.env
+                    exit 1
+                  fi
+                "
+            echo "Connexion MySQL vérifiée, fichier .env de production installé (chmod 600)."
           else
             echo "::notice::Secrets DB_HOST/DB_NAME/DB_USER/DB_PASS non définis dans GitHub Actions : le fichier .env existant sur alwaysdata est conservé tel quel."
           fi
