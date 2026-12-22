@@ -87,7 +87,7 @@ function isMobileViewport() {
 
 function getActiveEdition() {
     return (state.editions || []).find(e => e.id === state.roster.edition_id)
-        || (state.editions || []).find(e => e.game_system === state.roster.game_system)
+        || (state.editions || []).find(e => e.id === (state.roster.game_system === 'w40k' ? 'w40k_v10' : 'wfb_v6'))
         || state.editions[0]
         || { id: 'wfb_v6', game_system: 'wfb', name: 'Warhammer Battle V6', short_label: 'V6 • 2000–2006', presets: [], modes: [] };
 }
@@ -964,7 +964,7 @@ function bindStaticEvents() {
         });
     });
 
-    document.getElementById('btnOpenCombatRes').addEventListener('click', () => openCombatResModal());
+    document.getElementById('btnOpenCombatRes').addEventListener('click', () => openCombatResModal(state));
     document.getElementById('btnOpenMagicAssist').addEventListener('click', () => openMagicAssistantModal(state));
     document.getElementById('btnOpenDeployment').addEventListener('click', () => {
         openDeploymentModal(state, (planText) => {
@@ -980,7 +980,7 @@ function bindStaticEvents() {
     document.getElementById('btnOpenVictoryPts').addEventListener('click', () => openVictoryPointsModal(state, openJournal));
     document.getElementById('btnOpenJournal').addEventListener('click', () => openJournal());
     document.getElementById('btnOpenBestiary').addEventListener('click', () => openBestiaryModal({ state, ensureBestiary }));
-    document.getElementById('btnOpenReference').addEventListener('click', () => openReferenceModal());
+    document.getElementById('btnOpenReference').addEventListener('click', () => openReferenceModal(state));
     document.getElementById('btnOpenGrimoire').addEventListener('click', () => openGrimoireModal(getActiveRules(), state.lores));
     document.getElementById('btnOpenMagicLib').addEventListener('click', () => openMagicLibraryModal(state.army, state.magicItems));
 
