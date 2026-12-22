@@ -1,7 +1,7 @@
 import { escapeHtml as esc } from './unit_editor.js?v=8.2';
 import {
     STATUS, button, byUid, canShop, check, field, gangMeta, itemProfiles, num, option, profilesTable,
-    setName, skillLabel, statTable, territory, upgradeNames
+    setName, skillLabel, statTable, territory, upgradeNames, pendingReport
 } from './necromunda_views.js?v=8.4';
 
 // Formulaires : recrutement, équipement, bataille, après-cycle, avancées.
@@ -132,12 +132,39 @@ const injuryTable = (state, uid) => {
     return state.rules.injuries[isVehicle ? 'vehicle' : byUid(state.gang, uid).subtypes.includes('Spyrer') ? 'spyrer' : 'fighter'];
 };
 
+/** Un rapport par combattant disponible : XP gagnée et état en fin de partie. */
+function participants(state) {
+    const { gang } = state;
+    const ready = gang.fighters.filter(f => f.status === 'active');
+    const absent = gang.fighters.filter(f => f.status !== 'active');
+    return `<p class="muted">Chaque participant gagne 1 XP, plus 1 par Blessure Grave infligée, 2 par Hors de Combat, 1 de plus si la victime est un Chef ou un Champion, 1 par assistance et 1 pour l'objectif.</p>
+        ${ready.map(f => `<fieldset class="report" data-uid="${f.uid}">
+            <legend>${check('name="played"', `<b>${esc(f.name)}</b> <span class="muted">${esc(state.ev.fighters[f.uid].type_name)}</span>`, true)}</legend>
+            <div class="report-body"><div class="report-grid">
+                ${number('si', 'Blessures Graves')}${number('ooa', 'Hors de Combat')}${number('elite', 'dont Chefs, Champions')}${number('assist', 'Assistances', 20)}${number('bonus', 'XP bonus', 20)}
+                ${field('État en fin de partie', `<select name="fate" data-change="fate">${option('ok', 'Debout')}${option('si', 'Gravement blessé')}${option('ooa', 'Hors de Combat')}</select>`)}
+            </div>${check('name="objective"', 'A rempli un objectif')}<div class="report-dice"></div></div>
+        </fieldset>`).join('')}
+        ${absent.length ? `<p class="muted">Absents : ${esc(absent.map(f => `${f.name} (${STATUS[f.status].toLowerCase()})`).join(', '))}.</p>` : ''}`;
+}
+
+/** Bataille déjà saisie par l'arbitre : il ne reste que l'XP et les blessures. */
+export function reportPage(state) {
+    const entry = pendingReport(state.gang);
+    return `<form data-form="report" data-ref="${entry.ref}" class="page-form">
+        <h2>${esc(entry.title)}</h2>
+        <p>L'arbitre a déjà porté le résultat, les crédits et la réputation. Notez ce qui est arrivé à vos combattants.</p>
+        ${check('name="held_field"', 'Le gang tient le champ de bataille (récupère l\'équipement des morts)')}
+        <h3>Participants</h3>
+        ${participants(state)}
+        <div class="sticky-actions">${button('cancel-form', 'Plus tard')}<button type="submit" class="btn btn-gold">Enregistrer le rapport</button></div>
+    </form>`;
+}
+
 export function battlePage(state) {
     const { gang, rules } = state;
     const phase = gang.phase === 'takeover' ? 'takeover' : 'occupation';
     const reward = rules.campaign.rewards[phase];
-    const ready = gang.fighters.filter(f => f.status === 'active');
-    const absent = gang.fighters.filter(f => f.status !== 'active');
     const held = gang.territories.filter(t => !territory(state, t.id).fixed);
     const planned = state.campaign?.planned.find(m => m.cycle === gang.cycle);
     return `<form data-form="battle" class="page-form">
@@ -155,15 +182,7 @@ export function battlePage(state) {
         ${check('name="held_field"', 'Le gang tient le champ de bataille (récupère l\'équipement des morts)')}
         <details><summary>Tirer un scénario au sort</summary><div class="toolbar">${button('roll-scenario', '🎲 Tirer')}<span id="scenarioDraw"></span></div></details>
         <h3>Participants</h3>
-        <p class="muted">Chaque participant gagne 1 XP, plus 1 par Blessure Grave infligée, 2 par Hors de Combat, 1 de plus si la victime est un Chef ou un Champion, 1 par assistance et 1 pour l'objectif.</p>
-        ${ready.map(f => `<fieldset class="report" data-uid="${f.uid}">
-            <legend>${check('name="played"', `<b>${esc(f.name)}</b> <span class="muted">${esc(state.ev.fighters[f.uid].type_name)}</span>`, true)}</legend>
-            <div class="report-body"><div class="report-grid">
-                ${number('si', 'Blessures Graves')}${number('ooa', 'Hors de Combat')}${number('elite', 'dont Chefs, Champions')}${number('assist', 'Assistances', 20)}${number('bonus', 'XP bonus', 20)}
-                ${field('État en fin de partie', `<select name="fate" data-change="fate">${option('ok', 'Debout')}${option('si', 'Gravement blessé')}${option('ooa', 'Hors de Combat')}</select>`)}
-            </div>${check('name="objective"', 'A rempli un objectif')}<div class="report-dice"></div></div>
-        </fieldset>`).join('')}
-        ${absent.length ? `<p class="muted">Absents : ${esc(absent.map(f => `${f.name} (${STATUS[f.status].toLowerCase()})`).join(', '))}.</p>` : ''}
+        ${participants(state)}
         <section class="form-grid">
             ${number('bonus_credits', 'Ajustement de crédits', 5000, -5000)}
             ${number('bonus_reputation', 'Ajustement de réputation', 20, -20)}

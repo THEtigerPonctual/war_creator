@@ -228,7 +228,7 @@ function render() {
     // Un formulaire de page en cours de saisie n'est jamais redessiné par une action annexe.
     if (state.form) {
         if (!app.querySelector(`[data-form="${state.form}"]`)) {
-            app.innerHTML = state.form === 'battle' ? forms.battlePage(state) : forms.cyclePage(state);
+            app.innerHTML = { battle: forms.battlePage, report: forms.reportPage, cycle: forms.cyclePage }[state.form](state);
             window.scrollTo(0, 0);
         }
         return;
@@ -346,6 +346,7 @@ const actions = {
 
     'start-form': () => openModal('Lancer la campagne', forms.startForm(state)),
     'battle-form': () => openForm('battle'),
+    'report-form': () => openForm('report'),
     'cycle-form': () => openForm('cycle'),
     'cancel-form': () => openForm(null),
     'roll-scenario': () => {
@@ -442,6 +443,11 @@ const submits = {
         openForm(null);
         report(data.message, data);
         await league.report(params.opponent, params.result);
+    },
+    report: async form => {
+        const { held_field, fighters } = forms.battleParams(form);
+        const data = await op('fighter_reports', { ref: form.dataset.ref, held_field, fighters });
+        if (data) { openForm(null); report(data.message, data); }
     },
     cycle: async form => {
         const data = await op('cycle', forms.cycleParams(form));

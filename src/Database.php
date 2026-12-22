@@ -359,6 +359,9 @@ class Database
             $this->ensureColumnMysql($pdo, 'rosters', 'game_system', "VARCHAR(16) NOT NULL DEFAULT 'wfb'");
             $this->ensureColumnMysql($pdo, 'rosters', 'edition_id', "VARCHAR(32) NOT NULL DEFAULT 'wfb_v6'");
             $this->ensureColumnMysql($pdo, 'rosters', 'custom_rules_json', "TEXT NULL DEFAULT NULL");
+            $this->ensureColumnMysql($pdo, 'necro_campaigns', 'territories_json', "TEXT NULL DEFAULT NULL");
+            $this->ensureColumnMysql($pdo, 'necro_campaign_gangs', 'arbiter_writes', "TINYINT(1) NOT NULL DEFAULT 0");
+            $this->ensureColumnMysql($pdo, 'necro_campaign_matches', 'applied_json', "TEXT NULL DEFAULT NULL");
         } else {
             $pdo->exec("
                 CREATE TABLE IF NOT EXISTS users (
@@ -596,6 +599,9 @@ class Database
             $this->ensureColumnSqlite($pdo, 'rosters', 'game_system', "TEXT NOT NULL DEFAULT 'wfb'");
             $this->ensureColumnSqlite($pdo, 'rosters', 'edition_id', "TEXT NOT NULL DEFAULT 'wfb_v6'");
             $this->ensureColumnSqlite($pdo, 'rosters', 'custom_rules_json', "TEXT NULL");
+            $this->ensureColumnSqlite($pdo, 'necro_campaigns', 'territories_json', "TEXT NULL");
+            $this->ensureColumnSqlite($pdo, 'necro_campaign_gangs', 'arbiter_writes', "INTEGER NOT NULL DEFAULT 0");
+            $this->ensureColumnSqlite($pdo, 'necro_campaign_matches', 'applied_json', "TEXT NULL");
         }
 
         $pdo->exec('CREATE TABLE IF NOT EXISTS app_meta (meta_key VARCHAR(64) NOT NULL PRIMARY KEY, meta_value VARCHAR(190) NOT NULL)');
