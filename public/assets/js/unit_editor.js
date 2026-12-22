@@ -139,7 +139,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
     if (allProfiles.length > 0) {
         if (is40kV10) {
             html += `<div class="editor-block">
-                <h4>Fiche Technique 40K V10</h4>
+                <h4>${currentEdition(state)?.catalog_notice ? "Fiche technique d'une autre édition (V10)" : 'Fiche Technique 40K V10'}</h4>
                 <div class="table-wrap">
                 <table class="stat-table">
                     <thead>
@@ -162,7 +162,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
                 </div>
             </div>`;
         } else {
-            const profHeading = is40k ? 'Profils Classiques 40K (V4/V5)' : 'Profils Officiels';
+            const profHeading = currentEdition(state)?.catalog_notice ? "Profils d'une autre édition" : is40k ? 'Profils Classiques 40K (V4/V5)' : 'Profils Officiels';
             html += `<div class="editor-block">
                 <h4>${profHeading}</h4>
                 <div class="table-wrap">
