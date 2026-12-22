@@ -1,0 +1,338 @@
+import { escapeHtml as esc } from './unit_editor.js?v=8.2';
+import {
+    STATUS, button, byUid, canShop, check, field, gangMeta, itemProfiles, num, option, profilesTable,
+    setName, skillLabel, statTable, territory, upgradeNames
+} from './necromunda_views.js?v=8.3';
+
+// Formulaires : recrutement, équipement, bataille, après-cycle, avancées.
+
+const dice = (name, faces, label) => field(label, `<select name="${name}">${option('', 'Lancer pour moi')}${Array.from({ length: faces }, (_, i) => option(i + 1, i + 1)).join('')}</select>`);
+const number = (name, label, max = 30, min = 0) => field(label, `<input type="number" name="${name}" min="${min}" max="${max}" value="0" inputmode="numeric">`);
+const heldOf = (gang, id) => gang.territories.some(t => t.id === id);
+
+// ------------------------------------------------------------------ Recrutement
+
+export function recruitForm(state) {
+    const { catalog, gang, rules } = state;
+    const types = catalog.fighters.filter(t => !t.subtypes.includes('Pet'));
+    const left = state.ev.credits + (gang.market?.grant || 0);
+    return `<p class="muted">Crédits disponibles : <b>${num(left)}</b></p>
+        <div class="recruits">${types.map(t => `<article class="recruit">
+            <div class="split"><div><strong>${esc(t.name)}</strong><small>${esc(t.subtypes.map(s => rules.subtypes[s] || s).join(', '))}</small></div>
+            ${button('recruit-type', `${num(t.cost)} créd. ➕`, { cls: 'btn-primary', data: { id: t.id } })}</div>
+            ${statTable(state, t.stats || t.profiles[0])}
+            ${t.profiles ? '<small class="muted">Profil au choix après recrutement.</small>' : ''}
+        </article>`).join('')}</div>
+        <details class="custom"><summary>Combattant personnalisé (Suiveur, mercenaire, règle maison)</summary>
+        <form data-form="custom">
+            <div class="form-grid">
+                ${field('Nom', '<input type="text" name="name" maxlength="80" required>')}
+                ${field('Coût en crédits', '<input type="number" name="cost" min="0" max="2000" value="50" required>')}
+                ${field('XP de départ', '<input type="number" name="xp" min="0" max="500" value="1">')}
+                ${field('Rôle', `<select name="subtype">${['Hanger-on', 'Brute', 'Ganger', 'Champion', 'Leader', 'Prospect', 'Beast'].map(s => option(s, rules.subtypes[s])).join('')}</select>`)}
+                ${field('Type', `<select name="type">${option('Fighter', 'Combattant')}${option('Vehicle', 'Véhicule')}</select>`)}
+            </div>
+            <div class="stat-inputs">${Object.keys(rules.stats).map(k => field(`<abbr title="${esc(rules.stat_names[k])}">${k}</abbr>`, `<input type="number" name="stat_${k}" min="0" max="12" value="${{ M: 5, S: 3, T: 3, W: 1, A: 1, I: 3, Sv: 6, Ld: 6, Cl: 6, Wil: 6, Int: 6 }[k] ?? 4}">`)).join('')}</div>
+            <div class="toolbar"><button type="submit" class="btn btn-primary">Ajouter au gang</button></div>
+        </form></details>`;
+}
+
+// ------------------------------------------------------------------ Équipement
+
+export function equipForm(state, uid, shop) {
+    const { gang, ev } = state;
+    const fighter = uid === 'stash' ? null : byUid(gang, uid);
+    const owned = fighter ? fighter.equipment : gang.stash;
+    const open = canShop(gang) && gang.phase !== 'ended';
+    const slots = fighter ? ev.fighters[uid].slots : null;
+    const funds = [`${num(ev.credits)} crédits`];
+    if (gang.market?.grant) funds.push(`${gang.market.grant} crédits de Trêve`);
+    if (gang.market?.trading) funds.push(`${gang.market.tp} TP`);
+    const targets = [...(fighter ? [['stash', 'la réserve']] : []), ...gang.fighters.filter(f => f.uid !== uid).map(f => [f.uid, f.name])];
+    return `<p class="muted">Disponible : <b>${funds.join(', ')}</b>${slots ? ` · emplacements d'armes ${slots.used} / ${slots.max}` : ''}</p>
+        <h4>${fighter ? 'Équipement porté' : 'Dans la réserve'}</h4>
+        ${owned.length ? `<ul class="rows">${owned.map(o => {
+            const item = state.items[`${o.list}/${o.id}`];
+            const ammo = open ? (item.upgrades || []).filter(u => !o.upgrades.includes(u.id) || gang.phase === 'creation').map(u =>
+                button('upgrade', `${o.upgrades.includes(u.id) ? '✓' : '➕'} ${esc(u.name)} (${u.cost})`, { cls: o.upgrades.includes(u.id) ? 'btn-accent' : 'btn-ghost', data: { item: o.uid, id: u.id } })).join('') : '';
+            const removable = open && (gang.phase === 'creation' || !fighter);
+            return `<li><div class="split"><strong>${esc(item.name + upgradeNames(item, o))}</strong>
+                <span class="actions">${open ? `<select data-change="move" data-item="${o.uid}" aria-label="Confier ${esc(item.name)} à">${option('', 'Confier à…', true)}${targets.map(([id, name]) => option(id, name)).join('')}</select>` : ''}
+                ${removable ? button('sell', gang.phase === 'creation' ? 'Retirer' : 'Vendre', { cls: 'btn-danger-outline', data: { item: o.uid } }) : ''}</span></div>
+                ${ammo ? `<div class="actions">${ammo}</div>` : ''}</li>`;
+        }).join('')}</ul>` : '<p class="empty">Rien pour l\'instant.</p>'}
+        <h4>Acheter</h4>
+        ${open ? shopList(state, shop) : '<p class="empty">Les achats se font pendant l\'après-cycle.</p>'}`;
+}
+
+function shopList(state, items) {
+    if (!items.length) return '<p class="empty">Aucune liste d\'équipement ouverte pour ce combattant.</p>';
+    const groups = new Map();
+    for (const item of items) {
+        const key = `${item.list === 'trading_post' ? 'Comptoir' : 'Liste du gang'} · ${item.cat}`;
+        groups.set(key, [...(groups.get(key) || []), item]);
+    }
+    return `<input type="search" class="shop-search" data-input="shop-search" placeholder="Chercher une arme, une armure…" aria-label="Chercher un objet" value="${esc(state.shopQuery)}">
+        ${[...groups].map(([name, list]) => `<section class="shop-group"><h5>${esc(name)}</h5>${list.map(i => `
+            <div class="shop-item${i.why ? ' locked' : ''}" data-name="${esc(i.name.toLowerCase())}">
+                <div class="split"><div><strong>${esc(i.name)}</strong>${i.slots === 2 ? '<small>2 emplacements</small>' : ''}${i.why ? `<small>${esc(i.why)}</small>` : ''}</div>
+                ${button('buy', `${num(i.cost)} créd.${i.list === 'trading_post' && i.tp ? ` · ${i.tp} TP` : ''}`, { cls: 'btn-primary', data: { id: i.id, list: i.list }, disabled: !!i.why, title: i.why || '' })}</div>
+                ${i.profiles ? `<details><summary>Profil</summary>${profilesTable(itemProfiles(i, (i.upgrades || []).map(u => u.id)))}</details>` : ''}
+            </div>`).join('')}</section>`).join('')}`;
+}
+
+// ------------------------------------------------------------------ Fiche du combattant
+
+export function editForm(state, uid) {
+    const { gang, rules, ev } = state;
+    const f = byUid(gang, uid);
+    const type = state.items[`type/${uid}`];
+    const row = ev.fighters[uid];
+    const creation = gang.phase === 'creation';
+    const open = creation || !!gang.market;
+    const attrs = key => `data-change="fighter" data-uid="${uid}" data-key="${key}"`;
+    const blank = value => value ? '' : option('', 'À choisir', true, true);
+    const mutable = gang.gang_id === 'outcast' && gang.settings.affiliation === 'mutant' && !f.custom && !f.subtypes.includes('Pet');
+    const toggles = (label, act, list, chosen) => list?.length ? `<h4>${label}</h4><div class="actions">${list.map(o =>
+        button(act, `${chosen.includes(o.id) ? '✓' : '➕'} ${esc(o.label || o.name)} (${o.cost})`, { cls: chosen.includes(o.id) ? 'btn-accent' : 'btn-ghost', data: { uid, id: o.id } })).join('')}</div>` : '';
+    return `<div class="form-grid">
+        ${field('Nom', `<input type="text" maxlength="80" ${attrs('name')} value="${esc(f.name)}">`)}
+        ${f.subtypes.includes('Specialist') ? field('Spécialisation', `<select ${attrs('specialization')}${creation || !f.specialization ? '' : ' disabled'}>${blank(f.specialization)}${rules.specializations.map(s => option(s.id, `${s.fr} : ${skillLabel(state, s.skill)}`, s.id === f.specialization)).join('')}</select>`) : ''}
+        ${row.start_skills.length ? field('Compétence de départ', `<select ${attrs('start_skill')}>${blank(f.start_skill)}${row.start_skills.map(s => option(s, skillLabel(state, s), s === f.start_skill)).join('')}</select>`) : ''}
+        ${type.profiles && open ? field('Profil', `<select ${attrs('profile')}>${type.profiles.map((p, i) => option(i, `${i + 1} : ${Object.entries(p).map(([k, v]) => `${k} ${v}`).join(', ')}`, i === f.profile)).join('')}</select>`) : ''}
+        ${type.access_by_archetype && open ? field('Archétype', `<select ${attrs('archetype')}>${Object.entries(rules.archetypes).map(([id, name]) => option(id, name, id === f.archetype)).join('')}</select>`) : ''}
+        ${type.legacies && open ? field('Héritage de Maison', `<select ${attrs('legacy')}>${type.legacies.map(id => option(id, gangMeta(state, id).name, id === f.legacy)).join('')}</select>`) : ''}
+        ${f.subtypes.includes('Pet') ? field('Propriétaire', `<select ${attrs('owner')}>${byUid(gang, f.owner) ? '' : option('', 'Aucun', true, true)}${gang.fighters.filter(o => !o.subtypes.includes('Pet')).map(o => option(o.uid, o.name, o.uid === f.owner)).join('')}</select>`) : ''}
+        ${field('Notes', `<textarea rows="3" maxlength="1000" ${attrs('notes')}>${esc(f.notes)}</textarea>`)}
+    </div>
+    ${toggles('Options', 'toggle-option', type.options, f.options)}
+    ${mutable ? toggles('Mutations', 'toggle-mutation', state.catalog.mutations, f.mutations) : ''}
+    <p class="muted">Listes primaires : ${esc(row.access.primary.map(s => setName(state, s)).join(', ') || 'aucune')}. Secondaires : ${esc(row.access.secondary.map(s => setName(state, s)).join(', ') || 'aucune')}.</p>`;
+}
+
+// ------------------------------------------------------------------ Lancement de campagne
+
+export function startForm(state) {
+    const { settings } = state.gang;
+    return `<form data-form="start"><p>Les ${num(state.ev.credits)} crédits restants rejoignent la réserve. Le gang commence avec ${state.gang.gang_id === 'spyre_hunting' ? 'son Camp de base' : 'sa Colonie'} et un second territoire.</p>
+        <div class="form-grid">
+        ${field('Nom de la campagne', `<input type="text" name="campaign_name" maxlength="120" value="${esc(settings.campaign_name)}">`)}
+        ${field('Second territoire', `<select name="territory">${option('random', 'Tirer au sort (D66)')}${territoryOptions(state)}</select>`)}
+        ${field('Cycles d\'Occupation', `<input type="number" name="occupation_cycles" min="1" max="20" value="${settings.occupation_cycles}">`)}
+        ${field('Cycles de Conquête', `<input type="number" name="takeover_cycles" min="1" max="20" value="${settings.takeover_cycles}">`)}
+        </div><div class="toolbar"><button type="submit" class="btn btn-gold">Lancer la campagne</button></div></form>`;
+}
+
+const territoryOptions = (state, keep = () => true) => state.rules.territories.filter(t => !t.fixed && keep(t)).map(t => option(t.id, `${t.name} (${t.fr})`)).join('');
+
+// ------------------------------------------------------------------ Rapport de bataille
+
+const injuryTable = (state, uid) => {
+    const isVehicle = state.ev.fighters[uid].type === 'Vehicle';
+    return state.rules.injuries[isVehicle ? 'vehicle' : byUid(state.gang, uid).subtypes.includes('Spyrer') ? 'spyrer' : 'fighter'];
+};
+
+export function battlePage(state) {
+    const { gang, rules } = state;
+    const phase = gang.phase === 'takeover' ? 'takeover' : 'occupation';
+    const reward = rules.campaign.rewards[phase];
+    const ready = gang.fighters.filter(f => f.status === 'active');
+    const absent = gang.fighters.filter(f => f.status !== 'active');
+    const held = gang.territories.filter(t => !territory(state, t.id).fixed);
+    return `<form data-form="battle" class="page-form">
+        <h2>Rapport de bataille, cycle ${gang.cycle}</h2>
+        <section class="form-grid">
+            ${field('Adversaire', '<input type="text" name="opponent" maxlength="80">')}
+            ${field('Résultat', `<select name="result" required>${option('', 'À choisir', true, true)}${option('win', 'Victoire')}${option('loss', 'Défaite')}${option('draw', 'Égalité')}</select>`)}
+            ${field('Scénario', '<input type="text" name="scenario" maxlength="90">')}
+            ${field('Territoire en jeu', `<select name="stake">${option('', 'Aucun')}<optgroup label="Tenus par le gang">${held.map(t => option(t.id, territory(state, t.id).name)).join('')}</optgroup><optgroup label="Autres">${territoryOptions(state, t => !heldOf(gang, t.id))}</optgroup></select>`)}
+            ${field('Sort du territoire', `<select name="territory">${option('none', 'Inchangé')}${option('gain', 'Gagné (après une victoire)')}${option('lose', 'Perdu (après une défaite)')}</select>`)}
+            ${field('Récompense en crédits', '<input type="number" name="credits" min="10" max="120" step="10" placeholder="Lancer pour moi">', `Victoire ${reward.win}, défaite ou égalité ${reward.loss}`)}
+        </section>
+        ${check('name="side_job"', `Mission secondaire réussie (${reward.side_job} crédits)`)}
+        ${check('name="held_field"', 'Le gang tient le champ de bataille (récupère l\'équipement des morts)')}
+        <details><summary>Tirer un scénario au sort</summary><div class="toolbar">${button('roll-scenario', '🎲 Tirer')}<span id="scenarioDraw"></span></div></details>
+        <h3>Participants</h3>
+        <p class="muted">Chaque participant gagne 1 XP, plus 1 par Blessure Grave infligée, 2 par Hors de Combat, 1 de plus si la victime est un Chef ou un Champion, 1 par assistance et 1 pour l'objectif.</p>
+        ${ready.map(f => `<fieldset class="report" data-uid="${f.uid}">
+            <legend>${check('name="played"', `<b>${esc(f.name)}</b> <span class="muted">${esc(state.ev.fighters[f.uid].type_name)}</span>`, true)}</legend>
+            <div class="report-body"><div class="report-grid">
+                ${number('si', 'Blessures Graves')}${number('ooa', 'Hors de Combat')}${number('elite', 'dont Chefs, Champions')}${number('assist', 'Assistances', 20)}${number('bonus', 'XP bonus', 20)}
+                ${field('État en fin de partie', `<select name="fate" data-change="fate">${option('ok', 'Debout')}${option('si', 'Gravement blessé')}${option('ooa', 'Hors de Combat')}</select>`)}
+            </div>${check('name="objective"', 'A rempli un objectif')}<div class="report-dice"></div></div>
+        </fieldset>`).join('')}
+        ${absent.length ? `<p class="muted">Absents : ${esc(absent.map(f => `${f.name} (${STATUS[f.status].toLowerCase()})`).join(', '))}.</p>` : ''}
+        <section class="form-grid">
+            ${number('bonus_credits', 'Ajustement de crédits', 5000, -5000)}
+            ${number('bonus_reputation', 'Ajustement de réputation', 20, -20)}
+            ${field('Notes', '<textarea name="notes" rows="2" maxlength="280"></textarea>')}
+        </section>
+        <div class="sticky-actions">${button('cancel-form', 'Annuler')}<button type="submit" class="btn btn-gold">Enregistrer la bataille</button></div>
+    </form>`;
+}
+
+/** Jets utiles selon l'état du combattant et la séquelle choisie. */
+export function reportDice(state, uid, fate, injury) {
+    if (fate === 'ok') return '';
+    const table = injuryTable(state, uid);
+    const row = table.find(i => String(i.from) === injury);
+    const parts = [];
+    if (fate === 'si') parts.push(dice('succumb', 6, 'Survie (1-2 : Hors de Combat)'));
+    parts.push(field(fate === 'si' ? 'Séquelle s\'il succombe (D66)' : 'Séquelle (D66)', `<select name="injury" data-change="fate">${option('', 'Lancer pour moi')}${table.map(i =>
+        option(i.from, `${i.from === i.to ? i.from : `${i.from}-${i.to}`} ${i.fr}`, String(i.from) === injury)).join('')}</select>`));
+    if (row?.xp_d3 || row?.multiple) parts.push(dice('d3', 3, 'D3'));
+    if (row?.captured) parts.push(dice('escape', 6, 'Évasion (1 exécuté, 2-4 rançon, 5-6 évadé)'), dice('ransom', 6, 'Rançon (D6 × 10)'));
+    return `<div class="report-grid">${parts.join('')}</div>`;
+}
+
+const value = (root, name) => root.querySelector(`[name="${name}"]`)?.value ?? '';
+const checked = (root, name) => !!root.querySelector(`[name="${name}"]`)?.checked;
+
+export function battleParams(form) {
+    const top = Object.fromEntries(['opponent', 'result', 'scenario', 'stake', 'territory', 'credits', 'bonus_credits', 'bonus_reputation', 'notes'].map(k => [k, value(form, k)]));
+    return {
+        ...top,
+        side_job: checked(form, 'side_job'),
+        held_field: checked(form, 'held_field'),
+        fighters: [...form.querySelectorAll('.report')].filter(r => checked(r, 'played')).map(r => ({
+            uid: r.dataset.uid,
+            objective: checked(r, 'objective'),
+            ...Object.fromEntries(['si', 'ooa', 'elite', 'assist', 'bonus', 'fate', 'succumb', 'injury', 'd3', 'escape', 'ransom'].map(k => [k, value(r, k)]))
+        }))
+    };
+}
+
+// ------------------------------------------------------------------ Après-cycle
+
+const actionLabel = (rules, id, leader) => ({
+    train: `S'entraîner (+${rules.xp.train} XP)`,
+    work: `Exploiter un territoire (+${rules.campaign.work_income} crédits)`,
+    terrorise: `Terroriser (+${rules.campaign.terrorise_income} crédits)`,
+    trading: `Visiter le Comptoir (+${leader ? 2 : 1} TP)`,
+    tactics: 'Préparer une tactique',
+    medical: `Escorter chez le Doc (${rules.campaign.doc_cost} crédits)`,
+    bionics: `Faire poser une bionique (${rules.campaign.bionics_cost} crédits par séquelle)`,
+    chop_shop: `Aller au garage (${rules.campaign.chop_shop_cost} crédits par dégât)`,
+    evolution: 'Faire évoluer la combinaison (4 victimes)',
+    maintenance: `Entretenir la combinaison (${rules.campaign.suit_maintenance_cost} crédits)`,
+    other: 'Autre action'
+}[id]);
+
+export function cyclePage(state) {
+    const { gang, ev, rules } = state;
+    const captured = gang.fighters.filter(f => f.status === 'captured');
+    const critical = gang.fighters.filter(f => f.status === 'critical');
+    const spyrers = gang.gang_id === 'spyre_hunting' ? gang.fighters.filter(f => f.status === 'recovery' && f.subtypes.includes('Spyrer')) : [];
+    const boons = gang.gang_id === 'spyre_hunting' ? [] : gang.territories.filter(t => territory(state, t.id).alt);
+    const possible = f => ev.fighters[f.uid].actions.filter(a =>
+        a === 'chop_shop' ? f.injuries.length || f.status === 'critical'
+            : f.status === 'active' && (a !== 'evolution' || f.kill_count >= 4)
+              && (a !== 'medical' || doctorTargets(state).length) && (a !== 'bionics' || bionicTargets(state, f.uid).length));
+    return `<form data-form="cycle" class="page-form">
+        <h2>Après-cycle ${gang.cycle}</h2>
+        <p class="muted">Les revenus arrivent d'abord, puis les soins et rançons sont payés. Réputation ${ev.reputation} : +${ev.reputation * rules.campaign.reputation_income} crédits.</p>
+        ${critical.length ? `<div class="notice error"><strong>État critique</strong><ul>${critical.map(f => `<li>${esc(f.name)} ${ev.fighters[f.uid].type === 'Vehicle' ? 'reste immobilisé sans passage au garage' : 'mourra sans être escorté chez le Doc'}.</li>`).join('')}</ul></div>` : ''}
+        ${captured.length ? `<h3>Rançons</h3>${captured.map(f => check(`name="ransom" value="${f.uid}"`, `Payer ${f.ransom} crédits pour ${esc(f.name)} (sinon le combattant est perdu)`)).join('')}` : ''}
+        ${boons.length ? `<h3>Territoires</h3><div class="form-grid">${boons.map(t => {
+            const info = territory(state, t.id);
+            return field(esc(info.name), `<select name="boon" data-uid="${t.uid}">${option('', `+${info.income} crédits`)}${option('alt', info.alt)}</select>`);
+        }).join('')}</div>` : ''}
+        ${spyrers.length ? field('Repos au camp de base', `<select name="rested">${option('', 'Personne')}${spyrers.map(f => option(f.uid, f.name)).join('')}</select>`) : ''}
+        <h3>Actions des combattants</h3>
+        <p class="muted">Une action par combattant. ${rules.campaign.work_max + (gang.gang_id === 'house_orlock' ? 1 : 0)} au maximum peuvent exploiter les territoires.</p>
+        ${gang.fighters.map(f => {
+            const list = possible(f);
+            const leader = f.subtypes.includes('Leader');
+            return `<div class="action-row" data-uid="${f.uid}"><div><strong>${esc(f.name)}</strong><small>${f.status === 'active' ? esc(ev.fighters[f.uid].type_name) : STATUS[f.status]}</small></div>
+                ${list.length ? `<select name="action" data-change="cycle-action" aria-label="Action de ${esc(f.name)}">${option('', 'Aucune action')}${list.map(a => option(a, actionLabel(rules, a, leader))).join('')}</select><div class="action-extra"></div>` : ''}</div>`;
+        }).join('')}
+        <div class="sticky-actions">${button('cancel-form', 'Annuler')}<button type="submit" class="btn btn-gold">Résoudre l'après-cycle</button></div>
+    </form>`;
+}
+
+const doctorTargets = state => state.gang.fighters.filter(f => f.status === 'critical' && state.ev.fighters[f.uid].type !== 'Vehicle');
+const bionicTargets = (state, uid) => state.gang.fighters.filter(f => f.uid !== uid && f.injuries.length && f.status !== 'captured' && state.ev.fighters[f.uid].type !== 'Vehicle');
+const injuryChecks = f => f.injuries.map((i, n) => check(`name="injuries" value="${n}"`, esc(i.fr))).join('');
+
+export function actionExtra(state, uid, action, target = '') {
+    const { rules } = state;
+    const f = byUid(state.gang, uid);
+    const pick = list => field('Patient', `<select name="target" data-change="cycle-target">${option('', 'À choisir', !target, true)}${list.map(t => option(t.uid, t.name, t.uid === target)).join('')}</select>`);
+    switch (action) {
+        case 'medical':
+            return pick(doctorTargets(state))
+                + field(`Bonus payés (+1 au jet, ${rules.campaign.doc_bonus_cost} crédits chacun)`, '<input type="number" name="extra" min="0" max="5" value="0">')
+                + dice('roll', 6, 'Jet du Doc (1 mort, 2-3 séquelle, 4+ guéri)') + dice('roll2', 6, 'Séquelle en cas de 2-3');
+        case 'bionics':
+            return pick(bionicTargets(state, uid)) + (target ? injuryChecks(byUid(state.gang, target)) : '');
+        case 'chop_shop':
+            return injuryChecks(f) + (f.status === 'critical' ? check('name="critical"', 'Réparer les dégâts critiques', true) : '');
+        case 'evolution':
+            return check('name="clear"', 'Effacer les défaillances au lieu d\'augmenter un palier');
+        case 'other':
+            return field('Précision', '<input type="text" name="note" maxlength="200">');
+        default:
+            return '';
+    }
+}
+
+export function cycleParams(form) {
+    return {
+        rested: value(form, 'rested'),
+        ransoms: Object.fromEntries([...form.querySelectorAll('[name="ransom"]:checked')].map(i => [i.value, true])),
+        boons: Object.fromEntries([...form.querySelectorAll('[name="boon"]')].filter(s => s.value).map(s => [s.dataset.uid, s.value])),
+        actions: [...form.querySelectorAll('.action-row')].filter(r => value(r, 'action')).map(r => ({
+            uid: r.dataset.uid,
+            ...Object.fromEntries(['action', 'target', 'extra', 'roll', 'roll2', 'note'].map(k => [k, value(r, k)])),
+            clear: checked(r, 'clear'),
+            critical: checked(r, 'critical'),
+            injuries: [...r.querySelectorAll('[name="injuries"]:checked')].map(i => Number(i.value))
+        }))
+    };
+}
+
+// ------------------------------------------------------------------ Avancées
+
+export function advanceForm(state, uid, roll = '', choice = '') {
+    const f = byUid(state.gang, uid);
+    const row = state.ev.fighters[uid];
+    const { rules } = state;
+    if (row.pending.kind === 'promotion') {
+        return `<form data-form="advance" data-uid="${uid}"><p>${esc(f.name)} atteint ${row.pending.threshold} XP et devient Ganger spécialiste (+${rules.xp.prospect_promotion_cost} crédits de valeur).</p>
+            ${field('Spécialisation', `<select name="specialization" required>${option('', 'À choisir', true, true)}${rules.specializations.map(s => option(s.id, `${s.fr} : ${skillLabel(state, s.skill)}`)).join('')}</select>`)}
+            <div class="toolbar"><button type="submit" class="btn btn-gold">Promouvoir</button></div></form>`;
+    }
+    const open = row.advances;
+    const total = Number(roll);
+    const within = rules.advancements.filter(a => a.min <= total && open[a.id]);
+    // Si le jet ne laisse rien de possible, la règle permet de prendre n'importe quelle avancée.
+    const list = within.length ? within : rules.advancements.filter(a => open[a.id]);
+    const picked = list.find(a => a.id === choice);
+    const sets = picked?.skill ? open[picked.id] : null;
+    return `<form data-form="advance" data-uid="${uid}">
+        <p>${esc(f.name)} a franchi le palier de ${row.pending.threshold} XP.${row.pending.count > 1 ? ` ${row.pending.count} avancées l'attendent.` : ''}</p>
+        <div class="form-grid">
+        ${field('Résultat des 2D6', `<select name="roll" data-change="advance" required>${option('', 'À choisir', !roll, true)}${Array.from({ length: 11 }, (_, i) => option(i + 2, i + 2, String(i + 2) === String(roll))).join('')}</select>`)}
+        <div class="field"><span>Pas de dés sous la main ?</span>${button('roll-advance', '🎲 Lancer 2D6', { data: { uid } })}</div>
+        ${roll ? field('Avancée', `<select name="choice" data-change="advance" required>${option('', 'À choisir', !picked, true)}${list.map(a => option(a.id, `${a.label} (+${a.cost} crédits)`, a.id === choice)).join('')}</select>`) : ''}
+        ${sets && picked.random ? field('Liste à tirer', `<select name="set" required>${Object.keys(sets).map(s => option(s, setName(state, s))).join('')}</select>`) : ''}
+        ${sets && !picked.random ? field('Compétence', `<select name="skill" required>${Object.entries(sets).map(([s, names]) => `<optgroup label="${esc(setName(state, s))}">${names.map(n => option(n, skillLabel(state, n))).join('')}</optgroup>`).join('')}</select>`) : ''}
+        </div>
+        <div class="toolbar"><button type="submit" class="btn btn-gold"${picked ? '' : ' disabled'}>Valider l'avancée</button></div></form>`;
+}
+
+// ------------------------------------------------------------------ Ajustement manuel
+
+export function adjustForm(state) {
+    const { gang } = state;
+    const held = gang.territories.filter(t => !territory(state, t.id).fixed);
+    return `<form data-form="adjust"><p class="muted">Pour une décision d'arbitre, un objet spécial ou une erreur de saisie. Tout est noté dans l'historique.</p><div class="form-grid">
+        ${number('credits', 'Crédits (+ ou -)', 10000, -10000)}${number('reputation', 'Réputation (+ ou -)', 100, -100)}
+        ${field('Ajouter un territoire', `<select name="add_territory">${option('', 'Aucun')}${option('random', 'Tirer au sort')}${territoryOptions(state)}</select>`)}
+        ${field('Retirer un territoire', `<select name="remove_territory">${option('', 'Aucun')}${held.map(t => option(t.uid, territory(state, t.id).name)).join('')}</select>`)}
+        ${field('Combattant', `<select name="uid">${option('', 'Aucun')}${gang.fighters.map(f => option(f.uid, f.name)).join('')}</select>`)}
+        ${number('xp', 'XP du combattant (+ ou -)', 500, -500)}
+        ${field('État du combattant', `<select name="status">${option('', 'Inchangé')}${Object.entries(STATUS).map(([id, l]) => option(id, l)).join('')}</select>`)}
+        ${field('Raison', '<input type="text" name="reason" maxlength="160">')}
+        </div><div class="toolbar"><button type="submit" class="btn btn-gold">Enregistrer</button></div></form>`;
+}

@@ -1,0 +1,504 @@
+import { closeModal, openModal, showToast } from './modals.js?v=8.2';
+import { openAuthModal } from './auth_ui.js?v=8.2';
+import { escapeHtml as esc } from './unit_editor.js?v=8.2';
+import * as views from './necromunda_views.js?v=8.3';
+import * as forms from './necromunda_forms.js?v=8.3';
+
+const DRAFT_KEY = 'war_creator_necro_draft_v1';
+const AUTOSAVE_DELAY = 1200;
+
+const state = {
+    user: null, csrf: null, allowRegistration: true,
+    index: null, rules: null, gangs: [],
+    gang: null, ev: null, items: {}, catalog: null,
+    owner: true, author: '', revision: 0, sync: 'dirty',
+    tab: 'fighters', form: null, shopQuery: '', draft: null
+};
+let queue = Promise.resolve();
+let saveTimer = null;
+
+// ------------------------------------------------------------------ Serveur
+
+async function call(action, body = null, query = '') {
+    const res = await fetch(`api.php?action=${action}${query}`, {
+        credentials: 'same-origin',
+        ...(body === null ? {} : {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...(state.csrf ? { 'X-CSRF-Token': state.csrf } : {}) },
+            body: JSON.stringify(body)
+        })
+    });
+    let data;
+    try {
+        data = await res.json();
+    } catch {
+        throw new Error('Le serveur a renvoyé une réponse illisible.');
+    }
+    if (!res.ok || data.ok === false) {
+        throw Object.assign(new Error(data.error || 'Erreur serveur.'), { status: res.status });
+    }
+    return data;
+}
+
+/** Une seule écriture à la fois : chaque action part de l'état laissé par la précédente. */
+function enqueue(task) {
+    const run = queue.then(task);
+    queue = run.catch(() => {});
+    return run;
+}
+
+function receive(data) {
+    state.gang = data.gang;
+    state.ev = data.evaluation;
+    state.items = data.items;
+}
+
+/** @returns {Promise<object|null>} réponse du serveur, ou null si l'action est refusée */
+function op(name, params = {}, { quiet = false } = {}) {
+    return enqueue(async () => {
+        try {
+            const data = await call('necro_op', { gang: state.gang, op: name, params });
+            receive(data);
+            touched();
+            if (!quiet) showToast(data.message);
+            return data;
+        } catch (err) {
+            showToast(err.message, true);
+            return null;
+        } finally {
+            render();
+        }
+    });
+}
+
+// ------------------------------------------------------------------ Enregistrement
+
+function touched() {
+    if (state.sync !== 'conflict') state.sync = 'dirty';
+    storeDraft();
+    clearTimeout(saveTimer);
+    if (state.user && state.gang.id && state.sync !== 'conflict') {
+        saveTimer = setTimeout(() => save(true), AUTOSAVE_DELAY);
+    }
+}
+
+function storeDraft() {
+    try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ gang: state.gang, revision: state.revision }));
+    } catch {
+        // Stockage local plein ou bloqué : le gang reste enregistrable sur le compte.
+    }
+}
+
+function clearDraft() {
+    localStorage.removeItem(DRAFT_KEY);
+    state.draft = null;
+}
+
+function readDraft() {
+    try {
+        const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+        return draft?.gang?.gang_id ? draft : null;
+    } catch {
+        return null;
+    }
+}
+
+function save(silent = false) {
+    clearTimeout(saveTimer);
+    return enqueue(async () => {
+        if (!state.gang || !state.owner) return;
+        if (!state.user) {
+            login('Connectez-vous pour enregistrer ce gang et le retrouver sur tous vos appareils.', () => save());
+            return;
+        }
+        state.sync = 'saving';
+        renderTopbar();
+        try {
+            const data = await call('necro_save', { gang: state.gang, revision: state.revision });
+            receive(data);
+            state.revision = data.revision;
+            state.gangs = data.gangs;
+            state.sync = 'saved';
+            clearDraft();
+            setUrl(state.gang.id);
+            if (!silent) showToast('Gang enregistré.');
+        } catch (err) {
+            state.sync = err.status === 409 ? 'conflict' : 'dirty';
+            showToast(err.message, true);
+            if (err.status === 409) conflictDialog();
+        }
+        if (silent) renderTopbar(); else render();
+    });
+}
+
+function conflictDialog() {
+    openModal('Gang modifié ailleurs', `<p>Ce gang a été enregistré depuis un autre onglet ou un autre appareil. Rechargez la version du compte, ou gardez la vôtre comme un nouveau gang.</p>
+        <div class="toolbar">${views.button('reload-gang', 'Recharger la version du compte', { cls: 'btn-gold' })}${views.button('copy-gang', 'Garder la mienne en copie')}</div>`);
+}
+
+const setUrl = id => history.replaceState(null, '', id ? `necromunda.php?id=${encodeURIComponent(id)}` : 'necromunda.php');
+
+function login(reason = '', after = null) {
+    const done = async message => {
+        await refreshSession();
+        closeModal();
+        showToast(message);
+        render();
+        if (after) after();
+    };
+    openAuthModal({
+        allowRegistration: state.allowRegistration,
+        reasonMessage: reason,
+        onLogin: async credentials => {
+            const res = await call('auth_login', credentials);
+            state.csrf = res.csrf_token || state.csrf;
+            await done(`Bienvenue, ${res.user.username} !`);
+        },
+        onRegister: async credentials => {
+            const res = await call('auth_register', credentials);
+            state.csrf = res.csrf_token || state.csrf;
+            await done(`Compte créé. Bienvenue, ${res.user.username} !`);
+        }
+    });
+}
+
+async function refreshSession() {
+    const data = await call('necro_bootstrap');
+    Object.assign(state, {
+        user: data.user, csrf: data.csrf_token, allowRegistration: data.allow_registration,
+        index: data.index, rules: data.rules, gangs: data.gangs
+    });
+}
+
+// ------------------------------------------------------------------ Ouverture d'un gang
+
+async function show(data, { revision = 0, owner = true, author = '', sync = 'saved' } = {}) {
+    const { catalog } = await call('necro_catalog', null, `&id=${encodeURIComponent(data.gang.gang_id)}`);
+    receive(data);
+    Object.assign(state, { catalog, revision, owner, author, sync, tab: 'fighters', form: null });
+    render();
+    window.scrollTo(0, 0);
+}
+
+async function openGang(id) {
+    const data = await call('necro_load', null, `&id=${encodeURIComponent(id)}`);
+    const draft = readDraft();
+    if (data.is_owner && draft?.gang.id === id && draft.revision === data.revision) {
+        await resume(draft);
+    } else {
+        await show(data, { revision: data.revision, owner: data.is_owner, author: data.author });
+    }
+    setUrl(id);
+}
+
+async function resume(draft) {
+    await show(await call('necro_evaluate', { gang: draft.gang }), { revision: draft.revision, sync: 'dirty' });
+    state.draft = null;
+    touched();
+    renderTopbar();
+}
+
+// ------------------------------------------------------------------ Affichage
+
+const app = document.getElementById('necroApp');
+
+function renderTopbar() {
+    document.getElementById('topbarActions').innerHTML = views.topbar(state);
+}
+
+function render() {
+    renderTopbar();
+    if (!state.gang) {
+        app.innerHTML = views.home(state);
+        document.title = 'Necromunda — War Creator';
+        return;
+    }
+    document.title = `${state.gang.name} — Necromunda`;
+    // Un formulaire de page en cours de saisie n'est jamais redessiné par une action annexe.
+    if (state.form) {
+        if (!app.querySelector(`[data-form="${state.form}"]`)) {
+            app.innerHTML = state.form === 'battle' ? forms.battlePage(state) : forms.cyclePage(state);
+            window.scrollTo(0, 0);
+        }
+        return;
+    }
+    app.innerHTML = views.gangPage(state);
+}
+
+function openForm(form) {
+    state.form = form;
+    render();
+}
+
+function report(title, data) {
+    openModal(title, `<ul class="plain">${data.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul><div class="toolbar">${views.button('close-modal', 'Continuer', { cls: 'btn-gold' })}</div>`);
+}
+
+async function equipModal(uid) {
+    const body = document.getElementById('modalBody');
+    const scroll = document.getElementById('modalBackdrop').classList.contains('hidden') ? 0 : body.scrollTop;
+    const open = views.canShop(state.gang) && state.gang.phase !== 'ended';
+    try {
+        const shop = open ? (await call('necro_shop', { gang: state.gang, uid })).items : [];
+        openModal(uid === 'stash' ? 'Réserve et achats' : `Équiper ${views.byUid(state.gang, uid).name}`, `<div data-equip="${uid}">${forms.equipForm(state, uid, shop)}</div>`, { wide: true });
+        filterShop();
+        body.scrollTop = scroll;
+    } catch (err) {
+        showToast(err.message, true);
+    }
+}
+
+function filterShop() {
+    const query = state.shopQuery.trim().toLowerCase();
+    for (const group of document.querySelectorAll('.shop-group')) {
+        let any = false;
+        for (const item of group.querySelectorAll('.shop-item')) {
+            const match = item.dataset.name.includes(query);
+            item.hidden = !match;
+            any = any || match;
+        }
+        group.hidden = !any;
+    }
+}
+
+const editModal = uid => openModal(`Modifier ${views.byUid(state.gang, uid).name}`, forms.editForm(state, uid));
+const advanceModal = (uid, roll, choice) => openModal('Avancée', forms.advanceForm(state, uid, roll, choice));
+const d6 = () => 1 + crypto.getRandomValues(new Uint32Array(1))[0] % 6;
+
+async function equipOp(name, params) {
+    const uid = document.querySelector('[data-equip]').dataset.equip;
+    if (await op(name, params)) await equipModal(uid);
+}
+
+// ------------------------------------------------------------------ Actions
+
+const actions = {
+    login: () => login(),
+    save: () => save(),
+    print: () => window.print(),
+    'close-modal': closeModal,
+    home: async () => {
+        if (state.sync === 'dirty' && state.user && state.gang.id) await save(true);
+        await queue;
+        state.draft = state.sync === 'dirty' ? readDraft() : null;
+        state.gang = null;
+        state.form = null;
+        setUrl('');
+        render();
+    },
+    tab: d => { state.tab = d.id; render(); },
+    'new-gang': async d => {
+        await show(await call('necro_new', { gang_id: d.id }), { sync: 'dirty' });
+        setUrl('');
+        touched();
+    },
+    'open-gang': d => openGang(d.id),
+    'reload-gang': async () => { closeModal(); clearDraft(); await openGang(state.gang.id); },
+    'copy-gang': () => {
+        closeModal();
+        state.gang.id = '';
+        state.gang.is_public = false;
+        Object.assign(state, { revision: 0, owner: true, author: '', sync: 'dirty' });
+        return save();
+    },
+    'delete-gang': async d => {
+        state.gangs = (await call('necro_delete', { id: d.id })).gangs;
+        showToast('Gang supprimé.');
+        render();
+    },
+    'resume-draft': () => resume(state.draft),
+    'drop-draft': () => { clearDraft(); render(); },
+
+    recruit: () => openModal('Recruter', forms.recruitForm(state), { wide: true }),
+    'recruit-type': async d => {
+        if (await op('add_fighter', { type_id: d.id })) actions.recruit();
+    },
+    clone: d => op('clone_fighter', { uid: d.uid }),
+    remove: d => op('remove_fighter', { uid: d.uid }),
+    edit: d => editModal(d.uid),
+    'toggle-option': async d => { if (await op('toggle_option', { uid: d.uid, id: d.id })) editModal(d.uid); },
+    'toggle-mutation': async d => { if (await op('toggle_mutation', { uid: d.uid, id: d.id })) editModal(d.uid); },
+    equip: d => { state.shopQuery = ''; return equipModal(d.uid); },
+    buy: d => equipOp('buy', { uid: document.querySelector('[data-equip]').dataset.equip, id: d.id, list: d.list }),
+    sell: d => equipOp('sell', { item: d.item }),
+    upgrade: d => equipOp('upgrade_item', { item: d.item, upgrade: d.id }),
+
+    'start-form': () => openModal('Lancer la campagne', forms.startForm(state)),
+    'battle-form': () => openForm('battle'),
+    'cycle-form': () => openForm('cycle'),
+    'cancel-form': () => openForm(null),
+    'roll-scenario': () => {
+        const { deployment, objective, side_job: side, crew } = state.rules.scenario;
+        const pick = list => list[d6() - 1];
+        const goal = pick(objective);
+        document.getElementById('scenarioDraw').textContent = `Déploiement ${pick(deployment)}, objectif ${goal}, mission secondaire ${pick(side)}, équipe ${pick(crew)}`;
+        const input = app.querySelector('[name="scenario"]');
+        if (!input.value) input.value = goal;
+    },
+    'close-cycle': async () => {
+        const data = await op('close_cycle');
+        if (data) report(data.message, data);
+    },
+    'advance-form': d => advanceModal(d.uid),
+    'roll-advance': d => advanceModal(d.uid, String(d6() + d6())),
+    'promote-leader': d => op('promote_leader', { uid: d.uid }),
+    'adjust-form': () => openModal('Ajustement manuel', forms.adjustForm(state)),
+    'use-tactic': d => op('adjust', { use_tactic: d.name, reason: 'tactique jouée' }),
+    undo: () => op('undo'),
+    share: async () => {
+        const url = `${location.origin}${location.pathname}?id=${encodeURIComponent(state.gang.id)}`;
+        try {
+            await navigator.clipboard.writeText(url);
+            showToast('Lien copié.');
+        } catch {
+            openModal('Lien du gang', `<input type="text" class="wide-input" readonly value="${esc(url)}">`);
+        }
+    }
+};
+
+const changes = {
+    'gang-field': el => op('set', { [el.dataset.key]: el.value }, { quiet: true }),
+    setting: el => op('set', { settings: { [el.dataset.key]: el.type === 'checkbox' ? el.checked : el.value } }, { quiet: true }),
+    'skill-rank': el => {
+        // Choisir une liste déjà classée échange les deux rangs.
+        const ranks = [...state.gang.settings.skill_ranks];
+        const index = Number(el.dataset.key);
+        const other = ranks.indexOf(el.value);
+        if (other >= 0) ranks[other] = ranks[index];
+        ranks[index] = el.value;
+        return op('set', { settings: { skill_ranks: ranks } }, { quiet: true });
+    },
+    public: el => {
+        state.gang.is_public = el.checked;
+        touched();
+        render();
+    },
+    fighter: async el => {
+        const { uid, key } = el.dataset;
+        await op('update_fighter', { uid, [key]: el.value }, { quiet: true });
+        // Après une saisie de texte, redessiner la fenêtre ferait perdre le champ suivant.
+        if (el.tagName === 'SELECT') editModal(uid);
+    },
+    move: el => el.value && equipOp('move', { item: el.dataset.item, to: el.value }),
+    fate: el => {
+        const row = el.closest('.report');
+        const fate = row.querySelector('[name="fate"]').value;
+        row.querySelector('.report-dice').innerHTML = forms.reportDice(state, row.dataset.uid, fate, row.querySelector('[name="injury"]')?.value || '');
+    },
+    'cycle-action': el => {
+        const row = el.closest('.action-row');
+        row.querySelector('.action-extra').innerHTML = forms.actionExtra(state, row.dataset.uid, el.value);
+    },
+    'cycle-target': el => {
+        const row = el.closest('.action-row');
+        if (row.querySelector('[name="action"]').value === 'bionics') {
+            row.querySelector('.action-extra').innerHTML = forms.actionExtra(state, row.dataset.uid, 'bionics', el.value);
+        }
+    },
+    advance: el => {
+        const form = el.closest('form');
+        advanceModal(form.dataset.uid, form.roll.value, el.name === 'choice' ? el.value : '');
+    }
+};
+
+const submits = {
+    custom: async form => {
+        const data = Object.fromEntries(new FormData(form));
+        const stats = Object.fromEntries(Object.keys(state.rules.stats).map(k => [k, data[`stat_${k}`]]));
+        if (await op('add_custom', { name: data.name, cost: data.cost, xp: data.xp, type: data.type, subtypes: [data.subtype], stats })) actions.recruit();
+    },
+    start: async form => {
+        const { territory, ...settings } = Object.fromEntries(new FormData(form));
+        const data = await op('start_campaign', { territory, settings });
+        if (data) report(data.message, data);
+    },
+    battle: async form => {
+        const data = await op('battle', forms.battleParams(form));
+        if (data) { openForm(null); report(data.message, data); }
+    },
+    cycle: async form => {
+        const data = await op('cycle', forms.cycleParams(form));
+        if (data) { openForm(null); report('Après-cycle résolu', data); }
+    },
+    advance: async form => {
+        const { uid } = form.dataset;
+        if (!await op('advance', { uid, ...Object.fromEntries(new FormData(form)) })) return;
+        if (state.ev.fighters[uid].pending) advanceModal(uid); else closeModal();
+    },
+    adjust: async form => {
+        if (await op('adjust', Object.fromEntries(new FormData(form)))) closeModal();
+    }
+};
+
+/** Exécute une action en bloquant son bouton, et signale toute erreur. */
+async function guard(el, task) {
+    if (el) el.disabled = true;
+    try {
+        await task();
+    } catch (err) {
+        showToast(err.message, true);
+        if (err.status === 401) login('Votre session a expiré.');
+    } finally {
+        if (el) el.disabled = false;
+    }
+}
+
+document.addEventListener('click', event => {
+    const el = event.target.closest('[data-act]');
+    if (!el || el.disabled) return;
+    // Action irréversible : le premier clic demande confirmation sur le bouton lui-même.
+    if (el.dataset.confirm && !el.classList.contains('confirming')) {
+        const label = el.innerHTML;
+        el.classList.add('confirming');
+        el.textContent = 'Confirmer ?';
+        setTimeout(() => { el.classList.remove('confirming'); el.innerHTML = label; }, 3500);
+        return;
+    }
+    guard(el, () => actions[el.dataset.act]({ ...el.dataset }));
+});
+document.addEventListener('change', event => {
+    const el = event.target.closest('[data-change]');
+    if (el) guard(null, () => changes[el.dataset.change](el));
+});
+document.addEventListener('input', event => {
+    if (event.target.dataset.input === 'shop-search') {
+        state.shopQuery = event.target.value;
+        filterShop();
+    }
+});
+document.addEventListener('submit', event => {
+    const form = event.target.closest('[data-form]');
+    if (!form) return;
+    event.preventDefault();
+    guard(form.querySelector('[type="submit"]'), () => submits[form.dataset.form](form));
+});
+document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+document.getElementById('modalBackdrop').addEventListener('click', event => {
+    if (event.target.id === 'modalBackdrop') closeModal();
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeModal();
+});
+
+// ------------------------------------------------------------------ Démarrage
+
+(async () => {
+    try {
+        await refreshSession();
+    } catch (err) {
+        app.innerHTML = `<div class="notice error"><strong>Chargement impossible</strong><p>${esc(err.message)}</p></div>`;
+        return;
+    }
+    const id = new URLSearchParams(location.search).get('id');
+    state.draft = readDraft();
+    if (id) {
+        try {
+            await openGang(id);
+            return;
+        } catch (err) {
+            showToast(err.message, true);
+        }
+    }
+    render();
+})();

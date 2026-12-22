@@ -1,0 +1,1114 @@
+{
+ "id": "chaos_helot_cult",
+ "name": "Culte Helot du Chaos",
+ "name_en": "Chaos Helot Cult",
+ "group": "Cultes et horreurs",
+ "emblem": "🌀",
+ "accent": "#9e242c",
+ "composition": "standard",
+ "fighters": [
+  {
+   "id": "chaos_helot_cult_demagogue",
+   "name": "Chaos Helot Cult Demagogue",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader"
+   ],
+   "cost": 130,
+   "xp": 61,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "3",
+    "I": "4",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "8",
+    "Cl": "9",
+    "Wil": "8",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "brawn",
+     "savant"
+    ],
+    "secondary": [
+     "combat",
+     "cunning"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "chaos_helot"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "chaos_helot_cult_disciple",
+   "name": "Chaos Helot Cult Disciple",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion"
+   ],
+   "cost": 95,
+   "xp": 37,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "3",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "8",
+    "Wil": "6",
+    "Int": "6"
+   },
+   "access": {
+    "primary": [
+     "cunning",
+     "shooting"
+    ],
+    "secondary": [
+     "brawn",
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "chaos_helot"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "chaos_helot_cult_witch",
+   "name": "Chaos Helot Cult Witch",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion",
+    "Wyrd"
+   ],
+   "cost": 80,
+   "xp": 49,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "3",
+    "A": "1",
+    "Sv": "5+",
+    "Ld": "6",
+    "Cl": "7",
+    "Wil": "8",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "cunning",
+     "savant"
+    ],
+    "secondary": [
+     "agility"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "chaos_helot"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "chaos_helot_cultist",
+   "name": "Chaos Helot Cultist",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger",
+    "Specialist"
+   ],
+   "cost": 45,
+   "xp": 13,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "7",
+    "Wil": "5",
+    "Int": "6"
+   },
+   "access": {
+    "primary": [
+     "combat"
+    ],
+    "secondary": [
+     "cunning",
+     "shooting"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "chaos_helot"
+   ],
+   "skills": []
+  },
+  {
+   "id": "chaos_helot_initiate",
+   "name": "Chaos Helot Initiate",
+   "type": "Fighter",
+   "subtypes": [
+    "Prospect"
+   ],
+   "cost": 20,
+   "xp": 1,
+   "stats": {
+    "M": "5\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "5",
+    "Wil": "5",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "cunning"
+    ],
+    "secondary": [
+     "agility"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "chaos_helot"
+   ],
+   "skills": []
+  },
+  {
+   "id": "chaos_familiar",
+   "name": "Chaos Familiar",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Pet"
+   ],
+   "cost": 135,
+   "xp": 13,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "6+",
+    "S": "2",
+    "T": "2",
+    "W": "1",
+    "I": "5",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "7",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "skills": [
+    "Clamber"
+   ],
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "cunning"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Bite",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": []
+  },
+  {
+   "id": "chaos_spawn",
+   "name": "Chaos Spawn",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Brute"
+   ],
+   "cost": 130,
+   "xp": 25,
+   "stats": {
+    "M": "3+D3",
+    "WS": "*",
+    "BS": "6+",
+    "S": "*",
+    "T": "*",
+    "W": "*",
+    "I": "*",
+    "A": "*",
+    "Sv": "*",
+    "Ld": "4",
+    "Cl": "8",
+    "Wil": "7",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "brawn"
+    ],
+    "secondary": [
+     "agility",
+     "cunning"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Tentacles",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Melee",
+      "Parry"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": [],
+   "skills": [
+    "Juggernaut"
+   ]
+  }
+ ],
+ "equipment": [
+  {
+   "id": "autogun",
+   "name": "Autogun",
+   "cost": 20,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "chaos_helot",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autogun",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "autopistol",
+   "name": "Autopistol",
+   "cost": 10,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "chaos_helot",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autopistol",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_stubber",
+   "name": "Heavy stubber",
+   "cost": 70,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Heavy stubber*",
+     "sr": "20\"",
+     "lr": "40\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Heavy",
+      "Rapid Fire (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "long_rifle",
+   "name": "Long rifle",
+   "cost": 55,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Long rifle",
+     "sr": "24\"",
+     "lr": "48\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Knockback (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stub_gun",
+   "name": "Stub gun",
+   "cost": 5,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "chaos_helot",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Stub gun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "warpstorm_bolter",
+   "name": "Warpstorm bolter",
+   "cost": 65,
+   "cat": "Armes bolt",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Warpstorm bolter",
+     "sr": "12\"",
+     "lr": "24\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (3+)",
+      "Cursed",
+      "Rapid Fire (1)",
+      "Scarce (4+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flamer",
+   "name": "Flamer",
+   "cost": 70,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_flamer",
+   "name": "Hand flamer",
+   "cost": 45,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Hand Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Light",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_flamer",
+   "name": "Heavy flamer",
+   "cost": 95,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Heavy flamer*",
+     "sr": "T",
+     "lr": "-",
+     "s": "5",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grenade_launcher_with_frag_krak_grenades",
+   "name": "Grenade launcher with frag & krak grenades",
+   "cost": 80,
+   "cat": "Lance-grenades",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "chaos_helot",
+   "upgrades": [
+    {
+     "id": "photon_flash_grenades",
+     "name": "photon flash grenades",
+     "cost": 15
+    },
+    {
+     "id": "smoke_grenades",
+     "name": "smoke grenades",
+     "cost": 15
+    }
+   ],
+   "profiles": [
+    {
+     "n": "frag grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (5+)"
+     ]
+    },
+    {
+     "n": "krak grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)"
+     ]
+    },
+    {
+     "n": "photon flash grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (5+)",
+      "Blast (3\")",
+      "Flash"
+     ]
+    },
+    {
+     "n": "smoke grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Smoke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lasgun",
+   "name": "Lasgun",
+   "cost": 15,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Lasgun",
+     "sr": "16\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": []
+    }
+   ]
+  },
+  {
+   "id": "laspistol",
+   "name": "Laspistol",
+   "cost": 5,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Laspistol",
+     "sr": "8\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chain_glaive",
+   "name": "Chain glaive",
+   "cost": 50,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Chain glaive*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Melee",
+      "Parry",
+      "Shred (6+)",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chainsword",
+   "name": "Chainsword",
+   "cost": 20,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Chainsword",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Parry",
+      "Shred (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "axe",
+   "name": "Axe",
+   "cost": 15,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Axe",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fighting_knife",
+   "name": "Fighting knife",
+   "cost": 5,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Fighting knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flail",
+   "name": "Flail",
+   "cost": 10,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Flail",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maul",
+   "name": "Maul",
+   "cost": 20,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Maul",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Concussive (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_handed_axe",
+   "name": "Two-handed axe",
+   "cost": 40,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Two-handed axe*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_handed_hammer",
+   "name": "Two-handed hammer",
+   "cost": 40,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Two-handed hammer*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "3",
+     "t": [
+      "Concussive (6+)",
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blasting_charges",
+   "name": "Blasting charges",
+   "cost": 60,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Blasting charges",
+     "sr": "-",
+     "lr": "6\"",
+     "s": "5",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (5+)",
+      "Blast (5\")",
+      "Knockback (5+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demo_charges",
+   "name": "Demo charges",
+   "cost": 85,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Demo charges",
+     "sr": "-",
+     "lr": "6\"",
+     "s": "6",
+     "ap": "-3",
+     "l": "3",
+     "t": [
+      "Ammo (6+)",
+      "Blast (5\")",
+      "Damage (2)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frag_grenades",
+   "name": "Frag grenades",
+   "cost": 30,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Frag grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (6+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incendiary_charges",
+   "name": "Incendiary charges",
+   "cost": 40,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Incendiary charges",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (5+)",
+      "Blast (5\")",
+      "Blaze (5+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krak_grenades",
+   "name": "Krak grenades",
+   "cost": 45,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "chaos_helot",
+   "profiles": [
+    {
+     "n": "Krak grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hazard_suit",
+   "name": "Hazard suit",
+   "cost": 10,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "chaos_helot"
+  },
+  {
+   "id": "mesh_armour",
+   "name": "Mesh armour",
+   "cost": 40,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "chaos_helot"
+  },
+  {
+   "id": "refractor_field",
+   "name": "Refractor field",
+   "cost": 50,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "chaos_helot"
+  },
+  {
+   "id": "cult_icon",
+   "name": "Cult icon",
+   "cost": 20,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "chaos_helot",
+   "max_gang": 1
+  },
+  {
+   "id": "drop_rig",
+   "name": "Drop rig",
+   "cost": 10,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "chaos_helot"
+  },
+  {
+   "id": "medicae_kit",
+   "name": "Medicae kit",
+   "cost": 20,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "chaos_helot"
+  },
+  {
+   "id": "photo_goggles",
+   "name": "Photo-goggles",
+   "cost": 35,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "chaos_helot"
+  },
+  {
+   "id": "respirator",
+   "name": "Respirator",
+   "cost": 15,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "chaos_helot"
+  },
+  {
+   "id": "infra_sight",
+   "name": "Infra-sight",
+   "cost": 10,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "chaos_helot"
+  },
+  {
+   "id": "mono_sight",
+   "name": "Mono-sight",
+   "cost": 20,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "chaos_helot"
+  },
+  {
+   "id": "dirt_bike",
+   "name": "Dirt bike",
+   "cost": 35,
+   "cat": "Montures",
+   "kind": "mount",
+   "list": "chaos_helot"
+  },
+  {
+   "id": "chaos_familiar",
+   "name": "Chaos Familiar",
+   "cost": 135,
+   "cat": "Animaux",
+   "kind": "pet",
+   "slots": 0,
+   "list": "chaos_helot",
+   "fighter": "chaos_familiar"
+  }
+ ]
+}

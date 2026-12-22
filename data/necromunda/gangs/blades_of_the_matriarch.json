@@ -1,0 +1,632 @@
+{
+ "id": "blades_of_the_matriarch",
+ "name": "Lames de la Matriarche (Escher)",
+ "name_en": "Blades of the Matriarch",
+ "group": "Bandes spécialisées",
+ "emblem": "🗡️",
+ "accent": "#d06fd0",
+ "composition": "free",
+ "fighters": [
+  {
+   "id": "escher_blade_maiden",
+   "name": "Escher Blade Maiden",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger"
+   ],
+   "cost": 40,
+   "xp": 19,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "2",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "6"
+   },
+   "skills": [
+    "Deadly Blows",
+    "Hit & Run"
+   ],
+   "access": {
+    "primary": [
+     "combat"
+    ],
+    "secondary": [
+     "agility",
+     "brawn"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "blades_of_the_matriarch"
+   ]
+  },
+  {
+   "id": "escher_chem_wytch",
+   "name": "Escher Chem Wytch",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger"
+   ],
+   "cost": 55,
+   "xp": 19,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "7"
+   },
+   "skills": [
+    "Medicate"
+   ],
+   "access": {
+    "primary": [
+     "savant"
+    ],
+    "secondary": [
+     "agility",
+     "combat"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "blades_of_the_matriarch"
+   ]
+  },
+  {
+   "id": "escher_gun_maiden",
+   "name": "Escher Gun Maiden",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger"
+   ],
+   "cost": 55,
+   "xp": 19,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "7",
+    "Wil": "6",
+    "Int": "6"
+   },
+   "skills": [
+    "Hip-shooting",
+    "Lightning Reflexes"
+   ],
+   "access": {
+    "primary": [
+     "shooting"
+    ],
+    "secondary": [
+     "agility",
+     "combat"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "blades_of_the_matriarch"
+   ]
+  },
+  {
+   "id": "escher_huntress",
+   "name": "Escher Huntress",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger"
+   ],
+   "cost": 55,
+   "xp": 19,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "7",
+    "Int": "6"
+   },
+   "skills": [
+    "Gunfighter",
+    "Hip-shooting"
+   ],
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "combat",
+     "shooting"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "blades_of_the_matriarch"
+   ]
+  }
+ ],
+ "equipment": [
+  {
+   "id": "autopistol",
+   "name": "Autopistol",
+   "cost": 10,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "blades_of_the_matriarch",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autopistol",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stub_gun",
+   "name": "Stub gun",
+   "cost": 5,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "blades_of_the_matriarch",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Stub gun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "laspistol",
+   "name": "Laspistol",
+   "cost": 5,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "blades_of_the_matriarch",
+   "profiles": [
+    {
+     "n": "Laspistol",
+     "sr": "8\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meltagun",
+   "name": "Meltagun",
+   "cost": 140,
+   "cat": "Armes à fusion",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "blades_of_the_matriarch",
+   "profiles": [
+    {
+     "n": "Meltagun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "8",
+     "ap": "-4",
+     "l": "3",
+     "t": [
+      "Ammo (6+)",
+      "Damage (3)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "throwing_knives",
+   "name": "Throwing knives",
+   "cost": 10,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "blades_of_the_matriarch",
+   "profiles": [
+    {
+     "n": "Throwing knives",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (3+)",
+      "Toxin (4+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shotgun_with_solid_scatter_ammo",
+   "name": "Shotgun with solid & scatter ammo",
+   "cost": 35,
+   "cat": "Fusils à pompe",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "blades_of_the_matriarch",
+   "profiles": [
+    {
+     "n": "scatter ammo",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (2)"
+     ]
+    },
+    {
+     "n": "solid ammo",
+     "sr": "8\"",
+     "lr": "16\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "needle_pistol",
+   "name": "Needle pistol",
+   "cost": 25,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "blades_of_the_matriarch",
+   "profiles": [
+    {
+     "n": "Needle pistol",
+     "sr": "4\"",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nightshade_chem_thrower",
+   "name": "'Nightshade' chem-thrower",
+   "cost": 95,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "blades_of_the_matriarch",
+   "profiles": [
+    {
+     "n": "'Nightshade' chem-thrower",
+     "sr": "T",
+     "lr": "-",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Gas",
+      "Template",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repeater_needle_rifle",
+   "name": "Repeater needle rifle",
+   "cost": 55,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "blades_of_the_matriarch",
+   "only": [
+    "escher_gun_maiden"
+   ],
+   "profiles": [
+    {
+     "n": "Repeater needle rifle",
+     "sr": "9\"",
+     "lr": "18\"",
+     "s": "-",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Rapid Fire (1)",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fighting_knife",
+   "name": "Fighting knife",
+   "cost": 5,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "blades_of_the_matriarch",
+   "profiles": [
+    {
+     "n": "Fighting knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shock_whip",
+   "name": "Shock whip",
+   "cost": 10,
+   "cat": "Armes à choc",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "blades_of_the_matriarch",
+   "profiles": [
+    {
+     "n": "Shock whip",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (6+)",
+      "Melee",
+      "Shock (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stiletto_knife",
+   "name": "Stiletto knife",
+   "cost": 25,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "blades_of_the_matriarch",
+   "profiles": [
+    {
+     "n": "Stiletto knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "khimerix_sting",
+   "name": "Khimerix sting",
+   "cost": 45,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "blades_of_the_matriarch",
+   "only": [
+    "escher_blade_maiden"
+   ],
+   "profiles": [
+    {
+     "n": "Khimerix sting*",
+     "sr": "E",
+     "lr": "-",
+     "s": "-",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Paired (2)",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frag_grenades",
+   "name": "Frag grenades",
+   "cost": 30,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "blades_of_the_matriarch",
+   "profiles": [
+    {
+     "n": "Frag grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (6+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krak_grenades",
+   "name": "Krak grenades",
+   "cost": 45,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "blades_of_the_matriarch",
+   "profiles": [
+    {
+     "n": "Krak grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mesh_armour",
+   "name": "Mesh armour",
+   "cost": 40,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "blades_of_the_matriarch"
+  },
+  {
+   "id": "refractor_field",
+   "name": "Refractor field",
+   "cost": 50,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "blades_of_the_matriarch"
+  },
+  {
+   "id": "auto_chem",
+   "name": "Auto-chem",
+   "cost": 45,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "blades_of_the_matriarch",
+   "only": [
+    "escher_chem_wytch"
+   ]
+  },
+  {
+   "id": "multi_harness",
+   "name": "Multi-harness",
+   "cost": 20,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "blades_of_the_matriarch",
+   "only": [
+    "escher_huntress"
+   ]
+  },
+  {
+   "id": "servo_medicae",
+   "name": "Servo-medicae",
+   "cost": 30,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "blades_of_the_matriarch",
+   "only": [
+    "escher_chem_wytch"
+   ]
+  }
+ ]
+}

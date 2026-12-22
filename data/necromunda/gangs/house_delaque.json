@@ -1,0 +1,1194 @@
+{
+ "id": "house_delaque",
+ "name": "Maison Delaque",
+ "name_en": "House Delaque",
+ "group": "Maisons de clan",
+ "emblem": "👁️",
+ "accent": "#7f8aa3",
+ "composition": "standard",
+ "fighters": [
+  {
+   "id": "delaque_master_of_shadow",
+   "name": "Delaque Master Of Shadow",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader"
+   ],
+   "cost": 140,
+   "xp": 61,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "3",
+    "I": "4",
+    "A": "3",
+    "Sv": "5+",
+    "Ld": "8",
+    "Cl": "8",
+    "Wil": "9",
+    "Int": "8"
+   },
+   "access": {
+    "primary": [
+     "cunning",
+     "savant"
+    ],
+    "secondary": [
+     "agility",
+     "shooting"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_delaque"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "delaque_phantom",
+   "name": "Delaque Phantom",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion"
+   ],
+   "cost": 100,
+   "xp": 37,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "4",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "7",
+    "Wil": "8",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "cunning",
+     "savant"
+    ],
+    "secondary": [
+     "agility"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_delaque"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "delaque_nacht_ghul",
+   "name": "Delaque Nacht-Ghul",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion",
+    "Loner"
+   ],
+   "cost": 120,
+   "xp": 49,
+   "stats": {
+    "M": "6\"",
+    "WS": "3+",
+    "BS": "4+",
+    "S": "4",
+    "T": "3",
+    "W": "2",
+    "I": "5",
+    "A": "3",
+    "Sv": "5+",
+    "Ld": "6",
+    "Cl": "8",
+    "Wil": "8",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "agility",
+     "combat"
+    ],
+    "secondary": [
+     "cunning"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_delaque"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "delaque_ghost",
+   "name": "Delaque Ghost",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger",
+    "Specialist"
+   ],
+   "cost": 45,
+   "xp": 13,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "7",
+    "Int": "6"
+   },
+   "access": {
+    "primary": [
+     "cunning"
+    ],
+    "secondary": [
+     "agility",
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_delaque"
+   ],
+   "skills": []
+  },
+  {
+   "id": "delaque_psy_gheist",
+   "name": "Delaque Psy-Gheist",
+   "type": "Fighter",
+   "subtypes": [
+    "Prospect",
+    "Wyrd"
+   ],
+   "cost": 30,
+   "xp": 4,
+   "stats": {
+    "M": "6\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "6",
+    "Wil": "7",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "cunning"
+    ],
+    "secondary": [
+     "agility"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_delaque"
+   ],
+   "skills": []
+  },
+  {
+   "id": "delaque_shadow",
+   "name": "Delaque Shadow",
+   "type": "Fighter",
+   "subtypes": [
+    "Prospect"
+   ],
+   "cost": 25,
+   "xp": 1,
+   "stats": {
+    "M": "6\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "5",
+    "Wil": "6",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "cunning"
+    ],
+    "secondary": [
+     "agility"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_delaque"
+   ],
+   "skills": []
+  },
+  {
+   "id": "piscean_spektor",
+   "name": "Piscean Spektor",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Brute",
+    "Flying",
+    "Wyrd"
+   ],
+   "cost": 250,
+   "xp": 25,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "5+",
+    "S": "4",
+    "T": "4",
+    "W": "4",
+    "I": "4",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "6",
+    "Cl": "7",
+    "Wil": "7",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "brawn"
+    ],
+    "secondary": [
+     "combat"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Psychomantic claws*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-3",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Paired (2)"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": [],
+   "skills": [
+    "Juggernaut"
+   ]
+  },
+  {
+   "id": "cephalopod_spektor",
+   "name": "Cephalopod Spektor",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Flying",
+    "Pet"
+   ],
+   "cost": 75,
+   "xp": 13,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "5+",
+    "S": "2",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "7",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "cunning"
+    ],
+    "secondary": [
+     "agility"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Shock tendrils",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Shock (6+)"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": [],
+   "skills": []
+  },
+  {
+   "id": "psychoteric_wyrm",
+   "name": "Psychoteric Wyrm",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Pet"
+   ],
+   "cost": 50,
+   "xp": 13,
+   "stats": {
+    "M": "6\"",
+    "WS": "4+",
+    "BS": "6+",
+    "S": "2",
+    "T": "3",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "6",
+    "Wil": "7",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "cunning"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Ferocious jaws",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Rending (6+)"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": [],
+   "skills": []
+  }
+ ],
+ "equipment": [
+  {
+   "id": "autogun",
+   "name": "Autogun",
+   "cost": 20,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autogun",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "autopistol",
+   "name": "Autopistol",
+   "cost": 10,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autopistol",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "long_rifle",
+   "name": "Long rifle",
+   "cost": 55,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Long rifle",
+     "sr": "24\"",
+     "lr": "48\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Knockback (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stub_gun",
+   "name": "Stub gun",
+   "cost": 5,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Stub gun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flechette_pistol",
+   "name": "Flechette pistol",
+   "cost": 35,
+   "cat": "Armes ésotériques",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Flechette pistol",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Rapid Fire (1)",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flamer",
+   "name": "Flamer",
+   "cost": 70,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_flamer",
+   "name": "Hand flamer",
+   "cost": 45,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Hand Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Light",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_flamer",
+   "name": "Heavy flamer",
+   "cost": 95,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Heavy flamer*",
+     "sr": "T",
+     "lr": "-",
+     "s": "5",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grav_gun",
+   "name": "Grav gun",
+   "cost": 50,
+   "cat": "Armes à gravitons",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Grav gun",
+     "sr": "9\"",
+     "lr": "18\"",
+     "s": "-",
+     "ap": "-",
+     "l": "2",
+     "t": [
+      "Ammo (5+)",
+      "Blast (3\")",
+      "Graviton Pulse"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grav_pistol",
+   "name": "Grav pistol",
+   "cost": 40,
+   "cat": "Armes à gravitons",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Grav pistol",
+     "sr": "4\"",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "2",
+     "t": [
+      "Ammo (5+)",
+      "Blast (3\")",
+      "Graviton Pulse"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lasgun",
+   "name": "Lasgun",
+   "cost": 15,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Lasgun",
+     "sr": "16\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": []
+    }
+   ]
+  },
+  {
+   "id": "laspistol",
+   "name": "Laspistol",
+   "cost": 5,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Laspistol",
+     "sr": "8\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meltagun",
+   "name": "Meltagun",
+   "cost": 140,
+   "cat": "Armes à fusion",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Meltagun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "8",
+     "ap": "-4",
+     "l": "3",
+     "t": [
+      "Ammo (6+)",
+      "Damage (3)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plasma_gun",
+   "name": "Plasma gun",
+   "cost": 85,
+   "cat": "Armes à plasma",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Plasma gun",
+     "sr": "12\"",
+     "lr": "24\"",
+     "s": "5",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (6+)",
+      "Damage (2)",
+      "Rapid Fire (1)",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plasma_pistol",
+   "name": "Plasma pistol",
+   "cost": 70,
+   "cat": "Armes à plasma",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Plasma pistol",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "5",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (6+)",
+      "Damage (2)",
+      "Light",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "throwing_knives",
+   "name": "Throwing knives",
+   "cost": 10,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Throwing knives",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (3+)",
+      "Toxin (4+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shotgun_with_solid_scatter_ammo",
+   "name": "Shotgun with solid & scatter ammo",
+   "cost": 35,
+   "cat": "Fusils à pompe",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "scatter ammo",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (2)"
+     ]
+    },
+    {
+     "n": "solid ammo",
+     "sr": "8\"",
+     "lr": "16\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "web_gun",
+   "name": "Web gun",
+   "cost": 65,
+   "cat": "Armes à toile",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Web gun",
+     "sr": "T",
+     "lr": "-",
+     "s": "5",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (6+)",
+      "Template",
+      "Web"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "web_pistol",
+   "name": "Web pistol",
+   "cost": 50,
+   "cat": "Armes à toile",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Web pistol",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (6+)",
+      "Light",
+      "Template",
+      "Web"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "psychomantic_claws",
+   "name": "Psychomantic claws",
+   "cost": 65,
+   "cat": "Armes ésotériques",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_delaque",
+   "only": [
+    "delaque_psy_gheist"
+   ],
+   "profiles": [
+    {
+     "n": "Psychomantic claws*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-3",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Paired (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "serpents_fangs",
+   "name": "Serpent's fangs",
+   "cost": 70,
+   "cat": "Armes ésotériques",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_delaque",
+   "only": [
+    "delaque_nacht_ghul"
+   ],
+   "profiles": [
+    {
+     "n": "Serpent's fangs*",
+     "sr": "E",
+     "lr": "-",
+     "s": "-",
+     "ap": "-3",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Paired (2)",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shivver_sword",
+   "name": "Shivver sword",
+   "cost": 50,
+   "cat": "Armes ésotériques",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "only": [
+    "delaque_nacht_ghul"
+   ],
+   "profiles": [
+    {
+     "n": "Shivver sword",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Melee",
+      "Parry"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shock_stave",
+   "name": "Shock stave",
+   "cost": 25,
+   "cat": "Armes à choc",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Shock stave",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Shock (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stiletto_knife",
+   "name": "Stiletto knife",
+   "cost": 25,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Stiletto knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "web_gauntlet",
+   "name": "Web gauntlet",
+   "cost": 10,
+   "cat": "Armes à toile",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Web gauntlet",
+     "sr": "E",
+     "lr": "-",
+     "s": "3",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Backstab",
+      "Melee",
+      "Web"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smoke_grenades",
+   "name": "Smoke grenades",
+   "cost": 15,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_delaque",
+   "profiles": [
+    {
+     "n": "Smoke grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Limited",
+      "Smoke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mesh_armour",
+   "name": "Mesh armour",
+   "cost": 40,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "house_delaque"
+  },
+  {
+   "id": "refractor_field",
+   "name": "Refractor field",
+   "cost": 50,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "house_delaque"
+  },
+  {
+   "id": "grapnel_launcher",
+   "name": "Grapnel launcher",
+   "cost": 25,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_delaque"
+  },
+  {
+   "id": "medicae_kit",
+   "name": "Medicae kit",
+   "cost": 20,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_delaque"
+  },
+  {
+   "id": "photo_goggles",
+   "name": "Photo-goggles",
+   "cost": 35,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_delaque"
+  },
+  {
+   "id": "psychomancers_harness",
+   "name": "Psychomancer's harness",
+   "cost": 35,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_delaque",
+   "only": [
+    "delaque_psy_gheist"
+   ]
+  },
+  {
+   "id": "respirator",
+   "name": "Respirator",
+   "cost": 15,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_delaque"
+  },
+  {
+   "id": "telescopic_sight",
+   "name": "Telescopic sight",
+   "cost": 20,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "house_delaque"
+  },
+  {
+   "id": "dirt_bike",
+   "name": "Dirt bike",
+   "cost": 35,
+   "cat": "Montures",
+   "kind": "mount",
+   "list": "house_delaque"
+  },
+  {
+   "id": "cephalopod_spektor",
+   "name": "Cephalopod Spektor",
+   "cost": 75,
+   "cat": "Animaux",
+   "kind": "pet",
+   "slots": 0,
+   "list": "house_delaque",
+   "fighter": "cephalopod_spektor"
+  },
+  {
+   "id": "psychoteric_wyrm",
+   "name": "Psychoteric Wyrm",
+   "cost": 50,
+   "cat": "Animaux",
+   "kind": "pet",
+   "slots": 0,
+   "list": "house_delaque",
+   "fighter": "psychoteric_wyrm"
+  }
+ ]
+}

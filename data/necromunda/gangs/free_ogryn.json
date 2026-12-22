@@ -1,0 +1,685 @@
+{
+ "id": "free_ogryn",
+ "name": "Ogryns libres",
+ "name_en": "Free Ogryns",
+ "group": "Loi et étrangers",
+ "emblem": "🦍",
+ "accent": "#9a6b4a",
+ "composition": "standard",
+ "fighters": [
+  {
+   "id": "ogryn_overboss",
+   "name": "Ogryn Overboss",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader"
+   ],
+   "cost": 180,
+   "xp": 61,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "5+",
+    "S": "5",
+    "T": "5",
+    "W": "3",
+    "I": "4",
+    "A": "3",
+    "Sv": "5+",
+    "Ld": "8",
+    "Cl": "9",
+    "Wil": "7",
+    "Int": "6"
+   },
+   "access": {
+    "primary": [
+     "brawn",
+     "combat"
+    ],
+    "secondary": [
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "free_ogryn"
+   ],
+   "skills": [
+    "Juggernaut",
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "ogryn_underboss",
+   "name": "Ogryn Underboss",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion"
+   ],
+   "cost": 155,
+   "xp": 37,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "5+",
+    "S": "5",
+    "T": "5",
+    "W": "3",
+    "I": "3",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "8",
+    "Wil": "6",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "brawn"
+    ],
+    "secondary": [
+     "combat",
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "free_ogryn"
+   ],
+   "skills": [
+    "Juggernaut",
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "stevedore_ogryn",
+   "name": "Stevedore Ogryn",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger",
+    "Specialist"
+   ],
+   "cost": 120,
+   "xp": 13,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "5+",
+    "S": "5",
+    "T": "5",
+    "W": "2",
+    "I": "3",
+    "A": "2",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "7",
+    "Wil": "5",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "brawn"
+    ],
+    "secondary": [
+     "combat"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "free_ogryn"
+   ],
+   "skills": []
+  },
+  {
+   "id": "lobo_ogryn",
+   "name": "Lobo Ogryn",
+   "type": "Fighter",
+   "subtypes": [
+    "Prospect"
+   ],
+   "cost": 100,
+   "xp": 1,
+   "stats": {
+    "M": "4\"",
+    "WS": "5+",
+    "BS": "6+",
+    "S": "5",
+    "T": "5",
+    "W": "2",
+    "I": "2",
+    "A": "2",
+    "Sv": "6+",
+    "Ld": "4",
+    "Cl": "8",
+    "Wil": "4",
+    "Int": "4"
+   },
+   "access": {
+    "primary": [
+     "brawn"
+    ],
+    "secondary": []
+   },
+   "buy": "list",
+   "lists": [
+    "free_ogryn"
+   ],
+   "skills": []
+  }
+ ],
+ "equipment": [
+  {
+   "id": "las_cutter",
+   "name": "Las cutter",
+   "cost": 80,
+   "cat": "Armes augmétiques",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Las cutter",
+     "sr": "2\"",
+     "lr": "4\"",
+     "s": "9",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Damage (2)",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "storm_welder",
+   "name": "Storm welder",
+   "cost": 60,
+   "cat": "Armes augmétiques",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Storm welder",
+     "sr": "8\"",
+     "lr": "16\"",
+     "s": "5",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (3)",
+      "Shock (6+)",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arc_welder",
+   "name": "Arc welder",
+   "cost": 80,
+   "cat": "Armes augmétiques",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Arc Welder",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+2",
+     "ap": "-3",
+     "l": "2",
+     "t": [
+      "Blaze (5+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "augmetic_fist",
+   "name": "Augmetic fist",
+   "cost": 15,
+   "cat": "Armes augmétiques",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Augmetic fist",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paired_augmetic_fists",
+   "name": "Paired augmetic fists",
+   "cost": 25,
+   "cat": "Armes augmétiques",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Paired augmetic fists*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (6+)",
+      "Melee",
+      "Paired (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_rock_cutter",
+   "name": "Heavy rock cutter",
+   "cost": 120,
+   "cat": "Armes augmétiques",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Heavy rock cutter*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+4",
+     "ap": "-4",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_rock_saw",
+   "name": "Heavy rock saw",
+   "cost": 100,
+   "cat": "Armes augmétiques",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Heavy rock saw*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+3",
+     "ap": "-3",
+     "l": "2",
+     "t": [
+      "Damage (2)",
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "axe",
+   "name": "Axe",
+   "cost": 15,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Axe",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cleaver",
+   "name": "Cleaver",
+   "cost": 25,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Cleaver",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maul",
+   "name": "Maul",
+   "cost": 20,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Maul",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Concussive (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_handed_axe",
+   "name": "Two-handed axe",
+   "cost": 40,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Two-handed axe*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_handed_hammer",
+   "name": "Two-handed hammer",
+   "cost": 40,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Two-handed hammer*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "3",
+     "t": [
+      "Concussive (6+)",
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spud_jacker",
+   "name": "Spud-jacker",
+   "cost": 25,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Spud-jacker",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Concussive (6+)",
+      "Knockback (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blasting_charges",
+   "name": "Blasting charges",
+   "cost": 60,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Blasting charges",
+     "sr": "-",
+     "lr": "6\"",
+     "s": "5",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (5+)",
+      "Blast (5\")",
+      "Knockback (5+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demo_charges",
+   "name": "Demo charges",
+   "cost": 85,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Demo charges",
+     "sr": "-",
+     "lr": "6\"",
+     "s": "6",
+     "ap": "-3",
+     "l": "3",
+     "t": [
+      "Ammo (6+)",
+      "Blast (5\")",
+      "Damage (2)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frag_grenades",
+   "name": "Frag grenades",
+   "cost": 30,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Frag grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (6+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incendiary_grenades",
+   "name": "Incendiary grenades",
+   "cost": 40,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Incendiary charges",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (5+)",
+      "Blast (5\")",
+      "Blaze (5+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krak_grenades",
+   "name": "Krak grenades",
+   "cost": 45,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "free_ogryn",
+   "profiles": [
+    {
+     "n": "Krak grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hazard_suit",
+   "name": "Hazard suit",
+   "cost": 10,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "free_ogryn"
+  },
+  {
+   "id": "mesh_armour",
+   "name": "Mesh armour",
+   "cost": 40,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "free_ogryn"
+  },
+  {
+   "id": "refractor_field",
+   "name": "Refractor field",
+   "cost": 50,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "free_ogryn"
+  },
+  {
+   "id": "bio_booster",
+   "name": "Bio-booster",
+   "cost": 25,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "free_ogryn"
+  },
+  {
+   "id": "drop_rig",
+   "name": "Drop rig",
+   "cost": 10,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "free_ogryn"
+  },
+  {
+   "id": "medicae_kit",
+   "name": "Medicae kit",
+   "cost": 20,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "free_ogryn"
+  },
+  {
+   "id": "servo_harness_partial",
+   "name": "Servo-harness - partial",
+   "cost": 100,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "free_ogryn"
+  },
+  {
+   "id": "stimm_slug_stash",
+   "name": "Stimm-slug stash",
+   "cost": 25,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "free_ogryn"
+  },
+  {
+   "id": "infra_sight",
+   "name": "Infra-sight",
+   "cost": 10,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "free_ogryn"
+  },
+  {
+   "id": "mono_sight",
+   "name": "Mono-sight",
+   "cost": 20,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "free_ogryn"
+  },
+  {
+   "id": "telescopic_sight",
+   "name": "Telescopic sight",
+   "cost": 20,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "free_ogryn"
+  }
+ ]
+}

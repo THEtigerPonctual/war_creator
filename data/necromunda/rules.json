@@ -1,0 +1,1529 @@
+{
+ "edition": {
+  "id": "necro_2026",
+  "name": "Necromunda Skirmish (édition 2026)",
+  "errata": "FAQ et errata de septembre 2026"
+ },
+ "creation": {
+  "budget": 1000,
+  "reputation": 1,
+  "weapon_slots": 3
+ },
+ "stats": {
+  "M": [
+   1,
+   12,
+   "up"
+  ],
+  "WS": [
+   2,
+   6,
+   "target"
+  ],
+  "BS": [
+   2,
+   6,
+   "target"
+  ],
+  "S": [
+   1,
+   10,
+   "up"
+  ],
+  "T": [
+   1,
+   10,
+   "up"
+  ],
+  "W": [
+   0,
+   10,
+   "up"
+  ],
+  "I": [
+   1,
+   10,
+   "up"
+  ],
+  "A": [
+   1,
+   10,
+   "up"
+  ],
+  "Sv": [
+   3,
+   6,
+   "target"
+  ],
+  "Ld": [
+   4,
+   10,
+   "up"
+  ],
+  "Cl": [
+   4,
+   10,
+   "up"
+  ],
+  "Wil": [
+   4,
+   10,
+   "up"
+  ],
+  "Int": [
+   4,
+   10,
+   "up"
+  ]
+ },
+ "stat_names": {
+  "M": "Mouvement",
+  "WS": "Capacité de Combat",
+  "BS": "Capacité de Tir",
+  "S": "Force",
+  "T": "Endurance",
+  "W": "Points de Vie",
+  "I": "Initiative",
+  "A": "Attaques",
+  "Sv": "Sauvegarde",
+  "Ld": "Commandement",
+  "Cl": "Sang-froid",
+  "Wil": "Volonté",
+  "Int": "Intelligence"
+ },
+ "subtypes": {
+  "Leader": "Chef",
+  "Champion": "Champion",
+  "Ganger": "Ganger",
+  "Prospect": "Recrue",
+  "Specialist": "Spécialiste",
+  "Brute": "Brute",
+  "Pet": "Animal",
+  "Beast": "Bête",
+  "Loner": "Solitaire",
+  "Wyrd": "Wyrd",
+  "Flying": "Volant",
+  "Hanger-on": "Suiveur"
+ },
+ "xp": {
+  "ranks": [
+   4,
+   7,
+   10,
+   13,
+   19,
+   25,
+   31,
+   37,
+   49,
+   61,
+   73,
+   85,
+   97,
+   109,
+   121,
+   133,
+   157,
+   181,
+   205,
+   229
+  ],
+  "titles": [
+   [
+    1,
+    "Bleu"
+   ],
+   [
+    13,
+    "Membre du gang"
+   ],
+   [
+    37,
+    "Exemple du gang"
+   ],
+   [
+    85,
+    "Héros du gang"
+   ],
+   [
+    133,
+    "Légende du gang"
+   ],
+   [
+    229,
+    "Légende du sous-monde"
+   ]
+  ],
+  "prospect_promotion": 13,
+  "prospect_promotion_cost": 15,
+  "champion_promotion": 37,
+  "battle": {
+   "participation": 1,
+   "serious_injury": 1,
+   "out_of_action": 2,
+   "elite_bonus": 1,
+   "assist": 1,
+   "objective": 1
+  },
+  "train": 2
+ },
+ "advancements": [
+  {
+   "id": "ld",
+   "min": 2,
+   "label": "+1 Commandement",
+   "stat": "Ld",
+   "cost": 5
+  },
+  {
+   "id": "int",
+   "min": 2,
+   "label": "+1 Intelligence",
+   "stat": "Int",
+   "cost": 5
+  },
+  {
+   "id": "rand_primary",
+   "min": 2,
+   "label": "Compétence primaire au hasard",
+   "skill": "primary",
+   "random": true,
+   "cost": 5
+  },
+  {
+   "id": "cl",
+   "min": 3,
+   "label": "+1 Sang-froid",
+   "stat": "Cl",
+   "cost": 5
+  },
+  {
+   "id": "wil",
+   "min": 3,
+   "label": "+1 Volonté",
+   "stat": "Wil",
+   "cost": 5
+  },
+  {
+   "id": "primary",
+   "min": 5,
+   "label": "Compétence primaire au choix",
+   "skill": "primary",
+   "cost": 10
+  },
+  {
+   "id": "rand_secondary",
+   "min": 5,
+   "label": "Compétence secondaire au hasard",
+   "skill": "secondary",
+   "random": true,
+   "cost": 10
+  },
+  {
+   "id": "i",
+   "min": 6,
+   "label": "+1 Initiative",
+   "stat": "I",
+   "cost": 10
+  },
+  {
+   "id": "m",
+   "min": 6,
+   "label": "+1 Mouvement",
+   "stat": "M",
+   "cost": 10
+  },
+  {
+   "id": "secondary",
+   "min": 7,
+   "label": "Compétence secondaire au choix",
+   "skill": "secondary",
+   "cost": 15
+  },
+  {
+   "id": "ws",
+   "min": 9,
+   "label": "+1 Capacité de Combat",
+   "stat": "WS",
+   "cost": 15
+  },
+  {
+   "id": "bs",
+   "min": 9,
+   "label": "+1 Capacité de Tir",
+   "stat": "BS",
+   "cost": 15
+  },
+  {
+   "id": "s",
+   "min": 10,
+   "label": "+1 Force",
+   "stat": "S",
+   "cost": 20
+  },
+  {
+   "id": "t",
+   "min": 10,
+   "label": "+1 Endurance",
+   "stat": "T",
+   "cost": 20
+  },
+  {
+   "id": "w",
+   "min": 11,
+   "label": "+1 Point de Vie",
+   "stat": "W",
+   "cost": 20
+  },
+  {
+   "id": "a",
+   "min": 11,
+   "label": "+1 Attaque",
+   "stat": "A",
+   "cost": 20
+  },
+  {
+   "id": "sv",
+   "min": 11,
+   "label": "+1 Sauvegarde",
+   "stat": "Sv",
+   "cost": 20
+  },
+  {
+   "id": "any",
+   "min": 12,
+   "label": "N'importe quelle compétence",
+   "skill": "any",
+   "cost": 30
+  }
+ ],
+ "skill_sets": [
+  {
+   "id": "agility",
+   "name": "Agilité",
+   "skills": [
+    {
+     "id": "Catfall",
+     "name": "Catfall",
+     "fr": "Chute féline"
+    },
+    {
+     "id": "Clamber",
+     "name": "Clamber",
+     "fr": "Escalade"
+    },
+    {
+     "id": "Dodge",
+     "name": "Dodge",
+     "fr": "Esquive"
+    },
+    {
+     "id": "Mighty Leap",
+     "name": "Mighty Leap",
+     "fr": "Bond prodigieux"
+    },
+    {
+     "id": "Spring Up",
+     "name": "Spring Up",
+     "fr": "Relevé éclair"
+    },
+    {
+     "id": "Sprint",
+     "name": "Sprint",
+     "fr": "Sprint"
+    }
+   ]
+  },
+  {
+   "id": "brawn",
+   "name": "Muscle",
+   "skills": [
+    {
+     "id": "Bull Charge",
+     "name": "Bull Charge",
+     "fr": "Charge du taureau"
+    },
+    {
+     "id": "Bulging Biceps",
+     "name": "Bulging Biceps",
+     "fr": "Gros biceps"
+    },
+    {
+     "id": "Fearsome",
+     "name": "Fearsome",
+     "fr": "Effrayant"
+    },
+    {
+     "id": "Iron Jaw",
+     "name": "Iron Jaw",
+     "fr": "Mâchoire d'acier"
+    },
+    {
+     "id": "Nerves of Steel",
+     "name": "Nerves of Steel",
+     "fr": "Nerfs d'acier"
+    },
+    {
+     "id": "Unstoppable",
+     "name": "Unstoppable",
+     "fr": "Inarrêtable"
+    }
+   ]
+  },
+  {
+   "id": "combat",
+   "name": "Combat",
+   "skills": [
+    {
+     "id": "Berserker",
+     "name": "Berserker",
+     "fr": "Berserk"
+    },
+    {
+     "id": "Combat Master",
+     "name": "Combat Master",
+     "fr": "Maître du combat"
+    },
+    {
+     "id": "Headbutt",
+     "name": "Headbutt",
+     "fr": "Coup de boule"
+    },
+    {
+     "id": "Heavy Blows",
+     "name": "Heavy Blows",
+     "fr": "Coups puissants"
+    },
+    {
+     "id": "Rain of Blows",
+     "name": "Rain of Blows",
+     "fr": "Pluie de coups"
+    },
+    {
+     "id": "Two-weapon Fighter",
+     "name": "Two-weapon Fighter",
+     "fr": "Deux armes"
+    }
+   ]
+  },
+  {
+   "id": "cunning",
+   "name": "Ruse",
+   "skills": [
+    {
+     "id": "Backstab",
+     "name": "Backstab",
+     "fr": "Coup dans le dos"
+    },
+    {
+     "id": "Counter-attack",
+     "name": "Counter-attack",
+     "fr": "Contre-attaque"
+    },
+    {
+     "id": "Cut-throat",
+     "name": "Cut-throat",
+     "fr": "Égorgeur"
+    },
+    {
+     "id": "Infiltrate",
+     "name": "Infiltrate",
+     "fr": "Infiltration"
+    },
+    {
+     "id": "Lie Low",
+     "name": "Lie Low",
+     "fr": "Profil bas"
+    },
+    {
+     "id": "Overwatch",
+     "name": "Overwatch",
+     "fr": "État d'alerte"
+    }
+   ]
+  },
+  {
+   "id": "savant",
+   "name": "Savoir",
+   "skills": [
+    {
+     "id": "Connected",
+     "name": "Connected",
+     "fr": "Relations"
+    },
+    {
+     "id": "Fast Reload",
+     "name": "Fast Reload",
+     "fr": "Rechargement rapide"
+    },
+    {
+     "id": "Iron Will",
+     "name": "Iron Will",
+     "fr": "Volonté de fer"
+    },
+    {
+     "id": "Medicate",
+     "name": "Medicate",
+     "fr": "Soins"
+    },
+    {
+     "id": "Mentor",
+     "name": "Mentor",
+     "fr": "Mentor"
+    },
+    {
+     "id": "Munitioneer",
+     "name": "Munitioneer",
+     "fr": "Munitionnaire"
+    }
+   ]
+  },
+  {
+   "id": "shooting",
+   "name": "Tir",
+   "skills": [
+    {
+     "id": "Fast Shot",
+     "name": "Fast Shot",
+     "fr": "Tir rapide"
+    },
+    {
+     "id": "Gunfighter",
+     "name": "Gunfighter",
+     "fr": "Pistolero"
+    },
+    {
+     "id": "Hip-shooting",
+     "name": "Hip-shooting",
+     "fr": "Tir à la hanche"
+    },
+    {
+     "id": "Marksman",
+     "name": "Marksman",
+     "fr": "Tireur d'élite"
+    },
+    {
+     "id": "Precision Shot",
+     "name": "Precision Shot",
+     "fr": "Tir de précision"
+    },
+    {
+     "id": "Sharpshooter",
+     "name": "Sharpshooter",
+     "fr": "Fin tireur"
+    }
+   ]
+  },
+  {
+   "id": "inherent",
+   "name": "Innées",
+   "skills": [
+    {
+     "id": "Hit & Run",
+     "name": "Hit & Run",
+     "fr": "Frappe et fuite"
+    },
+    {
+     "id": "Inspiring",
+     "name": "Inspiring",
+     "fr": "Exemplaire"
+    },
+    {
+     "id": "Juggernaut",
+     "name": "Juggernaut",
+     "fr": "Mastodonte"
+    }
+   ]
+  }
+ ],
+ "specializations": [
+  {
+   "id": "heavy",
+   "name": "Heavy",
+   "fr": "Costaud",
+   "skill": "Bulging Biceps"
+  },
+  {
+   "id": "gunner",
+   "name": "Gunner",
+   "fr": "Artilleur",
+   "skill": "Hip-shooting"
+  },
+  {
+   "id": "gunslinger",
+   "name": "Gunslinger",
+   "fr": "Flingueur",
+   "skill": "Gunfighter"
+  },
+  {
+   "id": "scout",
+   "name": "Scout",
+   "fr": "Éclaireur",
+   "skill": "Clamber"
+  },
+  {
+   "id": "sniper",
+   "name": "Sniper",
+   "fr": "Sniper",
+   "skill": "Precision Shot"
+  },
+  {
+   "id": "brawler",
+   "name": "Brawler",
+   "fr": "Bagarreur",
+   "skill": "Berserker"
+  },
+  {
+   "id": "medic",
+   "name": "Medic",
+   "fr": "Médecin",
+   "skill": "Medicate"
+  },
+  {
+   "id": "tech",
+   "name": "Tech",
+   "fr": "Tech",
+   "skill": "Munitioneer"
+  }
+ ],
+ "injuries": {
+  "fighter": [
+   {
+    "from": 11,
+    "to": 11,
+    "id": "lesson",
+    "name": "Lesson Learnt",
+    "fr": "Leçon retenue : gagne D3 XP",
+    "xp_d3": true
+   },
+   {
+    "from": 12,
+    "to": 12,
+    "id": "eternal_enmity",
+    "name": "Eternal Enmity",
+    "fr": "Haine envers ce type de gang",
+    "mark": true
+   },
+   {
+    "from": 13,
+    "to": 13,
+    "id": "bitter_enmity",
+    "name": "Bitter Enmity",
+    "fr": "Haine envers ce gang",
+    "mark": true
+   },
+   {
+    "from": 14,
+    "to": 14,
+    "id": "personal_enmity",
+    "name": "Personal Enmity",
+    "fr": "Haine envers l'auteur du coup",
+    "mark": true
+   },
+   {
+    "from": 15,
+    "to": 15,
+    "id": "horrid_scars",
+    "name": "Horrid Scars",
+    "fr": "Horribles cicatrices : Effrayant",
+    "mark": true
+   },
+   {
+    "from": 16,
+    "to": 16,
+    "id": "impressive_scars",
+    "name": "Impressive Scars",
+    "fr": "Cicatrices impressionnantes : +1 Ld",
+    "stat": "Ld",
+    "delta": 1,
+    "mark": true
+   },
+   {
+    "from": 21,
+    "to": 26,
+    "id": "out_cold",
+    "name": "Out Cold",
+    "fr": "Assommé : aucun effet durable"
+   },
+   {
+    "from": 31,
+    "to": 46,
+    "id": "grievous",
+    "name": "Grievous Wound",
+    "fr": "Blessure grave : convalescence",
+    "recovery": true
+   },
+   {
+    "from": 51,
+    "to": 51,
+    "id": "eye",
+    "name": "Eye Injury",
+    "fr": "Blessure à l'œil : -1 BS",
+    "recovery": true,
+    "stat": "BS",
+    "delta": -1,
+    "mark": true
+   },
+   {
+    "from": 52,
+    "to": 52,
+    "id": "hand",
+    "name": "Hand Injury",
+    "fr": "Blessure à la main : -1 WS",
+    "recovery": true,
+    "stat": "WS",
+    "delta": -1,
+    "mark": true
+   },
+   {
+    "from": 53,
+    "to": 53,
+    "id": "hobbled",
+    "name": "Hobbled",
+    "fr": "Estropié : -1 M",
+    "recovery": true,
+    "stat": "M",
+    "delta": -1,
+    "mark": true
+   },
+   {
+    "from": 54,
+    "to": 54,
+    "id": "spinal",
+    "name": "Spinal Injury",
+    "fr": "Blessure à la colonne : -1 S",
+    "recovery": true,
+    "stat": "S",
+    "delta": -1,
+    "mark": true
+   },
+   {
+    "from": 55,
+    "to": 55,
+    "id": "enfeebled",
+    "name": "Enfeebled",
+    "fr": "Affaibli : -1 T",
+    "recovery": true,
+    "stat": "T",
+    "delta": -1,
+    "mark": true
+   },
+   {
+    "from": 56,
+    "to": 56,
+    "id": "head",
+    "name": "Head Injury",
+    "fr": "Blessure à la tête : -1 Ld",
+    "recovery": true,
+    "stat": "Ld",
+    "delta": -1,
+    "mark": true
+   },
+   {
+    "from": 61,
+    "to": 62,
+    "id": "captured",
+    "name": "Captured",
+    "fr": "Capturé",
+    "captured": true
+   },
+   {
+    "from": 63,
+    "to": 65,
+    "id": "critical",
+    "name": "Critical Injury",
+    "fr": "État critique : Doc ou mort",
+    "critical": true
+   },
+   {
+    "from": 66,
+    "to": 66,
+    "id": "death",
+    "name": "Memorable Death",
+    "fr": "Mort mémorable",
+    "dead": true
+   }
+  ],
+  "vehicle": [
+   {
+    "from": 11,
+    "to": 11,
+    "id": "lesson",
+    "name": "Lesson Learnt",
+    "fr": "Leçon retenue : gagne D3 XP",
+    "xp_d3": true
+   },
+   {
+    "from": 12,
+    "to": 12,
+    "id": "eternal_enmity",
+    "name": "Eternal Enmity",
+    "fr": "Haine envers ce type de gang",
+    "mark": true
+   },
+   {
+    "from": 13,
+    "to": 13,
+    "id": "bitter_enmity",
+    "name": "Bitter Enmity",
+    "fr": "Haine envers ce gang",
+    "mark": true
+   },
+   {
+    "from": 14,
+    "to": 14,
+    "id": "personal_enmity",
+    "name": "Personal Enmity",
+    "fr": "Haine envers l'auteur du coup",
+    "mark": true
+   },
+   {
+    "from": 15,
+    "to": 16,
+    "id": "percussive",
+    "name": "Percussive Repair",
+    "fr": "Réparation à coups de clé : retire un dégât durable",
+    "repair": true
+   },
+   {
+    "from": 21,
+    "to": 26,
+    "id": "superficial",
+    "name": "Superficial Damage",
+    "fr": "Dégâts superficiels"
+   },
+   {
+    "from": 31,
+    "to": 46,
+    "id": "major",
+    "name": "Major Damage",
+    "fr": "Dégâts majeurs : réparations",
+    "recovery": true
+   },
+   {
+    "from": 51,
+    "to": 52,
+    "id": "sights",
+    "name": "Busted Sights",
+    "fr": "Viseurs cassés : -1 BS",
+    "recovery": true,
+    "stat": "BS",
+    "delta": -1,
+    "mark": true
+   },
+   {
+    "from": 53,
+    "to": 53,
+    "id": "drive",
+    "name": "Drive System Fault",
+    "fr": "Transmission défaillante : -1 M",
+    "recovery": true,
+    "stat": "M",
+    "delta": -1,
+    "mark": true
+   },
+   {
+    "from": 54,
+    "to": 54,
+    "id": "frame",
+    "name": "Buckled Frame",
+    "fr": "Châssis voilé : -1 T",
+    "recovery": true,
+    "stat": "T",
+    "delta": -1,
+    "mark": true
+   },
+   {
+    "from": 55,
+    "to": 56,
+    "id": "engine",
+    "name": "Engine Fracture",
+    "fr": "Moteur fissuré : -1 W",
+    "recovery": true,
+    "stat": "W",
+    "delta": -1,
+    "mark": true
+   },
+   {
+    "from": 61,
+    "to": 62,
+    "id": "captured",
+    "name": "Captured",
+    "fr": "Capturé",
+    "captured": true
+   },
+   {
+    "from": 63,
+    "to": 65,
+    "id": "critical",
+    "name": "Critical Damage",
+    "fr": "Dégâts critiques : garage obligatoire",
+    "critical": true
+   },
+   {
+    "from": 66,
+    "to": 66,
+    "id": "death",
+    "name": "Catastrophic Explosion!",
+    "fr": "Explosion catastrophique : détruit",
+    "dead": true
+   }
+  ],
+  "spyrer": [
+   {
+    "from": 11,
+    "to": 11,
+    "id": "lesson",
+    "name": "Lesson Learnt",
+    "fr": "Leçon retenue : gagne D3 XP",
+    "xp_d3": true
+   },
+   {
+    "from": 12,
+    "to": 12,
+    "id": "eternal_enmity",
+    "name": "Eternal Enmity",
+    "fr": "Haine envers ce type de gang",
+    "mark": true
+   },
+   {
+    "from": 13,
+    "to": 13,
+    "id": "bitter_enmity",
+    "name": "Bitter Enmity",
+    "fr": "Haine envers ce gang",
+    "mark": true
+   },
+   {
+    "from": 14,
+    "to": 14,
+    "id": "personal_enmity",
+    "name": "Personal Enmity",
+    "fr": "Haine envers l'auteur du coup",
+    "mark": true
+   },
+   {
+    "from": 15,
+    "to": 15,
+    "id": "horrid_scars",
+    "name": "Horrid Scars",
+    "fr": "Horribles cicatrices : Effrayant",
+    "mark": true
+   },
+   {
+    "from": 16,
+    "to": 16,
+    "id": "impressive_scars",
+    "name": "Impressive Scars",
+    "fr": "Cicatrices impressionnantes : +1 Ld",
+    "stat": "Ld",
+    "delta": 1,
+    "mark": true
+   },
+   {
+    "from": 21,
+    "to": 26,
+    "id": "superficial",
+    "name": "Superficial Damage",
+    "fr": "Dégâts superficiels"
+   },
+   {
+    "from": 31,
+    "to": 46,
+    "id": "grievous",
+    "name": "Grievous Wound",
+    "fr": "Blessure grave : convalescence",
+    "recovery": true
+   },
+   {
+    "from": 51,
+    "to": 51,
+    "id": "g_cl",
+    "name": "Anxiety Suppression Damaged",
+    "fr": "Suppresseur d'anxiété endommagé : -1 Cl",
+    "recovery": true,
+    "stat": "Cl",
+    "delta": -1,
+    "mark": true,
+    "glitch": 1
+   },
+   {
+    "from": 52,
+    "to": 52,
+    "id": "g_int",
+    "name": "Neural Feedback",
+    "fr": "Retour neuronal : -1 Int",
+    "recovery": true,
+    "stat": "Int",
+    "delta": -1,
+    "mark": true,
+    "glitch": 1
+   },
+   {
+    "from": 53,
+    "to": 53,
+    "id": "g_ld",
+    "name": "Humbled",
+    "fr": "Humilié : -1 Ld",
+    "recovery": true,
+    "stat": "Ld",
+    "delta": -1,
+    "mark": true,
+    "glitch": 1
+   },
+   {
+    "from": 54,
+    "to": 54,
+    "id": "g_wil",
+    "name": "Vox Ghosts",
+    "fr": "Fantômes vox : -1 Wil",
+    "recovery": true,
+    "stat": "Wil",
+    "delta": -1,
+    "mark": true,
+    "glitch": 1
+   },
+   {
+    "from": 55,
+    "to": 55,
+    "id": "g_i",
+    "name": "Gyroscopic Destabilisation",
+    "fr": "Gyroscope déstabilisé : -1 I",
+    "recovery": true,
+    "stat": "I",
+    "delta": -1,
+    "mark": true,
+    "glitch": 1
+   },
+   {
+    "from": 56,
+    "to": 56,
+    "id": "g_m",
+    "name": "Seized Locomotors",
+    "fr": "Locomoteurs grippés : -1 M",
+    "recovery": true,
+    "stat": "M",
+    "delta": -1,
+    "mark": true,
+    "glitch": 1
+   },
+   {
+    "from": 61,
+    "to": 61,
+    "id": "g_bs",
+    "name": "Targeting Uplink Disruption",
+    "fr": "Visée perturbée : -1 BS",
+    "recovery": true,
+    "stat": "BS",
+    "delta": -1,
+    "mark": true,
+    "glitch": 1
+   },
+   {
+    "from": 62,
+    "to": 62,
+    "id": "g_ws",
+    "name": "Stuttering Servos",
+    "fr": "Servos hoquetants : -1 WS",
+    "recovery": true,
+    "stat": "WS",
+    "delta": -1,
+    "mark": true,
+    "glitch": 1
+   },
+   {
+    "from": 63,
+    "to": 63,
+    "id": "g_s",
+    "name": "Damaged Musculature",
+    "fr": "Musculature abîmée : -1 S",
+    "recovery": true,
+    "stat": "S",
+    "delta": -1,
+    "mark": true,
+    "glitch": 1
+   },
+   {
+    "from": 64,
+    "to": 64,
+    "id": "g_t",
+    "name": "Reduced Plate Density",
+    "fr": "Blindage aminci : -1 T",
+    "recovery": true,
+    "stat": "T",
+    "delta": -1,
+    "mark": true,
+    "glitch": 1
+   },
+   {
+    "from": 65,
+    "to": 65,
+    "id": "multiple",
+    "name": "Multiple Glitches",
+    "fr": "Défaillances multiples : D3 jets",
+    "multiple": true
+   },
+   {
+    "from": 66,
+    "to": 66,
+    "id": "death",
+    "name": "Critical Overload",
+    "fr": "Surcharge critique : mort",
+    "dead": true
+   }
+  ]
+ },
+ "campaign": {
+  "phases": {
+   "occupation": {
+    "name": "Occupation",
+    "cycles": 3
+   },
+   "downtime": {
+    "name": "Trêve",
+    "cycles": 1
+   },
+   "takeover": {
+    "name": "Conquête",
+    "cycles": 3
+   }
+  },
+  "rewards": {
+   "occupation": {
+    "win": "2D3×10",
+    "loss": "D3×10",
+    "draw": "D3×10",
+    "side_job": "D3×10",
+    "win_rep": 1,
+    "territory_loss_rep": 0
+   },
+   "takeover": {
+    "win": "2D6×10",
+    "loss": "D6×10",
+    "draw": "D6×10",
+    "side_job": "D6×10",
+    "win_rep": 2,
+    "territory_loss_rep": 1
+   }
+  },
+  "downtime_grant": 250,
+  "reputation_income": 10,
+  "work_income": 15,
+  "work_max": 5,
+  "terrorise_income": 10,
+  "doc_cost": 30,
+  "doc_bonus_cost": 50,
+  "bionics_cost": 50,
+  "chop_shop_cost": 50,
+  "suit_maintenance_cost": 100
+ },
+ "tactics": [
+  {
+   "from": 11,
+   "to": 12,
+   "name": "Point-blank Shot"
+  },
+  {
+   "from": 13,
+   "to": 14,
+   "name": "Hidden Stash"
+  },
+  {
+   "from": 15,
+   "to": 16,
+   "name": "Suppressing Fire"
+  },
+  {
+   "from": 21,
+   "to": 22,
+   "name": "Burst of Courage"
+  },
+  {
+   "from": 23,
+   "to": 24,
+   "name": "Adrenaline Surge"
+  },
+  {
+   "from": 25,
+   "to": 26,
+   "name": "Desperate Effort"
+  },
+  {
+   "from": 31,
+   "to": 32,
+   "name": "Grenade Bouquet"
+  },
+  {
+   "from": 33,
+   "to": 34,
+   "name": "Quick Finish"
+  },
+  {
+   "from": 35,
+   "to": 36,
+   "name": "Remorseless Killer"
+  },
+  {
+   "from": 41,
+   "to": 42,
+   "name": "Last Gasp"
+  },
+  {
+   "from": 43,
+   "to": 44,
+   "name": "Thundering Charge"
+  },
+  {
+   "from": 45,
+   "to": 46,
+   "name": "Chain Attack"
+  },
+  {
+   "from": 51,
+   "to": 52,
+   "name": "Opening Volley"
+  },
+  {
+   "from": 53,
+   "to": 54,
+   "name": "“You!”"
+  },
+  {
+   "from": 55,
+   "to": 56,
+   "name": "Rapid Healing"
+  },
+  {
+   "from": 61,
+   "to": 62,
+   "name": "Reckless Attack"
+  },
+  {
+   "from": 63,
+   "to": 64,
+   "name": "Rapid Fire"
+  },
+  {
+   "from": 65,
+   "to": 66,
+   "name": "Crossfire"
+  }
+ ],
+ "territories": [
+  {
+   "id": "settlement",
+   "name": "Settlement",
+   "fr": "Colonie",
+   "income": 15,
+   "fixed": true,
+   "alt": "Recruter un Ganger pour 25 crédits de moins",
+   "alt_type": "ganger_discount",
+   "alt_value": 25
+  },
+  {
+   "id": "spyrer_base_camp",
+   "name": "Spyrer Base Camp",
+   "fr": "Camp de base Spyrer",
+   "income": 15,
+   "fixed": true,
+   "gang": "spyre_hunting",
+   "special": "Au début de l'après-cycle, un Spyrer peut sortir de convalescence"
+  },
+  {
+   "id": "bullet_den",
+   "roll": 11,
+   "name": "Bullet Den",
+   "fr": "Repaire à munitions",
+   "income": 15,
+   "alt": "Recruter un Ammo-Jack pour 30 crédits de moins",
+   "alt_type": "hanger_on",
+   "alt_value": 30,
+   "recruit": "Ammo-Jack"
+  },
+  {
+   "id": "rogue_doc_shop",
+   "roll": 13,
+   "name": "Rogue Doc Shop",
+   "fr": "Échoppe de Doc clandestin",
+   "income": 15,
+   "alt": "Recruter un Rogue Doc pour 30 crédits de moins",
+   "alt_type": "hanger_on",
+   "alt_value": 30,
+   "recruit": "Rogue Doc"
+  },
+  {
+   "id": "mess_shack",
+   "roll": 15,
+   "name": "Mess Shack",
+   "fr": "Cantine",
+   "income": 15,
+   "alt": "Recruter un Slopper pour 30 crédits de moins",
+   "alt_type": "hanger_on",
+   "alt_value": 30,
+   "recruit": "Slopper"
+  },
+  {
+   "id": "drinking_hole",
+   "roll": 21,
+   "name": "Drinking Hole",
+   "fr": "Débit de boissons",
+   "income": 15,
+   "alt": "Recruter un Hive Watcher pour 30 crédits de moins",
+   "alt_type": "hanger_on",
+   "alt_value": 30,
+   "recruit": "Hive Watcher"
+  },
+  {
+   "id": "fence_hangout",
+   "roll": 23,
+   "name": "Fence Hangout",
+   "fr": "Planque de receleur",
+   "income": 15,
+   "alt": "Recruter un Dome Runner pour 30 crédits de moins",
+   "alt_type": "hanger_on",
+   "alt_value": 30,
+   "recruit": "Dome Runner"
+  },
+  {
+   "id": "bounty_den",
+   "roll": 25,
+   "name": "Bounty Den",
+   "fr": "Antre à primes",
+   "income": 25
+  },
+  {
+   "id": "generatorium",
+   "roll": 31,
+   "name": "Generatorium",
+   "fr": "Generatorium",
+   "income": 15,
+   "reputation": 1
+  },
+  {
+   "id": "corpse_farm",
+   "roll": 33,
+   "name": "Corpse Farm",
+   "fr": "Ferme à cadavres",
+   "income": 25
+  },
+  {
+   "id": "tunnels",
+   "roll": 35,
+   "name": "Tunnels",
+   "fr": "Tunnels",
+   "income": 20
+  },
+  {
+   "id": "tech_bazaar",
+   "roll": 41,
+   "name": "Tech Bazaar",
+   "fr": "Bazar technologique",
+   "income": 15,
+   "tp": 1,
+   "special": "+1 TP par cycle et accès permanent au Comptoir"
+  },
+  {
+   "id": "promethium_cache",
+   "roll": 43,
+   "name": "Promethium Cache",
+   "fr": "Cache de prométhium",
+   "income": 15,
+   "alt": "Recevoir 3 hazard suits",
+   "alt_type": "items",
+   "alt_item": "hazard_suit",
+   "alt_value": 3
+  },
+  {
+   "id": "collapsed_dome",
+   "roll": 45,
+   "name": "Collapsed Dome",
+   "fr": "Dôme effondré",
+   "income": 20
+  },
+  {
+   "id": "bone_shrine",
+   "roll": 51,
+   "name": "Bone Shrine",
+   "fr": "Sanctuaire d'os",
+   "income": 25
+  },
+  {
+   "id": "mine_workings",
+   "roll": 53,
+   "name": "Mine Workings",
+   "fr": "Exploitation minière",
+   "income": 20,
+   "alt": "Recevoir 2 respirators",
+   "alt_type": "items",
+   "alt_item": "respirator",
+   "alt_value": 2
+  },
+  {
+   "id": "gambling_den",
+   "roll": 55,
+   "name": "Gambling Den",
+   "fr": "Tripot",
+   "income": 15,
+   "reputation": 1
+  },
+  {
+   "id": "synth_still",
+   "roll": 61,
+   "name": "Synth Still",
+   "fr": "Distillerie synth",
+   "income": 20
+  },
+  {
+   "id": "old_ruins",
+   "roll": 63,
+   "name": "Old Ruins",
+   "fr": "Vieilles ruines",
+   "income": 20
+  },
+  {
+   "id": "fighting_pit",
+   "roll": 65,
+   "name": "Fighting Pit",
+   "fr": "Fosse de combat",
+   "income": 25
+  }
+ ],
+ "scenario": {
+  "deployment": [
+   "Sniping Range",
+   "Face Off",
+   "Stand Off",
+   "Ambush",
+   "Free For All",
+   "Chance Encounter"
+  ],
+  "objective": [
+   "King of the Hive",
+   "Turf War",
+   "Tunnel Clash",
+   "Object Lesson",
+   "Flank 'em",
+   "Burn Them Out"
+  ],
+  "side_job": [
+   "Stitch 'em Up",
+   "The Package",
+   "Settle a Score",
+   "Crippling Strike",
+   "Spread Unrest",
+   "Protect the Future"
+  ],
+  "crew": [
+   "Escalating Engagement",
+   "Hold Nothing Back!",
+   "Patrol",
+   "Surprise Attack",
+   "Strike Force",
+   "Scouting Force"
+  ]
+ },
+ "triumphs": [
+  {
+   "id": "dominator",
+   "name": "Dominator",
+   "fr": "Territoires tenus"
+  },
+  {
+   "id": "slaughterer",
+   "name": "Slaughterer",
+   "fr": "Ennemis mis Hors de Combat"
+  },
+  {
+   "id": "creditor",
+   "name": "Creditor",
+   "fr": "Richesse"
+  },
+  {
+   "id": "warmonger",
+   "name": "Warmonger",
+   "fr": "Batailles livrées"
+  },
+  {
+   "id": "powerbroker",
+   "name": "Powerbroker",
+   "fr": "Réputation"
+  }
+ ],
+ "wyrd_powers": {
+  "generic": [
+   "Force Blast",
+   "Flaming Weapon",
+   "Freeze Time",
+   "Weapon Jinx",
+   "Terrify",
+   "Quickening"
+  ],
+  "chaos_helot_cult": [
+   "Scouring",
+   "Levitation",
+   "Warp Strength",
+   "Warp Shield",
+   "Maddening Visions",
+   "Assail"
+  ],
+  "genestealer_cult": [
+   "Hypnosis",
+   "Unbreakable Will",
+   "Zealot",
+   "Mind Control",
+   "Assail",
+   "Force Wave"
+  ],
+  "house_delaque": [
+   "Terrible Truths",
+   "Psychoteric Lure",
+   "Deceitful Thoughts",
+   "Cacophony of Silence",
+   "A Perfect Void",
+   "Eternal Slumber"
+  ],
+  "malstrain": [
+   "Catalyst",
+   "Hypnotic Gaze",
+   "The Horror",
+   "Leech Essence",
+   "Paroxysm",
+   "Aura of Despair"
+  ]
+ },
+ "vehicle_skills": [
+  "Dodge",
+  "Bull Charge",
+  "Fearsome",
+  "Iron Jaw",
+  "Nerves of Steel",
+  "Unstoppable",
+  "Overwatch",
+  "Connected",
+  "Fast Reload",
+  "Iron Will",
+  "Fast Shot",
+  "Marksman",
+  "Precision Shot",
+  "Sharpshooter",
+  "Hit & Run",
+  "Juggernaut"
+ ],
+ "walker_skills": [
+  "Catfall",
+  "Mighty Leap",
+  "Sprint",
+  "Berserker",
+  "Combat Master",
+  "Rain of Blows",
+  "Two-weapon Fighter",
+  "Counter-attack"
+ ],
+ "archetypes": {
+  "brawler": "Bagarreur",
+  "gunslinger": "Flingueur",
+  "mastermind": "Cerveau",
+  "survivor": "Survivant",
+  "wyrd": "Wyrd"
+ }
+}

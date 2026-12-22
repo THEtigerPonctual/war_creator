@@ -1,0 +1,529 @@
+{
+ "id": "forge_smelters",
+ "name": "Fondeurs de la Forge (Goliath)",
+ "name_en": "Forge Smelters",
+ "group": "Bandes spécialisées",
+ "emblem": "🔨",
+ "accent": "#d0672e",
+ "composition": "free",
+ "fighters": [
+  {
+   "id": "goliath_forge_breaker",
+   "name": "Goliath Forge Breaker",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger"
+   ],
+   "cost": 70,
+   "xp": 19,
+   "stats": {
+    "M": "4\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "4",
+    "W": "1",
+    "I": "3",
+    "A": "2",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "6"
+   },
+   "skills": [
+    "Heavy Blows",
+    "Unstoppable Force"
+   ],
+   "access": {
+    "primary": [
+     "combat"
+    ],
+    "secondary": [
+     "brawn",
+     "cunning"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "forge_smelters"
+   ]
+  },
+  {
+   "id": "goliath_forge_gunner",
+   "name": "Goliath Forge Gunner",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger"
+   ],
+   "cost": 60,
+   "xp": 19,
+   "stats": {
+    "M": "4\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "4",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "7",
+    "Wil": "6",
+    "Int": "6"
+   },
+   "skills": [
+    "Hip-shooting",
+    "Mighty Leap"
+   ],
+   "access": {
+    "primary": [
+     "shooting"
+    ],
+    "secondary": [
+     "brawn",
+     "combat"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "forge_smelters"
+   ]
+  },
+  {
+   "id": "goliath_forge_hauler",
+   "name": "Goliath Forge Hauler",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger"
+   ],
+   "cost": 60,
+   "xp": 19,
+   "stats": {
+    "M": "4\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "4",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "7",
+    "Int": "6"
+   },
+   "skills": [
+    "Bulging Biceps",
+    "Immovable Object"
+   ],
+   "access": {
+    "primary": [
+     "brawn"
+    ],
+    "secondary": [
+     "savant",
+     "shooting"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "forge_smelters"
+   ]
+  },
+  {
+   "id": "goliath_forge_patcher",
+   "name": "Goliath Forge Patcher",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger"
+   ],
+   "cost": 60,
+   "xp": 19,
+   "stats": {
+    "M": "4\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "4",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "7"
+   },
+   "skills": [
+    "Medicate"
+   ],
+   "access": {
+    "primary": [
+     "savant"
+    ],
+    "secondary": [
+     "brawn",
+     "combat"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "forge_smelters"
+   ]
+  }
+ ],
+ "equipment": [
+  {
+   "id": "heavy_stubber",
+   "name": "Heavy stubber",
+   "cost": 70,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "forge_smelters",
+   "profiles": [
+    {
+     "n": "Heavy stubber*",
+     "sr": "20\"",
+     "lr": "40\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Heavy",
+      "Rapid Fire (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stub_gun",
+   "name": "Stub gun",
+   "cost": 5,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "forge_smelters",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Stub gun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bolt_pistol",
+   "name": "Bolt pistol",
+   "cost": 45,
+   "cat": "Armes bolt",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "forge_smelters",
+   "profiles": [
+    {
+     "n": "Bolt pistol",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (3+)",
+      "Light",
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flamer",
+   "name": "Flamer",
+   "cost": 70,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "forge_smelters",
+   "profiles": [
+    {
+     "n": "Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krumper_rivet_cannon",
+   "name": "'Krumper' rivet cannon",
+   "cost": 45,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "forge_smelters",
+   "profiles": [
+    {
+     "n": "'Krumper' rivet cannon",
+     "sr": "3\"",
+     "lr": "9\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Assault",
+      "Blaze (5+)",
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ignition_cannon",
+   "name": "Ignition cannon",
+   "cost": 110,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "forge_smelters",
+   "only": [
+    "goliath_forge_hauler"
+   ],
+   "profiles": [
+    {
+     "n": "Ignition cannon*",
+     "sr": "5\"",
+     "lr": "10\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Damage (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fighting_knife",
+   "name": "Fighting knife",
+   "cost": 5,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "forge_smelters",
+   "profiles": [
+    {
+     "n": "Fighting knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crucible_hooks",
+   "name": "Crucible hooks",
+   "cost": 60,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "forge_smelters",
+   "only": [
+    "goliath_forge_breaker"
+   ],
+   "profiles": [
+    {
+     "n": "Crucible hooks*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Melee",
+      "Paired (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forge_axe",
+   "name": "Forge axe",
+   "cost": 45,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "forge_smelters",
+   "only": [
+    "goliath_forge_breaker"
+   ],
+   "profiles": [
+    {
+     "n": "Forge axe*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Melee",
+      "Parry",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frag_grenades",
+   "name": "Frag grenades",
+   "cost": 30,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "forge_smelters",
+   "profiles": [
+    {
+     "n": "Frag grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (6+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krak_grenades",
+   "name": "Krak grenades",
+   "cost": 45,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "forge_smelters",
+   "profiles": [
+    {
+     "n": "Krak grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mesh_armour",
+   "name": "Mesh armour",
+   "cost": 40,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "forge_smelters"
+  },
+  {
+   "id": "refractor_field",
+   "name": "Refractor field",
+   "cost": 50,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "forge_smelters"
+  },
+  {
+   "id": "chem_slugger",
+   "name": "Chem slugger",
+   "cost": 45,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "forge_smelters",
+   "only": [
+    "goliath_forge_patcher"
+   ]
+  },
+  {
+   "id": "servo_medicae",
+   "name": "Servo-medicae",
+   "cost": 30,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "forge_smelters",
+   "only": [
+    "goliath_forge_patcher"
+   ]
+  },
+  {
+   "id": "infra_sight",
+   "name": "Infra-sight",
+   "cost": 10,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "forge_smelters"
+  },
+  {
+   "id": "mono_sight",
+   "name": "Mono-sight",
+   "cost": 20,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "forge_smelters"
+  },
+  {
+   "id": "telescopic_sight",
+   "name": "Telescopic sight",
+   "cost": 20,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "forge_smelters"
+  }
+ ]
+}

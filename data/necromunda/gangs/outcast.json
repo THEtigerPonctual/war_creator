@@ -1,0 +1,1240 @@
+{
+ "id": "outcast",
+ "name": "Parias (Outcasts)",
+ "name_en": "Outcasts",
+ "group": "Loi et étrangers",
+ "emblem": "🏚️",
+ "accent": "#8a7a66",
+ "composition": "standard",
+ "fighters": [
+  {
+   "id": "outcast_leader",
+   "name": "Outcast Leader",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader"
+   ],
+   "cost": 135,
+   "xp": 61,
+   "stats": {
+    "M": "7\"",
+    "WS": "4+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "3",
+    "I": "4",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "9",
+    "Cl": "9",
+    "Wil": "8",
+    "Int": "9"
+   },
+   "profiles": [
+    {
+     "M": "7\"",
+     "WS": "4+",
+     "BS": "3+",
+     "S": "3",
+     "T": "3",
+     "W": "3",
+     "I": "4",
+     "A": "2",
+     "Sv": "5+",
+     "Ld": "9",
+     "Cl": "9",
+     "Wil": "8",
+     "Int": "9"
+    },
+    {
+     "M": "6\"",
+     "WS": "3+",
+     "BS": "3+",
+     "S": "3",
+     "T": "3",
+     "W": "3",
+     "I": "4",
+     "A": "3",
+     "Sv": "5+",
+     "Ld": "8",
+     "Cl": "7",
+     "Wil": "7",
+     "Int": "7"
+    },
+    {
+     "M": "5\"",
+     "WS": "3+",
+     "BS": "4+",
+     "S": "4",
+     "T": "3",
+     "W": "3",
+     "I": "3",
+     "A": "3",
+     "Sv": "5+",
+     "Ld": "8",
+     "Cl": "8",
+     "Wil": "9",
+     "Int": "9"
+    },
+    {
+     "M": "4\"",
+     "WS": "3+",
+     "BS": "4+",
+     "S": "3",
+     "T": "4",
+     "W": "3",
+     "I": "2",
+     "A": "2",
+     "Sv": "4+",
+     "Ld": "8",
+     "Cl": "9",
+     "Wil": "8",
+     "Int": "8"
+    }
+   ],
+   "access_by_archetype": {
+    "brawler": {
+     "primary": [
+      "combat",
+      "savant"
+     ],
+     "secondary": [
+      "brawn",
+      "cunning"
+     ]
+    },
+    "gunslinger": {
+     "primary": [
+      "savant",
+      "shooting"
+     ],
+     "secondary": [
+      "agility",
+      "cunning"
+     ]
+    },
+    "mastermind": {
+     "primary": [
+      "agility",
+      "savant"
+     ],
+     "secondary": [
+      "combat",
+      "cunning"
+     ]
+    },
+    "survivor": {
+     "primary": [
+      "cunning",
+      "savant"
+     ],
+     "secondary": [
+      "agility",
+      "shooting"
+     ]
+    },
+    "wyrd": {
+     "primary": [
+      "savant"
+     ],
+     "secondary": [
+      "agility",
+      "cunning"
+     ]
+    }
+   },
+   "buy": "list",
+   "creation_tp": 4,
+   "lists": [
+    "outcast"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "outcast_champion",
+   "name": "Outcast Champion",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion"
+   ],
+   "cost": 95,
+   "xp": 37,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "3",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "6",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "access_by_archetype": {
+    "brawler": {
+     "primary": [
+      "brawn",
+      "combat"
+     ],
+     "secondary": [
+      "savant"
+     ]
+    },
+    "gunslinger": {
+     "primary": [
+      "agility",
+      "shooting"
+     ],
+     "secondary": [
+      "savant"
+     ]
+    },
+    "mastermind": {
+     "primary": [
+      "agility",
+      "combat"
+     ],
+     "secondary": [
+      "savant"
+     ]
+    },
+    "survivor": {
+     "primary": [
+      "agility",
+      "cunning"
+     ],
+     "secondary": [
+      "savant"
+     ]
+    },
+    "wyrd": {
+     "primary": [
+      "cunning"
+     ],
+     "secondary": [
+      "savant"
+     ]
+    }
+   },
+   "buy": "list",
+   "creation_tp": 3,
+   "lists": [
+    "outcast"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "outcast_hive_scum",
+   "name": "Outcast Hive Scum",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger",
+    "Specialist"
+   ],
+   "cost": 30,
+   "xp": 13,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "6"
+   },
+   "access_by_archetype": {
+    "brawler": {
+     "primary": [
+      "combat"
+     ],
+     "secondary": [
+      "brawn",
+      "cunning"
+     ]
+    },
+    "gunslinger": {
+     "primary": [
+      "shooting"
+     ],
+     "secondary": [
+      "agility",
+      "cunning"
+     ]
+    },
+    "mastermind": {
+     "primary": [
+      "agility"
+     ],
+     "secondary": [
+      "brawn",
+      "combat"
+     ]
+    },
+    "survivor": {
+     "primary": [
+      "cunning"
+     ],
+     "secondary": [
+      "agility",
+      "shooting"
+     ]
+    },
+    "wyrd": {
+     "primary": [],
+     "secondary": [
+      "agility",
+      "cunning"
+     ]
+    }
+   },
+   "buy": "list",
+   "lists": [
+    "outcast"
+   ],
+   "skills": []
+  }
+ ],
+ "equipment": [
+  {
+   "id": "autogun",
+   "name": "Autogun",
+   "cost": 20,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autogun",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "autopistol",
+   "name": "Autopistol",
+   "cost": 10,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autopistol",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stub_gun",
+   "name": "Stub gun",
+   "cost": 5,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Stub gun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flamer",
+   "name": "Flamer",
+   "cost": 70,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_flamer",
+   "name": "Hand flamer",
+   "cost": 45,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Hand Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Light",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grenade_launcher_with_frag_krak_grenades",
+   "name": "Grenade launcher with frag & krak grenades",
+   "cost": 80,
+   "cat": "Lance-grenades",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "upgrades": [
+    {
+     "id": "photon_flash_grenades",
+     "name": "photon flash grenades",
+     "cost": 15
+    },
+    {
+     "id": "smoke_grenades",
+     "name": "smoke grenades",
+     "cost": 15
+    }
+   ],
+   "profiles": [
+    {
+     "n": "frag grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (5+)"
+     ]
+    },
+    {
+     "n": "krak grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)"
+     ]
+    },
+    {
+     "n": "photon flash grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (5+)",
+      "Blast (3\")",
+      "Flash"
+     ]
+    },
+    {
+     "n": "smoke grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Smoke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lasgun",
+   "name": "Lasgun",
+   "cost": 15,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Lasgun",
+     "sr": "16\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": []
+    }
+   ]
+  },
+  {
+   "id": "laspistol",
+   "name": "Laspistol",
+   "cost": 5,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Laspistol",
+     "sr": "8\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "throwing_knives",
+   "name": "Throwing knives",
+   "cost": 10,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Throwing knives",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (3+)",
+      "Toxin (4+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "combat_shotgun_with_salvo_shredder_ammo",
+   "name": "Combat shotgun with salvo & shredder ammo",
+   "cost": 35,
+   "cat": "Fusils à pompe",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "salvo ammo",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (6\")"
+     ]
+    },
+    {
+     "n": "shredder ammo",
+     "sr": "T",
+     "lr": "-",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Rapid Fire (1)",
+      "Shred (6+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sawn_off_shotgun_with_solid_scatter_shot",
+   "name": "Sawn-off shotgun with solid & scatter shot",
+   "cost": 30,
+   "cat": "Fusils à pompe",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "scatter shot",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (2)"
+     ]
+    },
+    {
+     "n": "solid shot",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Knockback (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shotgun_with_solid_scatter_ammo",
+   "name": "Shotgun with solid & scatter ammo",
+   "cost": 35,
+   "cat": "Fusils à pompe",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "scatter ammo",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (2)"
+     ]
+    },
+    {
+     "n": "solid ammo",
+     "sr": "8\"",
+     "lr": "16\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chainaxe",
+   "name": "Chainaxe",
+   "cost": 20,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Chainaxe",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Shred (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chainsword",
+   "name": "Chainsword",
+   "cost": 20,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Chainsword",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Parry",
+      "Shred (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "axe",
+   "name": "Axe",
+   "cost": 15,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Axe",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fighting_knife",
+   "name": "Fighting knife",
+   "cost": 5,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Fighting knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flail",
+   "name": "Flail",
+   "cost": 10,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Flail",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maul",
+   "name": "Maul",
+   "cost": 20,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Maul",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Concussive (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_handed_axe",
+   "name": "Two-handed axe",
+   "cost": 40,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Two-handed axe*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_handed_hammer",
+   "name": "Two-handed hammer",
+   "cost": 40,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Two-handed hammer*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "3",
+     "t": [
+      "Concussive (6+)",
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blasting_charges",
+   "name": "Blasting charges",
+   "cost": 60,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Blasting charges",
+     "sr": "-",
+     "lr": "6\"",
+     "s": "5",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (5+)",
+      "Blast (5\")",
+      "Knockback (5+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frag_grenades",
+   "name": "Frag grenades",
+   "cost": 30,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Frag grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (6+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krak_grenades",
+   "name": "Krak grenades",
+   "cost": 45,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Krak grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smoke_grenades",
+   "name": "Smoke grenades",
+   "cost": 15,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "outcast",
+   "profiles": [
+    {
+     "n": "Smoke grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Limited",
+      "Smoke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hazard_suit",
+   "name": "Hazard suit",
+   "cost": 10,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "outcast"
+  },
+  {
+   "id": "mesh_armour",
+   "name": "Mesh armour",
+   "cost": 40,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "outcast"
+  },
+  {
+   "id": "drop_rig",
+   "name": "Drop rig",
+   "cost": 10,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "outcast"
+  },
+  {
+   "id": "medicae_kit",
+   "name": "Medicae kit",
+   "cost": 20,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "outcast"
+  },
+  {
+   "id": "photo_goggles",
+   "name": "Photo-goggles",
+   "cost": 35,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "outcast"
+  },
+  {
+   "id": "respirator",
+   "name": "Respirator",
+   "cost": 15,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "outcast"
+  },
+  {
+   "id": "telescopic_sight",
+   "name": "Telescopic sight",
+   "cost": 20,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "outcast"
+  },
+  {
+   "id": "aranthian_pattern_meltagun",
+   "name": "Aranthian-pattern meltagun",
+   "cost": 145,
+   "cat": "Armes aranthiennes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "aranthian",
+   "profiles": [
+    {
+     "n": "Aranthian-pattern meltagun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "8",
+     "ap": "-4",
+     "l": "3",
+     "t": [
+      "Ammo (5+)",
+      "Damage (3)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aranthian_pattern_plasma_pistol",
+   "name": "Aranthian-pattern plasma pistol",
+   "cost": 85,
+   "cat": "Armes aranthiennes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "aranthian",
+   "profiles": [
+    {
+     "n": "Aranthian-pattern plasma pistol",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (5+)",
+      "Damage (2)",
+      "Light",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aranthian_pattern_power_fist",
+   "name": "Aranthian-pattern power fist",
+   "cost": 115,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "aranthian",
+   "profiles": [
+    {
+     "n": "Aranthian-pattern power fist",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+3",
+     "ap": "-3",
+     "l": "3",
+     "t": [
+      "Breaching (5+)",
+      "Concussive (5+)",
+      "Damage (2)",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "power_greatsword",
+   "name": "Power greatsword",
+   "cost": 60,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "aranthian",
+   "profiles": [
+    {
+     "n": "Power greatsword",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Breaching (6+)",
+      "Heavy",
+      "Melee",
+      "Parry"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seven_pointed_breastplate",
+   "name": "Seven-pointed breastplate",
+   "cost": 120,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "aranthian"
+  },
+  {
+   "id": "conduit_of_ozostium",
+   "name": "Conduit of Ozostium",
+   "cost": 35,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "aranthian"
+  },
+  {
+   "id": "gloves_of_ozostium",
+   "name": "Gloves of Ozostium",
+   "cost": 35,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "aranthian"
+  },
+  {
+   "id": "seven_pointed_talisman",
+   "name": "Seven-pointed talisman",
+   "cost": 20,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "aranthian"
+  }
+ ],
+ "mutations": [
+  {
+   "id": "void_soul",
+   "name": "Void soul",
+   "cost": 15
+  },
+  {
+   "id": "extra_appendage",
+   "name": "Extra appendage",
+   "cost": 20
+  },
+  {
+   "id": "horrific_appearance",
+   "name": "Horrific appearance",
+   "cost": 15
+  },
+  {
+   "id": "massive_claws",
+   "name": "Massive claws",
+   "cost": 35
+  },
+  {
+   "id": "needle_spines",
+   "name": "Needle spines",
+   "cost": 15
+  },
+  {
+   "id": "tentacles",
+   "name": "Tentacles",
+   "cost": 10
+  },
+  {
+   "id": "toxic_blood",
+   "name": "Toxic blood",
+   "cost": 15
+  },
+  {
+   "id": "wing_membranes",
+   "name": "Wing membranes",
+   "cost": 20
+  }
+ ]
+}

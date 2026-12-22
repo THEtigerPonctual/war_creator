@@ -1,0 +1,719 @@
+{
+ "id": "venator",
+ "name": "Venators (chasseurs de primes)",
+ "name_en": "Venators",
+ "group": "Loi et étrangers",
+ "emblem": "🎯",
+ "accent": "#a0803c",
+ "composition": "standard",
+ "fighters": [
+  {
+   "id": "house_hunt_leader",
+   "name": "House Hunt Leader",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader"
+   ],
+   "cost": 130,
+   "xp": 61,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "3",
+    "I": "4",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "9",
+    "Cl": "9",
+    "Wil": "8",
+    "Int": "8"
+   },
+   "profiles": [
+    {
+     "M": "5\"",
+     "WS": "3+",
+     "BS": "3+",
+     "S": "3",
+     "T": "3",
+     "W": "3",
+     "I": "4",
+     "A": "2",
+     "Sv": "5+",
+     "Ld": "9",
+     "Cl": "9",
+     "Wil": "8",
+     "Int": "8"
+    },
+    {
+     "M": "4\"",
+     "WS": "3+",
+     "BS": "3+",
+     "S": "3",
+     "T": "4",
+     "W": "3",
+     "I": "4",
+     "A": "2",
+     "Sv": "5+",
+     "Ld": "8",
+     "Cl": "8",
+     "Wil": "8",
+     "Int": "8"
+    },
+    {
+     "M": "4\"",
+     "WS": "3+",
+     "BS": "3+",
+     "S": "4",
+     "T": "3",
+     "W": "3",
+     "I": "5",
+     "A": "2",
+     "Sv": "5+",
+     "Ld": "8",
+     "Cl": "7",
+     "Wil": "8",
+     "Int": "8"
+    },
+    {
+     "M": "5\"",
+     "WS": "3+",
+     "BS": "3+",
+     "S": "3",
+     "T": "3",
+     "W": "3",
+     "I": "4",
+     "A": "3",
+     "Sv": "5+",
+     "Ld": "7",
+     "Cl": "8",
+     "Wil": "8",
+     "Int": "7"
+    }
+   ],
+   "buy": "list",
+   "lists": [],
+   "creation_tp": 5,
+   "legacies": [
+    "house_cawdor",
+    "house_delaque",
+    "house_escher",
+    "house_goliath",
+    "house_orlock",
+    "house_van_saar"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "ogryn_hunt_leader",
+   "name": "Ogryn Hunt Leader",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader",
+    "Ogryn"
+   ],
+   "cost": 180,
+   "xp": 61,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "5+",
+    "S": "5",
+    "T": "5",
+    "W": "3",
+    "I": "4",
+    "A": "3",
+    "Sv": "5+",
+    "Ld": "6",
+    "Cl": "9",
+    "Wil": "5",
+    "Int": "6"
+   },
+   "buy": "list",
+   "lists": [],
+   "creation_tp": 5,
+   "legacies": [
+    "free_ogryn"
+   ],
+   "skills": [
+    "Juggernaut",
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "squat_hunt_leader",
+   "name": "Squat Hunt Leader",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader"
+   ],
+   "cost": 125,
+   "xp": 61,
+   "stats": {
+    "M": "4\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "4",
+    "W": "3",
+    "I": "2",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "9",
+    "Cl": "9",
+    "Wil": "9",
+    "Int": "8"
+   },
+   "buy": "list",
+   "lists": [],
+   "creation_tp": 5,
+   "legacies": [
+    "ironhead_squat"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "ratling_hunt_leader",
+   "name": "Ratling Hunt Leader",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader",
+    "Ratling"
+   ],
+   "cost": 105,
+   "xp": 61,
+   "stats": {
+    "M": "6\"",
+    "WS": "4+",
+    "BS": "3+",
+    "S": "2",
+    "T": "2",
+    "W": "3",
+    "I": "5",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "8",
+    "Cl": "8",
+    "Wil": "8",
+    "Int": "9"
+   },
+   "buy": "list",
+   "lists": [],
+   "creation_tp": 5,
+   "legacies": [],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "beastman_hunt_leader",
+   "name": "Beastman Hunt Leader",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader",
+    "Beastman"
+   ],
+   "cost": 145,
+   "xp": 61,
+   "stats": {
+    "M": "4\"",
+    "WS": "3+",
+    "BS": "4+",
+    "S": "4",
+    "T": "4",
+    "W": "3",
+    "I": "4",
+    "A": "3",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "9",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "buy": "list",
+   "creation_tp": 5,
+   "lists": [],
+   "legacies": [],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "house_hunt_champion",
+   "name": "House Hunt Champion",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion"
+   ],
+   "cost": 100,
+   "xp": 37,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "3",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "7",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "profiles": [
+    {
+     "M": "5\"",
+     "WS": "3+",
+     "BS": "3+",
+     "S": "3",
+     "T": "3",
+     "W": "2",
+     "I": "3",
+     "A": "2",
+     "Sv": "5+",
+     "Ld": "7",
+     "Cl": "7",
+     "Wil": "7",
+     "Int": "7"
+    },
+    {
+     "M": "5\"",
+     "WS": "4+",
+     "BS": "3+",
+     "S": "3",
+     "T": "4",
+     "W": "2",
+     "I": "2",
+     "A": "2",
+     "Sv": "5+",
+     "Ld": "7",
+     "Cl": "7",
+     "Wil": "7",
+     "Int": "7"
+    },
+    {
+     "M": "4\"",
+     "WS": "4+",
+     "BS": "3+",
+     "S": "3",
+     "T": "3",
+     "W": "2",
+     "I": "3",
+     "A": "2",
+     "Sv": "5+",
+     "Ld": "8",
+     "Cl": "7",
+     "Wil": "7",
+     "Int": "8"
+    },
+    {
+     "M": "5\"",
+     "WS": "3+",
+     "BS": "4+",
+     "S": "3",
+     "T": "3",
+     "W": "2",
+     "I": "3",
+     "A": "3",
+     "Sv": "5+",
+     "Ld": "6",
+     "Cl": "7",
+     "Wil": "6",
+     "Int": "7"
+    }
+   ],
+   "buy": "list",
+   "lists": [],
+   "creation_tp": 4,
+   "legacies": [
+    "house_cawdor",
+    "house_delaque",
+    "house_escher",
+    "house_goliath",
+    "house_orlock",
+    "house_van_saar"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "ogryn_hunt_champion",
+   "name": "Ogryn Hunt Champion",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion",
+    "Ogryn"
+   ],
+   "cost": 150,
+   "xp": 37,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "5+",
+    "S": "5",
+    "T": "5",
+    "W": "3",
+    "I": "3",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "6",
+    "Cl": "7",
+    "Wil": "5",
+    "Int": "5"
+   },
+   "buy": "list",
+   "lists": [],
+   "creation_tp": 4,
+   "legacies": [
+    "free_ogryn"
+   ],
+   "skills": [
+    "Juggernaut",
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "squat_hunt_champion",
+   "name": "Squat Hunt Champion",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion"
+   ],
+   "cost": 110,
+   "xp": 37,
+   "stats": {
+    "M": "4\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "4",
+    "W": "2",
+    "I": "2",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "8",
+    "Cl": "8",
+    "Wil": "8",
+    "Int": "7"
+   },
+   "buy": "list",
+   "lists": [],
+   "creation_tp": 4,
+   "legacies": [
+    "ironhead_squat"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "ratling_hunt_champion",
+   "name": "Ratling Hunt Champion",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion",
+    "Ratling"
+   ],
+   "cost": 75,
+   "xp": 37,
+   "stats": {
+    "M": "6\"",
+    "WS": "5+",
+    "BS": "3+",
+    "S": "2",
+    "T": "2",
+    "W": "2",
+    "I": "4",
+    "A": "1",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "8",
+    "Wil": "7",
+    "Int": "9"
+   },
+   "buy": "list",
+   "lists": [],
+   "creation_tp": 4,
+   "legacies": [],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "beastman_hunt_champion",
+   "name": "Beastman Hunt Champion",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion",
+    "Beastman"
+   ],
+   "cost": 110,
+   "xp": 37,
+   "stats": {
+    "M": "4\"",
+    "WS": "3+",
+    "BS": "4+",
+    "S": "4",
+    "T": "4",
+    "W": "2",
+    "I": "3",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "6",
+    "Cl": "8",
+    "Wil": "7",
+    "Int": "6"
+   },
+   "buy": "list",
+   "creation_tp": 4,
+   "lists": [],
+   "legacies": [],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "house_hunter",
+   "name": "House Hunter",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger",
+    "Specialist"
+   ],
+   "cost": 45,
+   "xp": 13,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "7",
+    "Wil": "7",
+    "Int": "6"
+   },
+   "profiles": [
+    {
+     "M": "5\"",
+     "WS": "4+",
+     "BS": "4+",
+     "S": "3",
+     "T": "3",
+     "W": "1",
+     "I": "3",
+     "A": "1",
+     "Sv": "6+",
+     "Ld": "6",
+     "Cl": "7",
+     "Wil": "7",
+     "Int": "6"
+    },
+    {
+     "M": "4\"",
+     "WS": "4+",
+     "BS": "4+",
+     "S": "3",
+     "T": "4",
+     "W": "1",
+     "I": "2",
+     "A": "1",
+     "Sv": "6+",
+     "Ld": "6",
+     "Cl": "6",
+     "Wil": "6",
+     "Int": "7"
+    },
+    {
+     "M": "6\"",
+     "WS": "4+",
+     "BS": "4+",
+     "S": "3",
+     "T": "3",
+     "W": "1",
+     "I": "4",
+     "A": "1",
+     "Sv": "6+",
+     "Ld": "6",
+     "Cl": "6",
+     "Wil": "6",
+     "Int": "6"
+    },
+    {
+     "M": "4\"",
+     "WS": "4+",
+     "BS": "5+",
+     "S": "3",
+     "T": "3",
+     "W": "1",
+     "I": "3",
+     "A": "2",
+     "Sv": "6+",
+     "Ld": "6",
+     "Cl": "6",
+     "Wil": "6",
+     "Int": "6"
+    }
+   ],
+   "buy": "list",
+   "lists": [],
+   "creation_tp": 3,
+   "legacies": [
+    "house_cawdor",
+    "house_delaque",
+    "house_escher",
+    "house_goliath",
+    "house_orlock",
+    "house_van_saar"
+   ],
+   "skills": []
+  },
+  {
+   "id": "ogryn_hunter",
+   "name": "Ogryn Hunter",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger",
+    "Ogryn",
+    "Specialist"
+   ],
+   "cost": 120,
+   "xp": 13,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "5+",
+    "S": "5",
+    "T": "5",
+    "W": "2",
+    "I": "3",
+    "A": "2",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "7",
+    "Wil": "5",
+    "Int": "5"
+   },
+   "buy": "list",
+   "lists": [],
+   "creation_tp": 3,
+   "legacies": [
+    "free_ogryn"
+   ],
+   "skills": [
+    "Juggernaut"
+   ]
+  },
+  {
+   "id": "squat_hunter",
+   "name": "Squat Hunter",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger",
+    "Specialist"
+   ],
+   "cost": 50,
+   "xp": 13,
+   "stats": {
+    "M": "4\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "4",
+    "W": "1",
+    "I": "2",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "7"
+   },
+   "buy": "list",
+   "lists": [],
+   "creation_tp": 3,
+   "legacies": [
+    "ironhead_squat"
+   ],
+   "skills": []
+  },
+  {
+   "id": "ratling_hunter",
+   "name": "Ratling Hunter",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger",
+    "Ratling",
+    "Specialist"
+   ],
+   "cost": 25,
+   "xp": 13,
+   "stats": {
+    "M": "5\"",
+    "WS": "5+",
+    "BS": "4+",
+    "S": "2",
+    "T": "2",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "7"
+   },
+   "buy": "list",
+   "lists": [],
+   "creation_tp": 3,
+   "legacies": [],
+   "skills": []
+  },
+  {
+   "id": "beastman_hunter",
+   "name": "Beastman Hunter",
+   "type": "Fighter",
+   "subtypes": [
+    "Beastman",
+    "Ganger",
+    "Specialist"
+   ],
+   "cost": 65,
+   "xp": 13,
+   "stats": {
+    "M": "4\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "4",
+    "T": "4",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "8",
+    "Wil": "6",
+    "Int": "6"
+   },
+   "buy": "list",
+   "creation_tp": 3,
+   "lists": [],
+   "legacies": [],
+   "skills": []
+  }
+ ],
+ "equipment": []
+}

@@ -17,6 +17,16 @@ Créateur de listes d'armée multi-éditions en **PHP 8 + JavaScript + SQL (MySQ
   - Correction des problèmes d'interface (anti-race-condition sur la validation live, préservation du focus et du scroll dans l'éditeur, menus déroulants protégés contre les débordements).
   - Sur smartphone (`<= 860px`) : barre de navigation fixe en bas (`Catalogue`, `Ma Liste`, `Éditeur`, `Outils`), résumé pliable en haut, tiroir d'outils mobile et modales adaptées au tactile.
 
+## Necromunda : gangs et suivi de campagne
+
+La page `public/necromunda.php` gère les gangs de **Necromunda Skirmish (édition 2026, FAQ et errata de septembre 2026)**.
+
+- **Création** : 19 gangs, contrôle du budget, de la composition, des emplacements d'armes et des listes d'équipement.
+- **Campagne** : rapport de bataille (XP, séquelles D66, captures, territoires), après-cycle (actions, revenus, Doc, rançons, Comptoir), avancées, succession du chef, phases Occupation, Trêve et Conquête. Les dés sont saisis par le joueur ou lancés par le serveur.
+- **Suivi** : historique, mémorial, totaux des Triomphes, annulation de la dernière étape, enregistrement sur le compte (table `necro_gangs`), lien public en lecture seule, impression.
+- **Code** : `src/NecromundaGang.php` (composition et coûts), `src/NecromundaCampaign.php` (actions), `src/NecromundaStore.php` (SQL), `src/NecromundaApi.php` (actions `necro_*`), données dans `data/necromunda/`.
+- **Limites** : les Suiveurs et mercenaires se saisissent comme combattants personnalisés ; les rituels du Chaos et les paliers de combinaison Spyrer ne sont pas automatisés. Profils et coûts viennent de [necromunda-digital](https://github.com/dmitrriykriv/necromunda-digital) ; les textes de règles ne sont pas reproduits.
+
 ## Armées officielles incluses (25 armées : 17 Livres d'Armée + 8 Armées Spéciales & Campagnes V6)
 
 - **Livres d'Armée 2000–2003** : L'Empire (2000), Orques & Gobelins (2000), Nains LA 2001 (2001), Comtes Vampires (2001), Elfes Noirs (2001), Hauts Elfes (2002), Skavens (2002), Hordes & Bêtes du Chaos (2002–2003), Rois des Tombes (2003), Hommes-Lézards (2003).
@@ -111,4 +121,5 @@ Vous devez obtenir :
 
 ```powershell
 C:\xampp\php\php.exe tests/run_tests.php
+C:\xampp\php\php.exe tests/necromunda_tests.php
 ```

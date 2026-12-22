@@ -1,0 +1,857 @@
+{
+ "id": "corpse_grinder_cult",
+ "name": "Culte des Broyeurs de Cadavres",
+ "name_en": "Corpse Grinder Cult",
+ "group": "Cultes et horreurs",
+ "emblem": "🪓",
+ "accent": "#a83232",
+ "composition": "standard",
+ "fighters": [
+  {
+   "id": "corpse_grinder_cult_butcher",
+   "name": "Corpse Grinder Cult Butcher",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader"
+   ],
+   "cost": 135,
+   "xp": 61,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "4+",
+    "S": "4",
+    "T": "3",
+    "W": "3",
+    "I": "3",
+    "A": "3",
+    "Sv": "5+",
+    "Ld": "8",
+    "Cl": "8",
+    "Wil": "8",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "brawn",
+     "savant"
+    ],
+    "secondary": [
+     "combat",
+     "cunning"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "corpse_grinder_cult"
+   ],
+   "weapon_rule": "melee_only",
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "corpse_grinder_cult_cutter",
+   "name": "Corpse Grinder Cult Cutter",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion"
+   ],
+   "cost": 80,
+   "xp": 37,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "3",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "7",
+    "Wil": "8",
+    "Int": "6"
+   },
+   "access": {
+    "primary": [
+     "brawn",
+     "combat"
+    ],
+    "secondary": [
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "corpse_grinder_cult"
+   ],
+   "weapon_rule": "melee_only",
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "corpse_grinder_cult_skinner",
+   "name": "Corpse Grinder Cult Skinner",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger",
+    "Specialist"
+   ],
+   "cost": 35,
+   "xp": 13,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "7",
+    "Int": "6"
+   },
+   "access": {
+    "primary": [
+     "combat"
+    ],
+    "secondary": [
+     "agility",
+     "brawn"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "corpse_grinder_cult"
+   ],
+   "weapon_rule": "melee_only",
+   "skills": []
+  },
+  {
+   "id": "corpse_grinder_cult_initiate",
+   "name": "Corpse Grinder Cult Initiate",
+   "type": "Fighter",
+   "subtypes": [
+    "Prospect"
+   ],
+   "cost": 20,
+   "xp": 1,
+   "stats": {
+    "M": "5\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "5",
+    "Wil": "6",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "shooting"
+    ],
+    "secondary": [
+     "brawn"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "corpse_grinder_cult"
+   ],
+   "promotion_optional": true,
+   "skills": []
+  },
+  {
+   "id": "chaos_spawn",
+   "name": "Chaos Spawn",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Brute"
+   ],
+   "cost": 130,
+   "xp": 25,
+   "stats": {
+    "M": "3+D3",
+    "WS": "*",
+    "BS": "6+",
+    "S": "*",
+    "T": "*",
+    "W": "*",
+    "I": "*",
+    "A": "*",
+    "Sv": "*",
+    "Ld": "4",
+    "Cl": "8",
+    "Wil": "7",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "brawn"
+    ],
+    "secondary": [
+     "agility",
+     "cunning"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Warped appendages",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Melee",
+      "Parry"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": [],
+   "skills": [
+    "Juggernaut"
+   ]
+  }
+ ],
+ "equipment": [
+  {
+   "id": "autopistol",
+   "name": "Autopistol",
+   "cost": 10,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "corpse_grinder_cult",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autopistol",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stub_gun",
+   "name": "Stub gun",
+   "cost": 5,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "corpse_grinder_cult",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Stub gun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flamer",
+   "name": "Flamer",
+   "cost": 70,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_flamer",
+   "name": "Hand flamer",
+   "cost": 45,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Hand Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Light",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_flamer",
+   "name": "Heavy flamer",
+   "cost": 95,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Heavy flamer*",
+     "sr": "T",
+     "lr": "-",
+     "s": "5",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "harpoon_launcher",
+   "name": "Harpoon launcher",
+   "cost": 80,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Harpoon launcher*",
+     "sr": "6\"",
+     "lr": "18\"",
+     "s": "5",
+     "ap": "-3",
+     "l": "1",
+     "t": [
+      "Ammo (5+)",
+      "Drag"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "butchers_chain_cleaver",
+   "name": "Butcher's chain cleaver",
+   "cost": 35,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Butcher's chain cleaver",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Shred (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paired_butchers_chain_cleavers",
+   "name": "Paired Butcher's chain cleavers",
+   "cost": 55,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Paired Butcher's chain cleavers*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Paired (2)",
+      "Shred (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chain_glaive",
+   "name": "Chain glaive",
+   "cost": 50,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Chain glaive*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Melee",
+      "Parry",
+      "Shred (6+)",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_chain_cleaver",
+   "name": "Heavy chain cleaver",
+   "cost": 40,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Heavy chain cleaver",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Melee",
+      "Shred (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paired_heavy_chain_cleavers",
+   "name": "Paired heavy chain cleavers",
+   "cost": 60,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Paired heavy chain cleavers*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Melee",
+      "Paired (2)",
+      "Shred (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fighting_knife",
+   "name": "Fighting knife",
+   "cost": 5,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Fighting knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_handed_axe",
+   "name": "Two-handed axe",
+   "cost": 40,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Two-handed axe*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boning_sword",
+   "name": "Boning sword",
+   "cost": 35,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Boning Sword",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Parry"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "butchers_cleaver",
+   "name": "Butcher's cleaver",
+   "cost": 25,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Butcher's cleaver",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Parry"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flensing_knife",
+   "name": "Flensing knife",
+   "cost": 15,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Flensing knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_rock_saw",
+   "name": "Heavy rock saw",
+   "cost": 100,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Heavy rock saw*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+3",
+     "ap": "-3",
+     "l": "2",
+     "t": [
+      "Damage (2)",
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rotary_flensing_saw",
+   "name": "Rotary flensing saw",
+   "cost": 70,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Rotary flensing saw*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+2",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Melee",
+      "Shred (5+)",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frag_grenades",
+   "name": "Frag grenades",
+   "cost": 30,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Frag grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (6+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incendiary_charges",
+   "name": "Incendiary charges",
+   "cost": 40,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Incendiary charges",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (5+)",
+      "Blast (5\")",
+      "Blaze (5+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krak_grenades",
+   "name": "Krak grenades",
+   "cost": 45,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Krak grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smoke_grenades",
+   "name": "Smoke grenades",
+   "cost": 15,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "corpse_grinder_cult",
+   "profiles": [
+    {
+     "n": "Smoke grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Limited",
+      "Smoke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mesh_armour",
+   "name": "Mesh armour",
+   "cost": 40,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "corpse_grinder_cult"
+  },
+  {
+   "id": "refractor_field",
+   "name": "Refractor field",
+   "cost": 50,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "corpse_grinder_cult"
+  },
+  {
+   "id": "corpse_grinder_cult_icon",
+   "name": "Corpse grinder cult icon",
+   "cost": 40,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "corpse_grinder_cult"
+  },
+  {
+   "id": "drop_rig",
+   "name": "Drop rig",
+   "cost": 10,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "corpse_grinder_cult"
+  },
+  {
+   "id": "medicae_kit",
+   "name": "Medicae kit",
+   "cost": 20,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "corpse_grinder_cult"
+  },
+  {
+   "id": "photo_goggles",
+   "name": "Photo-goggles",
+   "cost": 35,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "corpse_grinder_cult"
+  },
+  {
+   "id": "respirator",
+   "name": "Respirator",
+   "cost": 15,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "corpse_grinder_cult"
+  },
+  {
+   "id": "dirt_bike",
+   "name": "Dirt bike",
+   "cost": 35,
+   "cat": "Montures",
+   "kind": "mount",
+   "list": "corpse_grinder_cult"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+<?php
+declare(strict_types=1);
+
+namespace WarCreator;
+
+use RuntimeException;
+
+/** Actions « necro_* » de public/api.php. */
+class NecromundaApi
+{
+    private const MAX_GANG_BYTES = 1500000;
+
+    private NecromundaRepository $repo;
+    private NecromundaGang $gangs;
+    private NecromundaStore $store;
+
+    public function __construct(Database $db, private Auth $auth)
+    {
+        $this->repo = new NecromundaRepository();
+        $this->gangs = new NecromundaGang($this->repo);
+        $this->store = new NecromundaStore($db, $this->gangs);
+    }
+
+    /**
+     * @param callable(): array $body corps JSON de la requête
+     * @param callable(): void $requirePost vérifie la méthode POST et le jeton CSRF
+     */
+    public function handle(string $action, callable $body, callable $requirePost): array
+    {
+        switch ($action) {
+            case 'necro_bootstrap':
+                $user = $this->auth->currentUser();
+                return [
+                    'user' => $user,
+                    'csrf_token' => $this->auth->getCsrfToken(),
+                    'allow_registration' => $this->auth->allowRegistration(),
+                    'index' => $this->repo->index(),
+                    'rules' => $this->repo->rules(),
+                    'gangs' => $user !== null ? $this->store->listForUser($user['id']) : [],
+                ];
+
+            case 'necro_catalog':
+                return ['catalog' => $this->repo->gang((string)($_GET['id'] ?? ''))];
+
+            case 'necro_new':
+                $p = $body();
+                return $this->state($this->gangs->create((string)($p['gang_id'] ?? ''), (string)($p['name'] ?? '')));
+
+            case 'necro_evaluate':
+                return $this->state($this->gangs->normalize($this->gangFrom($body())));
+
+            case 'necro_op':
+                $p = $body();
+                $campaign = new NecromundaCampaign($this->repo, $this->gangs);
+                $result = $campaign->apply($this->gangFrom($p), (string)($p['op'] ?? ''), is_array($p['params'] ?? null) ? $p['params'] : []);
+                return $this->state($result['gang']) + ['message' => $result['message'], 'lines' => $result['lines']];
+
+            case 'necro_shop':
+                $p = $body();
+                $gang = $this->gangs->normalize($this->gangFrom($p));
+                $fighter = null;
+                if (($p['uid'] ?? 'stash') !== 'stash') {
+                    $found = array_values(array_filter($gang['fighters'], static fn(array $f): bool => $f['uid'] === $p['uid']));
+                    $fighter = $found[0] ?? throw new RuntimeException('Combattant introuvable.', 404);
+                }
+                return ['items' => $this->gangs->shop($gang, $fighter)];
+
+            case 'necro_load':
+                $loaded = $this->store->load((string)($_GET['id'] ?? ''), $this->auth->currentUserId());
+                return $this->state($loaded['gang']) + ['is_owner' => $loaded['is_owner'], 'author' => $loaded['author'], 'revision' => $loaded['revision']];
+
+            case 'necro_save':
+                $requirePost();
+                $user = $this->auth->requireUser();
+                $p = $body();
+                $saved = $this->store->save($user['id'], $this->gangFrom($p), (int)($p['revision'] ?? 0));
+                return $this->state($saved['gang']) + ['revision' => $saved['revision'], 'gangs' => $this->store->listForUser($user['id'])];
+
+            case 'necro_delete':
+                $requirePost();
+                $user = $this->auth->requireUser();
+                if (!$this->store->delete($user['id'], (string)($body()['id'] ?? ''))) {
+                    throw new RuntimeException('Gang introuvable.', 404);
+                }
+                return ['gangs' => $this->store->listForUser($user['id'])];
+        }
+        throw new RuntimeException("Action API inconnue : {$action}", 400);
+    }
+
+    private function state(array $gang): array
+    {
+        return ['gang' => $gang, 'evaluation' => $this->gangs->evaluate($gang), 'items' => $this->ownedItems($gang)];
+    }
+
+    /** Fiches des objets possédés, pour que la page n'ait pas à charger tous les catalogues. */
+    private function ownedItems(array $gang): array
+    {
+        $out = [];
+        foreach (array_merge($gang['stash'], ...array_column($gang['fighters'], 'equipment')) as $owned) {
+            $out[$owned['list'] . '/' . $owned['id']] = $this->repo->item($owned['id'], $owned['list']);
+        }
+        foreach ($gang['fighters'] as $fighter) {
+            $type = $this->gangs->typeOf($gang, $fighter);
+            $out['type/' . $fighter['uid']] = array_intersect_key($type, array_flip(['name', 'weapons', 'included', 'options', 'profiles', 'legacies', 'buy', 'promotion_optional', 'access_by_archetype']));
+        }
+        return $out;
+    }
+
+    private function gangFrom(array $body): array
+    {
+        $gang = $body['gang'] ?? null;
+        if (!is_array($gang) || strlen((string)json_encode($gang)) > self::MAX_GANG_BYTES) {
+            throw new RuntimeException('Gang absent ou trop volumineux.', 400);
+        }
+        return $gang;
+    }
+}
