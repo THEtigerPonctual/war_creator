@@ -1813,6 +1813,23 @@ foreach ($allEditions as $edition) {
     assertTrue($invalid === [], "Générateur {$edition['name']} : listes valides pour toutes les armées et tous les formats" . ($invalid ? ' — ' . implode(' | ', $invalid) : ''));
 }
 
+// Le générateur dépense le budget et respecte aussi les pourcentages de l'édition
+foreach ([['wfb_v6', 'orcs_and_goblins', 2000, 'standard'], ['wfb_v8', 'lizardmen_southlands', 2500, 'standard'], ['wfb_v8', 'forces_of_chaos', 2500, 'standard'],
+          ['w40k_v10', 'w40k_orks', 2000, 'standard'], ['w40k_v7', 'w40k_tau_empire', 3000, 'double_foc']] as [$edId, $genArmy, $genPts, $genMode]) {
+    foreach (['equilibree', 'magie'] as $genStyle) {
+        $ev = $genMulti->generate($repoSql->getArmy($genArmy), $genPts, $genStyle, $genMode, $edId)['evaluation'];
+        assertTrue($ev['valid'] && $ev['total_points'] >= $genPts * 0.8, "Générateur {$edId} {$genArmy} ({$genStyle}) : liste valide de {$ev['total_points']} / {$genPts} pts");
+    }
+}
+
+assertTrue($repoSql->getEdition('inconnue')['id'] === 'wfb_v6', 'Édition inconnue : repli sur Battle V6');
+$bestiaryById = array_column($bestiary40k, null, 'id');
+assertTrue(
+    CostCalculator::unitForEdition($bestiaryById['sm_assault_intercessors'], 'w40k_v10')['base_cost'] === 75
+    && CostCalculator::unitForEdition($bestiaryById['sm_assault_intercessors'], 'w40k_v4')['slot'] === 'fast_attack',
+    'Bestiaire 40K : points V10 et fiche V4/V5 fournis pour chaque édition'
+);
+
 // Contrôles propres aux éditions ajoutées
 $errorsOf = fn(string $armyId, string $edition, string $mode, array $entries): string => implode(' ', $rulesEngine->validate($repoSql->getArmy($armyId), [
     'edition_id' => $edition, 'mode' => $mode, 'points_limit' => 1000,
@@ -1843,6 +1860,20 @@ assertTrue(
 assertTrue($costOf(['custom_cost' => 'x'])['total_points'] === $costOf([])['total_points'] && $costOf(['custom_cost' => -5])['total_points'] === 0, "Coût saisi : valeur non numérique ignorée, négative ramenée à 0");
 $savedCost = $storeOnline->saveRoster($uB['id'], \WarCreator\RosterInput::roster(['army_id' => 'empire', 'edition_id' => 'wfb_v4', 'name' => 'V4', 'entries' => [$costEntry + ['custom_cost' => 333]]]), $empire, $typed);
 assertTrue($storeOnline->loadRoster($savedCost['id'], $uB['id'])['entries'][0]['custom_cost'] === 333, "Coût saisi : conservé après sauvegarde");
+
+$lostModes = [];
+foreach ($allEditions as $edition) {
+    foreach ($edition['modes'] as $m) {
+        $savedMode = $storeOnline->saveRoster($uB['id'], ['army_id' => 'empire', 'edition_id' => $edition['id'], 'mode' => $m['id'], 'name' => 'Format', 'entries' => []], $empire, $typed);
+        if ($storeOnline->loadRoster($savedMode['id'], $uB['id'])['mode'] !== $m['id']) {
+            $lostModes[] = "{$edition['id']}/{$m['id']}";
+        }
+        $storeOnline->deleteRoster($uB['id'], $savedMode['id']);
+    }
+}
+$savedMode = $storeOnline->saveRoster($uB['id'], ['army_id' => 'empire', 'edition_id' => 'wfb_v6', 'mode' => 'brigade', 'name' => 'Format', 'entries' => []], $empire, $typed);
+assertTrue($lostModes === [] && $savedMode['mode'] === 'standard', 'Format de jeu : conservé à la sauvegarde pour toutes les éditions, inconnu ramené à standard ' . implode(' ', $lostModes));
+$storeOnline->deleteRoster($uB['id'], $savedMode['id']);
 
 // Synchronisation du catalogue : rien à faire si les JSON n'ont pas bougé, reprise sinon
 $syncIdle = (new Repository(null, $dbOnline))->syncCatalogToDatabase(false);

@@ -119,7 +119,7 @@ class RosterStore
         }
         $gameSystem = (string)($army['game_system'] ?? ($payload['game_system'] ?? 'wfb'));
         $editionId = (string)($payload['edition_id'] ?? ($evaluation['edition_id'] ?? ($gameSystem === 'w40k' ? 'w40k_v10' : 'wfb_v6')));
-        $allowedModes = ['standard', 'border_patrol', 'patrol_40k', 'narrative'];
+        $allowedModes = array_column((new Repository())->getEdition($editionId)['modes'] ?? [], 'id');
         $rawMode = (string)($payload['mode'] ?? 'standard');
         $mode = in_array($rawMode, $allowedModes, true) ? $rawMode : 'standard';
 

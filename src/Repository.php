@@ -76,7 +76,7 @@ class Repository
             }
         }
         // Fallback sécurisé sur V6
-        return $this->getEditions()[0];
+        return $editionId === 'wfb_v6' ? $this->getEditions()[0] : $this->getEdition('wfb_v6');
     }
 
     /** Édition dont on emprunte les points et profils quand le site n'a pas ceux de l'édition jouée. */
@@ -401,13 +401,14 @@ class Repository
             try {
                 $this->ensureCatalogSynced();
                 $pdo = $this->db->pdo();
-                $sql = '
+                $sql = "
                     SELECT u.id, u.army_id, u.game_system, a.name AS army_name, a.emblem AS army_emblem,
                            u.name, u.slot, u.is_special_character, u.base_cost, u.model_cost,
-                           u.min_size, u.variable_size, u.profiles_json, u.rules_json
+                           u.min_size, u.variable_size, u.profiles_json, u.rules_json,
+                           CASE WHEN u.game_system = 'w40k' THEN u.data_json END AS data_json
                     FROM army_units u
                     JOIN armies a ON a.id = u.army_id
-                ';
+                ";
                 if ($sys !== null) {
                     $stmt = $pdo->prepare($sql . ' WHERE u.game_system = ? ORDER BY a.sort_order ASC, u.name ASC');
                     $stmt->execute([$sys]);
@@ -435,7 +436,7 @@ class Repository
                             'variable_size' => (bool)$r['variable_size'],
                             'profile' => $profiles[0] ?? null,
                             'rules' => array_map(fn($x) => $x['name'] ?? '', array_slice($rules, 0, 5)),
-                        ];
+                        ] + self::editionFields(json_decode((string)$r['data_json'], true) ?: []);
                     }
                     return $all;
                 }
@@ -463,10 +464,21 @@ class Repository
                     'variable_size' => (bool)$u['variable_size'],
                     'profile' => $u['profiles'][0] ?? null,
                     'rules' => array_map(fn($r) => $r['name'], array_slice($u['rules'] ?? [], 0, 5)),
-                ];
+                ] + self::editionFields(($a['game_system'] ?? 'wfb') === 'w40k' ? $u : []);
             }
         }
         return $all;
+    }
+
+    /** Ce qui change d'une édition de 40K à l'autre : le bestiaire l'applique avec unitForEdition() côté navigateur. */
+    private static function editionFields(array $unit): array
+    {
+        $out = array_intersect_key($unit, array_flip(['editions', 'points_v10', 'max_size']));
+        if (!empty($unit['classic'])) {
+            $out['classic'] = array_intersect_key($unit['classic'], array_flip(['name', 'slot', 'base_cost', 'model_cost', 'min_size', 'max_size', 'variable_size']));
+            $out['classic']['profile'] = $unit['classic']['profiles'][0] ?? $unit['profiles'][0] ?? null;
+        }
+        return $out;
     }
 
     public function getUnitsById(array $army): array

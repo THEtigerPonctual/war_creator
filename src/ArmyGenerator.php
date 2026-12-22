@@ -304,7 +304,16 @@ class ArmyGenerator
         $sortByStyle($specialPool);
         $sortByStyle($rarePool);
 
-        $tryAddPool = function (array $pool, int $maxAdditions) use (&$entries, &$used01, $makeEntry, $budgetLeft, $pointsLimit, $mode, $army): void {
+        // Règles de l'édition jouée : ses pourcentages peuvent être plus stricts que le schéma V6
+        $validate = fn(array $entries): array => ($this->rulesEngine ?? $this->validator)->validate($army, [
+            'army_id' => $army['id'],
+            'edition_id' => $editionId,
+            'mode' => $mode,
+            'points_limit' => $pointsLimit,
+            'entries' => $entries,
+        ]);
+
+        $tryAddPool = function (array $pool, int $maxAdditions) use (&$entries, &$used01, $makeEntry, $validate, $pointsLimit, $mode, $army): void {
             $added = 0;
             foreach ($pool as $u) {
                 if ($added >= $maxAdditions) break;
@@ -321,7 +330,8 @@ class ArmyGenerator
                     'points_limit' => $pointsLimit,
                     'entries' => $testEntries,
                 ]);
-                if ($evTest['total_points'] <= $pointsLimit && count($evTest['errors']) === 0) {
+                if ($evTest['total_points'] <= $pointsLimit && count($evTest['errors']) === 0
+                    && count($validate($testEntries)['errors']) <= count($validate($entries)['errors'])) {
                     $entries = $testEntries;
                     $added++;
                     if (!empty($u['max_per_army'])) {
@@ -339,22 +349,16 @@ class ArmyGenerator
         } else {
             $tryAddPool($specialPool, min(3, (int)$limits['max_special']));
             $tryAddPool($rarePool, min(2, (int)$limits['max_rare']));
-            // Si encore de la marge confortable, renforcer les effectifs des unités variables
-            $rem = $budgetLeft($entries);
-            $unitsById = $this->repo->getUnitsById($army);
-            foreach ($entries as &$e) {
-                if ($rem < 30) break;
-                $def = $unitsById[$e['unit_id']] ?? null;
-                if ($def && $def['variable_size'] && $def['model_cost'] > 0 && $e['size'] < min(25, (int)$def['max_size'])) {
-                    $canAdd = min(min(25, (int)$def['max_size']) - $e['size'], intdiv($rem, (int)$def['model_cost']));
-                    if ($canAdd > 0) {
-                        $e['size'] += min(5, $canAdd);
-                        $rem = $budgetLeft($entries);
-                    }
-                }
-            }
-            unset($e);
         }
+        $entries = $this->fillBudget(
+            $entries,
+            array_column($units, null, 'id'),
+            [...$corePool, ...$specialPool, ...$rarePool],
+            fn(array $u): array => $makeEntry($u, $mode === 'border_patrol' ? (int)$u['min_size'] : $this->idealRegimentSize($u, $pointsLimit)),
+            $validate,
+            $pointsLimit,
+            fn(array $u, int $size): int => min(30, 2 * $size, (int)$u['max_size'])
+        );
 
         $styleNames = [
             'equilibree' => 'Ost Équilibré',
@@ -815,6 +819,16 @@ class ArmyGenerator
             }
         }
 
+        $entries = $this->fillBudget(
+            $entries,
+            array_column($units, null, 'id'),
+            [...$bySlot['troops'], ...$bySlot['heavy_support'], ...$bySlot['elites'], ...$bySlot['fast_attack']],
+            fn(array $u): array => $makeEntry($u),
+            $validate,
+            $pointsLimit,
+            fn(array $u, int $size): int => (int)$u['max_size']
+        );
+
         // Éditions à pourcentages (V2) : grossir les escouades tant que le minimum n'est pas atteint
         $unitsById = array_column($units, null, 'id');
         for ($step = 0; $limits['schema_type'] === 'bands' && $step < 30 && !$validate($entries)['valid']; $step++) {
@@ -846,6 +860,60 @@ class ArmyGenerator
         ];
         $evaluation = $validate($entries);
         return ['roster' => $roster, 'evaluation' => $evaluation];
+    }
+
+    /**
+     * Dépense les points restants : grossit les unités, puis en ajoute, sans jamais créer d'erreur de règles.
+     *
+     * @param array $pool unités qu'on peut ajouter, dans l'ordre de préférence
+     * @param callable(array): array $newEntry
+     * @param callable(array): array $validate
+     * @param callable(array, int): int $maxSize effectif à ne pas dépasser, selon l'unité et son effectif de départ
+     */
+    private function fillBudget(array $entries, array $unitsById, array $pool, callable $newEntry, callable $validate, int $pointsLimit, callable $maxSize): array
+    {
+        $current = $validate($entries);
+        $try = function (array $candidate) use (&$entries, &$current, $validate, $pointsLimit): bool {
+            $ev = $validate($candidate);
+            if ($ev['total_points'] > $pointsLimit || $ev['total_points'] <= $current['total_points'] || count($ev['errors']) > count($current['errors'])) {
+                return false;
+            }
+            [$entries, $current] = [$candidate, $ev];
+            return true;
+        };
+        $done = function () use (&$current, $pointsLimit): bool {
+            return $current['errors'] === [] && $current['total_points'] >= $pointsLimit * 0.97;
+        };
+        $caps = [];
+        $next = 0;
+        for ($added = true; $added && !$done();) {
+            for ($grown = true; $grown && !$done();) {
+                $grown = false;
+                foreach (array_keys($entries) as $i) {
+                    $u = $unitsById[$entries[$i]['unit_id']] ?? null;
+                    if ($u === null || empty($u['variable_size'])) {
+                        continue;
+                    }
+                    $caps[$i] ??= $maxSize($u, (int)$entries[$i]['size']);
+                    if ($entries[$i]['size'] >= $caps[$i]) {
+                        continue;
+                    }
+                    $candidate = $entries;
+                    // Coût par palier (40K V10) : une escouade incomplète paierait déjà l'effectif complet
+                    $candidate[$i]['size'] = empty($u['cost_tiers']) ? $entries[$i]['size'] + 1 : $caps[$i];
+                    if ($try($candidate)) {
+                        $grown = true;
+                    } else {
+                        $caps[$i] = $entries[$i]['size'];
+                    }
+                }
+            }
+            $added = false;
+            for ($k = 0; $k < count($pool) && !$added && !$done(); $k++) {
+                $added = $try([...$entries, $newEntry($pool[$next++ % count($pool)])]);
+            }
+        }
+        return $entries;
     }
 
     private function getMaxLd(?array $entry, array $units): int

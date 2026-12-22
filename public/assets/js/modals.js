@@ -47,6 +47,13 @@ document.addEventListener('keydown', e => {
     }
 });
 
+/** Bandeau des outils fondés sur les tables de Battle V6, affiché quand la liste ouverte est d'une autre édition. */
+export function battleV6Notice(state) {
+    const ed = (state.editions || []).find(e => e.id === state.roster.edition_id);
+    return !ed || ed.id === 'wfb_v6' ? ''
+        : `<div class="val-box warn">⚠️ Cet outil applique les règles de Warhammer Battle V6, pas celles de ${escapeHtml(ed.name)}.</div>`;
+}
+
 /** @param action bouton facultatif dans la notification : { label, onClick } */
 export function showToast(msg, isError = false, action = null) {
     const container = document.getElementById('toastContainer');
@@ -94,11 +101,11 @@ export function openGrimoireModal(rules, armyLores, highlightLoreName = '') {
     };
 
     const initialTab = armyLoreIds.size > 0 ? 'army' : 'core';
-    openModal('📖 Grimoire des Domaines de Magie V6', `
+    openModal('📖 Grimoire des Domaines de Magie', `
         <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
             <button type="button" class="btn btn-sm ${initialTab === 'army' ? 'btn-gold' : ''}" data-lore-tab="army">Domaines de mon armée (${armyLoreIds.size})</button>
             <button type="button" class="btn btn-sm ${initialTab === 'core' ? 'btn-gold' : ''}" data-lore-tab="core">8 Domaines du Livre de Règles</button>
-            <button type="button" class="btn btn-sm" data-lore-tab="all">Tous les 21 Domaines V6</button>
+            <button type="button" class="btn btn-sm" data-lore-tab="all">Tous les Domaines (${allLores.length})</button>
         </div>
         <div id="grimoireContent">${renderLores(initialTab)}</div>
     `, { wide: true });
@@ -188,7 +195,7 @@ export function openSavedRostersModal(rosters, {
             </div>
         </div>
         <div id="shareCodeImportBox" class="share-import-box hidden">
-            <label for="shareCodeInput" style="font-size:11.5px;color:var(--gold);font-weight:700;">Collez votre code de partage War Creator V6 (<code>WCV6:...</code>) :</label>
+            <label for="shareCodeInput" style="font-size:11.5px;color:var(--gold);font-weight:700;">Collez votre code de partage War Creator (<code>WCV6:...</code>) :</label>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <input type="text" id="shareCodeInput" placeholder="WCV6:eyJhIjoi..." style="flex:1;min-width:220px;padding:6px 9px;font-size:12px;">
                 <button type="button" class="btn btn-sm btn-primary" id="btnConfirmShareCode">Charger</button>
@@ -309,7 +316,7 @@ export function openSavedRostersModal(rosters, {
 }
 
 export async function openExportModal(roster, fetchExport, encodeShareCodeFn = null) {
-    openModal('📤 Exporter & Partager la Liste d\'Armée V6', `
+    openModal('📤 Exporter & Partager la Liste', `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-sm btn-gold" data-exp-fmt="text">Texte clair</button>

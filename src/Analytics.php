@@ -112,39 +112,41 @@ class Analytics
             }
         }
 
-        // Diagnostic tactique V6
+        // Diagnostic tactique (dissipation, Grande Bannière et machines n'existent qu'à Battle)
         $insights = [];
         $ms = $eval['magic_summary'] ?? [];
         $dispel = (int)($ms['total_dispel_dice'] ?? 2);
         $casting = (int)($ms['total_casting_dice'] ?? 0);
 
         if ($totalPts > 0) {
-            $charPct = (($catPts['lord'] ?? 0) + ($catPts['hero'] ?? 0)) / $totalPts * 100;
+            $charPct = (($catPts['lord'] ?? 0) + ($catPts['hero'] ?? 0) + ($catPts['hq'] ?? 0)) / $totalPts * 100;
             if ($charPct > 35) {
-                $insights[] = ['type' => 'warn', 'text' => "Personnages très coûteux (" . round($charPct) . "% du budget) : veillez à conserver assez de régiments pour tenir les rangs."];
+                $insights[] = ['type' => 'warn', 'text' => "Personnages très coûteux (" . round($charPct) . "% du budget) : veillez à conserver assez " . ($is40k ? "d'unités pour tenir les objectifs." : "de régiments pour tenir les rangs.") . ""];
             } else {
                 $insights[] = ['type' => 'ok', 'text' => "Budget Personnages équilibré (" . round($charPct) . "% du total)."];
             }
 
-            if ($limitPts >= 1500 && $dispel < 3) {
+            if ($is40k) {
+                // Rien sur la magie
+            } elseif ($limitPts >= 1500 && $dispel < 3) {
                 $insights[] = ['type' => 'warn', 'text' => "Défense anti-magie fragile ({$dispel} Dés de Dissipation) : envisagez un Sorcier Niveau 1 avec 2 Parchemins de Dissipation (ou un Prêtre / Maître des Runes)."];
             } else {
                 $insights[] = ['type' => 'ok', 'text' => "Bonne défense anti-magie ({$dispel} Dés de Dissipation, {$casting} Dés de Pouvoir)."];
             }
 
-            if ($limitPts >= 2000 && !$hasBsb) {
-                $insights[] = ['type' => 'info', 'text' => "Aucun Porteur de la Grande Bannière : la relance des tests de moral dans 12 ps est un atout majeur en V6 à 2 000+ pts."];
+            if (!$is40k && $limitPts >= 2000 && !$hasBsb) {
+                $insights[] = ['type' => 'info', 'text' => "Aucun Porteur de la Grande Bannière : la relance des tests de moral dans 12 ps est un atout majeur à 2 000+ pts."];
             } elseif ($hasBsb) {
                 $insights[] = ['type' => 'ok', 'text' => "Porteur de la Grande Bannière présent pour fiabiliser vos tests de moral."];
             }
 
-            if ($rangedUnits === 0 && !in_array($army['id'], ['vampire_counts', 'forces_of_chaos'], true)) {
+            if (!$is40k && $rangedUnits === 0 && !in_array($army['id'], ['vampire_counts', 'forces_of_chaos'], true)) {
                 $insights[] = ['type' => 'info', 'text' => "Aucun tir ni machine de guerre : pensez à une unité légère ou des tireurs pour gérer les écrans adverses."];
             }
 
             $rem = $limitPts - $totalPts;
             if ($rem >= 25) {
-                $insights[] = ['type' => 'info', 'text' => "Il vous reste {$rem} pts disponibles (de quoi ajouter un état-major, des figurines ou un objet magique)."];
+                $insights[] = ['type' => 'info', 'text' => "Il vous reste {$rem} pts disponibles (de quoi ajouter " . ($is40k ? 'des figurines ou une unité' : 'un état-major, des figurines ou un objet magique') . ")."];
             }
         }
 
