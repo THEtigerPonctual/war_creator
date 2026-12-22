@@ -61,6 +61,9 @@ class NecromundaGang
             'market' => null,
             'totals' => [],
             'memorial' => [],
+            'chapters' => [],
+            'carry' => null,
+            'veterans' => [],
             'log' => [],
             'checkpoint' => null,
         ];
@@ -105,8 +108,10 @@ class NecromundaGang
                 'name' => self::text($m['name'] ?? '', 80), 'type' => self::text($m['type'] ?? '', 80),
                 'xp' => self::int($m['xp'] ?? 0, 0, 9999), 'kills' => self::int($m['kills'] ?? 0, 0, 9999),
                 'cycle' => self::int($m['cycle'] ?? 0, 0, 99), 'cause' => self::text($m['cause'] ?? '', 160),
+                'campaign' => self::text($m['campaign'] ?? '', 120),
             ];
         }
+        $this->normalizePast($gang, $in, $catalog, $rules);
         foreach (array_slice(self::list($in['log'] ?? []), -200) as $entry) {
             $gang['log'][] = $this->normalizeLog($entry);
         }
@@ -117,6 +122,38 @@ class NecromundaGang
             ];
         }
         return $gang;
+    }
+
+    /** Campagnes passées, bonus de Triomphe en cours et, pendant la refondation, vétérans à reprendre. */
+    private function normalizePast(array &$gang, array $in, array $catalog, array $rules): void
+    {
+        $triumphs = array_column($rules['triumphs'] ?? [], 'id');
+        foreach (array_slice(self::list($in['chapters'] ?? []), -30) as $c) {
+            $chapter = [
+                'name' => self::text($c['name'] ?? '', 120), 'at' => self::text($c['at'] ?? '', 30),
+                'triumphs' => array_values(array_unique(array_intersect(self::list($c['triumphs'] ?? [], false), $triumphs))),
+            ];
+            foreach (['cycles', 'battles', 'wins', 'losses', 'draws', 'ooa', 'territories', 'reputation', 'wealth', 'rating'] as $key) {
+                $chapter[$key] = self::int($c[$key] ?? 0, 0, 1000000);
+            }
+            $gang['chapters'][] = $chapter;
+        }
+        if (!is_array($in['carry'] ?? null)) {
+            return;
+        }
+        $gang['carry'] = [
+            'triumph' => in_array($in['carry']['triumph'] ?? null, $triumphs, true) ? $in['carry']['triumph'] : '',
+            'xp' => self::int($in['carry']['xp'] ?? 0, 0, 99),
+        ];
+        if ($gang['phase'] !== 'creation') {
+            return;
+        }
+        foreach (array_slice(self::list($in['veterans'] ?? []), 0, 80) as $raw) {
+            $veteran = $this->normalizeFighter($raw, $catalog, $rules);
+            if ($veteran !== null) {
+                $gang['veterans'][] = $veteran;
+            }
+        }
     }
 
     private function normalizeSettings(array $in, array $catalog, array $rules): array
@@ -214,6 +251,7 @@ class NecromundaGang
             'battles' => self::int($in['battles'] ?? 0, 0, 9999),
             'owner' => isset($in['owner']) && is_string($in['owner']) ? self::key($in['owner'], 'f') : null,
             'melee_only' => !empty($in['melee_only']),
+            'veteran' => !empty($in['veteran']),
         ];
     }
 
@@ -739,6 +777,52 @@ class NecromundaGang
         return [];
     }
 
+    // ------------------------------------------------------------------ Gang refondé (Enduring)
+
+    /** Le gang est en cours de refondation à partir de ses anciens combattants. */
+    public static function refounding(array $gang): bool
+    {
+        return $gang['phase'] === 'creation' && $gang['carry'] !== null;
+    }
+
+    /** @return string[] uid des vétérans pouvant prendre la tête du gang refondé, vide si le chef est déjà choisi */
+    public function heirs(array $gang): array
+    {
+        $led = array_filter($gang['fighters'], static fn(array $f): bool => self::is($f, 'Leader')) !== [];
+        if (!self::refounding($gang) || $led || $this->repo->gang($gang['gang_id'])['composition'] === 'free') {
+            return [];
+        }
+        return $this->leaderCandidates(['fighters' => $gang['veterans']] + $gang);
+    }
+
+    /** Vétérans proposés à la reprise ; un animal suit son propriétaire, son coût compris. */
+    private function veteranRows(array $gang): array
+    {
+        $hired = array_column($gang['fighters'], 'uid');
+        $heirs = $this->heirs($gang);
+        $rows = [];
+        foreach ($gang['veterans'] as $veteran) {
+            if ($veteran['owner'] !== null) {
+                continue;
+            }
+            $pets = array_values(array_filter($gang['veterans'], static fn(array $f): bool => $f['owner'] === $veteran['uid']));
+            $gear = array_map(fn(array $i): string => $this->repo->item($i['id'], $i['list'])['name'], $veteran['equipment']);
+            $rows[] = [
+                'uid' => $veteran['uid'],
+                'name' => $veteran['name'],
+                'type_name' => $this->typeOf($gang, $veteran)['name'],
+                'cost' => $this->fighterCost($gang, $veteran) + array_sum(array_map(fn(array $f): int => $this->fighterCost($gang, $f), $pets)),
+                'xp' => $veteran['xp'],
+                'gear' => array_merge($gear, array_column($pets, 'name')),
+                'skills' => $this->skillsOf($gang, $veteran),
+                'injuries' => array_column($veteran['injuries'], 'fr'),
+                'hired' => in_array($veteran['uid'], $hired, true),
+                'heir' => in_array($veteran['uid'], $heirs, true),
+            ];
+        }
+        return $rows;
+    }
+
     // ------------------------------------------------------------------ Évaluation
 
     public function evaluate(array $gang): array
@@ -763,6 +847,8 @@ class NecromundaGang
                 $errors[] = $candidates === []
                     ? 'Plus aucun combattant ne peut devenir chef : le gang est dissous.'
                     : 'Le gang n\'a plus de chef : désignez son successeur.';
+            } elseif ($leaders === 0 && $this->heirs($gang) !== []) {
+                $errors[] = 'Le chef d\'un gang refondé se choisit parmi ses vétérans.';
             } else {
                 $errors[] = "Il faut exactement un Chef (actuellement {$leaders}).";
             }
@@ -804,6 +890,7 @@ class NecromundaGang
             'available' => count(array_filter($gang['fighters'], static fn(array $f): bool => $f['status'] === 'active')),
             'pending' => count(array_filter($rows, static fn(array $r): bool => $r['pending'] !== null)),
             'leader_candidates' => $candidates,
+            'veterans' => $this->veteranRows($gang),
             'fighters' => $rows,
             'total_cycles' => $gang['settings']['occupation_cycles'] + 1 + $gang['settings']['takeover_cycles'],
         ];
@@ -819,7 +906,7 @@ class NecromundaGang
         $access = $this->access($gang, $fighter);
 
         if ($slots['used'] > $slots['max']) {
-            if ($creation) {
+            if ($creation && !$fighter['veteran']) {
                 $errors[] = "{$name} : {$slots['used']} emplacements d'armes pour {$slots['max']} autorisés.";
             } else {
                 $warnings[] = "{$name} possède plus de {$slots['max']} armes : préparez plusieurs cartes d'équipement.";
@@ -828,7 +915,7 @@ class NecromundaGang
         if (self::is($fighter, 'Specialist') && $fighter['specialization'] === null) {
             $errors[] = "{$name} : choisissez une spécialisation.";
         }
-        if ($creation && self::is($fighter, 'Leader', 'Champion') && $fighter['custom'] === null && $fighter['start_skill'] === null && $access['primary'] !== []) {
+        if ($creation && !$fighter['veteran'] && self::is($fighter, 'Leader', 'Champion') && $fighter['custom'] === null && $fighter['start_skill'] === null && $access['primary'] !== []) {
             $warnings[] = "{$name} : compétence de départ à choisir.";
         }
         if ($fighter['mutations'] !== []) {
@@ -858,7 +945,9 @@ class NecromundaGang
         if ($creation && ($limit = $this->creationTp($gang, $fighter)) > 0) {
             $tp = 0;
             foreach ($fighter['equipment'] as $owned) {
-                $tp += $owned['list'] === 'trading_post' ? $this->itemTp($owned) : 0;
+                // L'équipement qu'un vétéran possédait déjà ne compte pas dans les achats de la création.
+                $bought = $owned['fresh'] || !$fighter['veteran'];
+                $tp += $owned['list'] === 'trading_post' && $bought ? $this->itemTp($owned) : 0;
             }
             if ($tp > $limit) {
                 $errors[] = "{$name} : {$tp} TP dépensés au Comptoir pour {$limit} autorisés à la création.";

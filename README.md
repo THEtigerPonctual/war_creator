@@ -26,8 +26,18 @@ La page `public/necromunda.php` gère les gangs de **Necromunda Skirmish (éditi
 - **Campagne** : rapport de bataille (XP, séquelles D66, captures, territoires), après-cycle (actions, revenus, Doc, rançons, Comptoir), avancées, succession du chef, phases Occupation, Trêve et Conquête. Les dés sont saisis par le joueur ou lancés par le serveur.
 - **Suivi** : historique, mémorial, totaux des Triomphes, annulation de la dernière étape, enregistrement sur le compte (table `necro_gangs`), lien public en lecture seule, impression.
 - **Campagnes entre joueurs** (`src/NecromundaLeague.php`, tables `necro_campaigns`, `necro_campaign_gangs`, `necro_campaign_matches`) : l'arbitre crée la campagne et transmet un code, chaque joueur engage son gang. Classement par Triomphes, tirage des rencontres, résultat reporté depuis le rapport de bataille, fil des dernières batailles. Les participants lisent les gangs engagés, sans les notes privées. Avec l'accord du joueur, l'arbitre saisit une rencontre une seule fois pour les deux gangs (crédits, réputation, totaux, territoire libre ou pris au perdant) et peut l'annuler ; le joueur note ensuite l'XP et les blessures.
+- **Campagne suivante** : une fois la campagne terminée, le gang en commence une autre avec son historique, son mémorial et le bilan des campagnes passées. Deux façons : la règle officielle (gang Enduring : un vétéran devient chef, les anciens se reprennent à leur valeur dans le budget de départ) ou la règle maison (tout le gang continue). Un Triomphe remporté donne son bonus ; le Suiveur gratuit de Powerbroker se saisit comme combattant personnalisé à 0 crédit. Un gang engagé dans une campagne partagée peut y rester pour le classement final et continuer avec une copie.
 - **Code** : `src/NecromundaGang.php` (composition et coûts), `src/NecromundaCampaign.php` (actions), `src/NecromundaStore.php` (SQL), `src/NecromundaApi.php` (actions `necro_*`), données dans `data/necromunda/`.
 - **Limites** : les Suiveurs et mercenaires se saisissent comme combattants personnalisés ; les rituels du Chaos et les paliers de combinaison Spyrer ne sont pas automatisés. Profils et coûts viennent de [necromunda-digital](https://github.com/dmitrriykriv/necromunda-digital) ; les textes de règles ne sont pas reproduits.
+
+### Édition 2017 (Gang War)
+
+La page `public/necromunda2017.php` gère les gangs de l'édition 2017 : Cawdor, Delaque, Escher, Goliath et Van Saar, plus un gang libre où le joueur saisit profils et coûts (Orlock, par exemple).
+
+- **Séparation** : tables `necro17_gangs`, `necro17_campaigns` et `necro17_battles`, actions `necro17_*`. Un gang ou un code de campagne d'une édition est inconnu de l'autre.
+- **Code** : `src/Necromunda2017Rules.php` (composition, coûts, profils), `src/Necromunda2017Store.php` (SQL et campagnes), `src/Necromunda2017Api.php`, données dans `data/necromunda2017.json`.
+- **Sources** : Cawdor, Delaque et Van Saar viennent du PDF officiel *Gangs of Legend* ; Escher et Goliath d'une transcription de Gang War, sans second recoupement.
+- **Limites** : le coût en XP des progressions, l'effet des territoires et les profils d'armes ne sont pas fournis, faute de source fiable ; le joueur les saisit.
 
 ## Armées officielles incluses (25 armées : 17 Livres d'Armée + 8 Armées Spéciales & Campagnes V6)
 

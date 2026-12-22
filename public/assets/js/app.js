@@ -366,10 +366,11 @@ function renderAccountBar() {
         document.getElementById('accountMenuName').textContent = state.user.username;
         document.getElementById('accountMenuEmail').textContent = state.user.email;
         const countEl = document.getElementById('accountRosterCount');
-        if (countEl) countEl.textContent = String(state.savedRosters.length ?? state.user.roster_count ?? 0);
+        if (countEl) countEl.textContent = `(${state.savedRosters.length})`;
     } else {
         btnAuth.classList.remove('hidden');
         ddAccount.classList.add('hidden');
+        document.getElementById('accountRosterCount').textContent = '';
     }
 }
 
@@ -967,8 +968,10 @@ function bindStaticEvents() {
     document.getElementById('btnOpenMagicAssist').addEventListener('click', () => openMagicAssistantModal(state));
     document.getElementById('btnOpenDeployment').addEventListener('click', () => {
         openDeploymentModal(state, (planText) => {
-            state.roster.notes = planText;
-            document.getElementById('rosterNotesInput').value = planText;
+            // Le plan s'ajoute aux notes déjà écrites
+            const notes = state.roster.notes.trim();
+            state.roster.notes = notes ? `${notes}\n\n${planText}` : planText;
+            document.getElementById('rosterNotesInput').value = state.roster.notes;
             document.getElementById('rosterNotesBox').classList.remove('hidden');
             saveDraft();
         });
@@ -985,7 +988,6 @@ function bindStaticEvents() {
     document.getElementById('btnSaveRoster').addEventListener('click', saveRosterToServer);
 
     document.getElementById('btnAuthTrigger')?.addEventListener('click', () => openAuthFlow('login'));
-    document.getElementById('btnAccountRosters')?.addEventListener('click', openRostersManager);
     document.getElementById('btnAccountSettings')?.addEventListener('click', openAccountSettingsFlow);
     document.getElementById('btnAccountLogout')?.addEventListener('click', logoutUser);
 
@@ -993,7 +995,6 @@ function bindStaticEvents() {
         openExportModal(
             state.roster,
             (fmt) => apiPost('export', { ...state.roster, format: fmt }),
-            openPrintSheet,
             encodeShareCode
         );
     });

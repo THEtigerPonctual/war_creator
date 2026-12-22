@@ -39,6 +39,10 @@ $version = '8.4';
         <a class="game-switch-btn" href="index.php?jeu=w40k">🦅 40K</a>
         <a class="game-switch-btn active" href="necromunda.php" aria-current="page">🏭 Necromunda</a>
     </nav>
+    <nav class="necro-editions" aria-label="Édition de Necromunda">
+        <a class="btn btn-sm btn-gold" href="necromunda.php" aria-current="page">2026</a>
+        <a class="btn btn-sm btn-ghost" href="necromunda2017.php">2017</a>
+    </nav>
     <div class="topbar-actions" id="topbarActions"></div>
 </header>
 

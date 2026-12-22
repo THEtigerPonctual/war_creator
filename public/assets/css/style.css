@@ -39,6 +39,9 @@ html, body {
 }
 
 .hidden { display: none !important; }
+/* Éléments propres à un jeu (data-only-game="wfb" ou "w40k") */
+body[data-game="w40k"] [data-only-game="wfb"],
+body[data-game="wfb"] [data-only-game="w40k"] { display: none !important; }
 
 /* SCROLLBARS */
 ::-webkit-scrollbar { width: 8px; height: 8px; }

@@ -315,7 +315,7 @@ export function openSavedRostersModal(rosters, {
     });
 }
 
-export async function openExportModal(roster, fetchExport, onPrint, encodeShareCodeFn = null) {
+export async function openExportModal(roster, fetchExport, encodeShareCodeFn = null) {
     openModal('📤 Exporter & Partager la Liste', `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -327,7 +327,6 @@ export async function openExportModal(roster, fetchExport, onPrint, encodeShareC
             <div style="display:flex;gap:6px;">
                 <button type="button" class="btn btn-sm btn-primary" id="btnCopyExport">📋 Copier</button>
                 <button type="button" class="btn btn-sm btn-accent" id="btnDownloadExport">⬇️ Télécharger</button>
-                <button type="button" class="btn btn-sm btn-gold" id="btnModalPrint">🖨️ Fiche PDF</button>
             </div>
         </div>
         <textarea class="export-textarea" id="exportOutput" readonly>Génération en cours...</textarea>
@@ -377,11 +376,6 @@ export async function openExportModal(roster, fetchExport, onPrint, encodeShareC
         a.download = `${slug}.${ext}`;
         a.click();
         URL.revokeObjectURL(url);
-    });
-
-    document.getElementById('btnModalPrint').addEventListener('click', () => {
-        closeModal();
-        onPrint();
     });
 
     await loadFormat('text');

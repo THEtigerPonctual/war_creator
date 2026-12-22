@@ -100,6 +100,16 @@ html:has(body.necro), body.necro { height: auto; min-height: 100%; }
 .xp { color: var(--text-muted); margin-top: 12px !important; }
 .xp b { color: var(--text); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+/* Campagne suivante */
+.veterans, .chapters { margin-bottom: 24px; }
+.veterans .rows .btn { flex: none; }
+.modes { margin: 0 0 16px; padding: 0; border: 0; }
+.modes legend { margin-bottom: 8px; font-weight: 600; color: var(--gold); }
+.mode { display: flex; gap: 12px; align-items: flex-start; padding: 12px; margin-bottom: 8px; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; }
+.mode:has(:checked) { border-color: var(--gold); background: var(--bg-elevated); }
+.necro .mode input[type="radio"] { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--gold); }
+.necro .mode small { display: block; margin-top: 4px; color: var(--text-muted); }
+
 .tag { padding: 2px 8px; font-size: 13px; font-weight: 600; border-radius: 4px; background: var(--bg-elevated); }
 .tag-critical, .tag-loss { background: var(--crimson); color: #fff; }
 .tag-captured, .tag-recovery { background: #6b4712; color: #ffe6bd; }
@@ -199,3 +209,7 @@ html:has(body.necro), body.necro { height: auto; min-height: 100%; }
     .tag { border: 1px solid #999; color: #000 !important; background: #fff !important; }
     .stats .up, .stats .down { color: #000; text-decoration: underline; }
 }
+
+/* Choix de l'édition dans l'en-tête */
+.necro-editions { display: flex; gap: 4px; }
+.necro-editions a { text-decoration: none; }

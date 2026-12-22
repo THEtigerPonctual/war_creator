@@ -33,6 +33,7 @@ jobs:
         run: |
           php tests/run_tests.php
           php tests/necromunda_tests.php
+          php tests/necromunda2017_tests.php
 
   deploy:
     name: Déploiement SSH vers alwaysdata
