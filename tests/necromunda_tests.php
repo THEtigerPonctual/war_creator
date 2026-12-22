@@ -384,5 +384,87 @@ check($denied(fn() => $league->cancelBattle(1, $cid, $mid2)) === 403, 'Accord re
 $league->delete(1, $cid);
 check($league->listForUser(1) === [] && $store->load($strong, 2)['gang']['id'] === $strong, 'Campagne supprimée : les gangs restent');
 
+// --- Campagne suivante
+$ended = static function () use ($gangs, $do, $repo): array {
+    $g = $gangs->create('house_escher', 'Les Survivantes');
+    $id = static fn(string $sub): string => array_values(array_filter($repo->gang('house_escher')['fighters'], static fn(array $t): bool => in_array($sub, $t['subtypes'], true)))[0]['id'];
+    foreach (['Leader', 'Champion', 'Ganger', 'Ganger', 'Ganger'] as $sub) {
+        $do($g, 'add_fighter', ['type_id' => $id($sub)]);
+    }
+    foreach ($g['fighters'] as $i => $f) {
+        $do($g, 'update_fighter', ['uid' => $f['uid'], 'name' => "Combattante {$i}", 'specialization' => $repo->rules()['specializations'][0]['id']]);
+    }
+    $do($g, 'start_campaign', ['territory' => 'tunnels', 'settings' => ['campaign_name' => 'Secteur 7']]);
+    return ['phase' => 'ended', 'cycle' => 7, 'credits' => 340, 'reputation' => 12, 'tactics' => [$repo->rules()['tactics'][0]['name']],
+        'totals' => ['battles' => 6, 'wins' => 4, 'losses' => 1, 'draws' => 1, 'ooa' => 9]] + $g;
+};
+$old = $ended();
+[$boss, $champ, $g1, $g2, $g3] = array_column($old['fighters'], 'uid');
+$old['fighters'][1]['xp'] += 5;
+$old['fighters'][1]['injuries'] = [['id' => 'x', 'fr' => 'Borgne', 'stat' => 'BS', 'delta' => 1, 'cycle' => 3]];
+$old['fighters'][2]['status'] = 'captured';
+$weapon = array_values(array_filter($gangs->shop(['phase' => 'creation'] + $old, $old['fighters'][1]), static fn(array $i): bool => $i['kind'] === 'weapon' && $i['why'] === null))[0];
+$old['fighters'][1]['equipment'] = [['uid' => 'arme1', 'id' => $weapon['id'], 'list' => $weapon['list'], 'upgrades' => [], 'fresh' => false]];
+$old = $gangs->normalize($old);
+check($refuses(['phase' => 'takeover'] + $old, 'new_campaign', [], 'en cours') && $refuses($old, 'new_campaign', ['bonus' => 'inconnu'], 'inconnu'), 'Campagne suivante : seulement après la fin, avec un Triomphe connu');
+
+$next = $old;
+$do($next, 'new_campaign', ['mode' => 'enduring', 'triumphs' => ['dominator'], 'bonus' => 'creditor']);
+$ev = $gangs->evaluate($next);
+$past = $next['chapters'][0];
+check($next['phase'] === 'creation' && $next['fighters'] === [] && count($ev['veterans']) === 4 && $ev['credits'] === 1100 && $next['reputation'] === 1 && $next['territories'] === [] && $next['tactics'] === [] && $next['totals']['battles'] === 0, 'Refondation : tout repart de zéro, 1000 crédits plus le bonus Creditor');
+check($past['name'] === 'Secteur 7' && $past['battles'] === 6 && $past['wins'] === 4 && $past['territories'] === 2 && $past['triumphs'] === ['dominator', 'creditor'] && count($next['log']) === count($old['log']) + 1, 'Refondation : bilan archivé, historique conservé');
+check($next['memorial'][0]['name'] === 'Combattante 0' && $next['memorial'][0]['campaign'] === 'Secteur 7' && $next['memorial'][0]['cycle'] === 7, 'Refondation : l\'ancien chef se retire');
+$heir = array_column(array_filter($ev['veterans'], static fn(array $v): bool => $v['heir']), 'uid');
+$leaderType = array_values(array_filter($repo->gang('house_escher')['fighters'], static fn(array $t): bool => in_array('Leader', $t['subtypes'], true)))[0]['id'];
+check($heir === [$champ] && $refuses($next, 'rehire', ['uid' => $g1, 'leader' => true], 'prioritaire') && $refuses($next, 'add_fighter', ['type_id' => $leaderType], 'vétérans'), 'Refondation : le nouveau chef est un vétéran');
+$do($next, 'rehire', ['uid' => $champ, 'leader' => true]);
+$chief = $find($next, $champ);
+check(NecromundaGang::is($chief, 'Leader') && !NecromundaGang::is($chief, 'Champion') && $chief['xp'] === $old['fighters'][1]['xp'] && count($chief['injuries']) === 1 && count($chief['equipment']) === 1
+    && $gangs->evaluate($next)['credits'] === 1100 - $gangs->fighterCost($old, $old['fighters'][1]), 'Vétéran : revient à sa valeur avec XP, séquelles et équipement');
+check($refuses($next, 'sell', ['item' => 'arme1'], 'garde son équipement') && $refuses($next, 'move', ['item' => 'arme1', 'to' => 'stash'], 'garde son équipement')
+    && $refuses($next, 'clone_fighter', ['uid' => $g1], 'introuvable') && $refuses($next, 'rehire', ['uid' => $champ], 'déjà'), 'Vétéran : ni revente à plein tarif, ni doublon');
+$do($next, 'rehire', ['uid' => $g1]);
+check($find($next, $g1)['status'] === 'active' && $refuses($next, 'clone_fighter', ['uid' => $g1], 'tel quel') && $refuses($next, 'update_fighter', ['uid' => $g1, 'specialization' => 'x'], 'tel quel'), 'Vétéran : capturé libéré, non copiable');
+$do($next, 'buy', ['uid' => $champ, 'id' => $weapon['id'], 'list' => $weapon['list']]);
+$bought = $find($next, $champ)['equipment'][1];
+$sold = $next;
+$do($sold, 'sell', ['item' => $bought['uid']]);
+check(count($find($sold, $champ)['equipment']) === 1, 'Refondation : un achat du jour reste annulable');
+$do($next, 'remove_fighter', ['uid' => $g1]);
+$do($next, 'rehire', ['uid' => $g1]);
+$do($next, 'start_campaign', ['territory' => 'tunnels']);
+check($next['phase'] === 'occupation' && $next['veterans'] === [] && count($next['memorial']) === 3 && !$find($next, $champ)['equipment'][1]['fresh'] && $refuses($next, 'rehire', ['uid' => $g2], 'refondation'), 'Lancement : les vétérans laissés entrent au mémorial');
+$do($next, 'undo');
+check($next['phase'] === 'creation' && count($next['veterans']) === 4, 'Lancement annulé : les vétérans sont de nouveau proposés');
+
+$undone = $old;
+$do($undone, 'new_campaign', ['mode' => 'enduring']);
+$do($undone, 'undo');
+check($undone['phase'] === 'ended' && $undone['fighters'] === $old['fighters'] && $undone['chapters'] === [], 'Passage à la campagne suivante annulable');
+
+$kept = $old;
+$do($kept, 'new_campaign', ['mode' => 'keep', 'bonus' => 'slaughterer', 'territory' => 'tunnels', 'settings' => ['campaign_name' => 'Secteur 8', 'takeover_cycles' => 2]]);
+check($kept['phase'] === 'occupation' && $kept['cycle'] === 1 && count($kept['fighters']) === 5 && $kept['credits'] === 340 && $kept['settings']['campaign_name'] === 'Secteur 8' && $kept['settings']['takeover_cycles'] === 2 && count($kept['territories']) === 2 && $kept['totals']['battles'] === 0, 'Règle maison : tout le gang continue');
+$xp = static fn(int ...$n): array => ['fighters' => array_map(static fn(string $uid, int $x): array => ['uid' => $uid, 'xp' => $x], array_slice([$boss, $champ, $g1, $g2], 0, count($n)), $n)];
+check($refuses($kept, 'legacy_xp', $xp(4), 'Entre 0') && $refuses($kept, 'legacy_xp', $xp(3, 3, 3, 3), 'Répartissez') && $refuses($kept, 'legacy_xp', ['fighters' => [['uid' => $boss, 'xp' => 3], ['uid' => $boss, 'xp' => 3]]], 'Entre 0'), 'Slaughterer : 3 XP par vétéran, 9 au total');
+$do($kept, 'legacy_xp', $xp(3, 3, 3));
+check($find($kept, $boss)['xp'] === $old['fighters'][0]['xp'] + 3 && $refuses($kept, 'legacy_xp', $xp(1), 'Aucune XP'), 'Slaughterer : réparti une seule fois');
+$bonus = static function (string $id) use ($old, $do): array {
+    $g = $old;
+    $do($g, 'new_campaign', ['mode' => 'keep', 'bonus' => $id]);
+    return $g;
+};
+check(count($bonus('dominator')['territories']) === 3 && $bonus('warmonger')['reputation'] === 3 && $bonus('creditor')['credits'] === 440, 'Bonus Dominator, Warmonger et Creditor');
+$petItem = array_values(array_filter($gangs->shop(['phase' => 'creation'] + $old, $old['fighters'][0]), static fn(array $i): bool => $i['kind'] === 'pet' && $i['why'] === null))[0];
+$zoo = ['settings' => ['free_edit' => true] + $old['settings'], 'credits' => 5000] + $old;
+$do($zoo, 'buy', ['uid' => $boss, 'id' => $petItem['id'], 'list' => $petItem['list']]);
+$do($zoo, 'buy', ['uid' => $champ, 'id' => $petItem['id'], 'list' => $petItem['list']]);
+$do($zoo, 'new_campaign', ['mode' => 'enduring']);
+$do($zoo, 'rehire', ['uid' => $champ, 'leader' => true]);
+$animal = $zoo['fighters'][1];
+check(count($zoo['veterans']) === 5 && count($zoo['fighters']) === 2 && $animal['owner'] === $champ && $refuses($zoo, 'remove_fighter', ['uid' => $animal['uid']], 'tel quel')
+    && $gangs->evaluate($zoo)['veterans'][0]['cost'] === $gangs->rating($zoo), 'Animal : revient avec son propriétaire, coût compris');
+
 echo "\nNECROMUNDA : {$passed} PASS / {$failed} FAIL\n";
 exit($failed > 0 ? 1 : 0);
