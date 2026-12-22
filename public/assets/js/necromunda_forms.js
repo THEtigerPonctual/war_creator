@@ -53,11 +53,13 @@ export function equipForm(state, uid, shop) {
         <h4>${fighter ? 'Équipement porté' : 'Dans la réserve'}</h4>
         ${owned.length ? `<ul class="rows">${owned.map(o => {
             const item = state.items[`${o.list}/${o.id}`];
-            const ammo = open ? (item.upgrades || []).filter(u => !o.upgrades.includes(u.id) || gang.phase === 'creation').map(u =>
+            // Pendant une refondation, un vétéran garde ce qu'il possédait déjà.
+            const locked = gang.phase === 'creation' && fighter?.veteran && !o.fresh;
+            const ammo = open && !locked ? (item.upgrades || []).filter(u => !o.upgrades.includes(u.id) || gang.phase === 'creation').map(u =>
                 button('upgrade', `${o.upgrades.includes(u.id) ? '✓' : '➕'} ${esc(u.name)} (${u.cost})`, { cls: o.upgrades.includes(u.id) ? 'btn-accent' : 'btn-ghost', data: { item: o.uid, id: u.id } })).join('') : '';
-            const removable = open && (gang.phase === 'creation' || !fighter);
+            const removable = open && !locked && (gang.phase === 'creation' || !fighter);
             return `<li><div class="split"><strong>${esc(item.name + upgradeNames(item, o))}</strong>
-                <span class="actions">${open ? `<select data-change="move" data-item="${o.uid}" aria-label="Confier ${esc(item.name)} à">${option('', 'Confier à…', true)}${targets.map(([id, name]) => option(id, name)).join('')}</select>` : ''}
+                <span class="actions">${open && !locked ? `<select data-change="move" data-item="${o.uid}" aria-label="Confier ${esc(item.name)} à">${option('', 'Confier à…', true)}${targets.map(([id, name]) => option(id, name)).join('')}</select>` : ''}
                 ${removable ? button('sell', gang.phase === 'creation' ? 'Retirer' : 'Vendre', { cls: 'btn-danger-outline', data: { item: o.uid } }) : ''}</span></div>
                 ${ammo ? `<div class="actions">${ammo}</div>` : ''}</li>`;
         }).join('')}</ul>` : '<p class="empty">Rien pour l\'instant.</p>'}
@@ -89,7 +91,8 @@ export function editForm(state, uid) {
     const type = state.items[`type/${uid}`];
     const row = ev.fighters[uid];
     const creation = gang.phase === 'creation';
-    const open = creation || !!gang.market;
+    const fixed = creation && f.veteran;
+    const open = !fixed && (creation || !!gang.market);
     const attrs = key => `data-change="fighter" data-uid="${uid}" data-key="${key}"`;
     const blank = value => value ? '' : option('', 'À choisir', true, true);
     const mutable = gang.gang_id === 'outcast' && gang.settings.affiliation === 'mutant' && !f.custom && !f.subtypes.includes('Pet');
@@ -97,16 +100,16 @@ export function editForm(state, uid) {
         button(act, `${chosen.includes(o.id) ? '✓' : '➕'} ${esc(o.label || o.name)} (${o.cost})`, { cls: chosen.includes(o.id) ? 'btn-accent' : 'btn-ghost', data: { uid, id: o.id } })).join('')}</div>` : '';
     return `<div class="form-grid">
         ${field('Nom', `<input type="text" maxlength="80" ${attrs('name')} value="${esc(f.name)}">`)}
-        ${f.subtypes.includes('Specialist') ? field('Spécialisation', `<select ${attrs('specialization')}${creation || !f.specialization ? '' : ' disabled'}>${blank(f.specialization)}${rules.specializations.map(s => option(s.id, `${s.fr} : ${skillLabel(state, s.skill)}`, s.id === f.specialization)).join('')}</select>`) : ''}
-        ${row.start_skills.length ? field('Compétence de départ', `<select ${attrs('start_skill')}>${blank(f.start_skill)}${row.start_skills.map(s => option(s, skillLabel(state, s), s === f.start_skill)).join('')}</select>`) : ''}
+        ${f.subtypes.includes('Specialist') ? field('Spécialisation', `<select ${attrs('specialization')}${(creation && !fixed) || !f.specialization ? '' : ' disabled'}>${blank(f.specialization)}${rules.specializations.map(s => option(s.id, `${s.fr} : ${skillLabel(state, s.skill)}`, s.id === f.specialization)).join('')}</select>`) : ''}
+        ${row.start_skills.length && !fixed ? field('Compétence de départ', `<select ${attrs('start_skill')}>${blank(f.start_skill)}${row.start_skills.map(s => option(s, skillLabel(state, s), s === f.start_skill)).join('')}</select>`) : ''}
         ${type.profiles && open ? field('Profil', `<select ${attrs('profile')}>${type.profiles.map((p, i) => option(i, `${i + 1} : ${Object.entries(p).map(([k, v]) => `${k} ${v}`).join(', ')}`, i === f.profile)).join('')}</select>`) : ''}
         ${type.access_by_archetype && open ? field('Archétype', `<select ${attrs('archetype')}>${Object.entries(rules.archetypes).map(([id, name]) => option(id, name, id === f.archetype)).join('')}</select>`) : ''}
         ${type.legacies && open ? field('Héritage de Maison', `<select ${attrs('legacy')}>${type.legacies.map(id => option(id, gangMeta(state, id).name, id === f.legacy)).join('')}</select>`) : ''}
-        ${f.subtypes.includes('Pet') ? field('Propriétaire', `<select ${attrs('owner')}>${byUid(gang, f.owner) ? '' : option('', 'Aucun', true, true)}${gang.fighters.filter(o => !o.subtypes.includes('Pet')).map(o => option(o.uid, o.name, o.uid === f.owner)).join('')}</select>`) : ''}
+        ${f.subtypes.includes('Pet') && !fixed ? field('Propriétaire', `<select ${attrs('owner')}>${byUid(gang, f.owner) ? '' : option('', 'Aucun', true, true)}${gang.fighters.filter(o => !o.subtypes.includes('Pet')).map(o => option(o.uid, o.name, o.uid === f.owner)).join('')}</select>`) : ''}
         ${field('Notes', `<textarea rows="3" maxlength="1000" ${attrs('notes')}>${esc(f.notes)}</textarea>`)}
     </div>
-    ${toggles('Options', 'toggle-option', type.options, f.options)}
-    ${mutable ? toggles('Mutations', 'toggle-mutation', state.catalog.mutations, f.mutations) : ''}
+    ${fixed ? '<p class="muted">Ce vétéran revient tel quel. Son équipement et ses choix pourront changer pendant les après-cycles.</p>' : toggles('Options', 'toggle-option', type.options, f.options)}
+    ${mutable && !fixed ? toggles('Mutations', 'toggle-mutation', state.catalog.mutations, f.mutations) : ''}
     <p class="muted">Listes primaires : ${esc(row.access.primary.map(s => setName(state, s)).join(', ') || 'aucune')}. Secondaires : ${esc(row.access.secondary.map(s => setName(state, s)).join(', ') || 'aucune')}.</p>`;
 }
 
@@ -114,14 +117,18 @@ export function editForm(state, uid) {
 
 export function startForm(state) {
     const { settings } = state.gang;
-    return `<form data-form="start"><p>Les ${num(state.ev.credits)} crédits restants rejoignent la réserve. Le gang commence avec ${state.gang.gang_id === 'spyre_hunting' ? 'son Camp de base' : 'sa Colonie'} et un second territoire.</p>
-        <div class="form-grid">
-        ${field('Nom de la campagne', `<input type="text" name="campaign_name" maxlength="120" value="${esc(settings.campaign_name)}">`)}
-        ${field('Second territoire', `<select name="territory">${option('random', 'Tirer au sort (D66)')}${territoryOptions(state)}</select>`)}
-        ${field('Cycles d\'Occupation', `<input type="number" name="occupation_cycles" min="1" max="20" value="${settings.occupation_cycles}">`)}
-        ${field('Cycles de Conquête', `<input type="number" name="takeover_cycles" min="1" max="20" value="${settings.takeover_cycles}">`)}
-        </div><div class="toolbar"><button type="submit" class="btn btn-gold">Lancer la campagne</button></div></form>`;
+    const left = state.ev.veterans.filter(v => !v.hired).length;
+    return `<form data-form="start">${left ? `<p><b>${left} vétéran${left > 1 ? 's' : ''}</b> non repris ${left > 1 ? 'quitteront' : 'quittera'} le gang et ${left > 1 ? 'entreront' : 'entrera'} au mémorial.</p>` : ''}<p>Les ${num(state.ev.credits)} crédits restants rejoignent la réserve. Le gang commence avec ${state.gang.gang_id === 'spyre_hunting' ? 'son Camp de base' : 'sa Colonie'} et un second territoire.</p>
+        ${startFields(state, settings.campaign_name)}
+        <div class="toolbar"><button type="submit" class="btn btn-gold">Lancer la campagne</button></div></form>`;
 }
+
+const startFields = (state, name) => `<div class="form-grid">
+        ${field('Nom de la campagne', `<input type="text" name="campaign_name" maxlength="120" value="${esc(name)}">`)}
+        ${field('Second territoire', `<select name="territory">${option('random', 'Tirer au sort (D66)')}${territoryOptions(state)}</select>`)}
+        ${field('Cycles d\'Occupation', `<input type="number" name="occupation_cycles" min="1" max="20" value="${state.gang.settings.occupation_cycles}">`)}
+        ${field('Cycles de Conquête', `<input type="number" name="takeover_cycles" min="1" max="20" value="${state.gang.settings.takeover_cycles}">`)}
+        </div>`;
 
 const territoryOptions = (state, keep = () => true) => state.rules.territories.filter(t => !t.fixed && keep(t)).map(t => option(t.id, `${t.name} (${t.fr})`)).join('');
 
@@ -356,4 +363,40 @@ export function adjustForm(state) {
         ${field('État du combattant', `<select name="status">${option('', 'Inchangé')}${Object.entries(STATUS).map(([id, l]) => option(id, l)).join('')}</select>`)}
         ${field('Raison', '<input type="text" name="reason" maxlength="160">')}
         </div><div class="toolbar"><button type="submit" class="btn btn-gold">Enregistrer</button></div></form>`;
+}
+
+// ------------------------------------------------------------------ Campagne suivante
+
+/** Fin de campagne : Triomphes, bonus, et façon de repartir. */
+export function nextCampaignForm(state) {
+    const { rules, campaign, ev } = state;
+    const budget = rules.creation.budget;
+    const mode = (value, title, text, checked) => `<label class="mode"><input type="radio" name="mode" value="${value}" data-change="next-mode"${checked ? ' checked' : ''}>
+        <span><strong>${title}</strong><small>${text}</small></span></label>`;
+    return `<form data-form="next-campaign">
+        <p>L'historique, le mémorial et le bilan de cette campagne restent attachés au gang. Territoires, tactiques, réputation et totaux repartent de zéro.</p>
+        <fieldset class="modes"><legend>Comment repartir</legend>
+            ${mode('enduring', 'Refonder le gang (règle officielle)', `Le chef se retire et un vétéran le remplace. Vous reprenez les anciens à leur valeur, dans un budget de ${num(budget)} crédits. La réserve et les crédits restants sont perdus.`, true)}
+            ${mode('keep', 'Garder tout le gang (règle maison)', `Chef, combattants, réserve et crédits sont conservés, soit ${num(ev.wealth)} de richesse. À convenir avec les autres joueurs.`, false)}
+        </fieldset>
+        <fieldset class="modes"><legend>Triomphes remportés</legend><div class="form-grid">
+            ${rules.triumphs.map(t => check(`name="triumphs" value="${t.id}" data-change="next-triumph"`, `${esc(t.name)} <span class="muted">${esc(t.fr)}</span>`)).join('')}</div></fieldset>
+        <div data-bonus hidden>${field('Bonus pour la prochaine campagne (un seul)', '<select name="bonus"></select>')}</div>
+        <div data-start hidden>${startFields(state, '')}</div>
+        ${campaign ? `${check('name="copy"', `Laisser ce gang dans « ${esc(campaign.name)} » et continuer avec une copie`, true)}
+            <p class="muted">Son classement final y reste intact. La copie est libre de rejoindre une autre campagne partagée.</p>` : ''}
+        <div class="toolbar"><button type="submit" class="btn btn-gold">Passer à la nouvelle campagne</button></div></form>`;
+}
+
+/** Seul un Triomphe coché peut donner son bonus. */
+export function bonusOptions(state, won, chosen) {
+    return option('', 'Aucun') + state.rules.triumphs.filter(t => won.includes(t.id)).map(t => option(t.id, `${t.name} : ${t.bonus}`, t.id === chosen)).join('');
+}
+
+export function legacyForm(state) {
+    const { gang, rules } = state;
+    const max = rules.next_campaign.xp_each;
+    return `<form data-form="legacy"><p>Répartissez jusqu'à ${gang.carry.xp} XP entre les vétérans, ${max} au plus chacun. La répartition se fait en une seule fois.</p>
+        <div class="form-grid">${gang.fighters.filter(f => f.veteran).map(f => field(esc(f.name), `<input type="number" name="${f.uid}" min="0" max="${max}" value="0" inputmode="numeric">`)).join('')}</div>
+        <div class="toolbar"><button type="submit" class="btn btn-gold">Donner l'XP</button></div></form>`;
 }
