@@ -39,6 +39,7 @@ class NecromundaCampaign
             'move' => $this->move($gang, $p),
             'start_campaign' => $this->startCampaign($gang, $p),
             'battle' => $this->battle($gang, $p),
+            'fighter_reports' => $this->fighterReports($gang, $p),
             'cycle' => $this->cycle($gang, $p),
             'close_cycle' => $this->closeCycle($gang),
             'advance' => $this->advance($gang, $p),
@@ -366,16 +367,37 @@ class NecromundaCampaign
 
     private function battle(array &$gang, array $p): string
     {
+        $this->requireBattlePhase($gang);
+        $result = (string)($p['result'] ?? '');
+        if (!in_array($result, ['win', 'loss', 'draw'], true)) {
+            throw new RuntimeException('Indiquez le résultat de la bataille.', 400);
+        }
+        $reports = $this->participants($gang, $p);
+        $this->checkpoint($gang, 'Bataille contre ' . (NecromundaGang::text($p['opponent'] ?? '', 80) ?: 'un gang rival'));
+        $kills = 0;
+        foreach ($reports as $uid => $report) {
+            $kills += $this->fighterReport($gang, (string)$uid, $report, !empty($p['held_field']));
+        }
+        $this->battleOutcome($gang, $p, $result, $kills);
+        $scenario = NecromundaGang::text($p['scenario'] ?? '', 90);
+        $title = $gang['checkpoint']['label'] . ($scenario !== '' ? " ({$scenario})" : '');
+        $this->log($gang, 'battle', $title, $result);
+        return ['win' => 'Victoire enregistrée.', 'loss' => 'Défaite enregistrée.', 'draw' => 'Égalité enregistrée.'][$result];
+    }
+
+    private function requireBattlePhase(array $gang): void
+    {
         if (!in_array($gang['phase'], ['occupation', 'takeover'], true) && !($gang['phase'] === 'downtime' && $gang['settings']['free_edit'])) {
             throw new RuntimeException($gang['phase'] === 'downtime' ? 'C\'est la Trêve : aucun combat ce cycle.' : 'Lancez d\'abord la campagne.', 400);
         }
         if ($gang['market'] !== null) {
             throw new RuntimeException("Terminez l'après-cycle en cours avant de saisir une nouvelle bataille.", 400);
         }
-        $result = (string)($p['result'] ?? '');
-        if (!in_array($result, ['win', 'loss', 'draw'], true)) {
-            throw new RuntimeException('Indiquez le résultat de la bataille.', 400);
-        }
+    }
+
+    /** Rapports des combattants présents, par identifiant. */
+    private function participants(array $gang, array $p): array
+    {
         $reports = [];
         foreach (NecromundaGang::list($p['fighters'] ?? []) as $report) {
             $fighter = $gang['fighters'][$this->indexOf($gang, $report)];
@@ -387,14 +409,14 @@ class NecromundaCampaign
         if ($reports === []) {
             throw new RuntimeException('Cochez au moins un participant.', 400);
         }
-        $this->checkpoint($gang, 'Bataille contre ' . (NecromundaGang::text($p['opponent'] ?? '', 80) ?: 'un gang rival'));
+        return $reports;
+    }
+
+    /** Totaux, crédits, réputation et territoire d'une bataille, hors combattants. */
+    private function battleOutcome(array &$gang, array $p, string $result, int $kills): void
+    {
         $phase = $gang['phase'] === 'takeover' ? 'takeover' : 'occupation';
         $stake = $this->repo->territory((string)($p['stake'] ?? ''));
-
-        $kills = 0;
-        foreach ($reports as $uid => $report) {
-            $kills += $this->fighterReport($gang, (string)$uid, $report, !empty($p['held_field']));
-        }
         $gang['totals']['battles']++;
         $gang['totals'][['win' => 'wins', 'loss' => 'losses', 'draw' => 'draws'][$result]]++;
         $gang['totals']['ooa'] += $kills;
@@ -452,10 +474,96 @@ class NecromundaCampaign
         if (($notes = NecromundaGang::text($p['notes'] ?? '', 280)) !== '') {
             $this->lines[] = "Note : {$notes}";
         }
+    }
+
+    // ------------------------------------------------------------------ Bataille saisie par l'arbitre
+
+    /**
+     * Applique une bataille saisie par l'arbitre : tout sauf l'XP et les blessures, que le joueur note ensuite.
+     *
+     * @param int $ref numéro de la rencontre, qui relie la ligne d'historique à la campagne
+     * @return array{gang: array, delta: array} nouvel état et ce qu'il faudra retirer en cas d'annulation
+     */
+    public function applyArbiterBattle(array $rawGang, int $ref, array $p, bool $reported): array
+    {
+        $gang = $this->gangs->normalize($rawGang);
+        $this->requireBattlePhase($gang);
+        $before = $gang;
+        $this->lines = ['Bataille saisie par l\'arbitre de la campagne.'];
+        $kills = NecromundaGang::int($p['ooa'] ?? 0, 0, 99);
+        $this->battleOutcome($gang, $p, $p['result'], $kills);
         $scenario = NecromundaGang::text($p['scenario'] ?? '', 90);
-        $title = $gang['checkpoint']['label'] . ($scenario !== '' ? " ({$scenario})" : '');
-        $this->log($gang, 'battle', $title, $result);
-        return ['win' => 'Victoire enregistrée.', 'loss' => 'Défaite enregistrée.', 'draw' => 'Égalité enregistrée.'][$result];
+        $this->log($gang, 'battle', 'Bataille contre ' . $p['opponent'] . ($scenario !== '' ? " ({$scenario})" : ''), $p['result']);
+        $gang['log'][array_key_last($gang['log'])] += ['ref' => $ref, 'reported' => $reported];
+        // Annuler une étape antérieure effacerait cette bataille sans prévenir l'arbitre.
+        $gang['checkpoint'] = null;
+
+        $uids = static fn(array $g): array => array_column($g['territories'], 'id', 'uid');
+        return ['gang' => $this->gangs->normalize($gang), 'delta' => [
+            'credits' => $gang['credits'] - $before['credits'],
+            'reputation' => $gang['reputation'] - $before['reputation'],
+            'result' => $p['result'],
+            'ooa' => $kills,
+            'gained' => array_diff_key($uids($gang), $uids($before)),
+            'lost' => array_diff_key($uids($before), $uids($gang)),
+        ]];
+    }
+
+    /** @return array{gang: array, reported: bool, short: int} gang remis en état, XP déjà notée ou non, crédits déjà dépensés */
+    public function cancelArbiterBattle(array $rawGang, int $ref, array $delta): array
+    {
+        $gang = $this->gangs->normalize($rawGang);
+        foreach ($delta['gained'] as $uid => $id) {
+            $index = array_search($uid, array_column($gang['territories'], 'uid'), true);
+            if ($index === false) {
+                throw new RuntimeException("{$gang['name']} ne tient plus {$this->repo->territory($id)['name']}. Annulez d'abord la bataille qui le lui a fait perdre.", 409);
+            }
+            array_splice($gang['territories'], $index, 1);
+        }
+        foreach ($delta['lost'] as $uid => $id) {
+            $gang['territories'][] = ['uid' => $uid, 'id' => $id];
+        }
+        $short = max(0, $delta['credits'] - $gang['credits']);
+        $gang['credits'] = max(0, $gang['credits'] - $delta['credits']);
+        $gang['reputation'] = max(1, $gang['reputation'] - $delta['reputation']);
+        $totals = &$gang['totals'];
+        foreach (['battles' => 1, ['win' => 'wins', 'loss' => 'losses', 'draw' => 'draws'][$delta['result']] => 1, 'ooa' => $delta['ooa']] as $key => $n) {
+            $totals[$key] = max(0, $totals[$key] - $n);
+        }
+        unset($totals);
+        $reported = false;
+        foreach ($gang['log'] as $i => $entry) {
+            if (($entry['ref'] ?? 0) === $ref) {
+                $reported = $entry['reported'];
+                array_splice($gang['log'], $i, 1);
+                break;
+            }
+        }
+        $gang['checkpoint'] = null;
+        return ['gang' => $this->gangs->normalize($gang), 'reported' => $reported, 'short' => $short];
+    }
+
+    /** Le joueur note l'XP et les blessures d'une bataille déjà saisie par l'arbitre. */
+    private function fighterReports(array &$gang, array $p): string
+    {
+        $ref = (int)($p['ref'] ?? 0);
+        $index = null;
+        foreach ($gang['log'] as $i => $entry) {
+            if (($entry['ref'] ?? 0) === $ref && !$entry['reported']) {
+                $index = $i;
+            }
+        }
+        if ($index === null) {
+            throw new RuntimeException('Aucune bataille en attente de rapport.', 400);
+        }
+        $reports = $this->participants($gang, $p);
+        $this->checkpoint($gang, 'Rapport des combattants');
+        foreach ($reports as $uid => $report) {
+            $this->fighterReport($gang, (string)$uid, $report, !empty($p['held_field']));
+        }
+        $gang['log'][$index]['reported'] = true;
+        $gang['log'][$index]['lines'] = [...$gang['log'][$index]['lines'], ...$this->lines];
+        return 'Rapport des combattants enregistré.';
     }
 
     /** Expérience, blessures et mort d'un participant. Retourne ses ennemis mis Hors de Combat. */
