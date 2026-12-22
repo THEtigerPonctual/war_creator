@@ -86,6 +86,7 @@ jobs:
             --exclude='storage/rosters/*.json' \
             --exclude='storage/*.sqlite*' \
             --exclude='storage/sessions/' \
+            --exclude='storage/.mysql_ok' \
             ./ "${SSH_USER}@${SSH_HOST}:${REMOTE_DIR}/"
 
           ssh -o BatchMode=yes "${SSH_USER}@${SSH_HOST}" "chmod 755 ~/${REMOTE_DIR} ~/${REMOTE_DIR}/public && chmod 775 ~/${REMOTE_DIR}/storage ~/${REMOTE_DIR}/storage/rosters"
@@ -114,8 +115,26 @@ jobs:
               "$(esc "$DB_USER")" \
               "$(esc "$DB_PASS")" \
               "$ALLOW_REGISTRATION" \
-              | ssh -o BatchMode=yes "${SSH_USER}@${SSH_HOST}" "cat > ~/${REMOTE_DIR}/.env && chmod 600 ~/${REMOTE_DIR}/.env"
-            echo "Fichier .env de production synchronisé sur alwaysdata (chmod 600)."
+              | ssh -o BatchMode=yes "${SSH_USER}@${SSH_HOST}" "
+                  set -e
+                  cd ~/${REMOTE_DIR}
+                  mkdir -p storage/env_check
+                  umask 077
+                  cat > storage/env_check/.env
+                  if php scripts/check_db.php storage/env_check; then
+                    mv storage/env_check/.env .env
+                    touch storage/.mysql_ok
+                  else
+                    rm -f storage/env_check/.env
+                    # MySQL n'a encore jamais fonctionné : retour à SQLite, où sont les comptes
+                    if [ -f .env ] && [ ! -f storage/.mysql_ok ] && ! php scripts/check_db.php . > /dev/null; then
+                      rm -f .env
+                      echo '::warning::Configuration MySQL invalide retirée : le site utilise de nouveau SQLite.'
+                    fi
+                    exit 1
+                  fi
+                "
+            echo "Connexion MySQL vérifiée, fichier .env de production installé (chmod 600)."
           else
             echo "::notice::Secrets DB_HOST/DB_NAME/DB_USER/DB_PASS non définis dans GitHub Actions : le fichier .env existant sur alwaysdata est conservé tel quel."
           fi
