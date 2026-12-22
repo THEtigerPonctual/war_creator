@@ -31,7 +31,7 @@ class Mailer
         ]));
     }
 
-    private function send(string $to, string $subject, string $text): bool
+    public function send(string $to, string $subject, string $text): bool
     {
         // Essais en local : le message est écrit dans un fichier au lieu d'être envoyé
         $file = trim((string)$this->config->get('MAIL_FILE', ''));
