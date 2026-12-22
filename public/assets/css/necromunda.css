@@ -131,6 +131,8 @@ html:has(body.necro), body.necro { height: auto; min-height: 100%; }
     .necro { padding-bottom: 0; }
     .necro .topbar { position: static; }
     .necro .topbar-actions { order: 4; width: 100%; margin: 0; }
+    /* Hors d'un gang, il n'y a que le compte : il tient à côté du logo */
+    .necro .topbar-actions:has(> :only-child) { order: 2; width: auto; margin-left: auto; }
     .necro .btn, .necro :is(input:not([type="checkbox"]), select) { min-height: 44px; }
     .necro :is(input:not([type="checkbox"]), select, textarea) { font-size: 16px; }
     .necro .game-switch-btn { flex: 1; }
