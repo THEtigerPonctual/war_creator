@@ -75,6 +75,7 @@ try {
 }
 
 $is40kPrint = (($army['game_system'] ?? ($eval['game_system'] ?? 'wfb')) === 'w40k');
+$isV10Print = ($eval['edition_id'] ?? '') === 'w40k_v10';
 $slotOrder = $is40kPrint ? [
     'hq' => ['label' => 'QG / Personnages', 'is_char' => true, 'color' => '#9e2121'],
     'troops' => ['label' => 'Troupes / Ligne', 'is_char' => false, 'color' => '#1f6b3a'],
@@ -708,13 +709,21 @@ function formatSlotWeightTag(string $slot, array $weights): string
                         <table class="stat-table">
                             <thead>
                                 <tr>
-                                    <th>Profil</th><th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th><th>Svg</th>
+                                    <th>Profil</th><?php foreach ($isV10Print ? ['M', 'E', 'Svg', 'PV', 'Cd', 'CO'] : ['M', 'CC', 'CT', 'F', 'E', 'PV', 'I', 'A', 'Cd', 'Svg'] as $col): ?><th><?= $col ?></th><?php endforeach; ?>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php foreach ($allProfiles as $p): ?>
                                     <tr>
                                         <td><strong><?= h($p['name'] ?? '') ?></strong></td>
+                                        <?php if ($isV10Print): ?>
+                                        <td><?= h($p['M_v10'] ?? '-') ?></td>
+                                        <td><?= h($p['E_v10'] ?? '-') ?></td>
+                                        <td><?= h(($p['Svg_v10'] ?? '-') . (!empty($p['Inv_v10']) ? ' / ' . $p['Inv_v10'] . ' Inv' : '')) ?></td>
+                                        <td><?= h($p['PV_v10'] ?? '-') ?></td>
+                                        <td><?= h($p['Cd_v10'] ?? '-') ?></td>
+                                        <td><?= h($p['CO_v10'] ?? '-') ?></td>
+                                        <?php else: ?>
                                         <td><?= h($p['M'] ?? '-') ?></td>
                                         <td><?= h($p['CC'] ?? '-') ?></td>
                                         <td><?= h($p['CT'] ?? '-') ?></td>
@@ -725,6 +734,7 @@ function formatSlotWeightTag(string $slot, array $weights): string
                                         <td><?= h($p['A'] ?? '-') ?></td>
                                         <td><?= h($p['Cd'] ?? '-') ?></td>
                                         <td><?= h(($p['Svg'] ?: '-') . (!empty($p['Inv']) ? ' / ' . $p['Inv'] . (str_ends_with((string)$p['Inv'], '+') ? ' Inv' : '+ Inv') : '')) ?></td>
+                                        <?php endif; ?>
                                     </tr>
                                 <?php endforeach; ?>
                             </tbody>

@@ -1676,8 +1676,8 @@
                 }
             ],
             "default_equipment": [
-                "6 Giant Rats each pack",
-                "Packmaster each pack"
+                "6 Rats Géants par meute",
+                "1 Maître de Meute par meute"
             ],
             "option_groups": [],
             "command_group": [],
@@ -1765,7 +1765,7 @@
                 }
             ],
             "default_equipment": [
-                "Packmaster each pack",
+                "1 Maître de Meute par meute",
                 "Rat Ogre"
             ],
             "option_groups": [],

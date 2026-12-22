@@ -95,13 +95,19 @@ class Database
         return $this->config;
     }
 
-    public function ensureSchema(): void
+    public function ensureSchema(bool $force = false): void
     {
-        if ($this->migrated) {
+        if ($this->migrated && !$force) {
             return;
         }
         $pdo = $this->pdo ?? $this->pdo();
         $this->migrated = true;
+
+        // L'empreinte de ce fichier sert de version : toute modification du schéma relance la migration
+        $version = (string)md5_file(__FILE__);
+        if (!$force && $this->getMeta('schema_version') === $version) {
+            return;
+        }
 
         if ($this->driver === 'mysql') {
             $pdo->exec("
@@ -401,6 +407,27 @@ class Database
             $this->ensureColumnSqlite($pdo, 'rosters', 'edition_id', "TEXT NOT NULL DEFAULT 'wfb_v6'");
             $this->ensureColumnSqlite($pdo, 'rosters', 'custom_rules_json', "TEXT NULL");
         }
+
+        $pdo->exec('CREATE TABLE IF NOT EXISTS app_meta (meta_key VARCHAR(64) NOT NULL PRIMARY KEY, meta_value VARCHAR(190) NOT NULL)');
+        $this->setMeta('schema_version', $version);
+    }
+
+    public function getMeta(string $key): ?string
+    {
+        try {
+            $stmt = $this->pdo()->prepare('SELECT meta_value FROM app_meta WHERE meta_key = ?');
+            $stmt->execute([$key]);
+            $value = $stmt->fetchColumn();
+            return $value === false ? null : (string)$value;
+        } catch (PDOException) {
+            return null; // table absente : base neuve ou antérieure à app_meta
+        }
+    }
+
+    public function setMeta(string $key, string $value): void
+    {
+        // REPLACE INTO est accepté par MySQL et par SQLite
+        $this->pdo()->prepare('REPLACE INTO app_meta (meta_key, meta_value) VALUES (?, ?)')->execute([$key, $value]);
     }
 
     private function ensureColumnMysql(PDO $pdo, string $table, string $column, string $definition): void

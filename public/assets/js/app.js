@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge } from './unit_editor.js';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, unitCostLabel } from './unit_editor.js?v=8.2';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js';
+} from './modals.js?v=8.2';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js';
+} from './features.js?v=8.2';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,12 +22,12 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js';
+} from './battle_tools.js?v=8.2';
 import {
     openAuthModal,
     openAccountModal
-} from './auth_ui.js';
-import { openRulesEditorModal } from './rules_ui.js';
+} from './auth_ui.js?v=8.2';
+import { openRulesEditorModal } from './rules_ui.js?v=8.2';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 
@@ -239,10 +239,10 @@ async function init() {
         state.dbDriver = boot.db_driver || null;
         state.gameSystems = boot.game_systems || [];
         state.editions = boot.editions || [];
-        state.rules = boot.rules;
-        state.rulesBySystem = boot.rules_by_system || { wfb: boot.rules };
+        state.rules = boot.rules_by_system.wfb;
+        state.rulesBySystem = boot.rules_by_system;
         state.armiesIndex = boot.armies || [];
-        state.armiesBySystem = boot.armies_by_system || {
+        state.armiesBySystem = {
             wfb: state.armiesIndex.filter(a => (a.game_system || 'wfb') === 'wfb'),
             w40k: state.armiesIndex.filter(a => a.game_system === 'w40k')
         };
@@ -1070,7 +1070,7 @@ function renderCatalog() {
             if (!hay.includes(q)) return false;
         }
         return true;
-    });
+    }).map(u => unitForEdition(u, state.roster.edition_id));
 
     if (units.length === 0) {
         listEl.innerHTML = `<div class="empty-state">Aucune unité dans ce filtre. ${filter === 'mercenary' ? '(Cette armée interdit les Mercenaires.)' : (filter === 'special_char' ? '' : `(Activez « ${is40k ? 'Héros Épiques' : 'Perso. Spéciaux'} » pour voir les héros nommés.)`)}</div>`;
@@ -1086,9 +1086,7 @@ function renderCatalog() {
 
     listEl.innerHTML = mercBannerHtml + units.map(u => {
         const effSlot = effectiveCatalogSlot(u);
-        const costStr = u.variable_size
-            ? `${u.model_cost} pts/fig (${u.min_size}+)`
-            : `${u.base_cost} pts`;
+        const costStr = unitCostLabel(u);
         const p = u.profiles?.[0];
         const is2for1 = Object.values(u.slot_weights || {}).some(v => v === 0.5);
         const multiSlotBadge = formatSlotWeightsBadge(effSlot, u.slot_weights);
@@ -1099,7 +1097,7 @@ function renderCatalog() {
                 statsHtml = `<div class="mini-stats mini-stats-6">
                     <span><small>M</small><b>${escapeHtml(p.M_v10 || p.M)}</b></span>
                     <span><small>E</small><b>${escapeHtml(p.E_v10 || p.E)}</b></span>
-                    <span><small>Svg</small><b>${escapeHtml((p.Svg_v10 || p.Svg || '-') + ((p.Inv_v10 || p.Inv) ? '/' + (p.Inv_v10 || p.Inv) + 'i' : ''))}</b></span>
+                    <span><small>Svg</small><b>${escapeHtml((p.Svg_v10 || '-') + (p.Inv_v10 ? '/' + p.Inv_v10 + 'i' : ''))}</b></span>
                     <span><small>PV</small><b>${escapeHtml(p.PV_v10 || p.PV)}</b></span>
                     <span><small>Cd</small><b>${escapeHtml(p.Cd_v10 || p.Cd)}</b></span>
                     <span><small>CO</small><b>${escapeHtml(p.CO_v10 || '1')}</b></span>
@@ -1148,8 +1146,8 @@ function renderCatalog() {
 }
 
 function addUnitToRoster(unitId) {
-    const def = state.army?.units?.find(u => u.id === unitId)
-        || (state.mercenaries || []).find(u => u.id === unitId);
+    const def = unitForEdition(state.army?.units?.find(u => u.id === unitId)
+        || (state.mercenaries || []).find(u => u.id === unitId), state.roster.edition_id);
     if (!def) return;
 
     pushUndoSnapshot();

@@ -3154,7 +3154,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Orc boss",
+                            "name": "Chef Orque",
                             "M": "4",
                             "CC": "4",
                             "CT": "3",
@@ -3346,7 +3346,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Goblin Boss",
+                            "name": "Chef Gobelin",
                             "M": "4",
                             "CC": "2",
                             "CT": "3",
@@ -3517,7 +3517,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Goblin Boss",
+                            "name": "Chef Gobelin",
                             "M": "4",
                             "CC": "2",
                             "CT": "3",
@@ -3721,7 +3721,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Night Goblin Champion",
+                            "name": "Champion Gobelin de la Nuit",
                             "M": "4",
                             "CC": "2",
                             "CT": "3",
@@ -3901,7 +3901,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Orc boss",
+                            "name": "Chef Orque",
                             "M": "4",
                             "CC": "4",
                             "CT": "3",
@@ -4081,7 +4081,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Orc boss",
+                            "name": "Chef Orque",
                             "M": "4",
                             "CC": "4",
                             "CT": "3",
@@ -4288,7 +4288,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Orc boss",
+                            "name": "Chef Orque",
                             "M": "4",
                             "CC": "4",
                             "CT": "3",
@@ -4561,7 +4561,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Orc boss",
+                            "name": "Chef Orque",
                             "M": "4",
                             "CC": "4",
                             "CT": "3",
@@ -5052,7 +5052,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Orc boss",
+                            "name": "Chef Orque",
                             "M": "4",
                             "CC": "4",
                             "CT": "3",
@@ -5188,7 +5188,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Orc boss",
+                            "name": "Chef Orque",
                             "M": "4",
                             "CC": "4",
                             "CT": "3",
@@ -5478,7 +5478,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Black Orc Boss",
+                            "name": "Chef Orque Noir",
                             "M": "4",
                             "CC": "5",
                             "CT": "3",
@@ -5643,7 +5643,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Orc boss",
+                            "name": "Chef Orque",
                             "M": "4",
                             "CC": "4",
                             "CT": "3",
@@ -5779,7 +5779,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Orc boss",
+                            "name": "Chef Orque",
                             "M": "4",
                             "CC": "4",
                             "CT": "3",

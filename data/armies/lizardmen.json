@@ -1516,7 +1516,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Saurus Warrior Champion",
+                            "name": "Champion des Guerriers Saurus",
                             "M": "4",
                             "CC": "3",
                             "CT": "0",
@@ -1875,7 +1875,7 @@
                     "dispel_dice": 0,
                     "profiles": [
                         {
-                            "name": "Cold One Rider Champion",
+                            "name": "Champion des Chevaucheurs de Sang-Froid",
                             "M": "4",
                             "CC": "4",
                             "CT": "0",

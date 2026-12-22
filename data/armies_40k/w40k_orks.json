@@ -93,7 +93,7 @@
                     "M_v10": "6\"",
                     "E_v10": "5",
                     "Svg_v10": "4+",
-                    "Inv_v10": "",
+                    "Inv_v10": "5+",
                     "PV_v10": "6",
                     "Cd_v10": "6+",
                     "CO_v10": "1"
@@ -125,7 +125,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 5
                         }
                     ]
                 }
@@ -147,7 +148,13 @@
             "allowed_magic_categories": [
                 "enhancements"
             ],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 75
+                }
+            ]
         },
         {
             "id": "ork_weirdboy",
@@ -222,7 +229,13 @@
             "allowed_magic_categories": [
                 "enhancements"
             ],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 65
+                }
+            ]
         },
         {
             "id": "ork_ghazghkull",
@@ -297,7 +310,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 235
+                }
+            ]
         },
         {
             "id": "ork_boyz",
@@ -370,7 +389,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         },
                         {
                             "id": "ork_bigshoota",
@@ -382,7 +402,8 @@
                             "casting_dice": 0,
                             "dispel_dice": 0,
                             "profiles": [],
-                            "banner_allowance": 0
+                            "banner_allowance": 0,
+                            "cost_v10": 0
                         }
                     ]
                 }
@@ -411,7 +432,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 10,
+                    "cost": 80
+                },
+                {
+                    "models": 20,
+                    "cost": 170
+                }
+            ]
         },
         {
             "id": "ork_gretchin",
@@ -485,7 +516,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 10,
+                    "cost": 40
+                },
+                {
+                    "models": 20,
+                    "cost": 80
+                }
+            ]
         },
         {
             "id": "ork_meganobz",
@@ -560,7 +601,25 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 2,
+                    "cost": 65
+                },
+                {
+                    "models": 3,
+                    "cost": 95
+                },
+                {
+                    "models": 5,
+                    "cost": 160
+                },
+                {
+                    "models": 6,
+                    "cost": 190
+                }
+            ]
         },
         {
             "id": "ork_deffkoptas",
@@ -602,7 +661,7 @@
                     "M_v10": "12\"",
                     "E_v10": "6",
                     "Svg_v10": "4+",
-                    "Inv_v10": "",
+                    "Inv_v10": "6+",
                     "PV_v10": "4",
                     "Cd_v10": "7+",
                     "CO_v10": "2"
@@ -634,7 +693,17 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 3,
+                    "cost": 80
+                },
+                {
+                    "models": 6,
+                    "cost": 160
+                }
+            ]
         },
         {
             "id": "ork_battlewagon",
@@ -660,23 +729,23 @@
             "variable_size": false,
             "profiles": [
                 {
-                    "name": "Chariot de Guerre",
+                    "name": "Chariot de Guerre (Bl. 14/12/10)",
                     "M": "10\"",
-                    "CC": "3",
+                    "CC": "-",
                     "CT": "2",
-                    "F": "8",
-                    "E": "9",
-                    "PV": "16",
+                    "F": "-",
+                    "E": "-",
+                    "PV": "-",
                     "I": "-",
                     "A": "-",
-                    "Cd": "8",
-                    "Svg": "3+",
+                    "Cd": "-",
+                    "Svg": "",
                     "Inv": "",
                     "PU": "1",
                     "M_v10": "10\"",
-                    "E_v10": "12",
+                    "E_v10": "10",
                     "Svg_v10": "3+",
-                    "Inv_v10": "",
+                    "Inv_v10": "6+",
                     "PV_v10": "16",
                     "Cd_v10": "7+",
                     "CO_v10": "5"
@@ -709,7 +778,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 160
+                }
+            ]
         },
         {
             "id": "ork_trukk",
@@ -739,19 +814,19 @@
                     "M": "12\"",
                     "CC": "-",
                     "CT": "2",
-                    "F": "6",
-                    "E": "7",
-                    "PV": "10",
+                    "F": "-",
+                    "E": "-",
+                    "PV": "-",
                     "I": "-",
                     "A": "-",
-                    "Cd": "7",
-                    "Svg": "4+",
+                    "Cd": "-",
+                    "Svg": "",
                     "Inv": "",
                     "PU": "1",
                     "M_v10": "12\"",
                     "E_v10": "8",
                     "Svg_v10": "4+",
-                    "Inv_v10": "",
+                    "Inv_v10": "6+",
                     "PV_v10": "10",
                     "Cd_v10": "7+",
                     "CO_v10": "2"
@@ -785,7 +860,13 @@
             "bsb_cost": 0,
             "magic_allowance": 0,
             "allowed_magic_categories": [],
-            "unit_banner_allowance": 0
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 70
+                }
+            ]
         }
     ]
 }

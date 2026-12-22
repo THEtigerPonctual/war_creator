@@ -213,7 +213,7 @@ $armies = [
                 'id' => 'sm_calgar', 'name' => 'Marneus Calgar (Maître des Ultramarines)', 'name_en' => 'Marneus Calgar', 'slot' => 'hq',
                 'is_special_character' => true, 'base_cost' => 185,
                 'profiles' => [p40k('Marneus Calgar', '6"', '6', '5', '4', '6', '4', '5', '4', '10', '2+', '4+', '1', '6"', '6', '6', '6+')],
-                'default_equipment' => ["Armure d'Antilochus", "Gantelets d'Ultramar", "2× Gardes d'Honneur Victrix"],
+                'default_equipment' => ["Armure d'Antilochus", "Gantelets d'Ultramar"],
                 'rules' => [['name' => 'Maître Tacticien', 'description' => "Génère +1 Point de Commandement au début de votre phase de Commandement."]],
             ]),
             u40k([
@@ -381,7 +381,7 @@ $armies = [
             ]),
             u40k([
                 'id' => 'am_kasrkin', 'name' => 'Troupes de Choc Kasrkin', 'name_en' => 'Kasrkin', 'slot' => 'elites',
-                'model_cost' => 11, 'min_size' => 10, 'max_size' => 10, 'variable_size' => false, 'base_cost' => 110,
+                'min_size' => 10, 'max_size' => 10, 'variable_size' => false, 'base_cost' => 110,
                 'profiles' => [p40k('Kasrkin', '6"', '3', '4', '3', '3', '1', '3', '1', '8', '4+', '', '1', '6"', '3', '1', '7+')],
                 'default_equipment' => ['Armure carapace (4+)', 'Fusil radiant laser', 'Mine à fusion'],
                 'option_groups' => [['name' => 'Armes spéciales', 'max' => 2, 'options' => [opt('am_k_plasma', '2× Fusils à plasma', 15), opt('am_k_volley', '2× Fusils radiants à salve', 10)]]],
@@ -638,7 +638,7 @@ $armies = [
         ],
         'lore_access' => ['w40k_runes_of_fate'],
         'magic_items' => [
-            rel('eld_phoenix_gem', 'Gemme du Phénix', 25, "Le porteur ressuscite à 1 PV sur 2+ la première fois qu'il est détruit."),
+            rel('eld_phoenix_gem', 'Gemme du Phénix', 35, "Le porteur ressuscite à 1 PV sur 2+ la première fois qu'il est détruit."),
             rel('eld_readers_runes', 'Liseur des Runes', 20, "Modifie un dé du Destin en 6 naturel à chaque tour."),
         ],
         'units' => [
@@ -983,6 +983,157 @@ $armies = [
         ],
     ],
 ];
+
+/**
+ * Données V10 propres à chaque fiche (source : export Wahapedia wh40k10ed, décembre 2026).
+ *  - points  : [figurines => coût] (paliers officiels du Munitorum Field Manual)
+ *  - profile : corrections du profil V10 (le profil V4/V5 n'est pas touché)
+ *  - options : écart de points en V10 ; toute option absente est gratuite en V10
+ */
+$v10Data = [
+    // Aeldari
+    'eld_farseer' => ['points' => [1 => 70], 'options' => ['eld_skyrunner' => 10]],
+    'eld_autarch' => ['points' => [1 => 85]],
+    'eld_eldrad' => ['points' => [1 => 120], 'profile' => ['E_v10' => '4']],
+    'eld_guardians' => ['points' => [10 => 100]],
+    'eld_banshees' => ['points' => [5 => 95, 10 => 190]],
+    'eld_wraithguard' => ['points' => [5 => 160], 'profile' => ['M_v10' => '6"', 'E_v10' => '6', 'Cd_v10' => '8+']],
+    'eld_windriders' => ['points' => [3 => 80, 6 => 160], 'profile' => ['Svg_v10' => '4+', 'Inv_v10' => '6+']],
+    'eld_fire_prism' => ['points' => [1 => 150]],
+    'eld_wave_serpent' => ['points' => [1 => 125]],
+    // Astra Militarum
+    'am_command_squad' => ['points' => [1 => 65]],
+    'am_commissar' => ['points' => [1 => 30], 'profile' => ['Inv_v10' => '5+']],
+    'am_psyker' => ['points' => [1 => 60]],
+    'am_leontus' => ['points' => [1 => 130]],
+    'am_cadians' => ['points' => [10 => 65, 20 => 120]],
+    'am_kasrkin' => ['points' => [10 => 110]],
+    'am_sentinels' => ['points' => [1 => 65, 2 => 130]],
+    'am_leman_russ' => ['points' => [1 => 185], 'options' => ['am_lr_demo' => 5, 'am_lr_exec' => -15, 'am_lr_vanq' => -40]],
+    'am_basilisk' => ['points' => [1 => 140]],
+    'am_chimera' => ['points' => [1 => 85]],
+    // Space Marines du Chaos
+    'csm_lord' => ['points' => [1 => 90]],
+    'csm_sorcerer' => ['points' => [1 => 60]],
+    'csm_abaddon' => ['points' => [1 => 270]],
+    'csm_legionaries' => ['points' => [5 => 90, 10 => 170]],
+    'csm_cultists' => ['points' => [10 => 50, 20 => 100]],
+    'csm_terminators' => ['points' => [5 => 180, 10 => 360]],
+    'csm_raptors' => ['points' => [5 => 110, 10 => 210]],
+    'csm_obliterators' => ['points' => [2 => 160]],
+    'csm_forgefiend' => ['points' => [1 => 170]],
+    'csm_rhino' => ['points' => [1 => 75]],
+    // Nécrons
+    'nec_overlord' => ['points' => [1 => 85]],
+    'nec_technomancer' => ['points' => [1 => 80]],
+    'nec_imotekh' => ['points' => [1 => 100]],
+    'nec_warriors' => ['points' => [10 => 90, 20 => 200]],
+    'nec_immortals' => ['points' => [5 => 70, 10 => 150]],
+    'nec_wraiths' => ['points' => [3 => 110, 6 => 220]],
+    'nec_doomsday_ark' => ['points' => [1 => 200]],
+    'nec_monolith' => ['points' => [1 => 400]],
+    // Orks
+    'ork_warboss' => ['points' => [1 => 75], 'profile' => ['Inv_v10' => '5+'], 'options' => ['ork_mega' => 5]],
+    'ork_weirdboy' => ['points' => [1 => 65]],
+    'ork_ghazghkull' => ['points' => [1 => 235]],
+    'ork_boyz' => ['points' => [10 => 80, 20 => 170]],
+    'ork_gretchin' => ['points' => [10 => 40, 20 => 80]],
+    'ork_meganobz' => ['points' => [2 => 65, 3 => 95, 5 => 160, 6 => 190]],
+    'ork_deffkoptas' => ['points' => [3 => 80, 6 => 160], 'profile' => ['Inv_v10' => '6+']],
+    'ork_battlewagon' => ['points' => [1 => 160], 'profile' => ['E_v10' => '10', 'Inv_v10' => '6+']],
+    'ork_trukk' => ['points' => [1 => 70], 'profile' => ['Inv_v10' => '6+']],
+    // Space Marines
+    'sm_captain' => ['points' => [1 => 80], 'options' => ['sm_jump_pack' => -5, 'sm_tda' => 15]],
+    'sm_librarian' => ['points' => [1 => 65], 'options' => ['sm_lib_tda' => 10, 'sm_lib_jp' => 10]],
+    'sm_chaplain' => ['points' => [1 => 60], 'options' => ['sm_chap_jp' => 15, 'sm_chap_bike' => 15]],
+    'sm_calgar' => ['points' => [1 => 140]],
+    'sm_intercessors' => ['points' => [5 => 80, 10 => 160]],
+    'sm_assault_intercessors' => ['points' => [5 => 75, 10 => 150]],
+    'sm_terminators' => ['points' => [5 => 170, 10 => 340]],
+    'sm_dreadnought' => ['points' => [1 => 205]],
+    'sm_outriders' => ['points' => [3 => 80, 6 => 160], 'options' => ['sm_atv' => 60]],
+    'sm_devastators' => ['points' => [5 => 120, 10 => 200]],
+    'sm_predator' => ['points' => [1 => 140], 'options' => ['sm_pred_las' => -5]],
+    'sm_land_raider' => ['points' => [1 => 220]],
+    'sm_rhino' => ['points' => [1 => 80]],
+    // Empire T'au
+    'tau_commander' => ['points' => [1 => 95], 'profile' => ['Inv_v10' => '']],
+    'tau_ethereal' => ['points' => [1 => 50]],
+    'tau_shadowsun' => ['points' => [1 => 100]],
+    'tau_breachers' => ['points' => [10 => 90]],
+    'tau_strike' => ['points' => [10 => 70]],
+    'tau_crisis' => ['points' => [3 => 200, 6 => 400], 'profile' => ['Inv_v10' => '']],
+    'tau_pathfinders' => ['points' => [10 => 90], 'profile' => ['Svg_v10' => '4+']],
+    'tau_broadside' => ['points' => [1 => 80, 2 => 170, 3 => 270]],
+    'tau_hammerhead' => ['points' => [1 => 145]],
+    'tau_devilfish' => ['points' => [1 => 85]],
+    // Tyranides
+    'tyr_hive_tyrant' => ['points' => [1 => 195], 'options' => ['tyr_wings' => -25]],
+    'tyr_swarmlord' => ['points' => [1 => 220]],
+    'tyr_termagants' => ['points' => [10 => 60, 20 => 120]],
+    'tyr_hormagaunts' => ['points' => [10 => 65, 20 => 130]],
+    'tyr_warriors' => ['points' => [3 => 75, 6 => 150]],
+    'tyr_zoanthropes' => ['points' => [3 => 100, 6 => 200]],
+    'tyr_gargoyles' => ['points' => [10 => 85, 20 => 170]],
+    'tyr_carnifex' => ['points' => [1 => 90, 2 => 180]],
+    'tyr_exocrine' => ['points' => [1 => 140]],
+];
+
+// En V4/V5 un véhicule n'a ni Endurance, ni PV, ni Commandement, ni sauvegarde : seul son Blindage compte.
+$classicWalkers = ['sm_dreadnought', 'am_sentinels', 'csm_forgefiend'];
+$classicArmour = [
+    'sm_dreadnought' => '12/12/10',
+    'csm_forgefiend' => '12/12/10',
+    'csm_rhino' => '11/11/10',
+    'nec_doomsday_ark' => '11/11/11',
+    'ork_battlewagon' => '14/12/10',
+];
+
+foreach ($armies as &$armyRef) {
+    foreach ($armyRef['units'] as &$unitRef) {
+        $uid = $unitRef['id'];
+        $data = $v10Data[$uid] ?? throw new RuntimeException("Données V10 manquantes : {$uid}");
+        foreach ($data['profile'] ?? [] as $field => $value) {
+            $unitRef['profiles'][0][$field] = $value;
+        }
+
+        $tiers = [];
+        foreach ($data['points'] as $models => $cost) {
+            $tiers[] = ['models' => $models, 'cost' => $cost];
+        }
+        $unitRef['points_v10'] = $tiers;
+
+        $knownOptions = [];
+        foreach ($unitRef['option_groups'] as &$groupRef) {
+            foreach ($groupRef['options'] as &$optionRef) {
+                $optionRef['cost_v10'] = $data['options'][$optionRef['id']] ?? 0;
+                $knownOptions[] = $optionRef['id'];
+            }
+            unset($optionRef);
+        }
+        unset($groupRef);
+        if (array_diff(array_keys($data['options'] ?? []), $knownOptions) !== []) {
+            throw new RuntimeException("Option V10 inconnue : {$uid}");
+        }
+
+        $isVehicle = $unitRef['is_war_machine'] || $unitRef['profiles'][0]['CC'] === '-';
+        if ($isVehicle) {
+            $blank = in_array($uid, $classicWalkers, true)
+                ? ['E', 'PV', 'Cd']
+                : ['CC', 'F', 'E', 'PV', 'I', 'A', 'Cd'];
+            foreach ($blank as $field) {
+                $unitRef['profiles'][0][$field] = '-';
+            }
+            $unitRef['profiles'][0]['Svg'] = '';
+            $unitRef['profiles'][0]['Inv'] = '';
+            if (isset($classicArmour[$uid])) {
+                $unitRef['profiles'][0]['name'] .= " (Bl. {$classicArmour[$uid]})";
+            }
+        }
+    }
+    unset($unitRef);
+}
+unset($armyRef);
 
 $index = [];
 foreach ($armies as $army) {
