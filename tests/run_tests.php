@@ -1847,6 +1847,63 @@ assertTrue(str_contains($errorsOf('w40k_space_marines', 'w40k_v8', 'brigade', $t
 $tauV2 = $rulesEngine->validate($repoSql->getArmy('w40k_tau_empire'), ['edition_id' => 'w40k_v2', 'entries' => []]);
 assertTrue(str_contains($tauV2['catalog_notice'], "pas encore de livre"), "40K V2 : signale que les Tau n'existaient pas encore");
 
+// Points et profils propres à chaque édition (data/unit_editions/)
+$unitEditionErrors = [];
+foreach (glob(dirname(__DIR__) . '/data/unit_editions/*.json') as $path) {
+    $edId = basename($path, '.json');
+    $sheet = json_decode((string)file_get_contents($path), true);
+    $known = [];
+    foreach ($repo->getArmiesIndex(explode('_', $edId)[0]) as $meta) {
+        foreach ($repo->getArmy($meta['id'])['units'] as $u) {
+            $known[$u['id']] = array_column(array_merge(...array_column($u['option_groups'] ?? [], 'options') ?: [[]]), 'id');
+        }
+    }
+    foreach ($sheet['units'] as $unitId => $own) {
+        $ok = isset($known[$unitId]) && in_array($own['sources'], [1, 2], true)
+            && $own['base_cost'] + $own['model_cost'] * $own['min_size'] > 0
+            && $own['min_size'] >= 1 && $own['max_size'] >= $own['min_size'] && $own['variable_size'] === ($own['max_size'] > $own['min_size'])
+            && array_diff(array_keys($own['option_costs'] ?? []), $known[$unitId]) === [];
+        if (!$ok) {
+            $unitEditionErrors[] = "{$edId}/{$unitId}";
+        }
+    }
+}
+assertTrue($unitEditionErrors === [], 'Points par édition : unités et options connues, tailles et coûts cohérents ' . implode(', ', $unitEditionErrors));
+$listOf = fn(string $armyId, string $edition, array $entries): array => $rulesEngine->validate($repoSql->getArmy($armyId), [
+    'edition_id' => $edition, 'points_limit' => 3000, 'allow_special_characters' => true,
+    'entries' => array_map(fn($e, $i) => ['uid' => "e{$i}", 'unit_id' => $e[0], 'size' => $e[1], 'options' => $e[2] ?? []], $entries, array_keys($entries)),
+]);
+$editionCosts = [
+    ['w40k_space_marines', 'w40k_v8', 'sm_terminators', 5, [], 165], ['w40k_space_marines', 'w40k_v9', 'sm_intercessors', 10, [], 180],
+    ['w40k_space_marines', 'w40k_v11', 'sm_intercessors', 10, [], 150], ['w40k_space_marines', 'w40k_v2', 'sm_terminators', 5, [], 325],
+    ['w40k_tau_empire', 'w40k_v9', 'tau_strike', 10, [], 80], ['w40k_necrons', 'w40k_v7', 'nec_warriors', 10, [], 130],
+    ['w40k_necrons', 'w40k_v11', 'nec_warriors', 11, [], 180], ['skaven', 'wfb_v8', 'skaven_clanrats', 45, [], 180],
+    ['empire', 'wfb_v8', 'empire_halberdiers', 20, [], 120],
+];
+$editionCostErrors = [];
+foreach ($editionCosts as [$armyId, $edId, $unitId, $size, $options, $expected]) {
+    $entry = $listOf($armyId, $edId, [[$unitId, $size, $options]])['entries'][0] ?? null;
+    if ($entry['costs']['total'] !== $expected) {
+        $editionCostErrors[] = "{$edId}/{$unitId} : {$entry['costs']['total']} au lieu de {$expected}";
+    }
+}
+assertTrue($editionCostErrors === [], 'Points par édition : coûts appliqués ' . implode(', ', $editionCostErrors));
+$rhinos = $listOf('w40k_space_marines', 'w40k_v11', array_fill(0, 4, ['sm_rhino', 1]));
+assertTrue($rhinos['total_points'] === 4 * 75 + 10, '40K V11 : le 4e Rhino coûte 10 points de plus');
+$items = $repoSql->getMagicItemsForArmy($repoSql->getArmy('w40k_space_marines'));
+assertTrue(
+    $items['sm_artificer_plate']['cost'] === 10 && $items['sm_artificer_plate']['cost_by_edition']['w40k_v11'] === 15
+    && $items['sm_honour_vehement']['absent_editions'] === ['w40k_v11'],
+    "40K : prix d'une Amélioration propre à la V11"
+);
+$mixed = $listOf('empire', 'wfb_v8', [['empire_halberdiers', 20], ['empire_0_1_reiksguard_on_foot_wd_310_uk', 10]]);
+assertTrue(
+    array_column($mixed['entries'], 'points_source') === ['confirmed', 'borrowed'] && str_contains($mixed['catalog_notice'], 'empruntés à Warhammer Battle V6')
+    && $listOf('empire', 'wfb_v8', [['empire_halberdiers', 20]])['catalog_notice'] === '' && $listOf('bretonnia', 'wfb_v8', [['bretonnia_men_at_arms', 10]])['catalog_notice'] === '',
+    "Points par édition : seules les unités empruntées sont signalées, un livre encore en vigueur ne l'est pas"
+);
+assertTrue(str_contains($errorsOf('w40k_astra_militarum', 'w40k_v8', 'standard', ['am_leontus']), "n'existe pas en"), "40K V8 : Leontus n'existait pas encore");
+
 // Coût recopié du livre par le joueur
 $costEntry = ['uid' => 'x', 'unit_id' => 'empire_swordsmen', 'size' => 20];
 $costOf = fn(array $extra): array => $rulesEngine->validate($empire, ['edition_id' => 'wfb_v4', 'points_limit' => 1000, 'entries' => \WarCreator\RosterInput::entries([$costEntry + $extra])]);

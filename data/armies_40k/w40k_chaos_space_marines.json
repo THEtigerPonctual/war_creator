@@ -35,7 +35,7 @@
             "name_en": "Talisman de Sang Ardent",
             "category": "enhancements",
             "category_fr": "Améliorations & Reliques",
-            "cost": 20,
+            "cost": 15,
             "common": false,
             "multiple_allowed": false,
             "description": "+D3 Force et +D3 Attaques en mêlée (Khorne)."

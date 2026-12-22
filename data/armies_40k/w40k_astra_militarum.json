@@ -30,15 +30,26 @@
             "description": "L'Officier peut donner 1 Ordre supplémentaire par tour."
         },
         {
-            "id": "am_kurov_aquila",
-            "name": "Aquila de Kurov",
-            "name_en": "Aquila de Kurov",
+            "id": "am_drill_commander",
+            "name": "Maître d'Exercice",
+            "name_en": "Maître d'Exercice",
             "category": "enhancements",
             "category_fr": "Améliorations & Reliques",
-            "cost": 25,
+            "cost": 20,
             "common": false,
             "multiple_allowed": false,
-            "description": "Augmente de 1 PC le coût d'un Stratagème adverse ciblé."
+            "description": ""
+        },
+        {
+            "id": "am_reactive_command",
+            "name": "Commandement Réactif",
+            "name_en": "Commandement Réactif",
+            "category": "enhancements",
+            "category_fr": "Améliorations & Reliques",
+            "cost": 15,
+            "common": false,
+            "multiple_allowed": false,
+            "description": ""
         },
         {
             "id": "am_death_mask",

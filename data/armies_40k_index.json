@@ -36,7 +36,7 @@
         "emblem": "🎖️",
         "description": "Le Marteau de l'Empereur : des masses infinies de Gardes Impériaux soutenues par des ordres vocaux, des blindés Leman Russ et une artillerie écrasante.",
         "unit_count": 10,
-        "magic_item_count": 3,
+        "magic_item_count": 4,
         "counts": {
             "hq": 3,
             "troops": 1,
@@ -108,7 +108,7 @@
         "emblem": "🌙",
         "description": "Guerriers séculaires hyper-spécialisés, maîtres de la vitesse antigrav, de la prescience psychique et des Guerriers Aspects.",
         "unit_count": 9,
-        "magic_item_count": 2,
+        "magic_item_count": 4,
         "counts": {
             "hq": 2,
             "troops": 1,

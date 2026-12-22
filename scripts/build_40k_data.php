@@ -172,8 +172,8 @@ $armies = [
         'lore_access' => ['w40k_librarius'],
         'magic_items' => [
             rel('sm_honour_vehement', 'Honneur Véhément', 15, "+1 Attaque et +1 Force en mêlée (+2 en Doctrine d'Assaut)."),
-            rel('sm_bolter_discipline', 'Discipline du Bolter', 30, "L'unité du porteur obtient Touches Soutenues 1 sur ses armes de tir."),
-            rel('sm_artificer_plate', 'Armure de la Fierté Chapitrale', 20, "Sauvegarde 2+ et Insensible à la Douleur 5+."),
+            rel('sm_bolter_discipline', 'Discipline de Tir', 25, "L'unité du porteur obtient Touches Soutenues 1 sur ses armes de tir."),
+            rel('sm_artificer_plate', "Armure d'Artificier", 10, "Sauvegarde 2+ et Insensible à la Douleur 5+."),
             rel('sm_adept_codex', 'Adepte du Codex', 20, "Permet à l'unité du porteur de battre en retraite et de tirer/charger."),
         ],
         'units' => [
@@ -333,7 +333,8 @@ $armies = [
         'lore_access' => ['w40k_sanctic'],
         'magic_items' => [
             rel('am_grand_strategist', 'Grand Stratège', 15, "L'Officier peut donner 1 Ordre supplémentaire par tour."),
-            rel('am_kurov_aquila', 'Aquila de Kurov', 25, "Augmente de 1 PC le coût d'un Stratagème adverse ciblé."),
+            rel('am_drill_commander', "Maître d'Exercice", 20, ''),
+            rel('am_reactive_command', 'Commandement Réactif', 15, ''),
             rel('am_death_mask', "Masque Mortuaire d'Ollanius", 10, "Sauvegarde invulnérable 4+ et conserve le contrôle d'objectif même ébranlé."),
         ],
         'units' => [
@@ -444,7 +445,7 @@ $armies = [
         'lore_access' => ['w40k_dark_hereticus'],
         'magic_items' => [
             rel('csm_eye_tzeentch', 'Œil de Tzeentch', 15, "Génère +1 PC sur un test de Pacte Sombre réussi."),
-            rel('csm_talisman_blood', 'Talisman de Sang Ardent', 20, "+D3 Force et +D3 Attaques en mêlée (Khorne)."),
+            rel('csm_talisman_blood', 'Talisman de Sang Ardent', 15, "+D3 Force et +D3 Attaques en mêlée (Khorne)."),
             rel('csm_elixir', 'Élixir Enivrant', 15, "Confère Insensible à la Douleur 5+ au porteur (Slaanesh)."),
         ],
         'units' => [
@@ -640,7 +641,9 @@ $armies = [
         'lore_access' => ['w40k_runes_of_fate'],
         'magic_items' => [
             rel('eld_phoenix_gem', 'Gemme du Phénix', 35, "Le porteur ressuscite à 1 PV sur 2+ la première fois qu'il est détruit."),
-            rel('eld_readers_runes', 'Liseur des Runes', 20, "Modifie un dé du Destin en 6 naturel à chaque tour."),
+            rel('eld_timeless_strategist', 'Stratège Intemporel', 15, ''),
+            rel('eld_gift_foresight', 'Don de Prescience', 15, ''),
+            rel('eld_psychic_destroyer', 'Destructeur Psychique', 30, ''),
         ],
         'units' => [
             u40k([
@@ -669,7 +672,7 @@ $armies = [
             ]),
             u40k([
                 'id' => 'eld_guardians', 'name' => 'Gardiens Défenseurs', 'name_en' => 'Guardian Defenders', 'slot' => 'troops',
-                'base_cost' => 100, 'min_size' => 10, 'max_size' => 10, 'variable_size' => false,
+                'base_cost' => 100, 'min_size' => 11, 'max_size' => 11, 'variable_size' => false,
                 'profiles' => [p40k('Gardien', '7"', '3', '4', '3', '3', '1', '4', '1', '8', '4+', '', '2', '7"', '3', '1', '7+')],
                 'default_equipment' => ['Catapulte shuriken', 'Plateforme d\'Arme Lourde (Lance Ardente incluse)'],
                 'rules' => [['name' => 'Défenseurs du Destin', 'description' => 'Génère 1 dé du Destin sur objectif contrôlé.']],
@@ -996,7 +999,7 @@ $v10Data = [
     'eld_farseer' => ['points' => [1 => 70], 'options' => ['eld_skyrunner' => 10]],
     'eld_autarch' => ['points' => [1 => 85]],
     'eld_eldrad' => ['points' => [1 => 120], 'profile' => ['E_v10' => '4']],
-    'eld_guardians' => ['points' => [10 => 100]],
+    'eld_guardians' => ['points' => [11 => 100]],
     'eld_banshees' => ['points' => [5 => 95, 10 => 190]],
     'eld_wraithguard' => ['points' => [5 => 160], 'profile' => ['M_v10' => '6"', 'E_v10' => '6', 'Cd_v10' => '8+']],
     'eld_windriders' => ['points' => [3 => 80, 6 => 160], 'profile' => ['Svg_v10' => '4+', 'Inv_v10' => '6+']],
@@ -1038,7 +1041,7 @@ $v10Data = [
     'ork_weirdboy' => ['points' => [1 => 65]],
     'ork_ghazghkull' => ['points' => [1 => 235]],
     'ork_boyz' => ['points' => [10 => 80, 20 => 170]],
-    'ork_gretchin' => ['points' => [10 => 40, 20 => 80]],
+    'ork_gretchin' => ['points' => [11 => 40, 22 => 80]],
     'ork_meganobz' => ['points' => [2 => 65, 3 => 95, 5 => 160, 6 => 190]],
     'ork_deffkoptas' => ['points' => [3 => 80, 6 => 160], 'profile' => ['Inv_v10' => '6+']],
     'ork_battlewagon' => ['points' => [1 => 160], 'profile' => ['E_v10' => '10', 'Inv_v10' => '6+']],

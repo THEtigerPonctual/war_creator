@@ -1,5 +1,5 @@
-import { openModal, closeModal, showToast } from './modals.js?v=8.7';
-import { escapeHtml } from './unit_editor.js?v=8.7';
+import { openModal, closeModal, showToast } from './modals.js?v=8.8';
+import { escapeHtml } from './unit_editor.js?v=8.8';
 
 export function openRulesEditorModal({
     state,
