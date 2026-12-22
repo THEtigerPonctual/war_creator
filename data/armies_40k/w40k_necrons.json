@@ -3,7 +3,7 @@
     "game_system": "w40k",
     "name": "Nécrons (Dynasties Éveillées)",
     "name_en": "Necrons",
-    "book": "Codex : Nécrons",
+    "book": "Codex : Nécrons (V5 — 2011, V10 — 2023)",
     "year": 2023,
     "era_2003": false,
     "is_special_army": false,
@@ -57,7 +57,7 @@
             "max_per_army": null,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 85,
+            "base_cost": 90,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
@@ -65,17 +65,17 @@
             "profiles": [
                 {
                     "name": "Tétrarque",
-                    "M": "5\"",
-                    "CC": "5",
-                    "CT": "5",
+                    "M": "6\"",
+                    "CC": "4",
+                    "CT": "4",
                     "F": "5",
                     "E": "5",
                     "PV": "3",
                     "I": "2",
                     "A": "3",
                     "Cd": "10",
-                    "Svg": "2+",
-                    "Inv": "4+",
+                    "Svg": "3+",
+                    "Inv": "",
                     "PU": "1",
                     "M_v10": "5\"",
                     "E_v10": "5",
@@ -121,7 +121,190 @@
                     "models": 1,
                     "cost": 85
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Tétrarque Nécron",
+                "slot": "hq",
+                "slot_weights": {
+                    "hq": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Tétrarque Nécron",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "4",
+                        "F": "5",
+                        "E": "5",
+                        "PV": "3",
+                        "I": "2",
+                        "A": "3",
+                        "Cd": "10",
+                        "Svg": "3+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "5\"",
+                        "E_v10": "5",
+                        "Svg_v10": "2+",
+                        "Inv_v10": "4+",
+                        "PV_v10": "6",
+                        "Cd_v10": "6+",
+                        "CO_v10": "1"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Protocoles de Réanimation",
+                        "description": "Une figurine retirée comme perte se relève sur 5+ à la fin de la phase."
+                    }
+                ],
+                "default_equipment": [
+                    "Bâton de lumière"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Arme",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "nec_ov_gauntlet",
+                                "name": "Gantelet de feu",
+                                "name_en": "Gantelet de feu",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "nec_ov_void",
+                                "name": "Lame du vide",
+                                "name_en": "Lame du vide",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "nec_ov_warscythe",
+                                "name": "Fauchard",
+                                "name_en": "Fauchard",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Arcanes techniques",
+                        "max": 4,
+                        "options": [
+                            {
+                                "id": "nec_ov_scarabs",
+                                "name": "Scarabées Esclavagistes",
+                                "name_en": "Scarabées Esclavagistes",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "nec_ov_weave",
+                                "name": "Trame Sempiternelle (2+)",
+                                "name_en": "Trame Sempiternelle (2+)",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "nec_ov_orb",
+                                "name": "Orbe de Résurrection",
+                                "name_en": "Orbe de Résurrection",
+                                "cost": 30,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "nec_ov_shifter",
+                                "name": "Déphaseur (3+ Inv.)",
+                                "name_en": "Déphaseur (3+ Inv.)",
+                                "cost": 45,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Rang & Monture",
+                        "max": 2,
+                        "options": [
+                            {
+                                "id": "nec_ov_phaeron",
+                                "name": "Phaëron",
+                                "name_en": "Phaëron",
+                                "cost": 20,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "nec_ov_barge",
+                                "name": "Barge de Commandement (Bl. 11/11/11)",
+                                "name_en": "Barge de Commandement (Bl. 11/11/11)",
+                                "cost": 80,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "nec_technomancer",
@@ -140,7 +323,7 @@
             "max_per_army": null,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 85,
+            "base_cost": 25,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
@@ -148,14 +331,14 @@
             "profiles": [
                 {
                     "name": "Technomancien",
-                    "M": "10\"",
+                    "M": "6\"",
                     "CC": "4",
                     "CT": "4",
                     "F": "4",
                     "E": "4",
-                    "PV": "3",
+                    "PV": "1",
                     "I": "2",
-                    "A": "2",
+                    "A": "1",
                     "Cd": "10",
                     "Svg": "4+",
                     "Inv": "",
@@ -203,7 +386,134 @@
                     "models": 1,
                     "cost": 80
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Cryptek",
+                "slot": "hq",
+                "slot_weights": {
+                    "hq": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Cryptek",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "4",
+                        "F": "4",
+                        "E": "4",
+                        "PV": "1",
+                        "I": "2",
+                        "A": "1",
+                        "Cd": "10",
+                        "Svg": "4+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "10\"",
+                        "E_v10": "4",
+                        "Svg_v10": "4+",
+                        "Inv_v10": "",
+                        "PV_v10": "4",
+                        "Cd_v10": "6+",
+                        "CO_v10": "1"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Protocoles de Réanimation",
+                        "description": "Une figurine retirée comme perte se relève sur 5+ à la fin de la phase."
+                    },
+                    {
+                        "name": "Cour Royale",
+                        "description": "Dans le codex, il accompagne un Tétrarque et n'occupe pas de choix de QG à lui seul."
+                    }
+                ],
+                "default_equipment": [
+                    "Bâton de lumière"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Harbinger",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "nec_cr_despair",
+                                "name": "du Désespoir",
+                                "name_en": "du Désespoir",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "nec_cr_trans",
+                                "name": "de la Transmogrification",
+                                "name_en": "de la Transmogrification",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "nec_cr_destr",
+                                "name": "de la Destruction",
+                                "name_en": "de la Destruction",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "nec_cr_etern",
+                                "name": "de l'Éternité",
+                                "name_en": "de l'Éternité",
+                                "cost": 0,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "nec_cr_storm",
+                                "name": "de la Tempête",
+                                "name_en": "de la Tempête",
+                                "cost": 0,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "nec_imotekh",
@@ -222,7 +532,7 @@
             "max_per_army": 1,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 100,
+            "base_cost": 225,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
@@ -230,17 +540,17 @@
             "profiles": [
                 {
                     "name": "Imotekh",
-                    "M": "5\"",
-                    "CC": "6",
-                    "CT": "5",
+                    "M": "6\"",
+                    "CC": "4",
+                    "CT": "4",
                     "F": "5",
                     "E": "5",
-                    "PV": "4",
+                    "PV": "3",
                     "I": "2",
-                    "A": "4",
+                    "A": "3",
                     "Cd": "10",
                     "Svg": "2+",
-                    "Inv": "4+",
+                    "Inv": "3+",
                     "PU": "1",
                     "M_v10": "5\"",
                     "E_v10": "5",
@@ -283,7 +593,71 @@
                     "models": 1,
                     "cost": 100
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Imotekh le Seigneur des Tempêtes",
+                "slot": "hq",
+                "slot_weights": {
+                    "hq": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Imotekh le Seigneur des Tempêtes",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "4",
+                        "F": "5",
+                        "E": "5",
+                        "PV": "3",
+                        "I": "2",
+                        "A": "3",
+                        "Cd": "10",
+                        "Svg": "2+",
+                        "Inv": "3+",
+                        "PU": "1",
+                        "M_v10": "5\"",
+                        "E_v10": "5",
+                        "Svg_v10": "2+",
+                        "Inv_v10": "4+",
+                        "PV_v10": "6",
+                        "Cd_v10": "6+",
+                        "CO_v10": "1"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Protocoles de Réanimation",
+                        "description": "Une figurine retirée comme perte se relève sur 5+ à la fin de la phase."
+                    },
+                    {
+                        "name": "Seigneur de la Tempête",
+                        "description": "Impose le Combat Nocturne et frappe les ennemis de sa foudre tant que la nuit dure."
+                    }
+                ],
+                "default_equipment": [
+                    "Bâton du Destructeur",
+                    "Gantelet de feu",
+                    "Déphaseur (3+ Inv.)",
+                    "Phylactère",
+                    "Trame Sempiternelle"
+                ],
+                "option_groups": [],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "nec_warriors",
@@ -303,14 +677,14 @@
             "is_war_machine": false,
             "is_chariot": false,
             "base_cost": 0,
-            "model_cost": 10,
+            "model_cost": 13,
             "min_size": 10,
             "max_size": 20,
             "variable_size": true,
             "profiles": [
                 {
                     "name": "Guerrier Nécron",
-                    "M": "5\"",
+                    "M": "6\"",
                     "CC": "4",
                     "CT": "4",
                     "F": "4",
@@ -366,7 +740,63 @@
                     "models": 20,
                     "cost": 200
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Guerriers Nécrons",
+                "slot": "troops",
+                "slot_weights": {
+                    "troops": 1
+                },
+                "counts_toward_core": true,
+                "min_size": 5,
+                "max_size": 20,
+                "variable_size": true,
+                "profiles": [
+                    {
+                        "name": "Guerriers Nécrons",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "4",
+                        "F": "4",
+                        "E": "4",
+                        "PV": "1",
+                        "I": "2",
+                        "A": "1",
+                        "Cd": "10",
+                        "Svg": "4+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "5\"",
+                        "E_v10": "4",
+                        "Svg_v10": "4+",
+                        "Inv_v10": "",
+                        "PV_v10": "1",
+                        "Cd_v10": "7+",
+                        "CO_v10": "2"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Protocoles de Réanimation",
+                        "description": "Une figurine retirée comme perte se relève sur 5+ à la fin de la phase."
+                    }
+                ],
+                "default_equipment": [
+                    "Écorcheur à gauss"
+                ],
+                "option_groups": [],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "nec_immortals",
@@ -386,18 +816,18 @@
             "is_war_machine": false,
             "is_chariot": false,
             "base_cost": 0,
-            "model_cost": 15,
+            "model_cost": 17,
             "min_size": 5,
             "max_size": 10,
             "variable_size": true,
             "profiles": [
                 {
                     "name": "Immortel",
-                    "M": "5\"",
+                    "M": "6\"",
                     "CC": "4",
                     "CT": "4",
                     "F": "4",
-                    "E": "5",
+                    "E": "4",
                     "PV": "1",
                     "I": "2",
                     "A": "1",
@@ -449,7 +879,63 @@
                     "models": 10,
                     "cost": 150
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Immortels Nécrons",
+                "slot": "troops",
+                "slot_weights": {
+                    "troops": 1
+                },
+                "counts_toward_core": true,
+                "min_size": 5,
+                "max_size": 10,
+                "variable_size": true,
+                "profiles": [
+                    {
+                        "name": "Immortels Nécrons",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "4",
+                        "F": "4",
+                        "E": "4",
+                        "PV": "1",
+                        "I": "2",
+                        "A": "1",
+                        "Cd": "10",
+                        "Svg": "3+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "5\"",
+                        "E_v10": "5",
+                        "Svg_v10": "3+",
+                        "Inv_v10": "",
+                        "PV_v10": "1",
+                        "Cd_v10": "7+",
+                        "CO_v10": "2"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Protocoles de Réanimation",
+                        "description": "Une figurine retirée comme perte se relève sur 5+ à la fin de la phase."
+                    }
+                ],
+                "default_equipment": [
+                    "Éclateur à gauss ou carabine tesla"
+                ],
+                "option_groups": [],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "nec_wraiths",
@@ -469,24 +955,24 @@
             "is_war_machine": false,
             "is_chariot": false,
             "base_cost": 0,
-            "model_cost": 40,
+            "model_cost": 35,
             "min_size": 3,
             "max_size": 6,
             "variable_size": true,
             "profiles": [
                 {
                     "name": "Spectre Canoptek",
-                    "M": "10\"",
+                    "M": "12\"",
                     "CC": "4",
                     "CT": "4",
                     "F": "6",
-                    "E": "5",
-                    "PV": "3",
-                    "I": "4",
+                    "E": "4",
+                    "PV": "2",
+                    "I": "2",
                     "A": "3",
                     "Cd": "10",
                     "Svg": "3+",
-                    "Inv": "4+",
+                    "Inv": "3+",
                     "PU": "1",
                     "M_v10": "10\"",
                     "E_v10": "6",
@@ -533,7 +1019,107 @@
                     "models": 6,
                     "cost": 220
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Spectres Canopteks",
+                "slot": "fast_attack",
+                "slot_weights": {
+                    "fast_attack": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 6,
+                "variable_size": true,
+                "profiles": [
+                    {
+                        "name": "Spectres Canopteks",
+                        "M": "12\"",
+                        "CC": "4",
+                        "CT": "4",
+                        "F": "6",
+                        "E": "4",
+                        "PV": "2",
+                        "I": "2",
+                        "A": "3",
+                        "Cd": "10",
+                        "Svg": "3+",
+                        "Inv": "3+",
+                        "PU": "1",
+                        "M_v10": "10\"",
+                        "E_v10": "6",
+                        "Svg_v10": "3+",
+                        "Inv_v10": "4+",
+                        "PV_v10": "4",
+                        "Cd_v10": "8+",
+                        "CO_v10": "2"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Attaques Perforantes",
+                        "description": "Un 6 pour blesser ignore les sauvegardes d'armure. Sans Peur."
+                    }
+                ],
+                "default_equipment": [
+                    "Griffes spectrales",
+                    "Déphaseur (3+ Inv.)"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Équipement (tout l'escadron)",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "nec_wr_caster",
+                                "name": "Projecteurs de particules",
+                                "name_en": "Projecteurs de particules",
+                                "cost": 0,
+                                "cost_per_model": 5,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "nec_wr_coils",
+                                "name": "Fouets",
+                                "name_en": "Fouets",
+                                "cost": 0,
+                                "cost_per_model": 10,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "nec_wr_beamer",
+                                "name": "Rayonneurs transdimensionnels",
+                                "name_en": "Rayonneurs transdimensionnels",
+                                "cost": 0,
+                                "cost_per_model": 15,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "nec_doomsday_ark",
@@ -552,15 +1138,15 @@
             "max_per_army": null,
             "is_war_machine": true,
             "is_chariot": false,
-            "base_cost": 200,
+            "base_cost": 175,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
             "variable_size": false,
             "profiles": [
                 {
-                    "name": "Arche du Jugement (Bl. 11/11/11)",
-                    "M": "10\"",
+                    "name": "Arche du Jugement",
+                    "M": "12\"",
                     "CC": "-",
                     "CT": "4",
                     "F": "-",
@@ -613,7 +1199,68 @@
                     "models": 1,
                     "cost": 200
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Arche du Jugement Dernier",
+                "slot": "heavy_support",
+                "slot_weights": {
+                    "heavy_support": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Arche du Jugement Dernier (Bl. 11/11/11)",
+                        "M": "12\"",
+                        "CC": "-",
+                        "CT": "4",
+                        "F": "-",
+                        "E": "-",
+                        "PV": "-",
+                        "I": "-",
+                        "A": "-",
+                        "Cd": "-",
+                        "Svg": "",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "10\"",
+                        "E_v10": "9",
+                        "Svg_v10": "3+",
+                        "Inv_v10": "4+",
+                        "PV_v10": "14",
+                        "Cd_v10": "7+",
+                        "CO_v10": "5"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Bouclier Quantique",
+                        "description": "Blindage 13 à l'avant et sur les flancs jusqu'au premier tir qui le pénètre."
+                    },
+                    {
+                        "name": "Antigrav",
+                        "description": "Ignore les décors et les figurines pendant son déplacement."
+                    }
+                ],
+                "default_equipment": [
+                    "Canon apocalypse",
+                    "2× Batteries d'écorcheurs à gauss"
+                ],
+                "option_groups": [],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "nec_monolith",
@@ -632,15 +1279,15 @@
             "max_per_army": null,
             "is_war_machine": true,
             "is_chariot": false,
-            "base_cost": 375,
+            "base_cost": 200,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
             "variable_size": false,
             "profiles": [
                 {
-                    "name": "Monolithe (Bl. 14/14/14)",
-                    "M": "8\"",
+                    "name": "Monolithe",
+                    "M": "6\"",
                     "CC": "-",
                     "CT": "4",
                     "F": "-",
@@ -694,7 +1341,69 @@
                     "models": 1,
                     "cost": 400
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Monolithe Nécron",
+                "slot": "heavy_support",
+                "slot_weights": {
+                    "heavy_support": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Monolithe Nécron (Bl. 14/14/14)",
+                        "M": "6\"",
+                        "CC": "-",
+                        "CT": "4",
+                        "F": "-",
+                        "E": "-",
+                        "PV": "-",
+                        "I": "-",
+                        "A": "-",
+                        "Cd": "-",
+                        "Svg": "",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "8\"",
+                        "E_v10": "13",
+                        "Svg_v10": "2+",
+                        "Inv_v10": "",
+                        "PV_v10": "22",
+                        "Cd_v10": "7+",
+                        "CO_v10": "8"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Frappe en Profondeur",
+                        "description": "L'unité peut arriver de la réserve par téléportation ou par les airs."
+                    },
+                    {
+                        "name": "Lourd",
+                        "description": "Ne se déplace jamais de plus de 6 ps par tour."
+                    }
+                ],
+                "default_equipment": [
+                    "Matrice de particules",
+                    "4× Arcs à flux de gauss",
+                    "Portail d'Éternité"
+                ],
+                "option_groups": [],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         }
     ]
 }

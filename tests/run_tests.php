@@ -1690,7 +1690,7 @@ $smRoster = [
     'entries' => [
         ['uid' => 'hq1', 'unit_id' => 'sm_captain', 'size' => 1, 'is_general' => true, 'magic_items' => ['sm_honour_vehement']],
         ['uid' => 'tr1', 'unit_id' => 'sm_intercessors', 'size' => 10, 'options' => ['sm_plasma']],
-        ['uid' => 'tr2', 'unit_id' => 'sm_assault_intercessors', 'size' => 10],
+        ['uid' => 'tr2', 'unit_id' => 'sm_intercessors', 'size' => 10],
         ['uid' => 'el1', 'unit_id' => 'sm_terminators', 'size' => 5],
         ['uid' => 'hs1', 'unit_id' => 'sm_predator', 'size' => 1],
     ]
@@ -1734,11 +1734,31 @@ assertTrue(
 );
 assertTrue(
     $cost40k('w40k_space_marines', 'sm_intercessors', 5, 'w40k_v10', ['sm_plasma']) === 80
-    && $cost40k('w40k_space_marines', 'sm_intercessors', 5, 'w40k_v4', ['sm_plasma']) === 90
+    && $cost40k('w40k_space_marines', 'sm_intercessors', 5, 'w40k_v4', ['sm_plasma']) === 100
     && $cost40k('w40k_tyranids', 'tyr_hive_tyrant', 1, 'w40k_v10', ['tyr_wings']) === 170,
-    "40K V10 : équipement gratuit sauf écart officiel, V4/V5 inchangé"
+    "40K V10 : équipement gratuit sauf écart officiel, payant en V4/V5"
 );
-assertTrue($cost40k('w40k_astra_militarum', 'am_kasrkin', 10, 'w40k_v4') === 110, "40K : les Kasrkin ne sont plus comptés deux fois (110 pts, pas 220)");
+// Fiches V4/V5 : points des codex 2006 à 2011
+$codex = [
+    ['w40k_space_marines', 'sm_intercessors', 5, 90], ['w40k_space_marines', 'sm_assault_intercessors', 10, 190],
+    ['w40k_space_marines', 'sm_terminators', 5, 200], ['w40k_astra_militarum', 'am_kasrkin', 10, 165],
+    ['w40k_orks', 'ork_boyz', 30, 180], ['w40k_tyranids', 'tyr_carnifex', 1, 160],
+    ['w40k_aeldari', 'eld_wraithguard', 3, 105], ['w40k_necrons', 'nec_monolith', 1, 200],
+];
+$codexBad = array_filter($codex, fn($c) => $cost40k($c[0], $c[1], $c[2], 'w40k_v4') !== $c[3]);
+assertTrue($codexBad === [], "40K V4/V5 : points des codex appliqués (" . count($codex) . " unités)");
+$termV4 = CostCalculator::unitForEdition($repoSql->getUnitsById($smArmy)['sm_terminators'], 'w40k_v4');
+assertTrue($termV4['profiles'][0]['PV'] === '1' && $termV4['profiles'][0]['Inv'] === '5+', "40K V4/V5 : un Terminator a 1 PV et une invulnérable de 5+");
+$exocrine = $rulesEngine->validate($repoSql->getArmy('w40k_tyranids'), [
+    'edition_id' => 'w40k_v4', 'entries' => [['uid' => 'x', 'unit_id' => 'tyr_exocrine', 'size' => 1]],
+]);
+assertTrue(count(array_filter($exocrine['errors'], fn($e) => str_contains($e, "n'existe pas en"))) === 1, "40K V4/V5 : une unité réservée à la V10 est refusée");
+$genV4Ok = 0;
+foreach ($armies40k as $m40k) {
+    $gV4 = $genMulti->generate($repoSql->getArmy($m40k['id']), 1500, 'equilibree', 'standard', 'w40k_v4');
+    $genV4Ok += (int)($gV4['evaluation']['valid'] && $gV4['evaluation']['total_points'] <= 1500);
+}
+assertTrue($genV4Ok === 8, "Générateur Auto 40K V4/V5 : {$genV4Ok}/8 factions génèrent une liste valide");
 $oblits = $rulesEngine->validate($repoSql->getArmy('w40k_chaos_space_marines'), [
     'edition_id' => 'w40k_v10', 'entries' => [['uid' => 'x', 'unit_id' => 'csm_obliterators', 'size' => 4]],
 ]);

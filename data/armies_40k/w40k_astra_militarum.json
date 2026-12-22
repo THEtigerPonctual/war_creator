@@ -3,7 +3,7 @@
     "game_system": "w40k",
     "name": "Astra Militarum (Garde Impériale)",
     "name_en": "Astra Militarum",
-    "book": "Codex : Astra Militarum / Garde Impériale",
+    "book": "Codex : Garde Impériale (V5 — 2009), Astra Militarum (V10)",
     "year": 2023,
     "era_2003": false,
     "is_special_army": false,
@@ -70,7 +70,7 @@
             "max_per_army": null,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 65,
+            "base_cost": 50,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
@@ -84,11 +84,11 @@
                     "F": "3",
                     "E": "3",
                     "PV": "3",
-                    "I": "4",
+                    "I": "3",
                     "A": "3",
                     "Cd": "9",
                     "Svg": "5+",
-                    "Inv": "",
+                    "Inv": "5+",
                     "PU": "1",
                     "M_v10": "6\"",
                     "E_v10": "3",
@@ -167,7 +167,399 @@
                     "models": 1,
                     "cost": 65
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Escouade de Commandement de Compagnie",
+                "slot": "hq",
+                "slot_weights": {
+                    "hq": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Escouade de Commandement de Compagnie",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "4",
+                        "F": "3",
+                        "E": "3",
+                        "PV": "3",
+                        "I": "3",
+                        "A": "3",
+                        "Cd": "9",
+                        "Svg": "5+",
+                        "Inv": "5+",
+                        "PU": "1",
+                        "M_v10": "6\"",
+                        "E_v10": "3",
+                        "Svg_v10": "5+",
+                        "Inv_v10": "",
+                        "PV_v10": "3",
+                        "Cd_v10": "7+",
+                        "CO_v10": "1"
+                    },
+                    {
+                        "name": "Vétéran (×4)",
+                        "M": "6\"",
+                        "CC": "3",
+                        "CT": "4",
+                        "F": "3",
+                        "E": "3",
+                        "PV": "1",
+                        "I": "3",
+                        "A": "1",
+                        "Cd": "7",
+                        "Svg": "5+",
+                        "Inv": "",
+                        "PU": "1"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Officier Supérieur",
+                        "description": "Donne deux ordres par tour aux unités à 12 ps ou moins."
+                    }
+                ],
+                "default_equipment": [
+                    "Commandant (Champ réfracteur 5+ Inv.) + 4 Vétérans",
+                    "Armure pare-balles",
+                    "Fusils laser"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Arme du Commandant",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "am_cmd_pw",
+                                "name": "Arme énergétique",
+                                "name_en": "Arme énergétique",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_cmd_plasma",
+                                "name": "Pistolet à plasma",
+                                "name_en": "Pistolet à plasma",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_cmd_pf",
+                                "name": "Gantelet énergétique",
+                                "name_en": "Gantelet énergétique",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Spécialistes",
+                        "max": 3,
+                        "options": [
+                            {
+                                "id": "am_cmd_vox",
+                                "name": "Radio",
+                                "name_en": "Radio",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_cmd_std",
+                                "name": "Étendard régimentaire",
+                                "name_en": "Étendard régimentaire",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_cmd_medic",
+                                "name": "Médipack",
+                                "name_en": "Médipack",
+                                "cost": 30,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Arme spéciale n°1",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "am_cmd_flamer",
+                                "name": "Lance-flammes",
+                                "name_en": "Lance-flammes",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_cmd_gl",
+                                "name": "Lance-grenades",
+                                "name_en": "Lance-grenades",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_cmd_melta",
+                                "name": "Fuseur",
+                                "name_en": "Fuseur",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_cmd_pg",
+                                "name": "Fusil à plasma",
+                                "name_en": "Fusil à plasma",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Arme spéciale n°2",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "am_cmd_flamer_2",
+                                "name": "Lance-flammes",
+                                "name_en": "Lance-flammes",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_cmd_gl_2",
+                                "name": "Lance-grenades",
+                                "name_en": "Lance-grenades",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_cmd_melta_2",
+                                "name": "Fuseur",
+                                "name_en": "Fuseur",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_cmd_pg_2",
+                                "name": "Fusil à plasma",
+                                "name_en": "Fusil à plasma",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Arme spéciale n°3",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "am_cmd_flamer_3",
+                                "name": "Lance-flammes",
+                                "name_en": "Lance-flammes",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_cmd_gl_3",
+                                "name": "Lance-grenades",
+                                "name_en": "Lance-grenades",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_cmd_melta_3",
+                                "name": "Fuseur",
+                                "name_en": "Fuseur",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_cmd_pg_3",
+                                "name": "Fusil à plasma",
+                                "name_en": "Fusil à plasma",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Arme spéciale n°4",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "am_cmd_flamer_4",
+                                "name": "Lance-flammes",
+                                "name_en": "Lance-flammes",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_cmd_gl_4",
+                                "name": "Lance-grenades",
+                                "name_en": "Lance-grenades",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_cmd_melta_4",
+                                "name": "Fuseur",
+                                "name_en": "Fuseur",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_cmd_pg_4",
+                                "name": "Fusil à plasma",
+                                "name_en": "Fusil à plasma",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Équipement de l'escouade",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "am_cmd_carapace",
+                                "name": "Armure carapace (4+)",
+                                "name_en": "Armure carapace (4+)",
+                                "cost": 20,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "am_commissar",
@@ -186,7 +578,7 @@
             "max_per_army": null,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 35,
+            "base_cost": 70,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
@@ -195,16 +587,16 @@
                 {
                     "name": "Commissaire",
                     "M": "6\"",
-                    "CC": "4",
-                    "CT": "4",
+                    "CC": "5",
+                    "CT": "5",
                     "F": "3",
                     "E": "3",
                     "PV": "3",
-                    "I": "4",
+                    "I": "3",
                     "A": "3",
                     "Cd": "10",
                     "Svg": "5+",
-                    "Inv": "",
+                    "Inv": "5+",
                     "PU": "1",
                     "M_v10": "6\"",
                     "E_v10": "3",
@@ -249,7 +641,131 @@
                     "models": 1,
                     "cost": 30
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Seigneur Commissaire",
+                "slot": "hq",
+                "slot_weights": {
+                    "hq": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Seigneur Commissaire",
+                        "M": "6\"",
+                        "CC": "5",
+                        "CT": "5",
+                        "F": "3",
+                        "E": "3",
+                        "PV": "3",
+                        "I": "3",
+                        "A": "3",
+                        "Cd": "10",
+                        "Svg": "5+",
+                        "Inv": "5+",
+                        "PU": "1",
+                        "M_v10": "6\"",
+                        "E_v10": "3",
+                        "Svg_v10": "5+",
+                        "Inv_v10": "5+",
+                        "PV_v10": "3",
+                        "Cd_v10": "6+",
+                        "CO_v10": "1"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Aura de Discipline",
+                        "description": "Les unités amies à 6 ps ou moins peuvent utiliser son Commandement."
+                    },
+                    {
+                        "name": "Exécution Sommaire",
+                        "description": "Exécute un membre de l'unité pour relancer un test de moral raté."
+                    }
+                ],
+                "default_equipment": [
+                    "Armure pare-balles",
+                    "Pistolet bolter",
+                    "Arme de corps à corps",
+                    "Champ réfracteur (5+ Inv.)"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Armes",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "am_com_pw",
+                                "name": "Arme énergétique",
+                                "name_en": "Arme énergétique",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_com_pp",
+                                "name": "Pistolet à plasma",
+                                "name_en": "Pistolet à plasma",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_com_pf",
+                                "name": "Gantelet énergétique",
+                                "name_en": "Gantelet énergétique",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Armure",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "am_com_carapace",
+                                "name": "Armure carapace (4+)",
+                                "name_en": "Armure carapace (4+)",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "am_psyker",
@@ -268,7 +784,7 @@
             "max_per_army": null,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 60,
+            "base_cost": 70,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
@@ -277,16 +793,16 @@
                 {
                     "name": "Psyker Primaris",
                     "M": "6\"",
-                    "CC": "3",
-                    "CT": "3",
+                    "CC": "4",
+                    "CT": "4",
                     "F": "3",
                     "E": "3",
                     "PV": "2",
                     "I": "3",
-                    "A": "2",
+                    "A": "3",
                     "Cd": "9",
                     "Svg": "5+",
-                    "Inv": "",
+                    "Inv": "5+",
                     "PU": "1",
                     "M_v10": "6\"",
                     "E_v10": "3",
@@ -331,7 +847,61 @@
                     "models": 1,
                     "cost": 60
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Psyker Primaris",
+                "slot": "hq",
+                "slot_weights": {
+                    "hq": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Psyker Primaris",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "4",
+                        "F": "3",
+                        "E": "3",
+                        "PV": "2",
+                        "I": "3",
+                        "A": "3",
+                        "Cd": "9",
+                        "Svg": "5+",
+                        "Inv": "5+",
+                        "PU": "1",
+                        "M_v10": "6\"",
+                        "E_v10": "3",
+                        "Svg_v10": "5+",
+                        "Inv_v10": "",
+                        "PV_v10": "3",
+                        "Cd_v10": "7+",
+                        "CO_v10": "1"
+                    }
+                ],
+                "rules": [],
+                "default_equipment": [
+                    "Armure pare-balles",
+                    "Arme de force",
+                    "Pistolet laser",
+                    "Champ réfracteur (5+ Inv.)"
+                ],
+                "option_groups": [],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": true,
+                    "base_level": 1,
+                    "max_level": 1,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 1,
+                    "base_dispel_dice": 1
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "am_leontus",
@@ -350,7 +920,7 @@
             "max_per_army": 1,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 125,
+            "base_cost": 130,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
@@ -359,16 +929,16 @@
                 {
                     "name": "Leontus",
                     "M": "12\"",
-                    "CC": "5",
-                    "CT": "5",
-                    "F": "4",
-                    "E": "4",
-                    "PV": "6",
-                    "I": "5",
-                    "A": "5",
-                    "Cd": "10",
-                    "Svg": "3+",
-                    "Inv": "4+",
+                    "CC": "-",
+                    "CT": "-",
+                    "F": "-",
+                    "E": "-",
+                    "PV": "-",
+                    "I": "-",
+                    "A": "-",
+                    "Cd": "-",
+                    "Svg": "-",
+                    "Inv": "-",
                     "PU": "1",
                     "M_v10": "12\"",
                     "E_v10": "4",
@@ -412,6 +982,9 @@
                     "models": 1,
                     "cost": 130
                 }
+            ],
+            "editions": [
+                "w40k_v10"
             ]
         },
         {
@@ -431,8 +1004,8 @@
             "max_per_army": null,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 0,
-            "model_cost": 6,
+            "base_cost": 50,
+            "model_cost": 0,
             "min_size": 10,
             "max_size": 20,
             "variable_size": true,
@@ -573,7 +1146,167 @@
                     "models": 20,
                     "cost": 120
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Escouade d'Infanterie",
+                "slot": "troops",
+                "slot_weights": {
+                    "troops": 1
+                },
+                "counts_toward_core": true,
+                "min_size": 10,
+                "max_size": 10,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Escouade d'Infanterie",
+                        "M": "6\"",
+                        "CC": "3",
+                        "CT": "3",
+                        "F": "3",
+                        "E": "3",
+                        "PV": "1",
+                        "I": "3",
+                        "A": "1",
+                        "Cd": "7",
+                        "Svg": "5+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "6\"",
+                        "E_v10": "3",
+                        "Svg_v10": "5+",
+                        "Inv_v10": "",
+                        "PV_v10": "1",
+                        "Cd_v10": "7+",
+                        "CO_v10": "2"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Peloton d'Infanterie",
+                        "description": "Dans le codex, un choix de Troupes réunit une escouade de commandement (30 pts) et 2 à 5 de ces escouades. Ici, chaque escouade compte comme un choix."
+                    }
+                ],
+                "default_equipment": [
+                    "Fusil laser",
+                    "Armure pare-balles",
+                    "Grenades Frag"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Arme spéciale",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "am_flamer",
+                                "name": "Lance-flammes",
+                                "name_en": "Lance-flammes",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_gl",
+                                "name": "Lance-grenades",
+                                "name_en": "Lance-grenades",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_melta",
+                                "name": "Fuseur",
+                                "name_en": "Fuseur",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_plasma",
+                                "name": "Fusil à plasma",
+                                "name_en": "Fusil à plasma",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Équipement",
+                        "max": 2,
+                        "options": [
+                            {
+                                "id": "am_krak",
+                                "name": "Grenades antichars",
+                                "name_en": "Grenades antichars",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_sgt_pw",
+                                "name": "Arme énergétique du sergent",
+                                "name_en": "Arme énergétique du sergent",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [
+                    {
+                        "id": "am_csgt",
+                        "name": "Sergent (inclus)",
+                        "name_en": "Sergent (inclus)",
+                        "cost": 0,
+                        "included": true,
+                        "profiles": []
+                    },
+                    {
+                        "id": "am_vox",
+                        "name": "Radio",
+                        "name_en": "Radio",
+                        "cost": 5,
+                        "included": false,
+                        "profiles": []
+                    }
+                ],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "am_kasrkin",
@@ -592,8 +1325,8 @@
             "max_per_army": null,
             "is_war_machine": false,
             "is_chariot": false,
-            "base_cost": 110,
-            "model_cost": 0,
+            "base_cost": 5,
+            "model_cost": 16,
             "min_size": 10,
             "max_size": 10,
             "variable_size": false,
@@ -608,7 +1341,7 @@
                     "PV": "1",
                     "I": "3",
                     "A": "1",
-                    "Cd": "8",
+                    "Cd": "7",
                     "Svg": "4+",
                     "Inv": "",
                     "PU": "1",
@@ -687,7 +1420,184 @@
                     "models": 10,
                     "cost": 110
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Troupes de Choc (Kasrkin)",
+                "slot": "elites",
+                "slot_weights": {
+                    "elites": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 5,
+                "max_size": 10,
+                "variable_size": true,
+                "profiles": [
+                    {
+                        "name": "Troupes de Choc (Kasrkin)",
+                        "M": "6\"",
+                        "CC": "3",
+                        "CT": "4",
+                        "F": "3",
+                        "E": "3",
+                        "PV": "1",
+                        "I": "3",
+                        "A": "1",
+                        "Cd": "7",
+                        "Svg": "4+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "6\"",
+                        "E_v10": "3",
+                        "Svg_v10": "4+",
+                        "Inv_v10": "",
+                        "PV_v10": "1",
+                        "Cd_v10": "7+",
+                        "CO_v10": "1"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Opérations Spéciales",
+                        "description": "L'escouade choisit une mission : frappe en profondeur, infiltration ou assaut."
+                    }
+                ],
+                "default_equipment": [
+                    "Armure carapace (4+)",
+                    "Fusil radiant laser",
+                    "Pistolet radiant laser",
+                    "Grenades Frag & Antichars"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Arme spéciale n°1",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "am_k_flamer",
+                                "name": "Lance-flammes",
+                                "name_en": "Lance-flammes",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_k_gl",
+                                "name": "Lance-grenades",
+                                "name_en": "Lance-grenades",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_k_melta",
+                                "name": "Fuseur",
+                                "name_en": "Fuseur",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_k_plasma",
+                                "name": "Fusil à plasma",
+                                "name_en": "Fusil à plasma",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Arme spéciale n°2",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "am_k_flamer_2",
+                                "name": "Lance-flammes",
+                                "name_en": "Lance-flammes",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_k_gl_2",
+                                "name": "Lance-grenades",
+                                "name_en": "Lance-grenades",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_k_melta_2",
+                                "name": "Fuseur",
+                                "name_en": "Fuseur",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_k_plasma_2",
+                                "name": "Fusil à plasma",
+                                "name_en": "Fusil à plasma",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [
+                    {
+                        "id": "am_ksgt",
+                        "name": "Sergent (inclus)",
+                        "name_en": "Sergent (inclus)",
+                        "cost": 0,
+                        "included": true,
+                        "profiles": []
+                    }
+                ],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "am_sentinels",
@@ -707,21 +1617,21 @@
             "is_war_machine": true,
             "is_chariot": false,
             "base_cost": 0,
-            "model_cost": 65,
+            "model_cost": 55,
             "min_size": 1,
             "max_size": 3,
             "variable_size": true,
             "profiles": [
                 {
-                    "name": "Sentinelle (Bl. 12/10/10)",
-                    "M": "8\"",
+                    "name": "Sentinelle",
+                    "M": "6\"",
                     "CC": "3",
                     "CT": "3",
                     "F": "5",
                     "E": "-",
                     "PV": "-",
                     "I": "3",
-                    "A": "2",
+                    "A": "1",
                     "Cd": "-",
                     "Svg": "",
                     "Inv": "",
@@ -817,7 +1727,148 @@
                     "models": 2,
                     "cost": 130
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Escadron de Sentinelles Blindées",
+                "slot": "fast_attack",
+                "slot_weights": {
+                    "fast_attack": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 3,
+                "variable_size": true,
+                "profiles": [
+                    {
+                        "name": "Escadron de Sentinelles Blindées (Bl. 12/10/10)",
+                        "M": "6\"",
+                        "CC": "3",
+                        "CT": "3",
+                        "F": "5",
+                        "E": "-",
+                        "PV": "-",
+                        "I": "3",
+                        "A": "1",
+                        "Cd": "-",
+                        "Svg": "",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "8\"",
+                        "E_v10": "8",
+                        "Svg_v10": "2+",
+                        "Inv_v10": "",
+                        "PV_v10": "7",
+                        "Cd_v10": "7+",
+                        "CO_v10": "2"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Marcheur",
+                        "description": "Se déplace comme l'infanterie et combat en mêlée avec son Blindage."
+                    }
+                ],
+                "default_equipment": [
+                    "Multilaser"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Remplacer le multilaser (tout l'escadron)",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "am_sent_hf",
+                                "name": "Lance-flammes lourd",
+                                "name_en": "Lance-flammes lourd",
+                                "cost": 0,
+                                "cost_per_model": 5,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_sent_ac",
+                                "name": "Autocanon",
+                                "name_en": "Autocanon",
+                                "cost": 0,
+                                "cost_per_model": 5,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_sent_ml",
+                                "name": "Lance-missiles",
+                                "name_en": "Lance-missiles",
+                                "cost": 0,
+                                "cost_per_model": 10,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_sent_las",
+                                "name": "Canon laser",
+                                "name_en": "Canon laser",
+                                "cost": 0,
+                                "cost_per_model": 15,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_sent_pc",
+                                "name": "Canon à plasma",
+                                "name_en": "Canon à plasma",
+                                "cost": 0,
+                                "cost_per_model": 20,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Options véhicule",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "am_sent_hk",
+                                "name": "Missile Traqueur",
+                                "name_en": "Missile Traqueur",
+                                "cost": 0,
+                                "cost_per_model": 10,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "am_leman_russ",
@@ -836,15 +1887,15 @@
             "max_per_army": null,
             "is_war_machine": true,
             "is_chariot": false,
-            "base_cost": 170,
+            "base_cost": 150,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
             "variable_size": false,
             "profiles": [
                 {
-                    "name": "Leman Russ (Bl. 14/13/10)",
-                    "M": "10\"",
+                    "name": "Leman Russ",
+                    "M": "12\"",
                     "CC": "-",
                     "CT": "3",
                     "F": "-",
@@ -988,7 +2039,229 @@
                     "models": 1,
                     "cost": 185
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Char de Combat Leman Russ",
+                "slot": "heavy_support",
+                "slot_weights": {
+                    "heavy_support": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Char de Combat Leman Russ (Bl. 14/13/10)",
+                        "M": "12\"",
+                        "CC": "-",
+                        "CT": "3",
+                        "F": "-",
+                        "E": "-",
+                        "PV": "-",
+                        "I": "-",
+                        "A": "-",
+                        "Cd": "-",
+                        "Svg": "",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "10\"",
+                        "E_v10": "11",
+                        "Svg_v10": "2+",
+                        "Inv_v10": "",
+                        "PV_v10": "13",
+                        "Cd_v10": "7+",
+                        "CO_v10": "3"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Mastodonte",
+                        "description": "Peut tirer avec sa tourelle en plus de ses autres armes, mais ne se déplace pas à vitesse de manœuvre."
+                    }
+                ],
+                "default_equipment": [
+                    "Obusier de bataille",
+                    "Bolter lourd de coque",
+                    "Fumigènes",
+                    "Projecteur"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Variante",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "am_lr_exter",
+                                "name": "Exterminator",
+                                "name_en": "Exterminator",
+                                "cost": 0,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_lr_vanq",
+                                "name": "Vanquisher",
+                                "name_en": "Vanquisher",
+                                "cost": 5,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_lr_erad",
+                                "name": "Eradicator",
+                                "name_en": "Eradicator",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_lr_demo",
+                                "name": "Demolisher (arrière 11)",
+                                "name_en": "Demolisher (arrière 11)",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_lr_punisher",
+                                "name": "Punisher (arrière 11)",
+                                "name_en": "Punisher (arrière 11)",
+                                "cost": 30,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_lr_exec",
+                                "name": "Executioner (arrière 11)",
+                                "name_en": "Executioner (arrière 11)",
+                                "cost": 40,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Tourelles latérales",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "am_lr_hb",
+                                "name": "2× Bolters lourds",
+                                "name_en": "2× Bolters lourds",
+                                "cost": 20,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_lr_hf",
+                                "name": "2× Lance-flammes lourds",
+                                "name_en": "2× Lance-flammes lourds",
+                                "cost": 20,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_lr_mm",
+                                "name": "2× Multi-fuseurs",
+                                "name_en": "2× Multi-fuseurs",
+                                "cost": 30,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_lr_pc",
+                                "name": "2× Canons à plasma",
+                                "name_en": "2× Canons à plasma",
+                                "cost": 40,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Options véhicule",
+                        "max": 2,
+                        "options": [
+                            {
+                                "id": "am_lr_las",
+                                "name": "Canon laser de coque",
+                                "name_en": "Canon laser de coque",
+                                "cost": 15,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            },
+                            {
+                                "id": "am_lr_hk",
+                                "name": "Missile Traqueur",
+                                "name_en": "Missile Traqueur",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "am_basilisk",
@@ -1007,15 +2280,15 @@
             "max_per_army": null,
             "is_war_machine": true,
             "is_chariot": false,
-            "base_cost": 140,
+            "base_cost": 125,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
             "variable_size": false,
             "profiles": [
                 {
-                    "name": "Basilisk (Bl. 12/10/10)",
-                    "M": "10\"",
+                    "name": "Basilisk",
+                    "M": "12\"",
                     "CC": "-",
                     "CT": "3",
                     "F": "-",
@@ -1068,7 +2341,66 @@
                     "models": 1,
                     "cost": 140
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Basilisk",
+                "slot": "heavy_support",
+                "slot_weights": {
+                    "heavy_support": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Basilisk (Bl. 12/10/10)",
+                        "M": "12\"",
+                        "CC": "-",
+                        "CT": "3",
+                        "F": "-",
+                        "E": "-",
+                        "PV": "-",
+                        "I": "-",
+                        "A": "-",
+                        "Cd": "-",
+                        "Svg": "",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "10\"",
+                        "E_v10": "9",
+                        "Svg_v10": "3+",
+                        "Inv_v10": "",
+                        "PV_v10": "11",
+                        "Cd_v10": "7+",
+                        "CO_v10": "3"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Véhicule Découvert",
+                        "description": "Les tirs qui l'endommagent ajoutent +1 au jet de dégâts."
+                    }
+                ],
+                "default_equipment": [
+                    "Canon Séisme",
+                    "Bolter lourd de coque",
+                    "Fumigènes",
+                    "Projecteur"
+                ],
+                "option_groups": [],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         },
         {
             "id": "am_chimera",
@@ -1087,15 +2419,15 @@
             "max_per_army": null,
             "is_war_machine": true,
             "is_chariot": false,
-            "base_cost": 70,
+            "base_cost": 55,
             "model_cost": 0,
             "min_size": 1,
             "max_size": 1,
             "variable_size": false,
             "profiles": [
                 {
-                    "name": "Chimère (Bl. 12/10/10)",
-                    "M": "10\"",
+                    "name": "Chimère",
+                    "M": "12\"",
                     "CC": "-",
                     "CT": "3",
                     "F": "-",
@@ -1150,7 +2482,81 @@
                     "models": 1,
                     "cost": 85
                 }
-            ]
+            ],
+            "classic": {
+                "name": "Chimère",
+                "slot": "transport",
+                "slot_weights": {
+                    "transport": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Chimère (Bl. 12/10/10)",
+                        "M": "12\"",
+                        "CC": "-",
+                        "CT": "3",
+                        "F": "-",
+                        "E": "-",
+                        "PV": "-",
+                        "I": "-",
+                        "A": "-",
+                        "Cd": "-",
+                        "Svg": "",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "10\"",
+                        "E_v10": "9",
+                        "Svg_v10": "3+",
+                        "Inv_v10": "",
+                        "PV_v10": "11",
+                        "Cd_v10": "7+",
+                        "CO_v10": "2"
+                    }
+                ],
+                "rules": [],
+                "default_equipment": [
+                    "Multilaser",
+                    "Bolter lourd de coque",
+                    "Fumigènes",
+                    "Projecteur",
+                    "Transport 12"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Options véhicule",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "am_chim_hk",
+                                "name": "Missile Traqueur",
+                                "name_en": "Missile Traqueur",
+                                "cost": 10,
+                                "cost_per_model": 0,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
         }
     ]
 }
