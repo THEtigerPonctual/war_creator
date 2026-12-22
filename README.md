@@ -30,6 +30,15 @@ La page `public/necromunda.php` gère les gangs de **Necromunda Skirmish (éditi
 - **Code** : `src/NecromundaGang.php` (composition et coûts), `src/NecromundaCampaign.php` (actions), `src/NecromundaStore.php` (SQL), `src/NecromundaApi.php` (actions `necro_*`), données dans `data/necromunda/`.
 - **Limites** : les Suiveurs et mercenaires se saisissent comme combattants personnalisés ; les rituels du Chaos et les paliers de combinaison Spyrer ne sont pas automatisés. Profils et coûts viennent de [necromunda-digital](https://github.com/dmitrriykriv/necromunda-digital) ; les textes de règles ne sont pas reproduits.
 
+### Édition 2017 (Gang War)
+
+La page `public/necromunda2017.php` gère les gangs de l'édition 2017 : Cawdor, Delaque, Escher, Goliath et Van Saar, plus un gang libre où le joueur saisit profils et coûts (Orlock, par exemple).
+
+- **Séparation** : tables `necro17_gangs`, `necro17_campaigns` et `necro17_battles`, actions `necro17_*`. Un gang ou un code de campagne d'une édition est inconnu de l'autre.
+- **Code** : `src/Necromunda2017Rules.php` (composition, coûts, profils), `src/Necromunda2017Store.php` (SQL et campagnes), `src/Necromunda2017Api.php`, données dans `data/necromunda2017.json`.
+- **Sources** : Cawdor, Delaque et Van Saar viennent du PDF officiel *Gangs of Legend* ; Escher et Goliath d'une transcription de Gang War, sans second recoupement.
+- **Limites** : le coût en XP des progressions, l'effet des territoires et les profils d'armes ne sont pas fournis, faute de source fiable ; le joueur les saisit.
+
 ## Armées officielles incluses (25 armées : 17 Livres d'Armée + 8 Armées Spéciales & Campagnes V6)
 
 - **Livres d'Armée 2000–2003** : L'Empire (2000), Orques & Gobelins (2000), Nains LA 2001 (2001), Comtes Vampires (2001), Elfes Noirs (2001), Hauts Elfes (2002), Skavens (2002), Hordes & Bêtes du Chaos (2002–2003), Rois des Tombes (2003), Hommes-Lézards (2003).
