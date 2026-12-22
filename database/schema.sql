@@ -132,7 +132,29 @@ CREATE TABLE IF NOT EXISTS rosters (
     CONSTRAINT fk_rosters_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 7. Table SQL de protection anti-brute-force
+-- 7. Table SQL des gangs Necromunda et de leur campagne
+CREATE TABLE IF NOT EXISTS necro_gangs (
+    id VARCHAR(80) NOT NULL,
+    user_id INT UNSIGNED NOT NULL,
+    name VARCHAR(140) NOT NULL,
+    gang_id VARCHAR(64) NOT NULL,
+    phase VARCHAR(16) NOT NULL DEFAULT 'creation',
+    cycle INT NOT NULL DEFAULT 1,
+    rating INT NOT NULL DEFAULT 0,
+    wealth INT NOT NULL DEFAULT 0,
+    reputation INT NOT NULL DEFAULT 1,
+    battles INT NOT NULL DEFAULT 0,
+    is_public TINYINT(1) NOT NULL DEFAULT 0,
+    revision INT NOT NULL DEFAULT 1,
+    data_json LONGTEXT NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    KEY idx_necro_gangs_user (user_id, updated_at),
+    CONSTRAINT fk_necro_gangs_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 8. Table SQL de protection anti-brute-force
 CREATE TABLE IF NOT EXISTS auth_attempts (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     ip_hash VARCHAR(64) NOT NULL,

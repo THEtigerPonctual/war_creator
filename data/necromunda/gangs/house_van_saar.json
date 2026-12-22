@@ -1,0 +1,1335 @@
+{
+ "id": "house_van_saar",
+ "name": "Maison Van Saar",
+ "name_en": "House Van Saar",
+ "group": "Maisons de clan",
+ "emblem": "🔬",
+ "accent": "#3f9f8f",
+ "composition": "standard",
+ "fighters": [
+  {
+   "id": "van_saar_prime",
+   "name": "Van Saar Prime",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader"
+   ],
+   "cost": 115,
+   "xp": 61,
+   "stats": {
+    "M": "4\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "3",
+    "I": "3",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "8",
+    "Cl": "8",
+    "Wil": "7",
+    "Int": "9"
+   },
+   "access": {
+    "primary": [
+     "savant",
+     "shooting"
+    ],
+    "secondary": [
+     "combat",
+     "cunning"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_van_saar"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "van_saar_augmek",
+   "name": "Van Saar Augmek",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion"
+   ],
+   "cost": 95,
+   "xp": 37,
+   "stats": {
+    "M": "4\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "3",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "7",
+    "Wil": "6",
+    "Int": "8"
+   },
+   "access": {
+    "primary": [
+     "savant",
+     "shooting"
+    ],
+    "secondary": [
+     "cunning"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_van_saar"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "van_saar_archeotek",
+   "name": "Van Saar Archeotek",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion",
+    "Loner"
+   ],
+   "cost": 85,
+   "xp": 49,
+   "stats": {
+    "M": "4\"",
+    "WS": "4+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "2",
+    "A": "1",
+    "Sv": "4+",
+    "Ld": "7",
+    "Cl": "8",
+    "Wil": "6",
+    "Int": "8"
+   },
+   "access": {
+    "primary": [
+     "combat",
+     "shooting"
+    ],
+    "secondary": [
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_van_saar"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "van_saar_tek",
+   "name": "Van Saar Tek",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger",
+    "Specialist"
+   ],
+   "cost": 30,
+   "xp": 13,
+   "stats": {
+    "M": "4\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "2",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "5",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "shooting"
+    ],
+    "secondary": [
+     "cunning",
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_van_saar"
+   ],
+   "skills": []
+  },
+  {
+   "id": "van_saar_neotek",
+   "name": "Van Saar Neotek",
+   "type": "Fighter",
+   "subtypes": [
+    "Prospect"
+   ],
+   "cost": 65,
+   "xp": 4,
+   "stats": {
+    "M": "5\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "6",
+    "Wil": "4",
+    "Int": "6"
+   },
+   "skills": [
+    "Gunfighter"
+   ],
+   "access": {
+    "primary": [
+     "shooting"
+    ],
+    "secondary": [
+     "agility"
+    ]
+   },
+   "buy": "list",
+   "included": "Grav Cutter",
+   "lists": [
+    "house_van_saar"
+   ]
+  },
+  {
+   "id": "van_saar_subtek",
+   "name": "Van Saar Subtek",
+   "type": "Fighter",
+   "subtypes": [
+    "Prospect"
+   ],
+   "cost": 20,
+   "xp": 1,
+   "stats": {
+    "M": "5\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "5",
+    "Wil": "4",
+    "Int": "6"
+   },
+   "access": {
+    "primary": [
+     "shooting"
+    ],
+    "secondary": [
+     "cunning"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_van_saar"
+   ],
+   "skills": []
+  },
+  {
+   "id": "cyberachnid",
+   "name": "Cyberachnid",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Pet"
+   ],
+   "cost": 90,
+   "xp": 13,
+   "stats": {
+    "M": "6\"",
+    "WS": "4+",
+    "BS": "5+",
+    "S": "2",
+    "T": "2",
+    "W": "1",
+    "I": "5",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "7",
+    "Wil": "6",
+    "Int": "5"
+   },
+   "skills": [
+    "Clamber"
+   ],
+   "weapons": [
+    {
+     "n": "Venomous bite",
+     "sr": "E",
+     "lr": "-",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Toxin (3+)"
+     ]
+    },
+    {
+     "n": "Web projector",
+     "sr": "T",
+     "lr": "-",
+     "s": "2",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (5+)",
+      "Template",
+      "Web"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": []
+  },
+  {
+   "id": "van_saar_ash_wastes_arachni_rig",
+   "name": "Van Saar Ash Wastes 'Arachni-Rig'",
+   "type": "Vehicle",
+   "subtypes": [
+    "Hybrid",
+    "Loner",
+    "Skimmer",
+    "Walker"
+   ],
+   "cost": 275,
+   "xp": 25,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "5",
+    "T": "4",
+    "W": "4",
+    "I": "3",
+    "A": "4",
+    "Sv": "4+",
+    "Ld": "7",
+    "Cl": "7",
+    "Wil": "6",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "brawn"
+    ],
+    "secondary": [
+     "shooting"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Twin-linked heavy las carbine",
+     "sr": "15\"",
+     "lr": "30\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (3)",
+      "Twin-linked"
+     ]
+    },
+    {
+     "n": "Servo-arm array",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Paired (2)"
+     ]
+    }
+   ],
+   "buy": "none",
+   "options": [
+    {
+     "id": "ajouter_rad_gun",
+     "label": "Ajouter rad gun",
+     "cost": 35
+    },
+    {
+     "id": "ajouter_plasma_gun",
+     "label": "Ajouter plasma gun",
+     "cost": 75
+    },
+    {
+     "id": "ajouter_flamer",
+     "label": "Ajouter flamer",
+     "cost": 70
+    },
+    {
+     "id": "ajouter_harpoon_launcher",
+     "label": "Ajouter harpoon launcher",
+     "cost": 80
+    }
+   ],
+   "lists": [],
+   "skills": []
+  }
+ ],
+ "equipment": [
+  {
+   "id": "combi_pistol_laspistol_meltagun",
+   "name": "Combi-pistol (laspistol/meltagun)",
+   "cost": 140,
+   "cat": "Pistolets combinés",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "laspistol",
+     "sr": "8\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Combi",
+      "Light"
+     ]
+    },
+    {
+     "n": "meltagun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "8",
+     "ap": "-4",
+     "l": "3",
+     "t": [
+      "Ammo (6+)",
+      "Combi",
+      "Damage (3)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flamer_man_catcher",
+   "name": "Flamer/man-catcher",
+   "cost": 85,
+   "cat": "Armes combinées",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "only_spec": "gunner",
+   "profiles": [
+    {
+     "n": "flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Additional Attacks (1)",
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Light",
+      "Template"
+     ]
+    },
+    {
+     "n": "man-catcher",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Shock (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flamer",
+   "name": "Flamer",
+   "cost": 70,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_flamer",
+   "name": "Hand flamer",
+   "cost": 45,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Hand Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Light",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grav_gun",
+   "name": "Grav gun",
+   "cost": 50,
+   "cat": "Armes à gravitons",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Grav gun",
+     "sr": "9\"",
+     "lr": "18\"",
+     "s": "-",
+     "ap": "-",
+     "l": "2",
+     "t": [
+      "Ammo (5+)",
+      "Blast (3\")",
+      "Graviton Pulse"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lasgun",
+   "name": "Lasgun",
+   "cost": 15,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Lasgun",
+     "sr": "16\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": []
+    }
+   ]
+  },
+  {
+   "id": "laspistol",
+   "name": "Laspistol",
+   "cost": 5,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Laspistol",
+     "sr": "8\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "las_carbine",
+   "name": "Las carbine",
+   "cost": 20,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Las carbine",
+     "sr": "10\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "las_sub_carbine",
+   "name": "Las sub-carbine",
+   "cost": 10,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Las sub-carbine",
+     "sr": "5\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "long_las",
+   "name": "Long las",
+   "cost": 40,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "only_spec": "sniper",
+   "profiles": [
+    {
+     "n": "Long las",
+     "sr": "18\"",
+     "lr": "36\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": []
+    }
+   ]
+  },
+  {
+   "id": "suppression_laser",
+   "name": "Suppression laser",
+   "cost": 40,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Suppression laser",
+     "sr": "8\"",
+     "lr": "16\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (6+)",
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meltagun",
+   "name": "Meltagun",
+   "cost": 140,
+   "cat": "Armes à fusion",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Meltagun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "8",
+     "ap": "-4",
+     "l": "3",
+     "t": [
+      "Ammo (6+)",
+      "Damage (3)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi_melta",
+   "name": "Multi-melta",
+   "cost": 150,
+   "cat": "Armes à fusion",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Multi-melta*",
+     "sr": "12\"",
+     "lr": "24\"",
+     "s": "8",
+     "ap": "-4",
+     "l": "3",
+     "t": [
+      "Ammo (6+)",
+      "Damage (3)",
+      "Heavy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plasma_cannon",
+   "name": "Plasma cannon",
+   "cost": 115,
+   "cat": "Armes à plasma",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Plasma cannon*",
+     "sr": "18\"",
+     "lr": "36\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (6+)",
+      "Blast (3\")",
+      "Damage (2)",
+      "Heavy",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plasma_gun",
+   "name": "Plasma gun",
+   "cost": 85,
+   "cat": "Armes à plasma",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Plasma gun",
+     "sr": "12\"",
+     "lr": "24\"",
+     "s": "5",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (6+)",
+      "Damage (2)",
+      "Rapid Fire (1)",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plasma_pistol",
+   "name": "Plasma pistol",
+   "cost": 70,
+   "cat": "Armes à plasma",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Plasma pistol",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "5",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (6+)",
+      "Damage (2)",
+      "Light",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rad_beamer",
+   "name": "Rad beamer",
+   "cost": 35,
+   "cat": "Armes à radiations",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "only": [
+    "van_saar_archeotek"
+   ],
+   "profiles": [
+    {
+     "n": "Rad beamer",
+     "sr": "12\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Rapid Fire (1)",
+      "Rad-phage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rad_cannon",
+   "name": "Rad cannon",
+   "cost": 55,
+   "cat": "Armes à radiations",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Rad cannon*",
+     "sr": "16\"",
+     "lr": "32\"",
+     "s": "3",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Heavy",
+      "Rad-phage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rad_gun",
+   "name": "Rad gun",
+   "cost": 60,
+   "cat": "Armes à radiations",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Rad gun",
+     "sr": "T",
+     "lr": "-",
+     "s": "3",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (5+)",
+      "Rad-phage",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spider_rig",
+   "name": "Spider-rig",
+   "cost": 50,
+   "cat": "Armes ésotériques",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "only": [
+    "van_saar_archeotek"
+   ],
+   "profiles": [
+    {
+     "n": "Spider-rig",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Additional Attacks (1)",
+      "Melee",
+      "Shock (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "power_knife",
+   "name": "Power knife",
+   "cost": 30,
+   "cat": "Armes énergétiques",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Power knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Breaching (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fighting_knife",
+   "name": "Fighting knife",
+   "cost": 5,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Fighting knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "servo_claw",
+   "name": "Servo-claw",
+   "cost": 40,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Servo-claw",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+2",
+     "ap": "-",
+     "l": "2",
+     "t": [
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hystrar_pattern_energy_shield",
+   "name": "'Hystrar' pattern energy shield",
+   "cost": 35,
+   "cat": "Boucliers",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "'Hystrar' pattern energy shield",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (5+)",
+      "Melee",
+      "Parry",
+      "Shield"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shock_baton",
+   "name": "Shock baton",
+   "cost": 20,
+   "cat": "Armes à choc",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Shock baton",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Parry",
+      "Shock (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shock_stave",
+   "name": "Shock stave",
+   "cost": 25,
+   "cat": "Armes à choc",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Shock stave",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Shock (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frag_grenades",
+   "name": "Frag grenades",
+   "cost": 30,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Frag grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (6+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krak_grenades",
+   "name": "Krak grenades",
+   "cost": 45,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Krak grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plasma_grenades",
+   "name": "Plasma grenades",
+   "cost": 70,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Plasma grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "5",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Damage (2)",
+      "Limited",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rad_grenades",
+   "name": "Rad grenades",
+   "cost": 25,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Rad grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "2",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Limited",
+      "Rad-phage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smoke_grenades",
+   "name": "Smoke grenades",
+   "cost": 15,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_van_saar",
+   "profiles": [
+    {
+     "n": "Smoke grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Limited",
+      "Smoke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "light_carapace_armour",
+   "name": "Light carapace armour",
+   "cost": 100,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "house_van_saar",
+   "only_spec": "gunner"
+  },
+  {
+   "id": "mesh_armour",
+   "name": "Mesh armour",
+   "cost": 40,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "house_van_saar"
+  },
+  {
+   "id": "refractor_field",
+   "name": "Refractor field",
+   "cost": 50,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "house_van_saar"
+  },
+  {
+   "id": "augurspex",
+   "name": "Augurspex",
+   "cost": 30,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_van_saar",
+   "only_spec": "tech"
+  },
+  {
+   "id": "bio_booster",
+   "name": "Bio-booster",
+   "cost": 25,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_van_saar"
+  },
+  {
+   "id": "drop_rig",
+   "name": "Drop rig",
+   "cost": 10,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_van_saar"
+  },
+  {
+   "id": "grav_chute",
+   "name": "Grav chute",
+   "cost": 30,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_van_saar"
+  },
+  {
+   "id": "medicae_kit",
+   "name": "Medicae kit",
+   "cost": 20,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_van_saar"
+  },
+  {
+   "id": "photo_goggles",
+   "name": "Photo-goggles",
+   "cost": 35,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_van_saar"
+  },
+  {
+   "id": "refraction_cloak",
+   "name": "Refraction cloak",
+   "cost": 40,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_van_saar",
+   "only_spec": "sniper"
+  },
+  {
+   "id": "respirator",
+   "name": "Respirator",
+   "cost": 15,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_van_saar"
+  },
+  {
+   "id": "servo_medicae",
+   "name": "Servo-medicae",
+   "cost": 30,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_van_saar",
+   "only_spec": "medic"
+  },
+  {
+   "id": "vox_array",
+   "name": "Vox array",
+   "cost": 15,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_van_saar",
+   "only_spec": "tech"
+  },
+  {
+   "id": "infra_sight",
+   "name": "Infra-sight",
+   "cost": 10,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "house_van_saar"
+  },
+  {
+   "id": "las_projector",
+   "name": "Las-projector",
+   "cost": 20,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "house_van_saar"
+  },
+  {
+   "id": "mono_sight",
+   "name": "Mono-sight",
+   "cost": 20,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "house_van_saar"
+  },
+  {
+   "id": "telescopic_sight",
+   "name": "Telescopic sight",
+   "cost": 20,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "house_van_saar"
+  },
+  {
+   "id": "dirt_bike",
+   "name": "Dirt bike",
+   "cost": 35,
+   "cat": "Montures",
+   "kind": "mount",
+   "list": "house_van_saar"
+  },
+  {
+   "id": "grav_cutter",
+   "name": "Grav Cutter",
+   "cost": 45,
+   "cat": "Montures",
+   "kind": "mount",
+   "list": "house_van_saar"
+  },
+  {
+   "id": "cyberachnid",
+   "name": "Cyberachnid",
+   "cost": 90,
+   "cat": "Animaux",
+   "kind": "pet",
+   "slots": 0,
+   "list": "house_van_saar",
+   "fighter": "cyberachnid"
+  }
+ ]
+}

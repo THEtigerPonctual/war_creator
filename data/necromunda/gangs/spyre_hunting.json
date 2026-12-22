@@ -1,0 +1,738 @@
+{
+ "id": "spyre_hunting",
+ "name": "Chasseurs de la Flèche (Spyrers)",
+ "name_en": "Spyre Hunting Party",
+ "group": "Loi et étrangers",
+ "emblem": "🕷️",
+ "accent": "#5aa0c9",
+ "composition": "leader_only",
+ "fighters": [
+  {
+   "id": "spyre_hunt_master",
+   "name": "Spyre Hunt Master",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader",
+    "Spyrer"
+   ],
+   "cost": 190,
+   "xp": 61,
+   "stats": {
+    "M": "6\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "3",
+    "I": "4",
+    "A": "3",
+    "Sv": "5+",
+    "Ld": "8",
+    "Cl": "9",
+    "Wil": "8",
+    "Int": "8"
+   },
+   "access": {
+    "primary": [
+     "combat",
+     "savant",
+     "shooting"
+    ],
+    "secondary": [
+     "agility"
+    ]
+   },
+   "buy": "list",
+   "included": "Sovereign hunting rig",
+   "lists": [
+    "spyre_hunter"
+   ],
+   "weapon_slots": 2,
+   "skills": [
+    "Juggernaut",
+    "Inspiring"
+   ],
+   "no_trading_post": true
+  },
+  {
+   "id": "jakara_spyre_hunter",
+   "name": "Jakara Spyre Hunter",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion",
+    "Spyrer"
+   ],
+   "cost": 185,
+   "xp": 37,
+   "stats": {
+    "M": "6\"",
+    "WS": "3+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "4",
+    "A": "3",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "8",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "agility",
+     "combat"
+    ],
+    "secondary": [
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "included": "Jakara hunting rig and a mirror shield",
+   "lists": [
+    "spyre_hunter"
+   ],
+   "weapon_slots": 1,
+   "skills": [
+    "Juggernaut",
+    "Inspiring"
+   ],
+   "no_trading_post": true
+  },
+  {
+   "id": "malcadon_spyre_hunter",
+   "name": "Malcadon Spyre Hunter",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion",
+    "Spyrer"
+   ],
+   "cost": 185,
+   "xp": 37,
+   "stats": {
+    "M": "7\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "4",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "8",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "agility",
+     "cunning"
+    ],
+    "secondary": [
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "included": "Malcadon hunting rig, drop rig, grapnel launcher and paired web incisors",
+   "lists": [
+    "spyre_hunter"
+   ],
+   "weapon_slots": 1,
+   "skills": [
+    "Juggernaut",
+    "Inspiring"
+   ],
+   "no_trading_post": true
+  },
+  {
+   "id": "orrus_spyre_hunter",
+   "name": "Orrus Spyre Hunter",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion",
+    "Spyrer"
+   ],
+   "cost": 180,
+   "xp": 37,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "4",
+    "W": "2",
+    "I": "4",
+    "A": "2",
+    "Sv": "4+",
+    "Ld": "7",
+    "Cl": "8",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "brawn",
+     "combat"
+    ],
+    "secondary": [
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "included": "Orrus hunting rig",
+   "lists": [
+    "spyre_hunter"
+   ],
+   "weapon_slots": 2,
+   "skills": [
+    "Juggernaut",
+    "Inspiring"
+   ],
+   "no_trading_post": true
+  },
+  {
+   "id": "yeld_spyre_hunter",
+   "name": "Yeld Spyre Hunter",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion",
+    "Flying",
+    "Spyrer"
+   ],
+   "cost": 180,
+   "xp": 37,
+   "stats": {
+    "M": "7\"",
+    "WS": "4+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "5",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "8",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "agility",
+     "shooting"
+    ],
+    "secondary": [
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "included": "Yeld hunting rig and Yeld wings",
+   "lists": [
+    "spyre_hunter"
+   ],
+   "weapon_slots": 1,
+   "skills": [
+    "Juggernaut",
+    "Inspiring"
+   ],
+   "no_trading_post": true
+  },
+  {
+   "id": "caryatid_prime",
+   "name": "Caryatid Prime",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Flying",
+    "Pet"
+   ],
+   "cost": 70,
+   "xp": 13,
+   "stats": {
+    "M": "6\"",
+    "WS": "5+",
+    "BS": "6+",
+    "S": "2",
+    "T": "2",
+    "W": "1",
+    "I": "5",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "7",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "cunning"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Bite",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": [],
+   "skills": []
+  }
+ ],
+ "equipment": [
+  {
+   "id": "malcadon_slashing_claw_with_web_incisor_grapnel_launcher_and_drop_rig",
+   "name": "Malcadon slashing claw with web incisor, grapnel launcher and drop rig",
+   "cost": 45,
+   "cat": "Armes de Hunt Master",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "spyre_hunter",
+   "only": [
+    "spyre_hunt_master"
+   ],
+   "profiles": [
+    {
+     "n": "Malcadon slashing claw",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "malcadon_toxin_whip_with_web_incisor_grapnel_launcher_and_drop_rig",
+   "name": "Malcadon toxin whip with web incisor, grapnel launcher and drop rig",
+   "cost": 60,
+   "cat": "Armes de Hunt Master",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "spyre_hunter",
+   "only": [
+    "spyre_hunt_master"
+   ],
+   "profiles": [
+    {
+     "n": "Malcadon toxin whip",
+     "sr": "E",
+     "lr": "-",
+     "s": "-",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mirror_shield",
+   "name": "Mirror shield",
+   "cost": 35,
+   "cat": "Armes de Hunt Master",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "spyre_hunter",
+   "only": [
+    "spyre_hunt_master"
+   ],
+   "profiles": [
+    {
+     "n": "Mirror shield",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Flash",
+      "Shield"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monomolecular_sword",
+   "name": "Monomolecular sword",
+   "cost": 50,
+   "cat": "Armes de Hunt Master",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "spyre_hunter",
+   "only": [
+    "spyre_hunt_master",
+    "jakara_spyre_hunter"
+   ],
+   "profiles": [
+    {
+     "n": "Monomolecular sword",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Breaching (5+)",
+      "Melee",
+      "Parry"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "naga_blade",
+   "name": "Naga blade",
+   "cost": 65,
+   "cat": "Armes de Hunt Master",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "spyre_hunter",
+   "only": [
+    "spyre_hunt_master",
+    "jakara_spyre_hunter"
+   ],
+   "profiles": [
+    {
+     "n": "Naga blade",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+2",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Melee",
+      "Parry"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yeld_laser_gauntlet",
+   "name": "Yeld laser gauntlet",
+   "cost": 25,
+   "cat": "Armes de Hunt Master",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "spyre_hunter",
+   "only": [
+    "spyre_hunt_master"
+   ],
+   "profiles": [
+    {
+     "n": "Yeld laser gauntlet",
+     "sr": "10\"",
+     "lr": "20\"",
+     "s": "3",
+     "ap": "-1",
+     "l": "1",
+     "t": []
+    }
+   ]
+  },
+  {
+   "id": "yeld_missile_gauntlet",
+   "name": "Yeld missile gauntlet",
+   "cost": 60,
+   "cat": "Armes de Hunt Master",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "spyre_hunter",
+   "only": [
+    "spyre_hunt_master"
+   ],
+   "profiles": [
+    {
+     "n": "Yeld missile gauntlet",
+     "sr": "15\"",
+     "lr": "30\"",
+     "s": "5",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paired_malcadon_slashing_claws",
+   "name": "Paired Malcadon slashing claws",
+   "cost": 35,
+   "cat": "Armes de Malcadon",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "spyre_hunter",
+   "only": [
+    "malcadon_spyre_hunter"
+   ],
+   "profiles": [
+    {
+     "n": "Paired Malcadon slashing claws",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Paired (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paired_malcadon_toxin_whips",
+   "name": "Paired Malcadon toxin whips",
+   "cost": 50,
+   "cat": "Armes de Malcadon",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "spyre_hunter",
+   "only": [
+    "malcadon_spyre_hunter"
+   ],
+   "profiles": [
+    {
+     "n": "Paired Malcadon toxin whips",
+     "sr": "E",
+     "lr": "-",
+     "s": "-",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Toxin (3+)",
+      "Paired (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paired_disintegration_matrix",
+   "name": "Paired disintegration matrix",
+   "cost": 75,
+   "cat": "Armes de tir Orrus",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "spyre_hunter",
+   "only": [
+    "orrus_spyre_hunter"
+   ],
+   "profiles": [
+    {
+     "n": "Paired disintegration matrix",
+     "sr": "3\"",
+     "lr": "12\"",
+     "s": "5",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Damage (2)",
+      "Rapid Fire (1)",
+      "Ammo (5+)",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paired_volkite_dischargers",
+   "name": "Paired volkite dischargers",
+   "cost": 45,
+   "cat": "Armes de tir Orrus",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "spyre_hunter",
+   "only": [
+    "orrus_spyre_hunter"
+   ],
+   "profiles": [
+    {
+     "n": "Paired volkite dischargers",
+     "sr": "5\"",
+     "lr": "10\"",
+     "s": "5",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Blaze (4+)",
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orrus_power_fists",
+   "name": "Orrus power fists",
+   "cost": 65,
+   "cat": "Armes de mêlée Orrus",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "spyre_hunter",
+   "only": [
+    "orrus_spyre_hunter"
+   ],
+   "profiles": [
+    {
+     "n": "Orrus power fists",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+2",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Breaching (5+)",
+      "Melee",
+      "Paired (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orrus_power_talons",
+   "name": "Orrus power talons",
+   "cost": 45,
+   "cat": "Armes de mêlée Orrus",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "spyre_hunter",
+   "only": [
+    "orrus_spyre_hunter"
+   ],
+   "profiles": [
+    {
+     "n": "Orrus power talons",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Breaching (6+)",
+      "Melee",
+      "Paired (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paired_yeld_laser_gauntlets",
+   "name": "Paired Yeld laser gauntlets",
+   "cost": 35,
+   "cat": "Armes de Yeld",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "spyre_hunter",
+   "only": [
+    "yeld_spyre_hunter"
+   ],
+   "profiles": [
+    {
+     "n": "Paired Yeld laser gauntlets",
+     "sr": "10\"",
+     "lr": "20\"",
+     "s": "3",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paired_yeld_missile_gauntlets",
+   "name": "Paired Yeld missile gauntlets",
+   "cost": 65,
+   "cat": "Armes de Yeld",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "spyre_hunter",
+   "only": [
+    "yeld_spyre_hunter"
+   ],
+   "profiles": [
+    {
+     "n": "Paired Yeld missile gauntlets",
+     "sr": "15\"",
+     "lr": "30\"",
+     "s": "5",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (5+)",
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bio_booster",
+   "name": "Bio-booster",
+   "cost": 25,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "spyre_hunter"
+  },
+  {
+   "id": "grav_chute",
+   "name": "Grav chute",
+   "cost": 30,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "spyre_hunter"
+  },
+  {
+   "id": "photo_goggles",
+   "name": "Photo-goggles",
+   "cost": 35,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "spyre_hunter"
+  },
+  {
+   "id": "photo_lumens",
+   "name": "Photo-lumens",
+   "cost": 15,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "spyre_hunter"
+  },
+  {
+   "id": "respirator",
+   "name": "Respirator",
+   "cost": 15,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "spyre_hunter"
+  },
+  {
+   "id": "caryatid_prime",
+   "name": "Caryatid Prime",
+   "cost": 70,
+   "cat": "Animaux",
+   "kind": "pet",
+   "slots": 0,
+   "list": "spyre_hunter",
+   "fighter": "caryatid_prime"
+  }
+ ]
+}

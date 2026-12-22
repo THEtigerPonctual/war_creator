@@ -1,0 +1,1803 @@
+{
+ "id": "house_cawdor",
+ "name": "Maison Cawdor",
+ "name_en": "House Cawdor",
+ "group": "Maisons de clan",
+ "emblem": "🔥",
+ "accent": "#c46a2b",
+ "composition": "standard",
+ "fighters": [
+  {
+   "id": "cawdor_word_keeper",
+   "name": "Cawdor Word-Keeper",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader",
+    "Pious"
+   ],
+   "cost": 115,
+   "xp": 61,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "3",
+    "I": "3",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "8",
+    "Cl": "8",
+    "Wil": "8",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "brawn",
+     "savant"
+    ],
+    "secondary": [
+     "combat",
+     "shooting"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_cawdor"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "cawdor_firebrand",
+   "name": "Cawdor Firebrand",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion",
+    "Pious"
+   ],
+   "cost": 95,
+   "xp": 37,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "3",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "7",
+    "Wil": "6",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "brawn",
+     "combat"
+    ],
+    "secondary": [
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_cawdor"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "cawdor_brethren",
+   "name": "Cawdor Brethren",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger",
+    "Pious",
+    "Specialist"
+   ],
+   "cost": 40,
+   "xp": 13,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "6"
+   },
+   "access": {
+    "primary": [
+     "combat"
+    ],
+    "secondary": [
+     "agility",
+     "brawn"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_cawdor"
+   ],
+   "skills": []
+  },
+  {
+   "id": "cawdor_way_brethren",
+   "name": "Cawdor Way-Brethren",
+   "type": "Fighter",
+   "subtypes": [
+    "Pious",
+    "Prospect"
+   ],
+   "cost": 65,
+   "xp": 4,
+   "stats": {
+    "M": "6\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "5"
+   },
+   "skills": [
+    "Dodge"
+   ],
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "combat"
+    ]
+   },
+   "buy": "list",
+   "included": "Ridge Walker",
+   "lists": [
+    "house_cawdor"
+   ]
+  },
+  {
+   "id": "cawdor_bonepicker",
+   "name": "Cawdor Bonepicker",
+   "type": "Fighter",
+   "subtypes": [
+    "Pious",
+    "Prospect"
+   ],
+   "cost": 20,
+   "xp": 1,
+   "stats": {
+    "M": "6\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "5",
+    "Wil": "5",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "combat"
+    ],
+    "secondary": [
+     "agility"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_cawdor"
+   ],
+   "skills": []
+  },
+  {
+   "id": "cawdor_stig_shambler",
+   "name": "Cawdor Stig-Shambler",
+   "type": "Fighter",
+   "subtypes": [
+    "Brute",
+    "Loner",
+    "Pious"
+   ],
+   "cost": 240,
+   "xp": 25,
+   "stats": {
+    "M": "4\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "5",
+    "T": "4",
+    "W": "4",
+    "I": "3",
+    "A": "2",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "5"
+   },
+   "skills": [
+    "Bulging Biceps",
+    "Juggernaut"
+   ],
+   "access": {
+    "primary": [
+     "brawn"
+    ],
+    "secondary": [
+     "shooting"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Heavy club",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+2",
+     "ap": "-",
+     "l": "2",
+     "t": [
+      "Concussive (5+)",
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    },
+    {
+     "n": "Heavy flamer*",
+     "sr": "T",
+     "lr": "-",
+     "s": "5",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ],
+   "buy": "none",
+   "options": [
+    {
+     "id": "lacer_heavy_flamer_par_twin_linked_heavy_stubber",
+     "label": "Remplacer heavy flamer par twin-linked heavy stubber",
+     "cost": 10,
+     "replaces": "heavy flamer"
+    }
+   ],
+   "lists": []
+  },
+  {
+   "id": "redemptionist_priest",
+   "name": "Redemptionist Priest",
+   "type": "Fighter",
+   "subtypes": [
+    "Fanatic",
+    "Leader"
+   ],
+   "cost": 130,
+   "xp": 61,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "3",
+    "I": "3",
+    "A": "3",
+    "Sv": "5+",
+    "Ld": "8",
+    "Cl": "7",
+    "Wil": "9",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "combat",
+     "savant"
+    ],
+    "secondary": [
+     "brawn",
+     "cunning"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "redemptionist"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "redemptionist_deacon",
+   "name": "Redemptionist Deacon",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion",
+    "Fanatic"
+   ],
+   "cost": 100,
+   "xp": 37,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "3",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "7",
+    "Wil": "8",
+    "Int": "6"
+   },
+   "access": {
+    "primary": [
+     "combat",
+     "shooting"
+    ],
+    "secondary": [
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "redemptionist"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "redemptionist_brethren",
+   "name": "Redemptionist Brethren",
+   "type": "Fighter",
+   "subtypes": [
+    "Fanatic",
+    "Ganger",
+    "Specialist"
+   ],
+   "cost": 40,
+   "xp": 13,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "7",
+    "Wil": "7",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "combat"
+    ],
+    "secondary": [
+     "cunning",
+     "shooting"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "redemptionist"
+   ],
+   "skills": []
+  },
+  {
+   "id": "redemptionist_zealot",
+   "name": "Redemptionist Zealot",
+   "type": "Fighter",
+   "subtypes": [
+    "Fanatic",
+    "Prospect"
+   ],
+   "cost": 35,
+   "xp": 1,
+   "stats": {
+    "M": "6\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "2",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "6",
+    "Wil": "5",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "combat"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "redemptionist"
+   ],
+   "skills": []
+  },
+  {
+   "id": "sheen_bird",
+   "name": "Sheen Bird",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Flying",
+    "Pet"
+   ],
+   "cost": 75,
+   "xp": 13,
+   "stats": {
+    "M": "7\"",
+    "WS": "3+",
+    "BS": "6+",
+    "S": "2",
+    "T": "3",
+    "W": "1",
+    "I": "5",
+    "A": "2",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "4"
+   },
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "combat"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Beak & talons",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Melee",
+      "Rending (6+)"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": [],
+   "skills": []
+  }
+ ],
+ "equipment": [
+  {
+   "id": "autogun",
+   "name": "Autogun",
+   "cost": 20,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_cawdor",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autogun",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "autopistol",
+   "name": "Autopistol",
+   "cost": 10,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_cawdor",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autopistol",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_stubber",
+   "name": "Heavy stubber",
+   "cost": 70,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Heavy stubber*",
+     "sr": "20\"",
+     "lr": "40\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Heavy",
+      "Rapid Fire (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "long_rifle",
+   "name": "Long rifle",
+   "cost": 55,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Long rifle",
+     "sr": "24\"",
+     "lr": "48\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Knockback (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stub_gun",
+   "name": "Stub gun",
+   "cost": 5,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_cawdor",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Stub gun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "combi_weapon_autogun_flamer",
+   "name": "Combi-weapon (autogun/flamer)",
+   "cost": 75,
+   "cat": "Armes combinées",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "autogun",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Combi",
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Combi",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flamer",
+   "name": "Flamer",
+   "cost": 70,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_flamer",
+   "name": "Hand flamer",
+   "cost": 45,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Hand Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Light",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_flamer",
+   "name": "Heavy flamer",
+   "cost": 95,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Heavy flamer*",
+     "sr": "T",
+     "lr": "-",
+     "s": "5",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cawdor_heavy_crossbow_with_frag_krak_shells",
+   "name": "Cawdor heavy crossbow with frag & krak shells",
+   "cost": 110,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "frag shells",
+     "sr": "15\"",
+     "lr": "30\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (3+)",
+      "Blast (5\")",
+      "Heavy",
+      "Knockback (6+)"
+     ]
+    },
+    {
+     "n": "krak shells",
+     "sr": "15\"",
+     "lr": "30\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Heavy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sawn_off_shotgun_with_solid_scatter_shot",
+   "name": "Sawn-off shotgun with solid & scatter shot",
+   "cost": 30,
+   "cat": "Fusils à pompe",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "scatter shot",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (2)"
+     ]
+    },
+    {
+     "n": "solid shot",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Knockback (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cawdor_polearm_autogun",
+   "name": "Cawdor polearm/autogun",
+   "cost": 30,
+   "cat": "Armes d'hast Cawdor",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Cawdor polearm*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Lance",
+      "Melee",
+      "Unwieldy"
+     ]
+    },
+    {
+     "n": "autogun",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cawdor_polearm_blunderbuss_with_grape_purgation_rounds",
+   "name": "Cawdor polearm/blunderbuss with grape & purgation rounds",
+   "cost": 80,
+   "cat": "Armes d'hast Cawdor",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Cawdor polearm*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Lance",
+      "Melee",
+      "Unwieldy"
+     ]
+    },
+    {
+     "n": "grape rounds",
+     "sr": "T",
+     "lr": "-",
+     "s": "2",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (1)",
+      "Template"
+     ]
+    },
+    {
+     "n": "purgation rounds",
+     "sr": "T",
+     "lr": "-",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cawdor_polearm_flamer",
+   "name": "Cawdor polearm/flamer",
+   "cost": 85,
+   "cat": "Armes d'hast Cawdor",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Cawdor polearm*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Lance",
+      "Melee",
+      "Unwieldy"
+     ]
+    },
+    {
+     "n": "flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chain_glaive",
+   "name": "Chain glaive",
+   "cost": 50,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Chain glaive*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Melee",
+      "Parry",
+      "Shred (6+)",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frag_lance",
+   "name": "Frag lance",
+   "cost": 35,
+   "cat": "Lances",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "primed",
+     "sr": "E",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Heavy",
+      "Lance-bomb",
+      "Knockback (5+)",
+      "Melee"
+     ]
+    },
+    {
+     "n": "spent",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Heavy",
+      "Lance",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krak_lance",
+   "name": "Krak lance",
+   "cost": 50,
+   "cat": "Lances",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "primed",
+     "sr": "E",
+     "lr": "-",
+     "s": "6",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Lance-bomb",
+      "Melee"
+     ]
+    },
+    {
+     "n": "spent",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Heavy",
+      "Lance",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stun_lance",
+   "name": "Stun lance",
+   "cost": 30,
+   "cat": "Lances",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "primed",
+     "sr": "E",
+     "lr": "-",
+     "s": "2",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Heavy",
+      "Lance-bomb",
+      "Melee",
+      "Shock (3+)"
+     ]
+    },
+    {
+     "n": "spent",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Heavy",
+      "Lance",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "axe",
+   "name": "Axe",
+   "cost": 15,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Axe",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cleaver",
+   "name": "Cleaver",
+   "cost": 25,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Cleaver",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fighting_knife",
+   "name": "Fighting knife",
+   "cost": 5,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Fighting knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flail",
+   "name": "Flail",
+   "cost": 10,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Flail",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maul",
+   "name": "Maul",
+   "cost": 20,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Maul",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Concussive (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_handed_axe",
+   "name": "Two-handed axe",
+   "cost": 40,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Two-handed axe*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_handed_hammer",
+   "name": "Two-handed hammer",
+   "cost": 40,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Two-handed hammer*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "3",
+     "t": [
+      "Concussive (6+)",
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blasting_charges",
+   "name": "Blasting charges",
+   "cost": 60,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Blasting charges",
+     "sr": "-",
+     "lr": "6\"",
+     "s": "5",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (5+)",
+      "Blast (5\")",
+      "Knockback (5+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frag_grenades",
+   "name": "Frag grenades",
+   "cost": 30,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Frag grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (6+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incendiary_charges",
+   "name": "Incendiary charges",
+   "cost": 40,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Incendiary charges",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (5+)",
+      "Blast (5\")",
+      "Blaze (5+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krak_grenades",
+   "name": "Krak grenades",
+   "cost": 45,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_cawdor",
+   "profiles": [
+    {
+     "n": "Krak grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mesh_armour",
+   "name": "Mesh armour",
+   "cost": 40,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "house_cawdor"
+  },
+  {
+   "id": "refractor_field",
+   "name": "Refractor field",
+   "cost": 50,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "house_cawdor"
+  },
+  {
+   "id": "bomb_delivery_rats",
+   "name": "Bomb delivery rats",
+   "cost": 30,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_cawdor"
+  },
+  {
+   "id": "cult_icon",
+   "name": "Cult icon",
+   "cost": 40,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_cawdor"
+  },
+  {
+   "id": "drop_rig",
+   "name": "Drop rig",
+   "cost": 10,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_cawdor"
+  },
+  {
+   "id": "medicae_kit",
+   "name": "Medicae kit",
+   "cost": 20,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_cawdor"
+  },
+  {
+   "id": "photo_goggles",
+   "name": "Photo-goggles",
+   "cost": 35,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_cawdor"
+  },
+  {
+   "id": "respirator",
+   "name": "Respirator",
+   "cost": 15,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_cawdor"
+  },
+  {
+   "id": "mono_sight",
+   "name": "Mono-sight",
+   "cost": 20,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "house_cawdor"
+  },
+  {
+   "id": "dirt_bike",
+   "name": "Dirt bike",
+   "cost": 35,
+   "cat": "Montures",
+   "kind": "mount",
+   "list": "house_cawdor"
+  },
+  {
+   "id": "ridge_walker",
+   "name": "Ridge Walker",
+   "cost": 40,
+   "cat": "Montures",
+   "kind": "mount",
+   "list": "house_cawdor"
+  },
+  {
+   "id": "sheen_bird",
+   "name": "Sheen Bird",
+   "cost": 75,
+   "cat": "Animaux",
+   "kind": "pet",
+   "slots": 0,
+   "list": "house_cawdor",
+   "fighter": "sheen_bird"
+  },
+  {
+   "id": "exterminator",
+   "name": "Exterminator",
+   "cost": 35,
+   "cat": "Armes auxiliaires",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "redemptionist",
+   "profiles": [
+    {
+     "n": "Exterminator",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Auxiliary",
+      "Single Shot",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fire_pike",
+   "name": "Fire pike",
+   "cost": 80,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "redemptionist",
+   "profiles": [
+    {
+     "n": "Fire pike",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Breaching (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grenade_launcher_with_frag_krak_grenades",
+   "name": "Grenade launcher with frag & krak grenades",
+   "cost": 80,
+   "cat": "Lance-grenades",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "redemptionist",
+   "upgrades": [
+    {
+     "id": "photon_flash_grenades",
+     "name": "photon flash grenades",
+     "cost": 15
+    },
+    {
+     "id": "smoke_grenades",
+     "name": "smoke grenades",
+     "cost": 15
+    }
+   ],
+   "profiles": [
+    {
+     "n": "frag grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (5+)"
+     ]
+    },
+    {
+     "n": "krak grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)"
+     ]
+    },
+    {
+     "n": "photon flash grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (5+)",
+      "Blast (3\")",
+      "Flash"
+     ]
+    },
+    {
+     "n": "smoke grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Smoke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shotgun_with_solid_scatter_ammo",
+   "name": "Shotgun with solid & scatter ammo",
+   "cost": 35,
+   "cat": "Fusils à pompe",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "redemptionist",
+   "upgrades": [
+    {
+     "id": "executioner_ammo",
+     "name": "executioner ammo",
+     "cost": 45
+    },
+    {
+     "id": "retributor_ammo",
+     "name": "retributor ammo",
+     "cost": 25
+    }
+   ],
+   "profiles": [
+    {
+     "n": "scatter ammo",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (2)"
+     ]
+    },
+    {
+     "n": "solid ammo",
+     "sr": "8\"",
+     "lr": "16\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (5+)"
+     ]
+    },
+    {
+     "n": "executioner ammo",
+     "sr": "4\"",
+     "lr": "16\"",
+     "s": "4",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (5+)",
+      "Knockback (5+)"
+     ]
+    },
+    {
+     "n": "retributor ammo",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Blaze (5+)",
+      "Rapid Fire (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chainaxe",
+   "name": "Chainaxe",
+   "cost": 20,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "redemptionist",
+   "profiles": [
+    {
+     "n": "Chainaxe",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Shred (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chainsword",
+   "name": "Chainsword",
+   "cost": 20,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "redemptionist",
+   "profiles": [
+    {
+     "n": "Chainsword",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Parry",
+      "Shred (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eviscerator",
+   "name": "Eviscerator",
+   "cost": 65,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "redemptionist",
+   "profiles": [
+    {
+     "n": "Eviscerator*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+2",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Melee",
+      "Shred (5+)",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smoke_grenades",
+   "name": "Smoke grenades",
+   "cost": 15,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "redemptionist",
+   "profiles": [
+    {
+     "n": "Smoke grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Limited",
+      "Smoke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "book_of_the_redemption",
+   "name": "Book of the Redemption",
+   "cost": 50,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "redemptionist"
+  },
+  {
+   "id": "pyromantic_mantle",
+   "name": "Pyromantic mantle",
+   "cost": 30,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "redemptionist"
+  },
+  {
+   "id": "infra_sight",
+   "name": "Infra-sight",
+   "cost": 10,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "redemptionist"
+  },
+  {
+   "id": "ridge_walker",
+   "name": "Ridge Walker",
+   "cost": 45,
+   "cat": "Montures",
+   "kind": "mount",
+   "list": "redemptionist"
+  }
+ ]
+}

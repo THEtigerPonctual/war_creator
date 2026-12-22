@@ -239,6 +239,29 @@ class Database
             ");
 
             $pdo->exec("
+                CREATE TABLE IF NOT EXISTS necro_gangs (
+                    id VARCHAR(80) NOT NULL,
+                    user_id INT UNSIGNED NOT NULL,
+                    name VARCHAR(140) NOT NULL,
+                    gang_id VARCHAR(64) NOT NULL,
+                    phase VARCHAR(16) NOT NULL DEFAULT 'creation',
+                    cycle INT NOT NULL DEFAULT 1,
+                    rating INT NOT NULL DEFAULT 0,
+                    wealth INT NOT NULL DEFAULT 0,
+                    reputation INT NOT NULL DEFAULT 1,
+                    battles INT NOT NULL DEFAULT 0,
+                    is_public TINYINT(1) NOT NULL DEFAULT 0,
+                    revision INT NOT NULL DEFAULT 1,
+                    data_json LONGTEXT NOT NULL,
+                    created_at DATETIME NOT NULL,
+                    updated_at DATETIME NOT NULL,
+                    PRIMARY KEY (id),
+                    KEY idx_necro_gangs_user (user_id, updated_at),
+                    CONSTRAINT fk_necro_gangs_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+
+            $pdo->exec("
                 CREATE TABLE IF NOT EXISTS auth_attempts (
                     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
                     ip_hash VARCHAR(64) NOT NULL,
@@ -383,6 +406,28 @@ class Database
             $pdo->exec("CREATE INDEX IF NOT EXISTS idx_rosters_user_updated ON rosters (user_id, updated_at)");
             $pdo->exec("CREATE INDEX IF NOT EXISTS idx_rosters_public_updated ON rosters (is_public, updated_at)");
             $pdo->exec("CREATE INDEX IF NOT EXISTS idx_rosters_edition ON rosters (game_system, edition_id)");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS necro_gangs (
+                    id TEXT PRIMARY KEY,
+                    user_id INTEGER NOT NULL,
+                    name TEXT NOT NULL,
+                    gang_id TEXT NOT NULL,
+                    phase TEXT NOT NULL DEFAULT 'creation',
+                    cycle INTEGER NOT NULL DEFAULT 1,
+                    rating INTEGER NOT NULL DEFAULT 0,
+                    wealth INTEGER NOT NULL DEFAULT 0,
+                    reputation INTEGER NOT NULL DEFAULT 1,
+                    battles INTEGER NOT NULL DEFAULT 0,
+                    is_public INTEGER NOT NULL DEFAULT 0,
+                    revision INTEGER NOT NULL DEFAULT 1,
+                    data_json TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL,
+                    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+                )
+            ");
+            $pdo->exec("CREATE INDEX IF NOT EXISTS idx_necro_gangs_user ON necro_gangs (user_id, updated_at)");
 
             $pdo->exec("
                 CREATE TABLE IF NOT EXISTS auth_attempts (

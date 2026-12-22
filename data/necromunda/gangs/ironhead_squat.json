@@ -1,0 +1,1570 @@
+{
+ "id": "ironhead_squat",
+ "name": "Squats Ironhead",
+ "name_en": "Ironhead Squats",
+ "group": "Loi et étrangers",
+ "emblem": "⛏️",
+ "accent": "#d08a2e",
+ "composition": "standard",
+ "fighters": [
+  {
+   "id": "ironhead_squat_charter_master",
+   "name": "Ironhead Squat Charter Master",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader"
+   ],
+   "cost": 130,
+   "xp": 61,
+   "stats": {
+    "M": "4\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "4",
+    "W": "3",
+    "I": "2",
+    "A": "3",
+    "Sv": "5+",
+    "Ld": "8",
+    "Cl": "8",
+    "Wil": "8",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "savant",
+     "shooting"
+    ],
+    "secondary": [
+     "brawn",
+     "combat"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "ironhead_squat"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "ironhead_squat_drill_master",
+   "name": "Ironhead Squat Drill Master",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion"
+   ],
+   "cost": 90,
+   "xp": 37,
+   "stats": {
+    "M": "4\"",
+    "WS": "4+",
+    "BS": "3+",
+    "S": "3",
+    "T": "4",
+    "W": "2",
+    "I": "2",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "7",
+    "Wil": "7",
+    "Int": "6"
+   },
+   "access": {
+    "primary": [
+     "brawn",
+     "shooting"
+    ],
+    "secondary": [
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "ironhead_squat"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "ironhead_squat_exo_master",
+   "name": "Ironhead Squat Exo Master",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion"
+   ],
+   "cost": 105,
+   "xp": 49,
+   "stats": {
+    "M": "4\"",
+    "WS": "3+",
+    "BS": "4+",
+    "S": "3",
+    "T": "4",
+    "W": "2",
+    "I": "2",
+    "A": "2",
+    "Sv": "4+",
+    "Ld": "8",
+    "Cl": "7",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "brawn",
+     "combat"
+    ],
+    "secondary": [
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "included": "exo-suit",
+   "lists": [
+    "ironhead_squat"
+   ],
+   "weapon_cats": [
+    "Armes exo",
+    "Pack énergétique"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "ironhead_squat_drill_kyn",
+   "name": "Ironhead Squat Drill-Kyn",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger",
+    "Specialist"
+   ],
+   "cost": 45,
+   "xp": 13,
+   "stats": {
+    "M": "4\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "4",
+    "W": "1",
+    "I": "2",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "7",
+    "Wil": "7",
+    "Int": "6"
+   },
+   "access": {
+    "primary": [
+     "shooting"
+    ],
+    "secondary": [
+     "brawn",
+     "combat"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "ironhead_squat"
+   ],
+   "skills": []
+  },
+  {
+   "id": "ironhead_squat_exo_kyn",
+   "name": "Ironhead Squat Exo-Kyn",
+   "type": "Fighter",
+   "subtypes": [
+    "Prospect"
+   ],
+   "cost": 40,
+   "xp": 4,
+   "stats": {
+    "M": "4\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "4",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "5+",
+    "Ld": "5",
+    "Cl": "6",
+    "Wil": "5",
+    "Int": "5"
+   },
+   "skills": [
+    "Nerves of Steel"
+   ],
+   "access": {
+    "primary": [
+     "brawn"
+    ],
+    "secondary": [
+     "combat"
+    ]
+   },
+   "buy": "list",
+   "included": "exo-suit",
+   "lists": [
+    "ironhead_squat"
+   ],
+   "weapon_cats": [
+    "Armes exo",
+    "Pack énergétique"
+   ]
+  },
+  {
+   "id": "ironhead_squat_digger",
+   "name": "Ironhead Squat Digger",
+   "type": "Fighter",
+   "subtypes": [
+    "Prospect"
+   ],
+   "cost": 30,
+   "xp": 1,
+   "stats": {
+    "M": "5\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "4",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "6",
+    "Wil": "5",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "shooting"
+    ],
+    "secondary": [
+     "brawn"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "ironhead_squat"
+   ],
+   "skills": []
+  },
+  {
+   "id": "ironhead_squat_vartijan_exo_driller",
+   "name": "Ironhead Squat Vartijan Exo-Driller",
+   "type": "Fighter",
+   "subtypes": [
+    "Brute"
+   ],
+   "cost": 280,
+   "xp": 25,
+   "stats": {
+    "M": "4\"",
+    "WS": "4+",
+    "BS": "3+",
+    "S": "4",
+    "T": "5",
+    "W": "3",
+    "I": "3",
+    "A": "2",
+    "Sv": "4+",
+    "Ld": "7",
+    "Cl": "7",
+    "Wil": "6",
+    "Int": "6"
+   },
+   "skills": [
+    "Bulging Biceps",
+    "Juggernaut"
+   ],
+   "access": {
+    "primary": [
+     "brawn",
+     "combat"
+    ],
+    "secondary": [
+     "shooting"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Power fist",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+3",
+     "ap": "-3",
+     "l": "2",
+     "t": [
+      "Breaching (6+)",
+      "Concussive (5+)",
+      "Damage (2)",
+      "Melee",
+      "Unwieldy"
+     ]
+    },
+    {
+     "n": "Ironhead heavy flamer*",
+     "sr": "T",
+     "lr": "-",
+     "s": "5",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Rapid Fire (1)",
+      "Template"
+     ]
+    },
+    {
+     "n": "Seismic crusher",
+     "sr": "T",
+     "lr": "-",
+     "s": "2",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Breaching (5+)",
+      "Template"
+     ]
+    }
+   ],
+   "buy": "none",
+   "options": [
+    {
+     "id": "remplacer_heavy_flamer_par_heavy_bolter",
+     "label": "Remplacer heavy flamer par heavy bolter",
+     "cost": 10,
+     "replaces": "heavy flamer"
+    }
+   ],
+   "lists": []
+  },
+  {
+   "id": "techmite_exovator",
+   "name": "Techmite Exovator",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Pet"
+   ],
+   "cost": 45,
+   "xp": 13,
+   "stats": {
+    "M": "4\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "2",
+    "T": "3",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "7",
+    "Wil": "6",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "shooting"
+    ],
+    "secondary": [
+     "cunning"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "ironhead_squat"
+   ],
+   "weapon_cats": [
+    "Pack énergétique"
+   ],
+   "weapon_slots": 2,
+   "weapons_only": true,
+   "skills": []
+  },
+  {
+   "id": "techmite_oculi",
+   "name": "Techmite Oculi",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Flying",
+    "Pet"
+   ],
+   "cost": 50,
+   "xp": 13,
+   "stats": {
+    "M": "7\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "2",
+    "T": "3",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "7",
+    "Wil": "6",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "cunning"
+    ],
+    "secondary": [
+     "agility"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Pincers",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Paired (2)"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": [],
+   "skills": []
+  },
+  {
+   "id": "ironhead_squat_skalvian_explorator",
+   "name": "Ironhead Squat Skalvian Explorator",
+   "type": "Vehicle",
+   "subtypes": [
+    "Tracked"
+   ],
+   "cost": 560,
+   "xp": 13,
+   "stats": {
+    "M": "6\"",
+    "WS": "5+",
+    "BS": "4+",
+    "S": "7",
+    "T": "8",
+    "W": "5",
+    "I": "3",
+    "A": "3",
+    "Sv": "3+",
+    "Ld": "7",
+    "Cl": "7",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "brawn"
+    ],
+    "secondary": [
+     "shooting"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Skalvian flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Arc (Front)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    },
+    {
+     "n": "Skalvian heavy stubber",
+     "sr": "20\"",
+     "lr": "40\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Rapid Fire (2)",
+      "Reliable"
+     ]
+    },
+    {
+     "n": "Ironhead claw",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Additional Attacks (2)",
+      "Melee",
+      "Unwieldy"
+     ]
+    },
+    {
+     "n": "Skalvian hull",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Damage (2)",
+      "Melee",
+      "Ram"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": [],
+   "skills": []
+  }
+ ],
+ "equipment": [
+  {
+   "id": "ironhead_autogun",
+   "name": "Ironhead Autogun",
+   "cost": 30,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Ironhead autogun",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (1)",
+      "Reliable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ironhead_autopistol",
+   "name": "Ironhead Autopistol",
+   "cost": 20,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Ironhead autopistol",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Rapid Fire (1)",
+      "Reliable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ironhead_heavy_stubber",
+   "name": "Ironhead heavy stubber",
+   "cost": 80,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Ironhead heavy stubber*",
+     "sr": "20\"",
+     "lr": "40\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Heavy",
+      "Rapid Fire (2)",
+      "Reliable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ironhead_stub_gun",
+   "name": "Ironhead Stub gun",
+   "cost": 15,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Ironhead stub gun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ironhead_boltgun",
+   "name": "Ironhead boltgun",
+   "cost": 65,
+   "cat": "Armes bolt",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Ironhead boltgun",
+     "sr": "12\"",
+     "lr": "24\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (3+)",
+      "Rapid Fire (1)",
+      "Reliable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ironhead_bolt_pistol",
+   "name": "Ironhead bolt pistol",
+   "cost": 55,
+   "cat": "Armes bolt",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Ironhead bolt pistol",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (3+)",
+      "Light",
+      "Rapid Fire (1)",
+      "Reliable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_melta",
+   "name": "Heavy melta",
+   "cost": 160,
+   "cat": "Armes exo",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Heavy melta",
+     "sr": "9\"",
+     "lr": "18\"",
+     "s": "8",
+     "ap": "-4",
+     "l": "3",
+     "t": [
+      "Ammo (6+)",
+      "Damage (3)",
+      "Heavy",
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ironhead_combat_shotgun",
+   "name": "Ironhead combat shotgun",
+   "cost": 50,
+   "cat": "Armes exo",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Ironhead combat shotgun",
+     "sr": "8\"",
+     "lr": "16\"",
+     "s": "4",
+     "ap": "-",
+     "l": "2",
+     "t": [
+      "Knockback (6+)",
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "storm_welder",
+   "name": "Storm welder",
+   "cost": 60,
+   "cat": "Armes exo",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Storm welder",
+     "sr": "8\"",
+     "lr": "16\"",
+     "s": "5",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (3)",
+      "Shock (6+)",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ironhead_flamer",
+   "name": "Ironhead flamer",
+   "cost": 80,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Ironhead flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Rapid Fire (1)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ironhead_hand_flamer",
+   "name": "Ironhead hand flamer",
+   "cost": 55,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Ironhead hand flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Light",
+      "Rapid Fire (1)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ironhead_heavy_flamer",
+   "name": "Ironhead heavy flamer",
+   "cost": 105,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Ironhead heavy flamer*",
+     "sr": "T",
+     "lr": "-",
+     "s": "5",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Rapid Fire (1)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ironhead_grenade_launcher_with_seismic_grenades",
+   "name": "Ironhead grenade launcher with seismic grenades",
+   "cost": 45,
+   "cat": "Lance-grenades",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "seismic grenades",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Breaching (6+)",
+      "Concussive (5+)",
+      "Knockback (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ironhead_inferno_pistol",
+   "name": "Ironhead inferno pistol",
+   "cost": 120,
+   "cat": "Armes à fusion",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Ironhead inferno pistol",
+     "sr": "4\"",
+     "lr": "7\"",
+     "s": "8",
+     "ap": "-3",
+     "l": "2",
+     "t": [
+      "Ammo (6+)",
+      "Damage (2)",
+      "Light"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ironhead_meltagun",
+   "name": "Ironhead meltagun",
+   "cost": 150,
+   "cat": "Armes à fusion",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Ironhead meltagun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "8",
+     "ap": "-4",
+     "l": "3",
+     "t": [
+      "Ammo (5+)",
+      "Damage (3)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bolt_spitter",
+   "name": "Bolt spitter",
+   "cost": 45,
+   "cat": "Pack énergétique",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Bolt spitter",
+     "sr": "4\"",
+     "lr": "10\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Additional Attack (1)",
+      "Light",
+      "Power Pack",
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stone_burner",
+   "name": "Stone burner",
+   "cost": 75,
+   "cat": "Pack énergétique",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Stone burner",
+     "sr": "2\"",
+     "lr": "4\"",
+     "s": "5",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (6+)",
+      "Additional Attack (1)",
+      "Damage (2)",
+      "Light",
+      "Power Pack"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mining_laser",
+   "name": "Mining laser",
+   "cost": 125,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Mining laser*",
+     "sr": "10\"",
+     "lr": "14\"",
+     "s": "9",
+     "ap": "-3",
+     "l": "3",
+     "t": [
+      "Ammo (5+)",
+      "Damage (2)",
+      "Heavy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_handed_chainaxe",
+   "name": "Two-handed chainaxe",
+   "cost": 70,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Two-handed chainaxe*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+2",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Melee",
+      "Shred (5+)",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "excavator_hammer",
+   "name": "Excavator hammer",
+   "cost": 65,
+   "cat": "Armes exo",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Excavator hammer*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+2",
+     "ap": "-1",
+     "l": "3",
+     "t": [
+      "Concussive (6+)",
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_drill",
+   "name": "Heavy drill",
+   "cost": 40,
+   "cat": "Armes exo",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Heavy drill",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Melee",
+      "Shred (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hydraulic_drill",
+   "name": "Hydraulic drill",
+   "cost": 15,
+   "cat": "Armes exo",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Hydraulic drill",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Shred (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "power_fist",
+   "name": "Power fist",
+   "cost": 105,
+   "cat": "Armes exo",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Power fist",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+3",
+     "ap": "-3",
+     "l": "2",
+     "t": [
+      "Breaching (6+)",
+      "Concussive (5+)",
+      "Damage (2)",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rock_saw",
+   "name": "Rock saw",
+   "cost": 30,
+   "cat": "Armes exo",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Rock saw",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Breaching (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "circular_stone_saw",
+   "name": "Circular stone saw",
+   "cost": 40,
+   "cat": "Pack énergétique",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Circular stone saw",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Additional Attack (1)",
+      "Melee",
+      "Power Pack",
+      "Shred (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drill",
+   "name": "Drill",
+   "cost": 25,
+   "cat": "Pack énergétique",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Drill",
+     "sr": "E",
+     "lr": "-",
+     "s": "3",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Additional Attack (1)",
+      "Melee",
+      "Power Pack"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gem_extractor",
+   "name": "Gem extractor",
+   "cost": 30,
+   "cat": "Pack énergétique",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Gem extractor",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Additional Attack (1)",
+      "Melee",
+      "Power Pack"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ironhead_arc_welder",
+   "name": "Ironhead arc welder",
+   "cost": 80,
+   "cat": "Pack énergétique",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Ironhead arc welder",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+2",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Additional Attack (1)",
+      "Blaze (5+)",
+      "Melee",
+      "Power Pack"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "power_hammer",
+   "name": "Power hammer",
+   "cost": 40,
+   "cat": "Armes énergétiques",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Power hammer",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Breaching (6+)",
+      "Concussive (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_handed_power_axe",
+   "name": "Two-handed power axe",
+   "cost": 65,
+   "cat": "Armes énergétiques",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Two-handed power axe*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-3",
+     "l": "2",
+     "t": [
+      "Breaching (6+)",
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_handed_power_pick",
+   "name": "Two-handed power pick",
+   "cost": 60,
+   "cat": "Armes énergétiques",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Two-handed power pick*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Breaching (4+)",
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "axe",
+   "name": "Axe",
+   "cost": 15,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Axe",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fighting_knife",
+   "name": "Fighting knife",
+   "cost": 5,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Fighting knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blasting_charges",
+   "name": "Blasting charges",
+   "cost": 60,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Blasting charges",
+     "sr": "-",
+     "lr": "6\"",
+     "s": "5",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (5+)",
+      "Blast (5\")",
+      "Knockback (5+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frag_grenades",
+   "name": "Frag grenades",
+   "cost": 30,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Frag grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (6+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krak_grenades",
+   "name": "Krak grenades",
+   "cost": 45,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Krak grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smoke_grenades",
+   "name": "Smoke grenades",
+   "cost": 15,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "ironhead_squat",
+   "profiles": [
+    {
+     "n": "Smoke grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Limited",
+      "Smoke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "carapace_armour_light",
+   "name": "Carapace armour (light)",
+   "cost": 100,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "ironhead_squat"
+  },
+  {
+   "id": "mesh_armour",
+   "name": "Mesh armour",
+   "cost": 40,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "ironhead_squat"
+  },
+  {
+   "id": "refractor_field",
+   "name": "Refractor field",
+   "cost": 50,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "ironhead_squat"
+  },
+  {
+   "id": "bio_booster",
+   "name": "Bio-booster",
+   "cost": 25,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "ironhead_squat"
+  },
+  {
+   "id": "drop_rig",
+   "name": "Drop rig",
+   "cost": 10,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "ironhead_squat"
+  },
+  {
+   "id": "grav_chute",
+   "name": "Grav chute",
+   "cost": 30,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "ironhead_squat"
+  },
+  {
+   "id": "medicae_kit",
+   "name": "Medicae kit",
+   "cost": 20,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "ironhead_squat"
+  },
+  {
+   "id": "photo_goggles",
+   "name": "Photo-goggles",
+   "cost": 35,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "ironhead_squat"
+  },
+  {
+   "id": "photo_lumens",
+   "name": "Photo-lumens",
+   "cost": 15,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "ironhead_squat"
+  },
+  {
+   "id": "respirator",
+   "name": "Respirator",
+   "cost": 15,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "ironhead_squat"
+  },
+  {
+   "id": "infra_sight",
+   "name": "Infra-sight",
+   "cost": 10,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "ironhead_squat"
+  },
+  {
+   "id": "mono_sight",
+   "name": "Mono-sight",
+   "cost": 20,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "ironhead_squat"
+  },
+  {
+   "id": "dirt_bike",
+   "name": "Dirt bike",
+   "cost": 35,
+   "cat": "Montures",
+   "kind": "mount",
+   "list": "ironhead_squat"
+  },
+  {
+   "id": "svenotar_scout_trike",
+   "name": "Svenotar Scout Trike",
+   "cost": 80,
+   "cat": "Montures",
+   "kind": "mount",
+   "list": "ironhead_squat"
+  },
+  {
+   "id": "techmite_exovator",
+   "name": "Techmite Exovator",
+   "cost": 45,
+   "cat": "Animaux",
+   "kind": "pet",
+   "slots": 0,
+   "list": "ironhead_squat",
+   "fighter": "techmite_exovator"
+  },
+  {
+   "id": "techmite_oculi",
+   "name": "Techmite Oculi",
+   "cost": 50,
+   "cat": "Animaux",
+   "kind": "pet",
+   "slots": 0,
+   "list": "ironhead_squat",
+   "fighter": "techmite_oculi"
+  }
+ ]
+}

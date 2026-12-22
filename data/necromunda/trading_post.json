@@ -1,0 +1,2046 @@
+{
+ "items": [
+  {
+   "id": "autogun",
+   "name": "Autogun",
+   "cost": 20,
+   "tp": 0,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "upgrades": [
+    {
+     "id": "warp_round",
+     "name": "warp round",
+     "cost": 10,
+     "tp": 4
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autogun",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp round",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "autopistol",
+   "name": "Autopistol",
+   "cost": 10,
+   "tp": 0,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "upgrades": [
+    {
+     "id": "warp_round",
+     "name": "warp round",
+     "cost": 10,
+     "tp": 4
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autopistol",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp round",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_stubber",
+   "name": "Heavy stubber",
+   "cost": 70,
+   "tp": 2,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 2,
+   "profiles": [
+    {
+     "n": "Heavy stubber",
+     "sr": "20\"",
+     "lr": "40\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Heavy",
+      "Rapid Fire (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "long_rifle",
+   "name": "Long rifle",
+   "cost": 55,
+   "tp": 1,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Long rifle",
+     "sr": "24\"",
+     "lr": "48\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Knockback (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stub_gun",
+   "name": "Stub gun",
+   "cost": 5,
+   "tp": 0,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "upgrades": [
+    {
+     "id": "warp_round",
+     "name": "warp round",
+     "cost": 10,
+     "tp": 4
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Stub gun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    },
+    {
+     "n": "warp round",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boltgun",
+   "name": "Boltgun",
+   "cost": 55,
+   "tp": 2,
+   "cat": "Armes bolt",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Boltgun",
+     "sr": "12\"",
+     "lr": "24\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (3+)",
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bolt_pistol",
+   "name": "Bolt pistol",
+   "cost": 45,
+   "tp": 1,
+   "cat": "Armes bolt",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Bolt pistol",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (3+)",
+      "Light",
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_bolter",
+   "name": "Heavy bolter",
+   "cost": 100,
+   "tp": 3,
+   "cat": "Armes bolt",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 2,
+   "profiles": [
+    {
+     "n": "Heavy bolter",
+     "sr": "18\"",
+     "lr": "36\"",
+     "s": "5",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (3+)",
+      "Heavy",
+      "Rapid Fire (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "warpstorm_bolter",
+   "name": "Warpstorm bolter",
+   "cost": 65,
+   "tp": 4,
+   "cat": "Armes bolt",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Warpstorm bolter",
+     "sr": "12\"",
+     "lr": "24\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (3+)",
+      "Cursed",
+      "Rapid Fire (1)",
+      "Scarce (4+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flamer",
+   "name": "Flamer",
+   "cost": 70,
+   "tp": 1,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_flamer",
+   "name": "Hand flamer",
+   "cost": 45,
+   "tp": 1,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Hand flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Light",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_flamer",
+   "name": "Heavy flamer",
+   "cost": 95,
+   "tp": 2,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 2,
+   "profiles": [
+    {
+     "n": "Heavy flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "5",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grav_gun",
+   "name": "Grav gun",
+   "cost": 50,
+   "tp": 4,
+   "cat": "Armes à gravitons",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Grav gun",
+     "sr": "9\"",
+     "lr": "18\"",
+     "s": "-",
+     "ap": "-",
+     "l": "2",
+     "t": [
+      "Ammo (5+)",
+      "Blast (3\")",
+      "Graviton Pulse"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grav_pistol",
+   "name": "Grav pistol",
+   "cost": 40,
+   "tp": 3,
+   "cat": "Armes à gravitons",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Grav pistol",
+     "sr": "4\"",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "2",
+     "t": [
+      "Ammo (5+)",
+      "Blast (3\")",
+      "Graviton Pulse"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grenade_launcher_with_frag_krak_grenades",
+   "name": "Grenade launcher with frag & krak grenades",
+   "cost": 80,
+   "tp": 1,
+   "cat": "Lance-grenades",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "upgrades": [
+    {
+     "id": "photon_flash",
+     "name": "photon flash",
+     "cost": 15,
+     "tp": 1
+    },
+    {
+     "id": "smoke_grenades",
+     "name": "smoke grenades",
+     "cost": 15,
+     "tp": 1
+    }
+   ],
+   "profiles": [
+    {
+     "n": "frag grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (5+)"
+     ]
+    },
+    {
+     "n": "krak grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)"
+     ]
+    },
+    {
+     "n": "photon flash",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (5+)",
+      "Blast (3\")",
+      "Flash"
+     ]
+    },
+    {
+     "n": "smoke grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Smoke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lasgun",
+   "name": "Lasgun",
+   "cost": 15,
+   "tp": 0,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Lasgun",
+     "sr": "16\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": []
+    }
+   ]
+  },
+  {
+   "id": "laspistol",
+   "name": "Laspistol",
+   "cost": 5,
+   "tp": 0,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Laspistol",
+     "sr": "8\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "long_las",
+   "name": "Long las",
+   "cost": 40,
+   "tp": 1,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Long las",
+     "sr": "18\"",
+     "lr": "36\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": []
+    }
+   ]
+  },
+  {
+   "id": "meltagun",
+   "name": "Meltagun",
+   "cost": 140,
+   "tp": 4,
+   "cat": "Armes à fusion",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Meltagun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "8",
+     "ap": "-4",
+     "l": "3",
+     "t": [
+      "Ammo (6+)",
+      "Damage (3)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi_melta",
+   "name": "Multi-melta",
+   "cost": 150,
+   "tp": 4,
+   "cat": "Armes à fusion",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 2,
+   "profiles": [
+    {
+     "n": "Multi-melta",
+     "sr": "12\"",
+     "lr": "24\"",
+     "s": "8",
+     "ap": "-4",
+     "l": "3",
+     "t": [
+      "Ammo (6+)",
+      "Damage (3)",
+      "Heavy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plasma_cannon",
+   "name": "Plasma cannon",
+   "cost": 115,
+   "tp": 4,
+   "cat": "Armes à plasma",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 2,
+   "profiles": [
+    {
+     "n": "Plasma cannon",
+     "sr": "18\"",
+     "lr": "36\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (6+)",
+      "Blast (3\")",
+      "Damage (2)",
+      "Heavy",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plasma_gun",
+   "name": "Plasma gun",
+   "cost": 85,
+   "tp": 3,
+   "cat": "Armes à plasma",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Plasma gun",
+     "sr": "12\"",
+     "lr": "24\"",
+     "s": "5",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (6+)",
+      "Damage (2)",
+      "Rapid Fire (1)",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plasma_pistol",
+   "name": "Plasma pistol",
+   "cost": 70,
+   "tp": 3,
+   "cat": "Armes à plasma",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Plasma pistol",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "5",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (6+)",
+      "Damage (2)",
+      "Light",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rad_cannon",
+   "name": "Rad cannon",
+   "cost": 55,
+   "tp": 4,
+   "cat": "Armes à radiations",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 2,
+   "profiles": [
+    {
+     "n": "Rad cannon",
+     "sr": "16\"",
+     "lr": "32\"",
+     "s": "3",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Heavy",
+      "Rad-phage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rad_gun",
+   "name": "Rad gun",
+   "cost": 60,
+   "tp": 3,
+   "cat": "Armes à radiations",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Rad gun",
+     "sr": "T",
+     "lr": "-",
+     "s": "3",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (5+)",
+      "Rad-phage",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "harpoon_launcher",
+   "name": "Harpoon launcher",
+   "cost": 80,
+   "tp": 3,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 2,
+   "profiles": [
+    {
+     "n": "Harpoon launcher",
+     "sr": "6\"",
+     "lr": "18\"",
+     "s": "5",
+     "ap": "-3",
+     "l": "1",
+     "t": [
+      "Ammo (5+)",
+      "Drag"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "las_cutter",
+   "name": "Las cutter",
+   "cost": 80,
+   "tp": 3,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Las cutter",
+     "sr": "2\"",
+     "lr": "4\"",
+     "s": "9",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Damage (2)",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mining_laser",
+   "name": "Mining laser",
+   "cost": 125,
+   "tp": 3,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 2,
+   "profiles": [
+    {
+     "n": "Mining laser",
+     "sr": "10\"",
+     "lr": "14\"",
+     "s": "9",
+     "ap": "-3",
+     "l": "3",
+     "t": [
+      "Ammo (5+)",
+      "Damage (2)",
+      "Heavy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "combat_shotgun_with_salvo_shredder_ammo",
+   "name": "Combat shotgun with salvo & shredder ammo",
+   "cost": 35,
+   "tp": 1,
+   "cat": "Fusils à pompe",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Combat shotgun - salvo",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (6+)"
+     ]
+    },
+    {
+     "n": "shredder",
+     "sr": "T",
+     "lr": "-",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Rapid Fire (1)",
+      "Shred (6+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sawn_off_shotgun_with_solid_scatter_shot",
+   "name": "Sawn-off shotgun with solid & scatter shot",
+   "cost": 30,
+   "tp": 1,
+   "cat": "Fusils à pompe",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Sawn-off - scatter shot",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (2)"
+     ]
+    },
+    {
+     "n": "solid shot",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Knockback (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shotgun_with_solid_scatter_ammo",
+   "name": "Shotgun with solid & scatter ammo",
+   "cost": 35,
+   "tp": 0,
+   "cat": "Fusils à pompe",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Shotgun - scatter ammo",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (2)"
+     ]
+    },
+    {
+     "n": "solid ammo",
+     "sr": "8\"",
+     "lr": "16\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "throwing_knives",
+   "name": "Throwing knives",
+   "cost": 10,
+   "tp": 0,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Throwing knives",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (3+)",
+      "Toxin (4+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "needle_pistol",
+   "name": "Needle pistol",
+   "cost": 25,
+   "tp": 1,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Needle pistol",
+     "sr": "4\"",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "needle_rifle",
+   "name": "Needle rifle",
+   "cost": 45,
+   "tp": 2,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Needle rifle",
+     "sr": "9\"",
+     "lr": "18\"",
+     "s": "-",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "web_gun",
+   "name": "Web gun",
+   "cost": 65,
+   "tp": 4,
+   "cat": "Armes à toile",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Web gun",
+     "sr": "T",
+     "lr": "-",
+     "s": "5",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (6+)",
+      "Template",
+      "Web"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "web_pistol",
+   "name": "Web pistol",
+   "cost": 50,
+   "tp": 3,
+   "cat": "Armes à toile",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Web pistol",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (6+)",
+      "Light",
+      "Template",
+      "Web"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blasting_charges",
+   "name": "Blasting charges",
+   "cost": 60,
+   "tp": 2,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "trading_post",
+   "profiles": [
+    {
+     "n": "Blasting charges",
+     "sr": "-",
+     "lr": "6\"",
+     "s": "5",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (5+)",
+      "Blast (5\")",
+      "Knockback (5+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choke_gas_grenades",
+   "name": "Choke gas grenades",
+   "cost": 45,
+   "tp": 1,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "trading_post",
+   "profiles": [
+    {
+     "n": "Choke gas grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (5+)",
+      "Blast (3\")",
+      "Gas",
+      "Limited",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demo_charges",
+   "name": "Demo charges",
+   "cost": 85,
+   "tp": 3,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "trading_post",
+   "profiles": [
+    {
+     "n": "Demo charges",
+     "sr": "-",
+     "lr": "6\"",
+     "s": "6",
+     "ap": "-3",
+     "l": "3",
+     "t": [
+      "Ammo (6+)",
+      "Blast (5\")",
+      "Damage (2)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frag_grenades",
+   "name": "Frag grenades",
+   "cost": 30,
+   "tp": 0,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "trading_post",
+   "profiles": [
+    {
+     "n": "Frag grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (6+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incendiary_charges",
+   "name": "Incendiary charges",
+   "cost": 40,
+   "tp": 2,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "trading_post",
+   "profiles": [
+    {
+     "n": "Incendiary charges",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (5+)",
+      "Blast (5\")",
+      "Blaze (5+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krak_grenades",
+   "name": "Krak grenades",
+   "cost": 45,
+   "tp": 1,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "trading_post",
+   "profiles": [
+    {
+     "n": "Krak grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phosphor_canisters",
+   "name": "Phosphor canisters",
+   "cost": 65,
+   "tp": 3,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "trading_post",
+   "profiles": [
+    {
+     "n": "Phosphor canisters",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "4",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (5+)",
+      "Blast (3\")",
+      "Blaze (5+)",
+      "Limited",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "photon_flash_grenades",
+   "name": "Photon flash grenades",
+   "cost": 15,
+   "tp": 1,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "trading_post",
+   "profiles": [
+    {
+     "n": "Photon flash grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (4+)",
+      "Blast (5\")",
+      "Flash",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plasma_grenades",
+   "name": "Plasma grenades",
+   "cost": 70,
+   "tp": 3,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "trading_post",
+   "profiles": [
+    {
+     "n": "Plasma grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "5",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Damage (2)",
+      "Limited",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rad_grenades",
+   "name": "Rad grenades",
+   "cost": 25,
+   "tp": 1,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "trading_post",
+   "profiles": [
+    {
+     "n": "Rad grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "2",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Limited",
+      "Rad-phage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smoke_grenades",
+   "name": "Smoke grenades",
+   "cost": 15,
+   "tp": 0,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "trading_post",
+   "profiles": [
+    {
+     "n": "Smoke grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Limited",
+      "Smoke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chainaxe",
+   "name": "Chainaxe",
+   "cost": 20,
+   "tp": 1,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Chainaxe",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Shred (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chainsword",
+   "name": "Chainsword",
+   "cost": 20,
+   "tp": 1,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Chainsword",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Parry",
+      "Shred (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "power_axe",
+   "name": "Power axe",
+   "cost": 40,
+   "tp": 1,
+   "cat": "Armes énergétiques",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Power axe",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-3",
+     "l": "1",
+     "t": [
+      "Breaching (5+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "power_fist",
+   "name": "Power fist",
+   "cost": 105,
+   "tp": 3,
+   "cat": "Armes énergétiques",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Power fist",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+3",
+     "ap": "-3",
+     "l": "2",
+     "t": [
+      "Breaching (6+)",
+      "Concussive (5+)",
+      "Damage (2)",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "power_hammer",
+   "name": "Power hammer",
+   "cost": 40,
+   "tp": 2,
+   "cat": "Armes énergétiques",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Power hammer",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Breaching (6+)",
+      "Concussive (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "power_knife",
+   "name": "Power knife",
+   "cost": 30,
+   "tp": 1,
+   "cat": "Armes énergétiques",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Power knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Breaching (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "power_maul",
+   "name": "Power maul",
+   "cost": 45,
+   "tp": 1,
+   "cat": "Armes énergétiques",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Power maul",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Breaching (6+)",
+      "Concussive (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "power_sword",
+   "name": "Power sword",
+   "cost": 40,
+   "tp": 2,
+   "cat": "Armes énergétiques",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Power sword",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Breaching (6+)",
+      "Melee",
+      "Parry"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "axe",
+   "name": "Axe",
+   "cost": 15,
+   "tp": 0,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Axe",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fighting_knife",
+   "name": "Fighting knife",
+   "cost": 5,
+   "tp": 0,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Fighting knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flail",
+   "name": "Flail",
+   "cost": 10,
+   "tp": 0,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Flail",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maul",
+   "name": "Maul",
+   "cost": 20,
+   "tp": 0,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Maul",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Concussive (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_handed_axe",
+   "name": "Two-handed axe",
+   "cost": 40,
+   "tp": 1,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 2,
+   "profiles": [
+    {
+     "n": "Two-handed axe",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_handed_hammer",
+   "name": "Two-handed hammer",
+   "cost": 40,
+   "tp": 1,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 2,
+   "profiles": [
+    {
+     "n": "Two-handed hammer",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "3",
+     "t": [
+      "Concussive (6+)",
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "servo_claw",
+   "name": "Servo-claw",
+   "cost": 40,
+   "tp": 1,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Servo-claw",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+2",
+     "ap": "-",
+     "l": "2",
+     "t": [
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shock_baton",
+   "name": "Shock baton",
+   "cost": 20,
+   "tp": 1,
+   "cat": "Armes à choc",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Shock baton",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Parry",
+      "Shock (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shock_stave",
+   "name": "Shock stave",
+   "cost": 25,
+   "tp": 1,
+   "cat": "Armes à choc",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Shock stave",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Shock (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shock_whip",
+   "name": "Shock whip",
+   "cost": 10,
+   "tp": 1,
+   "cat": "Armes à choc",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Shock whip",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (6+)",
+      "Melee",
+      "Shock (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stiletto_knife",
+   "name": "Stiletto knife",
+   "cost": 25,
+   "tp": 2,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Stiletto knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stiletto_sword",
+   "name": "Stiletto sword",
+   "cost": 45,
+   "tp": 2,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "list": "trading_post",
+   "slots": 1,
+   "profiles": [
+    {
+     "n": "Stiletto sword",
+     "sr": "E",
+     "lr": "-",
+     "s": "-",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Parry",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "carapace_armour_light",
+   "name": "Carapace armour (light)",
+   "cost": 100,
+   "tp": 1,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "trading_post"
+  },
+  {
+   "id": "carapace_armour_heavy",
+   "name": "Carapace armour (heavy)",
+   "cost": 140,
+   "tp": 3,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "trading_post"
+  },
+  {
+   "id": "hazard_suit",
+   "name": "Hazard suit",
+   "cost": 10,
+   "tp": 0,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "trading_post"
+  },
+  {
+   "id": "mesh_armour",
+   "name": "Mesh armour",
+   "cost": 40,
+   "tp": 0,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "trading_post"
+  },
+  {
+   "id": "reflec_shroud",
+   "name": "Reflec shroud",
+   "cost": 25,
+   "tp": 1,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "trading_post"
+  },
+  {
+   "id": "refractor_field",
+   "name": "Refractor field",
+   "cost": 50,
+   "tp": 2,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "trading_post"
+  },
+  {
+   "id": "bio_booster",
+   "name": "Bio-booster",
+   "cost": 25,
+   "tp": 0,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "trading_post"
+  },
+  {
+   "id": "drop_rig",
+   "name": "Drop rig",
+   "cost": 10,
+   "tp": 0,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "trading_post"
+  },
+  {
+   "id": "grapnel_launcher",
+   "name": "Grapnel launcher",
+   "cost": 25,
+   "tp": 0,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "trading_post"
+  },
+  {
+   "id": "grav_chute",
+   "name": "Grav chute",
+   "cost": 30,
+   "tp": 0,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "trading_post"
+  },
+  {
+   "id": "medicae_kit",
+   "name": "Medicae kit",
+   "cost": 20,
+   "tp": 0,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "trading_post"
+  },
+  {
+   "id": "photo_goggles",
+   "name": "Photo-goggles",
+   "cost": 35,
+   "tp": 0,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "trading_post"
+  },
+  {
+   "id": "photo_lumens",
+   "name": "Photo-lumens",
+   "cost": 15,
+   "tp": 0,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "trading_post"
+  },
+  {
+   "id": "respirator",
+   "name": "Respirator",
+   "cost": 15,
+   "tp": 0,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "trading_post"
+  },
+  {
+   "id": "servo_harness_partial",
+   "name": "Servo-harness - partial",
+   "cost": 100,
+   "tp": 2,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "trading_post"
+  },
+  {
+   "id": "servo_harness_full",
+   "name": "Servo-harness - full",
+   "cost": 130,
+   "tp": 3,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "trading_post"
+  },
+  {
+   "id": "stimm_slug_stash",
+   "name": "Stimm-slug stash",
+   "cost": 25,
+   "tp": 0,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "trading_post"
+  },
+  {
+   "id": "focusing_crystal",
+   "name": "Focusing crystal",
+   "cost": 25,
+   "tp": 1,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "trading_post",
+   "requires": "las"
+  },
+  {
+   "id": "hotshot_las_pack",
+   "name": "Hotshot las pack",
+   "cost": 25,
+   "tp": 1,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "trading_post",
+   "requires": "las"
+  },
+  {
+   "id": "infra_sight",
+   "name": "Infra-sight",
+   "cost": 10,
+   "tp": 0,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "trading_post"
+  },
+  {
+   "id": "las_projector",
+   "name": "Las-projector",
+   "cost": 20,
+   "tp": 1,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "trading_post"
+  },
+  {
+   "id": "mono_sight",
+   "name": "Mono-sight",
+   "cost": 20,
+   "tp": 0,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "trading_post"
+  },
+  {
+   "id": "suspensors",
+   "name": "Suspensors",
+   "cost": 40,
+   "tp": 0,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "trading_post",
+   "requires": "two_slots"
+  },
+  {
+   "id": "telescopic_sight",
+   "name": "Telescopic sight",
+   "cost": 20,
+   "tp": 1,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "trading_post"
+  },
+  {
+   "id": "dirt_bike",
+   "name": "Dirt bike",
+   "cost": 35,
+   "tp": 0,
+   "cat": "Montures",
+   "kind": "mount",
+   "list": "trading_post"
+  },
+  {
+   "id": "trazior_sentry_gun_grenade_launcher",
+   "name": "Trazior sentry gun (grenade launcher)",
+   "cost": 75,
+   "tp": 2,
+   "cat": "Équipement de gang",
+   "kind": "gang",
+   "list": "trading_post"
+  },
+  {
+   "id": "trazior_sentry_gun_heavy_stubber",
+   "name": "Trazior sentry gun (heavy stubber)",
+   "cost": 110,
+   "tp": 2,
+   "cat": "Équipement de gang",
+   "kind": "gang",
+   "list": "trading_post"
+  }
+ ]
+}

@@ -1,0 +1,1335 @@
+{
+ "id": "house_escher",
+ "name": "Maison Escher",
+ "name_en": "House Escher",
+ "group": "Maisons de clan",
+ "emblem": "🧪",
+ "accent": "#b04fb8",
+ "composition": "standard",
+ "fighters": [
+  {
+   "id": "escher_gang_queen",
+   "name": "Escher Gang Queen",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader"
+   ],
+   "cost": 135,
+   "xp": 61,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "3",
+    "I": "5",
+    "A": "3",
+    "Sv": "5+",
+    "Ld": "8",
+    "Cl": "8",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "agility",
+     "savant"
+    ],
+    "secondary": [
+     "combat",
+     "shooting"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_escher"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "escher_gang_matriarch",
+   "name": "Escher Gang Matriarch",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion"
+   ],
+   "cost": 100,
+   "xp": 37,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "5",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "7",
+    "Wil": "6",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "agility",
+     "combat"
+    ],
+    "secondary": [
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_escher"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "escher_death_maiden",
+   "name": "Escher Death-Maiden",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion",
+    "Loner"
+   ],
+   "cost": 130,
+   "xp": 49,
+   "stats": {
+    "M": "6\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "4",
+    "W": "2",
+    "I": "5",
+    "A": "3",
+    "Sv": "5+",
+    "Ld": "6",
+    "Cl": "8",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "agility",
+     "combat"
+    ],
+    "secondary": [
+     "brawn"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_escher"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "escher_gang_sister",
+   "name": "Escher Gang Sister",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger",
+    "Specialist"
+   ],
+   "cost": 40,
+   "xp": 13,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "6"
+   },
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "combat",
+     "shooting"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_escher"
+   ],
+   "skills": []
+  },
+  {
+   "id": "escher_wyld_runner",
+   "name": "Escher Wyld Runner",
+   "type": "Fighter",
+   "subtypes": [
+    "Prospect"
+   ],
+   "cost": 30,
+   "xp": 4,
+   "stats": {
+    "M": "6\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "6",
+    "Wil": "5",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "cunning"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_escher"
+   ],
+   "skills": []
+  },
+  {
+   "id": "escher_little_sister",
+   "name": "Escher Little Sister",
+   "type": "Fighter",
+   "subtypes": [
+    "Prospect"
+   ],
+   "cost": 25,
+   "xp": 1,
+   "stats": {
+    "M": "6\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "6",
+    "Wil": "5",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "combat"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_escher"
+   ],
+   "skills": []
+  },
+  {
+   "id": "khimerix",
+   "name": "Khimerix",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Brute"
+   ],
+   "cost": 220,
+   "xp": 25,
+   "stats": {
+    "M": "6\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "4",
+    "T": "5",
+    "W": "4",
+    "I": "4",
+    "A": "3",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "6",
+    "Wil": "7",
+    "Int": "4"
+   },
+   "access": {
+    "primary": [
+     "brawn"
+    ],
+    "secondary": [
+     "agility"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Chemical cloud breath",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3+)"
+     ]
+    },
+    {
+     "n": "Talons",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Melee"
+     ]
+    }
+   ],
+   "buy": "none",
+   "options": [
+    {
+     "id": "hemical_cloud_breath_par_gaseous_eruption_breath",
+     "label": "Remplacer chemical cloud breath par gaseous eruption breath",
+     "cost": 25,
+     "replaces": "chemical cloud breath"
+    },
+    {
+     "id": "remplacer_talons_par_razor_sharp_talons",
+     "label": "Remplacer talons par razor sharp talons",
+     "cost": 25,
+     "replaces": "talons"
+    }
+   ],
+   "lists": [],
+   "skills": [
+    "Juggernaut"
+   ]
+  },
+  {
+   "id": "phyrr_cat",
+   "name": "Phyrr Cat",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Pet"
+   ],
+   "cost": 80,
+   "xp": 13,
+   "stats": {
+    "M": "7\"",
+    "WS": "3+",
+    "BS": "6+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "5",
+    "A": "2",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "combat"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Talons",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Melee"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": [],
+   "skills": []
+  },
+  {
+   "id": "phelynx",
+   "name": "Phelynx",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Pet"
+   ],
+   "cost": 60,
+   "xp": 13,
+   "stats": {
+    "M": "6\"",
+    "WS": "4+",
+    "BS": "6+",
+    "S": "2",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "2",
+    "Sv": "6+",
+    "Ld": "4",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "4"
+   },
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "combat"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Claws",
+     "sr": "E",
+     "lr": "-",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Toxin (3+)"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": [],
+   "skills": []
+  }
+ ],
+ "equipment": [
+  {
+   "id": "autogun",
+   "name": "Autogun",
+   "cost": 20,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autogun",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "autopistol",
+   "name": "Autopistol",
+   "cost": 10,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autopistol",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_stubber",
+   "name": "Heavy stubber",
+   "cost": 70,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Heavy stubber*",
+     "sr": "20\"",
+     "lr": "40\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Heavy",
+      "Rapid Fire (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stub_gun",
+   "name": "Stub gun",
+   "cost": 5,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Stub gun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "combi_weapon_bolter_needler",
+   "name": "Combi-weapon (bolter/needler)",
+   "cost": 70,
+   "cat": "Armes combinées",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "bolter",
+     "sr": "12\"",
+     "lr": "24\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (3+)",
+      "Combi",
+      "Rapid Fire (1)",
+      "Scarce (4+)"
+     ]
+    },
+    {
+     "n": "needler",
+     "sr": "9\"",
+     "lr": "18\"",
+     "s": "-",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Combi",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flamer",
+   "name": "Flamer",
+   "cost": 70,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_flamer",
+   "name": "Hand flamer",
+   "cost": 45,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Hand Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Light",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lasgun",
+   "name": "Lasgun",
+   "cost": 15,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Lasgun",
+     "sr": "16\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": []
+    }
+   ]
+  },
+  {
+   "id": "laspistol",
+   "name": "Laspistol",
+   "cost": 5,
+   "cat": "Armes laser",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Laspistol",
+     "sr": "8\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meltagun",
+   "name": "Meltagun",
+   "cost": 140,
+   "cat": "Armes à fusion",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Meltagun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "8",
+     "ap": "-4",
+     "l": "3",
+     "t": [
+      "Ammo (6+)",
+      "Damage (3)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plasma_gun",
+   "name": "Plasma gun",
+   "cost": 85,
+   "cat": "Armes à plasma",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Plasma gun",
+     "sr": "12\"",
+     "lr": "24\"",
+     "s": "5",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (6+)",
+      "Damage (2)",
+      "Rapid Fire (1)",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plasma_pistol",
+   "name": "Plasma pistol",
+   "cost": 70,
+   "cat": "Armes à plasma",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Plasma pistol",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "5",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (6+)",
+      "Damage (2)",
+      "Light",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "throwing_knives",
+   "name": "Throwing knives",
+   "cost": 10,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Throwing knives",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (3+)",
+      "Toxin (4+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wyld_bow",
+   "name": "Wyld bow",
+   "cost": 15,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "only": [
+    "escher_wyld_runner"
+   ],
+   "profiles": [
+    {
+     "n": "Wyld bow",
+     "sr": "9\"",
+     "lr": "18\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Assault"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shotgun_with_solid_scatter_ammo",
+   "name": "Shotgun with solid & scatter ammo",
+   "cost": 35,
+   "cat": "Fusils à pompe",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "upgrades": [
+    {
+     "id": "acid_ammo",
+     "name": "acid ammo",
+     "cost": 15
+    }
+   ],
+   "profiles": [
+    {
+     "n": "scatter ammo",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (2)"
+     ]
+    },
+    {
+     "n": "solid ammo",
+     "sr": "8\"",
+     "lr": "16\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (5+)"
+     ]
+    },
+    {
+     "n": "acid ammo",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "3",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Blaze (5+)",
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "needle_pistol",
+   "name": "Needle pistol",
+   "cost": 25,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Needle pistol",
+     "sr": "4\"",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "needle_rifle",
+   "name": "Needle rifle",
+   "cost": 45,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Needle rifle",
+     "sr": "9\"",
+     "lr": "18\"",
+     "s": "-",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nightshade_chem_thrower",
+   "name": "'Nightshade' chem-thrower",
+   "cost": 95,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "'Nightshade' chem-thrower",
+     "sr": "T",
+     "lr": "-",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Gas",
+      "Template",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chainsword",
+   "name": "Chainsword",
+   "cost": 20,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Chainsword",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Parry",
+      "Shred (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "power_sword",
+   "name": "Power sword",
+   "cost": 40,
+   "cat": "Armes énergétiques",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Power sword",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Breaching (6+)",
+      "Melee",
+      "Parry"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fighting_knife",
+   "name": "Fighting knife",
+   "cost": 5,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Fighting knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whip",
+   "name": "Whip",
+   "cost": 5,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "only": [
+    "escher_wyld_runner"
+   ],
+   "profiles": [
+    {
+     "n": "Whip",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shock_whip",
+   "name": "Shock whip",
+   "cost": 10,
+   "cat": "Armes à choc",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Shock whip",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (6+)",
+      "Melee",
+      "Shock (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stiletto_knife",
+   "name": "Stiletto knife",
+   "cost": 25,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Stiletto knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stiletto_sword",
+   "name": "Stiletto sword",
+   "cost": 45,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Stiletto sword",
+     "sr": "E",
+     "lr": "-",
+     "s": "-",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Parry",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "venom_claw",
+   "name": "Venom claw",
+   "cost": 50,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_escher",
+   "only": [
+    "escher_death_maiden"
+   ],
+   "profiles": [
+    {
+     "n": "Venom claw",
+     "sr": "E",
+     "lr": "-",
+     "s": "-",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Shred (5+)",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choke_gas_grenades",
+   "name": "Choke gas grenades",
+   "cost": 45,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Choke gas grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (5+)",
+      "Blast (3\")",
+      "Gas",
+      "Limited",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frag_grenades",
+   "name": "Frag grenades",
+   "cost": 30,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Frag grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (6+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krak_grenades",
+   "name": "Krak grenades",
+   "cost": 45,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Krak grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smoke_grenades",
+   "name": "Smoke grenades",
+   "cost": 15,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_escher",
+   "profiles": [
+    {
+     "n": "Smoke grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Limited",
+      "Smoke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mesh_armour",
+   "name": "Mesh armour",
+   "cost": 40,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "house_escher"
+  },
+  {
+   "id": "refractor_field",
+   "name": "Refractor field",
+   "cost": 50,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "house_escher"
+  },
+  {
+   "id": "drop_rig",
+   "name": "Drop rig",
+   "cost": 10,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_escher"
+  },
+  {
+   "id": "medicae_kit",
+   "name": "Medicae kit",
+   "cost": 20,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_escher"
+  },
+  {
+   "id": "photo_goggles",
+   "name": "Photo-goggles",
+   "cost": 35,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_escher"
+  },
+  {
+   "id": "respirator",
+   "name": "Respirator",
+   "cost": 15,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_escher"
+  },
+  {
+   "id": "las_projector",
+   "name": "Las-projector",
+   "cost": 20,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "house_escher"
+  },
+  {
+   "id": "dirt_bike",
+   "name": "Dirt bike",
+   "cost": 35,
+   "cat": "Montures",
+   "kind": "mount",
+   "list": "house_escher"
+  },
+  {
+   "id": "escher_cutter",
+   "name": "Escher Cutter",
+   "cost": 150,
+   "cat": "Montures",
+   "kind": "mount",
+   "list": "house_escher"
+  },
+  {
+   "id": "phyrr_cat",
+   "name": "Phyrr Cat",
+   "cost": 80,
+   "cat": "Animaux",
+   "kind": "pet",
+   "slots": 0,
+   "list": "house_escher",
+   "fighter": "phyrr_cat"
+  },
+  {
+   "id": "phelynx",
+   "name": "Phelynx",
+   "cost": 60,
+   "cat": "Animaux",
+   "kind": "pet",
+   "slots": 0,
+   "list": "house_escher",
+   "fighter": "phelynx"
+  }
+ ]
+}

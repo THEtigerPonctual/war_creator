@@ -1,0 +1,1242 @@
+{
+ "id": "house_orlock",
+ "name": "Maison Orlock",
+ "name_en": "House Orlock",
+ "group": "Maisons de clan",
+ "emblem": "⚙️",
+ "accent": "#c98628",
+ "composition": "standard",
+ "fighters": [
+  {
+   "id": "orlock_road_captain",
+   "name": "Orlock Road Captain",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader"
+   ],
+   "cost": 115,
+   "xp": 61,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "3",
+    "I": "3",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "8",
+    "Cl": "8",
+    "Wil": "8",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "savant",
+     "shooting"
+    ],
+    "secondary": [
+     "brawn",
+     "combat"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_orlock"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "orlock_road_sergeant",
+   "name": "Orlock Road Sergeant",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion"
+   ],
+   "cost": 100,
+   "xp": 37,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "3",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "7",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "brawn",
+     "shooting"
+    ],
+    "secondary": [
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_orlock"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "orlock_arms_master",
+   "name": "Orlock Arms Master",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion"
+   ],
+   "cost": 110,
+   "xp": 49,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "4+",
+    "S": "3",
+    "T": "4",
+    "W": "2",
+    "I": "3",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "8",
+    "Cl": "7",
+    "Wil": "6",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "brawn",
+     "combat"
+    ],
+    "secondary": [
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_orlock"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "orlock_gunner",
+   "name": "Orlock Gunner",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger",
+    "Specialist"
+   ],
+   "cost": 40,
+   "xp": 13,
+   "stats": {
+    "M": "5\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "3",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "6"
+   },
+   "access": {
+    "primary": [
+     "brawn"
+    ],
+    "secondary": [
+     "combat",
+     "shooting"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_orlock"
+   ],
+   "skills": []
+  },
+  {
+   "id": "orlock_wrecker",
+   "name": "Orlock Wrecker",
+   "type": "Fighter",
+   "subtypes": [
+    "Prospect"
+   ],
+   "cost": 65,
+   "xp": 4,
+   "stats": {
+    "M": "6\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "5",
+    "Wil": "5",
+    "Int": "5"
+   },
+   "skills": [
+    "Nerves of Steel"
+   ],
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "brawn"
+    ]
+   },
+   "buy": "list",
+   "included": "jump booster",
+   "lists": [
+    "house_orlock"
+   ]
+  },
+  {
+   "id": "orlock_greenhorn",
+   "name": "Orlock Greenhorn",
+   "type": "Fighter",
+   "subtypes": [
+    "Prospect"
+   ],
+   "cost": 20,
+   "xp": 1,
+   "stats": {
+    "M": "6\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "5",
+    "Wil": "5",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "brawn"
+    ],
+    "secondary": [
+     "combat"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "house_orlock"
+   ],
+   "skills": []
+  },
+  {
+   "id": "cyber_mastiff",
+   "name": "Cyber-Mastiff",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Pet"
+   ],
+   "cost": 65,
+   "xp": 13,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "6+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "8",
+    "Wil": "6",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "brawn"
+    ],
+    "secondary": [
+     "agility"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Savage bite",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Melee"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": [],
+   "skills": []
+  }
+ ],
+ "equipment": [
+  {
+   "id": "autogun",
+   "name": "Autogun",
+   "cost": 20,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autogun",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "autopistol",
+   "name": "Autopistol",
+   "cost": 10,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autopistol",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_stubber",
+   "name": "Heavy stubber",
+   "cost": 70,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Heavy stubber*",
+     "sr": "20\"",
+     "lr": "40\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Heavy",
+      "Rapid Fire (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stub_gun",
+   "name": "Stub gun",
+   "cost": 5,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Stub gun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boltgun",
+   "name": "Boltgun",
+   "cost": 55,
+   "cat": "Armes bolt",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Boltgun",
+     "sr": "12\"",
+     "lr": "24\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (3+)",
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bolt_pistol",
+   "name": "Bolt pistol",
+   "cost": 45,
+   "cat": "Armes bolt",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Bolt pistol",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (3+)",
+      "Light",
+      "Rapid Fire (1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_bolter",
+   "name": "Heavy bolter",
+   "cost": 100,
+   "cat": "Armes bolt",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Heavy bolter*",
+     "sr": "18\"",
+     "lr": "36\"",
+     "s": "5",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (3+)",
+      "Heavy",
+      "Rapid Fire (2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flamer",
+   "name": "Flamer",
+   "cost": 70,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_flamer",
+   "name": "Hand flamer",
+   "cost": 45,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Hand Flamer",
+     "sr": "T",
+     "lr": "-",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Light",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_flamer",
+   "name": "Heavy flamer",
+   "cost": 95,
+   "cat": "Lance-flammes",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Heavy flamer*",
+     "sr": "T",
+     "lr": "-",
+     "s": "5",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Blaze (5+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grenade_launcher_with_frag_krak_grenades",
+   "name": "Grenade launcher with frag & krak grenades",
+   "cost": 80,
+   "cat": "Lance-grenades",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "upgrades": [
+    {
+     "id": "photon_flash_grenades",
+     "name": "photon flash grenades",
+     "cost": 15
+    },
+    {
+     "id": "smoke_grenades",
+     "name": "smoke grenades",
+     "cost": 15
+    }
+   ],
+   "profiles": [
+    {
+     "n": "frag grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (5+)"
+     ]
+    },
+    {
+     "n": "krak grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)"
+     ]
+    },
+    {
+     "n": "photon flash grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (5+)",
+      "Blast (3\")",
+      "Flash"
+     ]
+    },
+    {
+     "n": "smoke grenades",
+     "sr": "6\"",
+     "lr": "24\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Smoke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meltagun",
+   "name": "Meltagun",
+   "cost": 140,
+   "cat": "Armes à fusion",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Meltagun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "8",
+     "ap": "-4",
+     "l": "3",
+     "t": [
+      "Ammo (6+)",
+      "Damage (3)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plasma_gun",
+   "name": "Plasma gun",
+   "cost": 85,
+   "cat": "Armes à plasma",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Plasma gun",
+     "sr": "12\"",
+     "lr": "24\"",
+     "s": "5",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (6+)",
+      "Damage (2)",
+      "Rapid Fire (1)",
+      "Unstable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "harpoon_launcher",
+   "name": "Harpoon launcher",
+   "cost": 80,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Harpoon launcher*",
+     "sr": "6\"",
+     "lr": "18\"",
+     "s": "5",
+     "ap": "-3",
+     "l": "1",
+     "t": [
+      "Ammo (5+)",
+      "Drag"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "combat_shotgun_with_salvo_shredder_ammo",
+   "name": "Combat shotgun with salvo & shredder ammo",
+   "cost": 35,
+   "cat": "Fusils à pompe",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "salvo ammo",
+     "sr": "4\"",
+     "lr": "12\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (6\")"
+     ]
+    },
+    {
+     "n": "shredder ammo",
+     "sr": "T",
+     "lr": "-",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Rapid Fire (1)",
+      "Shred (6+)",
+      "Template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sawn_off_shotgun",
+   "name": "Sawn-off shotgun",
+   "cost": 30,
+   "cat": "Fusils à pompe",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "scatter shot",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (2)"
+     ]
+    },
+    {
+     "n": "solid shot",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Knockback (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shotgun_with_solid_scatter_ammo",
+   "name": "Shotgun with solid & scatter ammo",
+   "cost": 35,
+   "cat": "Fusils à pompe",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "scatter ammo",
+     "sr": "4\"",
+     "lr": "8\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (2)"
+     ]
+    },
+    {
+     "n": "solid ammo",
+     "sr": "8\"",
+     "lr": "16\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chainsword",
+   "name": "Chainsword",
+   "cost": 20,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Chainsword",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Parry",
+      "Shred (5+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fighting_knife",
+   "name": "Fighting knife",
+   "cost": 5,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Fighting knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maul",
+   "name": "Maul",
+   "cost": 20,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Maul",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Concussive (6+)",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_handed_hammer",
+   "name": "Two-handed hammer",
+   "cost": 40,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Two-handed hammer*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "3",
+     "t": [
+      "Concussive (6+)",
+      "Heavy",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arc_hammer",
+   "name": "Arc hammer",
+   "cost": 70,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "house_orlock",
+   "only": [
+    "orlock_arms_master"
+   ],
+   "profiles": [
+    {
+     "n": "Arc hammer*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+3",
+     "ap": "-1",
+     "l": "3",
+     "t": [
+      "Concussive (5+)",
+      "Heavy",
+      "Knockback (5+)",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "servo_claw",
+   "name": "Servo-claw",
+   "cost": 40,
+   "cat": "Outils détournés",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Servo-claw",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+2",
+     "ap": "-",
+     "l": "2",
+     "t": [
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blasting_charges",
+   "name": "Blasting charges",
+   "cost": 60,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Blasting charges",
+     "sr": "-",
+     "lr": "6\"",
+     "s": "5",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Ammo (5+)",
+      "Blast (5\")",
+      "Knockback (5+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demo_charges",
+   "name": "Demo charges",
+   "cost": 85,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Demo charges",
+     "sr": "-",
+     "lr": "6\"",
+     "s": "6",
+     "ap": "-3",
+     "l": "3",
+     "t": [
+      "Ammo (6+)",
+      "Blast (5\")",
+      "Damage (2)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frag_grenades",
+   "name": "Frag grenades",
+   "cost": 30,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Frag grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Knockback (6+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krak_grenades",
+   "name": "Krak grenades",
+   "cost": 45,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Krak grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Limited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smoke_grenades",
+   "name": "Smoke grenades",
+   "cost": 15,
+   "cat": "Grenades et charges",
+   "kind": "grenade",
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Smoke grenades",
+     "sr": "-",
+     "lr": "9\"",
+     "s": "-",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Limited",
+      "Smoke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mesh_armour",
+   "name": "Mesh armour",
+   "cost": 40,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "house_orlock"
+  },
+  {
+   "id": "refractor_field",
+   "name": "Refractor field",
+   "cost": 50,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "house_orlock"
+  },
+  {
+   "id": "bio_booster",
+   "name": "Bio-booster",
+   "cost": 25,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_orlock"
+  },
+  {
+   "id": "drop_rig",
+   "name": "Drop rig",
+   "cost": 10,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_orlock"
+  },
+  {
+   "id": "medicae_kit",
+   "name": "Medicae kit",
+   "cost": 20,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_orlock"
+  },
+  {
+   "id": "photo_goggles",
+   "name": "Photo-goggles",
+   "cost": 35,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_orlock"
+  },
+  {
+   "id": "respirator",
+   "name": "Respirator",
+   "cost": 15,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_orlock"
+  },
+  {
+   "id": "servo_harness_partial",
+   "name": "Servo-harness - partial",
+   "cost": 100,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_orlock"
+  },
+  {
+   "id": "servo_harness_full",
+   "name": "Servo-harness - full",
+   "cost": 130,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "house_orlock"
+  },
+  {
+   "id": "telescopic_sight",
+   "name": "Telescopic sight",
+   "cost": 20,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "house_orlock"
+  },
+  {
+   "id": "dirt_bike",
+   "name": "Dirt bike",
+   "cost": 35,
+   "cat": "Montures",
+   "kind": "mount",
+   "list": "house_orlock"
+  },
+  {
+   "id": "outrider_quad",
+   "name": "Outrider Quad",
+   "cost": 100,
+   "cat": "Montures",
+   "kind": "mount",
+   "list": "house_orlock"
+  },
+  {
+   "id": "cyber_mastiff",
+   "name": "Cyber-Mastiff",
+   "cost": 65,
+   "cat": "Animaux",
+   "kind": "pet",
+   "slots": 0,
+   "list": "house_orlock",
+   "fighter": "cyber_mastiff"
+  },
+  {
+   "id": "plasma_pistol",
+   "name": "Plasma pistol",
+   "cost": 70,
+   "cat": "Armes à plasma",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "house_orlock",
+   "profiles": [
+    {
+     "n": "Plasma pistol",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "5",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (6+)",
+      "Damage (2)",
+      "Light",
+      "Unstable"
+     ]
+    }
+   ]
+  }
+ ]
+}

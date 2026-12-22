@@ -1,0 +1,218 @@
+{
+ "edition": {
+  "id": "necro_2026",
+  "name": "Necromunda Skirmish (édition 2026)",
+  "errata": "FAQ et errata de septembre 2026"
+ },
+ "gangs": [
+  {
+   "id": "house_cawdor",
+   "name": "Maison Cawdor",
+   "name_en": "House Cawdor",
+   "group": "Maisons de clan",
+   "emblem": "🔥",
+   "accent": "#c46a2b",
+   "composition": "standard",
+   "fighters": 11,
+   "items": 53
+  },
+  {
+   "id": "house_delaque",
+   "name": "Maison Delaque",
+   "name_en": "House Delaque",
+   "group": "Maisons de clan",
+   "emblem": "👁️",
+   "accent": "#7f8aa3",
+   "composition": "standard",
+   "fighters": 9,
+   "items": 37
+  },
+  {
+   "id": "house_escher",
+   "name": "Maison Escher",
+   "name_en": "House Escher",
+   "group": "Maisons de clan",
+   "emblem": "🧪",
+   "accent": "#b04fb8",
+   "composition": "standard",
+   "fighters": 9,
+   "items": 41
+  },
+  {
+   "id": "house_goliath",
+   "name": "Maison Goliath",
+   "name_en": "House Goliath",
+   "group": "Maisons de clan",
+   "emblem": "💪",
+   "accent": "#b8452e",
+   "composition": "standard",
+   "fighters": 8,
+   "items": 41
+  },
+  {
+   "id": "house_orlock",
+   "name": "Maison Orlock",
+   "name_en": "House Orlock",
+   "group": "Maisons de clan",
+   "emblem": "⚙️",
+   "accent": "#c98628",
+   "composition": "standard",
+   "fighters": 7,
+   "items": 42
+  },
+  {
+   "id": "house_van_saar",
+   "name": "Maison Van Saar",
+   "name_en": "House Van Saar",
+   "group": "Maisons de clan",
+   "emblem": "🔬",
+   "accent": "#3f9f8f",
+   "composition": "standard",
+   "fighters": 8,
+   "items": 51
+  },
+  {
+   "id": "blades_of_the_matriarch",
+   "name": "Lames de la Matriarche (Escher)",
+   "name_en": "Blades of the Matriarch",
+   "group": "Bandes spécialisées",
+   "emblem": "🗡️",
+   "accent": "#d06fd0",
+   "composition": "free",
+   "fighters": 4,
+   "items": 20
+  },
+  {
+   "id": "forge_smelters",
+   "name": "Fondeurs de la Forge (Goliath)",
+   "name_en": "Forge Smelters",
+   "group": "Bandes spécialisées",
+   "emblem": "🔨",
+   "accent": "#d0672e",
+   "composition": "free",
+   "fighters": 4,
+   "items": 18
+  },
+  {
+   "id": "palanite_enforcer",
+   "name": "Exécuteurs Palanites",
+   "name_en": "Palanite Enforcers",
+   "group": "Loi et étrangers",
+   "emblem": "⚖️",
+   "accent": "#4f79b8",
+   "composition": "standard",
+   "fighters": 10,
+   "items": 42
+  },
+  {
+   "id": "venator",
+   "name": "Venators (chasseurs de primes)",
+   "name_en": "Venators",
+   "group": "Loi et étrangers",
+   "emblem": "🎯",
+   "accent": "#a0803c",
+   "composition": "standard",
+   "fighters": 15,
+   "items": 0
+  },
+  {
+   "id": "outcast",
+   "name": "Parias (Outcasts)",
+   "name_en": "Outcasts",
+   "group": "Loi et étrangers",
+   "emblem": "🏚️",
+   "accent": "#8a7a66",
+   "composition": "standard",
+   "fighters": 3,
+   "items": 39
+  },
+  {
+   "id": "ironhead_squat",
+   "name": "Squats Ironhead",
+   "name_en": "Ironhead Squats",
+   "group": "Loi et étrangers",
+   "emblem": "⛏️",
+   "accent": "#d08a2e",
+   "composition": "standard",
+   "fighters": 10,
+   "items": 53
+  },
+  {
+   "id": "free_ogryn",
+   "name": "Ogryns libres",
+   "name_en": "Free Ogryns",
+   "group": "Loi et étrangers",
+   "emblem": "🦍",
+   "accent": "#9a6b4a",
+   "composition": "standard",
+   "fighters": 4,
+   "items": 29
+  },
+  {
+   "id": "ash_waste_nomad",
+   "name": "Nomades des Désolations de Cendre",
+   "name_en": "Ash Waste Nomads",
+   "group": "Loi et étrangers",
+   "emblem": "🏜️",
+   "accent": "#c9a35a",
+   "composition": "standard",
+   "fighters": 10,
+   "items": 39
+  },
+  {
+   "id": "spyre_hunting",
+   "name": "Chasseurs de la Flèche (Spyrers)",
+   "name_en": "Spyre Hunting Party",
+   "group": "Loi et étrangers",
+   "emblem": "🕷️",
+   "accent": "#5aa0c9",
+   "composition": "leader_only",
+   "fighters": 6,
+   "items": 21
+  },
+  {
+   "id": "chaos_helot_cult",
+   "name": "Culte Helot du Chaos",
+   "name_en": "Chaos Helot Cult",
+   "group": "Cultes et horreurs",
+   "emblem": "🌀",
+   "accent": "#9e242c",
+   "composition": "standard",
+   "fighters": 7,
+   "items": 37
+  },
+  {
+   "id": "corpse_grinder_cult",
+   "name": "Culte des Broyeurs de Cadavres",
+   "name_en": "Corpse Grinder Cult",
+   "group": "Cultes et horreurs",
+   "emblem": "🪓",
+   "accent": "#a83232",
+   "composition": "standard",
+   "fighters": 5,
+   "items": 30
+  },
+  {
+   "id": "genestealer_cult",
+   "name": "Culte Genestealer",
+   "name_en": "Genestealer Cult",
+   "group": "Cultes et horreurs",
+   "emblem": "🧬",
+   "accent": "#7a4fb0",
+   "composition": "standard",
+   "fighters": 8,
+   "items": 39
+  },
+  {
+   "id": "malstrain",
+   "name": "Malstrain",
+   "name_en": "Malstrain",
+   "group": "Cultes et horreurs",
+   "emblem": "🦂",
+   "accent": "#6f8f3a",
+   "composition": "standard",
+   "fighters": 5,
+   "items": 31
+  }
+ ]
+}

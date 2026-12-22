@@ -1,0 +1,1189 @@
+{
+ "id": "ash_waste_nomad",
+ "name": "Nomades des Désolations de Cendre",
+ "name_en": "Ash Waste Nomads",
+ "group": "Loi et étrangers",
+ "emblem": "🏜️",
+ "accent": "#c9a35a",
+ "composition": "standard",
+ "fighters": [
+  {
+   "id": "ash_waste_nomad_chieftain",
+   "name": "Ash Waste Nomad Chieftain",
+   "type": "Fighter",
+   "subtypes": [
+    "Leader"
+   ],
+   "cost": 120,
+   "xp": 61,
+   "stats": {
+    "M": "6\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "3",
+    "I": "4",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "8",
+    "Cl": "8",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "cunning",
+     "savant"
+    ],
+    "secondary": [
+     "agility",
+     "shooting"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "ash_waste_nomad"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "ash_waste_nomad_watcher",
+   "name": "Ash Waste Nomad Watcher",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion"
+   ],
+   "cost": 100,
+   "xp": 37,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "3+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "4",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "7",
+    "Cl": "7",
+    "Wil": "7",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "combat",
+     "savant"
+    ],
+    "secondary": [
+     "cunning"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "ash_waste_nomad"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "ash_waste_nomad_stormcaller",
+   "name": "Ash Waste Nomad Stormcaller",
+   "type": "Fighter",
+   "subtypes": [
+    "Champion"
+   ],
+   "cost": 140,
+   "xp": 49,
+   "stats": {
+    "M": "5\"",
+    "WS": "3+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "2",
+    "I": "4",
+    "A": "2",
+    "Sv": "5+",
+    "Ld": "6",
+    "Cl": "8",
+    "Wil": "8",
+    "Int": "7"
+   },
+   "access": {
+    "primary": [
+     "agility",
+     "cunning"
+    ],
+    "secondary": [
+     "savant"
+    ]
+   },
+   "buy": "list",
+   "included": "Dustback Helamite",
+   "lists": [
+    "ash_waste_nomad"
+   ],
+   "skills": [
+    "Inspiring"
+   ]
+  },
+  {
+   "id": "ash_waste_nomad_warrior",
+   "name": "Ash Waste Nomad Warrior",
+   "type": "Fighter",
+   "subtypes": [
+    "Ganger",
+    "Specialist"
+   ],
+   "cost": 45,
+   "xp": 13,
+   "stats": {
+    "M": "6\"",
+    "WS": "4+",
+    "BS": "4+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "6"
+   },
+   "access": {
+    "primary": [
+     "cunning"
+    ],
+    "secondary": [
+     "agility",
+     "shooting"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "ash_waste_nomad"
+   ],
+   "skills": []
+  },
+  {
+   "id": "ash_waste_nomad_hunter",
+   "name": "Ash Waste Nomad Hunter",
+   "type": "Fighter",
+   "subtypes": [
+    "Prospect"
+   ],
+   "cost": 45,
+   "xp": 4,
+   "stats": {
+    "M": "6\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "2",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "combat"
+    ],
+    "secondary": [
+     "brawn"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "ash_waste_nomad"
+   ],
+   "skills": []
+  },
+  {
+   "id": "ash_waste_nomad_dust_runner",
+   "name": "Ash Waste Nomad Dust Runner",
+   "type": "Fighter",
+   "subtypes": [
+    "Prospect"
+   ],
+   "cost": 25,
+   "xp": 1,
+   "stats": {
+    "M": "6\"",
+    "WS": "5+",
+    "BS": "5+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "5",
+    "Cl": "6",
+    "Wil": "6",
+    "Int": "5"
+   },
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "cunning"
+    ]
+   },
+   "buy": "list",
+   "lists": [
+    "ash_waste_nomad"
+   ],
+   "skills": []
+  },
+  {
+   "id": "arthromite_duneskuttler",
+   "name": "Arthromite Duneskuttler",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Brute"
+   ],
+   "cost": 225,
+   "xp": 25,
+   "stats": {
+    "M": "6\"",
+    "WS": "3+",
+    "BS": "5+",
+    "S": "5",
+    "T": "5",
+    "W": "3",
+    "I": "4",
+    "A": "4",
+    "Sv": "4+",
+    "Ld": "7",
+    "Cl": "8",
+    "Wil": "6",
+    "Int": "4"
+   },
+   "skills": [
+    "Clamber",
+    "Juggernaut"
+   ],
+   "access": {
+    "primary": [
+     "brawn"
+    ],
+    "secondary": [
+     "agility"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Mandibles",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Melee",
+      "Rending (6+)"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": []
+  },
+  {
+   "id": "arthromite_spinewyrm",
+   "name": "Arthromite Spinewyrm",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Pet"
+   ],
+   "cost": 60,
+   "xp": 13,
+   "stats": {
+    "M": "6\"",
+    "WS": "4+",
+    "BS": "6+",
+    "S": "2",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "7",
+    "Wil": "6",
+    "Int": "4"
+   },
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "cunning"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Barbed fangs",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Rending (6+)"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": [],
+   "skills": []
+  },
+  {
+   "id": "unbound_helamite",
+   "name": "Unbound Helamite",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Pet"
+   ],
+   "cost": 70,
+   "xp": 13,
+   "stats": {
+    "M": "8\"",
+    "WS": "5+",
+    "BS": "6+",
+    "S": "3",
+    "T": "3",
+    "W": "1",
+    "I": "4",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "7",
+    "Wil": "7",
+    "Int": "4"
+   },
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "brawn"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Helamite claws",
+     "sr": "E",
+     "lr": "-",
+     "s": "3",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": [],
+   "skills": []
+  },
+  {
+   "id": "ashwing_helamite",
+   "name": "Ashwing Helamite",
+   "type": "Fighter",
+   "subtypes": [
+    "Beast",
+    "Flying",
+    "Pet"
+   ],
+   "cost": 70,
+   "xp": 13,
+   "stats": {
+    "M": "8\"",
+    "WS": "4+",
+    "BS": "6+",
+    "S": "2",
+    "T": "3",
+    "W": "1",
+    "I": "5",
+    "A": "1",
+    "Sv": "6+",
+    "Ld": "6",
+    "Cl": "5",
+    "Wil": "6",
+    "Int": "4"
+   },
+   "access": {
+    "primary": [
+     "agility"
+    ],
+    "secondary": [
+     "cunning"
+    ]
+   },
+   "weapons": [
+    {
+     "n": "Toxic mandibles",
+     "sr": "E",
+     "lr": "-",
+     "s": "-",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Toxic (3+)"
+     ]
+    }
+   ],
+   "buy": "none",
+   "lists": [],
+   "skills": []
+  }
+ ],
+ "equipment": [
+  {
+   "id": "autogun",
+   "name": "Autogun",
+   "cost": 20,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Autogun",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (1)"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "8\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "long_rifle",
+   "name": "Long rifle",
+   "cost": 55,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Long rifle",
+     "sr": "24\"",
+     "lr": "48\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Knockback (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stub_gun",
+   "name": "Stub gun",
+   "cost": 5,
+   "cat": "Armes auto / stub",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "upgrades": [
+    {
+     "id": "warp_rounds",
+     "name": "warp rounds",
+     "cost": 10
+    }
+   ],
+   "profiles": [
+    {
+     "n": "Stub gun",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light"
+     ]
+    },
+    {
+     "n": "warp rounds",
+     "sr": "6\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Cursed",
+      "Light",
+      "Single Shot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blast_carbine",
+   "name": "Blast carbine",
+   "cost": 25,
+   "cat": "Armes à déflagration",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Blast carbine",
+     "sr": "10\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Rapid Fire (1)",
+      "Shock (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blast_pistol",
+   "name": "Blast pistol",
+   "cost": 10,
+   "cat": "Armes à déflagration",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Blast pistol",
+     "sr": "8\"",
+     "lr": "12\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Light",
+      "Shock (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blast_rifle",
+   "name": "Blast rifle",
+   "cost": 20,
+   "cat": "Armes à déflagration",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Blast rifle",
+     "sr": "10\"",
+     "lr": "24\"",
+     "s": "3",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Shock (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy_blaster",
+   "name": "Heavy blaster",
+   "cost": 75,
+   "cat": "Armes à déflagration",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Heavy blaster*",
+     "sr": "12\"",
+     "lr": "36\"",
+     "s": "4",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Heavy",
+      "Rapid Fire (2)",
+      "Shock (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "charge_caster_with_shock_blast_rockets_krak_rockets",
+   "name": "Charge caster with shock blast rockets & krak rockets",
+   "cost": 110,
+   "cat": "Armes ésotériques",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "shock blast rockets",
+     "sr": "20\"",
+     "lr": "40\"",
+     "s": "4",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Ammo (4+)",
+      "Blast (3\")",
+      "Heavy",
+      "Shock (6+)"
+     ]
+    },
+    {
+     "n": "krak rockets",
+     "sr": "20\"",
+     "lr": "40\"",
+     "s": "6",
+     "ap": "-2",
+     "l": "2",
+     "t": [
+      "Ammo (4+)",
+      "Heavy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "venom_caster",
+   "name": "Venom caster",
+   "cost": 75,
+   "cat": "Armes à toxines",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Venom caster",
+     "sr": "T",
+     "lr": "-",
+     "s": "-",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Ammo (6+)",
+      "Template",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "web_gun",
+   "name": "Web gun",
+   "cost": 65,
+   "cat": "Armes à toile",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Web gun",
+     "sr": "T",
+     "lr": "-",
+     "s": "5",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (6+)",
+      "Template",
+      "Web"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "web_pistol",
+   "name": "Web pistol",
+   "cost": 50,
+   "cat": "Armes à toile",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Web pistol",
+     "sr": "T",
+     "lr": "-",
+     "s": "4",
+     "ap": "-",
+     "l": "-",
+     "t": [
+      "Ammo (6+)",
+      "Light",
+      "Template",
+      "Web"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chain_lance",
+   "name": "Chain lance",
+   "cost": 30,
+   "cat": "Armes tronçonneuses",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Chain lance*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Heavy",
+      "Lance",
+      "Melee",
+      "Shred (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stormcaller_staff",
+   "name": "Stormcaller staff",
+   "cost": 40,
+   "cat": "Armes ésotériques",
+   "kind": "weapon",
+   "slots": 2,
+   "list": "ash_waste_nomad",
+   "only": [
+    "ash_waste_nomad_stormcaller"
+   ],
+   "profiles": [
+    {
+     "n": "Stormcaller staff*",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Heavy",
+      "Lance",
+      "Melee",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bone_talons",
+   "name": "Bone talons",
+   "cost": 20,
+   "cat": "Armes nomades",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Bone talons",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Rending (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chitin_dagger",
+   "name": "Chitin dagger",
+   "cost": 10,
+   "cat": "Armes nomades",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Chitin dagger",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Melee",
+      "Rending (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chitin_gauntlet",
+   "name": "Chitin gauntlet",
+   "cost": 40,
+   "cat": "Armes nomades",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Chitin gauntlet",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+1",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "insective_knife",
+   "name": "Insective knife",
+   "cost": 20,
+   "cat": "Armes nomades",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Insective knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Melee",
+      "Shock (6+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trident",
+   "name": "Trident",
+   "cost": 65,
+   "cat": "Armes nomades",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Trident",
+     "sr": "E",
+     "lr": "-",
+     "s": "S+2",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Heavy",
+      "Melee",
+      "Parry",
+      "Shock (6+)",
+      "Unwieldy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "venom_stave",
+   "name": "Venom stave",
+   "cost": 45,
+   "cat": "Armes nomades",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Venom stave",
+     "sr": "E",
+     "lr": "-",
+     "s": "-",
+     "ap": "-2",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "venom_whip",
+   "name": "Venom whip",
+   "cost": 25,
+   "cat": "Armes nomades",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Venom whip",
+     "sr": "E",
+     "lr": "-",
+     "s": "-",
+     "ap": "-",
+     "l": "1",
+     "t": [
+      "Knockback (3+)",
+      "Melee",
+      "Toxin (3+)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "long_blade",
+   "name": "Long blade",
+   "cost": 25,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Long blade",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Melee",
+      "Parry"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mono_hook",
+   "name": "Mono-hook",
+   "cost": 25,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Mono-hook",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "2",
+     "t": [
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stalking_knife",
+   "name": "Stalking knife",
+   "cost": 15,
+   "cat": "Armes primitives",
+   "kind": "weapon",
+   "slots": 1,
+   "list": "ash_waste_nomad",
+   "profiles": [
+    {
+     "n": "Stalking knife",
+     "sr": "E",
+     "lr": "-",
+     "s": "S",
+     "ap": "-1",
+     "l": "1",
+     "t": [
+      "Backstab",
+      "Melee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mesh_armour",
+   "name": "Mesh armour",
+   "cost": 40,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "ash_waste_nomad"
+  },
+  {
+   "id": "refractor_field",
+   "name": "Refractor field",
+   "cost": 50,
+   "cat": "Armures et champs",
+   "kind": "armour",
+   "list": "ash_waste_nomad"
+  },
+  {
+   "id": "bio_booster",
+   "name": "Bio-booster",
+   "cost": 25,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "ash_waste_nomad"
+  },
+  {
+   "id": "drop_rig",
+   "name": "Drop rig",
+   "cost": 10,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "ash_waste_nomad"
+  },
+  {
+   "id": "grav_chute",
+   "name": "Grav chute",
+   "cost": 30,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "ash_waste_nomad"
+  },
+  {
+   "id": "medicae_kit",
+   "name": "Medicae kit",
+   "cost": 20,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "ash_waste_nomad"
+  },
+  {
+   "id": "photo_goggles",
+   "name": "Photo-goggles",
+   "cost": 35,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "ash_waste_nomad"
+  },
+  {
+   "id": "photo_lumens",
+   "name": "Photo-lumens",
+   "cost": 15,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "ash_waste_nomad"
+  },
+  {
+   "id": "respirator",
+   "name": "Respirator",
+   "cost": 15,
+   "cat": "Équipement personnel",
+   "kind": "gear",
+   "list": "ash_waste_nomad"
+  },
+  {
+   "id": "infra_sight",
+   "name": "Infra-sight",
+   "cost": 10,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "ash_waste_nomad"
+  },
+  {
+   "id": "mono_sight",
+   "name": "Mono-sight",
+   "cost": 20,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "ash_waste_nomad"
+  },
+  {
+   "id": "telescopic_sight",
+   "name": "Telescopic sight",
+   "cost": 20,
+   "cat": "Accessoires d'arme",
+   "kind": "accessory",
+   "list": "ash_waste_nomad"
+  },
+  {
+   "id": "dustback_helamite",
+   "name": "Dustback Helamite",
+   "cost": 55,
+   "cat": "Montures",
+   "kind": "mount",
+   "list": "ash_waste_nomad"
+  },
+  {
+   "id": "arthromite_spinewyrm",
+   "name": "Arthromite Spinewyrm",
+   "cost": 60,
+   "cat": "Animaux",
+   "kind": "pet",
+   "slots": 0,
+   "list": "ash_waste_nomad",
+   "fighter": "arthromite_spinewyrm"
+  },
+  {
+   "id": "ashwing_helamite",
+   "name": "Ashwing Helamite",
+   "cost": 70,
+   "cat": "Animaux",
+   "kind": "pet",
+   "slots": 0,
+   "list": "ash_waste_nomad",
+   "fighter": "ashwing_helamite"
+  },
+  {
+   "id": "unbound_helamite",
+   "name": "Unbound Helamite",
+   "cost": 70,
+   "cat": "Animaux",
+   "kind": "pet",
+   "slots": 0,
+   "list": "ash_waste_nomad",
+   "fighter": "unbound_helamite"
+  }
+ ]
+}
