@@ -47,6 +47,17 @@ Créateur de listes d'armée multi-éditions en **PHP 8 + JavaScript + SQL (MySQ
   - **Partage de listes en ligne** : bascule Privée / Publique avec lien direct (`?roster=<id>`) et impression PDF (`print.php?id=<id>`).
 - **Exportation** en Texte clair, BBCode (forum), JSON, Code Partage (`WCV6:...`) et **Fiche d'Armée imprimable / PDF** (`public/print.php`).
 
+## Necromunda : gangs et campagnes
+
+La page `public/necromunda.php` (bouton **⛓️ Necromunda** en haut de l'accueil) gère les gangs et leurs campagnes.
+
+- **Création de gang** avec 1 000 crédits : Cawdor, Delaque, Escher, Goliath et Van Saar, aux profils et coûts de *Gang War* (2017). Le serveur vérifie le nombre de Champions, la proportion de Gangers, les emplacements d'armes et les restrictions des Kids.
+- **Gang libre** pour Orlock, l'édition 2026 ou toute autre liste : le joueur saisit les profils et les coûts de son livre.
+- **Vie du gang** : réserve de crédits et d'équipement, XP, progressions, table de blessures D66, états des combattants, journal et impression.
+- **Campagnes** : un arbitre invite les joueurs avec un code, tient les territoires et les cycles, et enregistre les batailles. Les crédits et la réputation sont versés aux deux gangs, et une bataille peut être annulée.
+
+Les règles sont dans `data/necromunda.json` et `src/NecromundaRules.php`, la sauvegarde dans `src/NecromundaStore.php`. Les coûts d'XP des progressions, les profils d'armes et les effets spéciaux des territoires ne sont pas inclus : reprenez-les de votre livre.
+
 ## Lancement rapide (Local)
 
 En local, si aucun fichier `.env` MySQL n'est présent, l'application crée et utilise automatiquement une base SQLite locale (`storage/war_creator.sqlite`).

@@ -36,6 +36,8 @@ require_once dirname(__DIR__) . '/src/Exporter.php';
 require_once dirname(__DIR__) . '/src/Analytics.php';
 require_once dirname(__DIR__) . '/src/ArmyGenerator.php';
 require_once dirname(__DIR__) . '/src/CombatSimulator.php';
+require_once dirname(__DIR__) . '/src/NecromundaRules.php';
+require_once dirname(__DIR__) . '/src/NecromundaStore.php';
 
 use WarCreator\Config;
 use WarCreator\Database;
@@ -49,6 +51,8 @@ use WarCreator\Exporter;
 use WarCreator\Analytics;
 use WarCreator\ArmyGenerator;
 use WarCreator\CombatSimulator;
+use WarCreator\NecromundaRules;
+use WarCreator\NecromundaStore;
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -66,6 +70,8 @@ $exporter = new Exporter();
 $analytics = new Analytics();
 $generator = new ArmyGenerator($repo, $v6Validator, $rulesEngine);
 $simulator = new CombatSimulator();
+$necroRules = new NecromundaRules();
+$necroStore = new NecromundaStore($db, $necroRules);
 
 $action = (string)($_GET['action'] ?? '');
 $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
@@ -412,6 +418,86 @@ try {
                 'content' => $content,
                 'evaluation' => $eval,
             ]);
+
+        case 'necro_bootstrap':
+            $auth->startSession();
+            $user = $auth->currentUser();
+            $respond([
+                'ok' => true,
+                'user' => $user,
+                'csrf_token' => $auth->getCsrfToken(),
+                'allow_registration' => $auth->allowRegistration(),
+                'catalog' => $necroRules->catalog(),
+                'gangs' => $user !== null ? $necroStore->listGangs($user['id']) : [],
+                'campaigns' => $user !== null ? $necroStore->listCampaigns($user['id']) : [],
+            ]);
+
+        case 'necro_evaluate':
+            $gang = $necroRules->normalize($readBody());
+            $respond(['ok' => true, 'evaluation' => $necroRules->evaluate($gang)]);
+
+        case 'necro_gang':
+            $user = $auth->requireUser();
+            $gang = $necroStore->loadGang((string)($_GET['id'] ?? ''), $user['id']);
+            $respond(['ok' => true, 'gang' => $gang, 'evaluation' => $necroRules->evaluate($gang)]);
+
+        case 'necro_save_gang':
+            $requirePostAndCsrf();
+            $user = $auth->requireUser();
+            $gang = $necroStore->saveGang($user['id'], $readBody());
+            $respond(['ok' => true, 'gang' => $gang, 'evaluation' => $necroRules->evaluate($gang)]);
+
+        case 'necro_delete_gang':
+            $requirePostAndCsrf();
+            $user = $auth->requireUser();
+            $necroStore->deleteGang($user['id'], (string)($readBody()['id'] ?? ''));
+            $respond(['ok' => true]);
+
+        case 'necro_campaign':
+            $user = $auth->requireUser();
+            $respond(['ok' => true, 'campaign' => $necroStore->loadCampaign((string)($_GET['id'] ?? ''), $user['id'])]);
+
+        case 'necro_create_campaign':
+            $requirePostAndCsrf();
+            $user = $auth->requireUser();
+            $respond(['ok' => true, 'campaign' => $necroStore->createCampaign($user['id'], (string)($readBody()['name'] ?? ''))], 201);
+
+        case 'necro_join_campaign':
+            $requirePostAndCsrf();
+            $user = $auth->requireUser();
+            $payload = $readBody();
+            $respond(['ok' => true, 'campaign' => $necroStore->joinCampaign(
+                $user['id'],
+                (string)($payload['code'] ?? ''),
+                (string)($payload['gang_id'] ?? '')
+            )]);
+
+        case 'necro_leave_campaign':
+            $requirePostAndCsrf();
+            $user = $auth->requireUser();
+            $necroStore->leaveCampaign($user['id'], (string)($readBody()['gang_id'] ?? ''));
+            $respond(['ok' => true]);
+
+        case 'necro_update_campaign':
+            $requirePostAndCsrf();
+            $user = $auth->requireUser();
+            $respond(['ok' => true, 'campaign' => $necroStore->updateCampaign($user['id'], $readBody())]);
+
+        case 'necro_delete_campaign':
+            $requirePostAndCsrf();
+            $user = $auth->requireUser();
+            $necroStore->deleteCampaign($user['id'], (string)($readBody()['id'] ?? ''));
+            $respond(['ok' => true]);
+
+        case 'necro_record_battle':
+            $requirePostAndCsrf();
+            $user = $auth->requireUser();
+            $respond(['ok' => true, 'campaign' => $necroStore->recordBattle($user['id'], $readBody())], 201);
+
+        case 'necro_delete_battle':
+            $requirePostAndCsrf();
+            $user = $auth->requireUser();
+            $respond(['ok' => true, 'campaign' => $necroStore->deleteBattle($user['id'], (string)($readBody()['id'] ?? ''))]);
 
         default:
             $respond(['ok' => false, 'error' => "Action API inconnue : {$action}"], 400);

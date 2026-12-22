@@ -1335,6 +1335,7 @@ body[data-game="w40k"] .pts-bar-fill {
     transition: all 0.15s ease;
     white-space: nowrap;
 }
+a.game-switch-btn { text-decoration: none; }
 .game-switch-btn:hover { color: var(--text); }
 .game-switch-btn.active {
     background: rgba(212, 168, 79, 0.2);

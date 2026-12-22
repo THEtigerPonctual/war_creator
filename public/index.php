@@ -26,7 +26,7 @@ $editions = $repo->getEditions('wfb');
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo.png">
     <link rel="apple-touch-icon" href="assets/img/logo.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=8.2">
+    <link rel="stylesheet" href="assets/css/style.css?v=8.3">
 </head>
 <body data-game="wfb" data-mobile-tab="roster">
 <div class="app-shell">
@@ -45,6 +45,7 @@ $editions = $repo->getEditions('wfb');
         <div class="game-switch-group" role="tablist" aria-label="Système de jeu">
             <button type="button" class="game-switch-btn active" data-game-switch="wfb" aria-selected="true">⚔️ Battle</button>
             <button type="button" class="game-switch-btn" data-game-switch="w40k" aria-selected="false">🦅 40K</button>
+            <a class="game-switch-btn" href="necromunda.php" title="Gangs et campagnes Necromunda">⛓️ Necromunda</a>
         </div>
 
         <div class="topbar-actions">

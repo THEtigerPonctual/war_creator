@@ -13,6 +13,8 @@ require_once dirname(__DIR__) . '/src/Exporter.php';
 require_once dirname(__DIR__) . '/src/Analytics.php';
 require_once dirname(__DIR__) . '/src/ArmyGenerator.php';
 require_once dirname(__DIR__) . '/src/CombatSimulator.php';
+require_once dirname(__DIR__) . '/src/NecromundaRules.php';
+require_once dirname(__DIR__) . '/src/NecromundaStore.php';
 
 use WarCreator\Config;
 use WarCreator\Database;
@@ -26,6 +28,8 @@ use WarCreator\Exporter;
 use WarCreator\Analytics;
 use WarCreator\ArmyGenerator;
 use WarCreator\CombatSimulator;
+use WarCreator\NecromundaRules;
+use WarCreator\NecromundaStore;
 
 $repo = new Repository();
 $calc = new CostCalculator($repo);
@@ -1761,6 +1765,132 @@ assertTrue(
     && ($loaded40k['custom_rules']['max_enhancements'] ?? 0) === 4,
     "RosterStore SQL : sauvegarde & chargement d'une liste 40K V10 + règles personnalisées liée au compte"
 );
+
+// --- Necromunda : gangs et campagnes ---
+function throwsCode(callable $fn, int $code): bool
+{
+    try {
+        $fn();
+    } catch (\RuntimeException $e) {
+        return $e->getCode() === $code;
+    }
+    return false;
+}
+
+$necro = new NecromundaRules();
+$houses = array_column($necro->catalog()['houses'], 'id');
+assertTrue($houses === ['cawdor', 'delaque', 'escher', 'goliath', 'van_saar', 'libre'], 'Necromunda : 5 maisons + gang libre');
+
+$covered = [];
+foreach ($necro->catalog()['injuries'] as $injury) {
+    foreach (range(1, 6) as $d1) {
+        foreach (range(1, 6) as $d2) {
+            $roll = $d1 * 10 + $d2;
+            if ($roll >= $injury['min'] && $roll <= $injury['max']) {
+                $covered[] = $roll;
+            }
+        }
+    }
+}
+assertTrue(count($covered) === 36 && count(array_unique($covered)) === 36, 'Necromunda : la table D66 couvre chaque résultat une seule fois');
+
+$goliath = [
+    'name' => 'Les Enclumes', 'house_id' => 'goliath',
+    'fighters' => [
+        ['uid' => 'l', 'type' => 'leader', 'cost' => 1, 'equipment' => [['id' => 'krumper', 'cost' => 1]]],
+        ['uid' => 'c', 'type' => 'champion', 'equipment' => [['id' => 'fusil_pompe_combat']]],
+        ['uid' => 'g1', 'type' => 'ganger', 'equipment' => [['id' => 'lance_grenades']]],
+        ['uid' => 'g2', 'type' => 'ganger', 'equipment' => [['id' => 'stub_cannon']]],
+        ['uid' => 'g3', 'type' => 'ganger'],
+        ['uid' => 'j', 'type' => 'juve', 'equipment' => [['id' => 'stub']]],
+    ],
+];
+$ng = $necro->normalize($goliath);
+$ne = $necro->evaluate($ng);
+// 145+70 + 110+60 + 60+55 + 60+20 + 60 + 25+5 = 670
+assertTrue($ne['valid'] && $ne['rating'] === 670 && $ng['credits'] === 330, 'Necromunda : coûts du catalogue imposés à la création (670 crédits, reste 330)');
+
+$bad = $goliath;
+$bad['fighters'][1]['type'] = 'leader';
+$bad['fighters'][3]['equipment'] = [['id' => 'lance_grenades']];
+$bad['fighters'][4]['equipment'] = [['id' => 'krumper'], ['id' => 'renderizer']];
+$bad['fighters'][5]['equipment'] = [['id' => 'marteau_energetique']];
+$badErrors = implode(' | ', $necro->evaluate($necro->normalize($bad))['errors']);
+assertTrue(
+    str_contains($badErrors, 'un seul Chef') && str_contains($badErrors, 'un seul Ganger') && str_contains($badErrors, 'arme lourde')
+    && str_contains($badErrors, 'trop d\'armes') && str_contains($badErrors, 'Kid'),
+    'Necromunda : composition interdite détectée (chef, arme spéciale, arme lourde, emplacements, Kid)'
+);
+
+$hurt = $necro->normalize(['house_id' => 'goliath', 'founded' => true, 'fighters' => [[
+    'uid' => 'x', 'type' => 'leader', 'injuries' => [['id' => 'oeil'], ['id' => 'boiteux']],
+    'advances' => [['label' => 'CC', 'stat' => 'WS', 'xp' => 6, 'credits' => 20], ['label' => 'PV', 'stat' => 'W', 'credits' => 45]],
+]]]);
+$hs = $necro->evaluate($hurt)['fighters']->x;
+assertTrue(
+    $hs['stats']['BS'] === '4+' && $hs['stats']['M'] === '3' && $hs['stats']['WS'] === '2+' && $hs['stats']['W'] === '3' && $hs['cost'] === 210,
+    'Necromunda : blessures et progressions modifient profil et valeur'
+);
+$junk = $necro->normalize(['house_id' => 'libre', 'fighters' => ['x', ['stats' => 'zz', 'cost' => [], 'equipment' => 'a', 'name' => ['b']]], 'log' => 3]);
+assertTrue(count($junk['fighters']) === 1 && $junk['fighters'][0]['cost'] === 0, 'Necromunda : données malformées neutralisées');
+
+
+$necroDb = new Database(new Config(null, ['DB_DRIVER' => 'sqlite', 'DB_SQLITE_PATH' => ':memory:']));
+$necroStore = new NecromundaStore($necroDb, $necro);
+$arb = (new Auth($necroDb, false))->register('ArbitreNecro', 'arbitre@ruche.necro', 'SousRuche123')['id'];
+$foe = (new Auth($necroDb, false))->register('RivalNecro', 'rival@ruche.necro', 'SousRuche123')['id'];
+$out = (new Auth($necroDb, false))->register('IntrusNecro', 'intrus@ruche.necro', 'SousRuche123')['id'];
+
+$draft = $necroStore->saveGang($arb, $goliath);
+$gA = $necroStore->saveGang($arb, array_merge($draft, ['founded' => true]));
+$gB = $necroStore->saveGang($foe, array_merge($goliath, ['name' => 'Les Rivaux', 'founded' => true]));
+assertTrue(!$draft['founded'] && $gA['founded'] && $gA['credits'] === 330 && $gA['rating'] === 670, 'Necromunda : brouillon sauvegardé puis gang fondé avec 330 crédits en réserve');
+assertTrue(throwsCode(fn() => $necroStore->saveGang($arb, array_merge($bad, ['founded' => true])), 400), 'Necromunda : fondation refusée si le gang est invalide');
+assertTrue(
+    throwsCode(fn() => $necroStore->loadGang($gA['id'], $foe), 404)
+    && throwsCode(fn() => $necroStore->saveGang($foe, $gA), 404)
+    && throwsCode(fn() => $necroStore->deleteGang($foe, $gA['id']), 404),
+    'Necromunda : le gang d\'un autre joueur est inaccessible hors campagne'
+);
+
+$camp = $necroStore->createCampaign($arb, 'Guerre du Dôme 7');
+$necroStore->joinCampaign($arb, $camp['join_code'], $gA['id']);
+$foeView = $necroStore->joinCampaign($foe, strtolower($camp['join_code']), $gB['id']);
+assertTrue(count($foeView['gangs']) === 2 && $foeView['join_code'] === null && !$foeView['is_arbitrator'], 'Necromunda : campagne rejointe avec le code d\'invitation');
+assertTrue(
+    $necroStore->loadGang($gA['id'], $foe)['is_owner'] === false && throwsCode(fn() => $necroStore->loadCampaign($camp['id'], $out), 404),
+    'Necromunda : les membres voient les gangs de la campagne, pas les autres comptes'
+);
+
+$camp = $necroStore->updateCampaign($arb, ['id' => $camp['id'], 'territories' => [['name' => 'Mine', 'income' => 'D6x10', 'holder' => $gB['id']]]]);
+$battle = [
+    'campaign_id' => $camp['id'], 'scenario' => 'Embuscade', 'result' => 'a', 'territory_id' => $camp['territories'][0]['id'],
+    'a' => ['gang_id' => $gA['id'], 'credits' => 50, 'reputation' => 2],
+    'b' => ['gang_id' => $gB['id'], 'credits' => 10, 'reputation' => -5],
+];
+assertTrue(throwsCode(fn() => $necroStore->recordBattle($foe, $battle), 403), 'Necromunda : seul l\'arbitre enregistre une bataille');
+$camp = $necroStore->recordBattle($arb, $battle);
+$afterA = $necroStore->loadGang($gA['id'], $arb);
+$afterB = $necroStore->loadGang($gB['id'], $foe);
+assertTrue(
+    $afterA['credits'] === 380 && $afterA['reputation'] === 3 && $afterB['credits'] === 340 && $afterB['reputation'] === 0
+    && $camp['territories'][0]['holder'] === $gA['id'] && $camp['gangs'][0]['id'] === $gA['id'] && $camp['gangs'][0]['wins'] === 1,
+    'Necromunda : bataille appliquée aux crédits, réputations, territoire et classement'
+);
+assertTrue(throwsCode(fn() => $necroStore->saveGang($foe, array_merge($gB, ['name' => 'Écrasement'])), 409), 'Necromunda : une version périmée n\'écrase pas les gains de l\'arbitre');
+
+$camp = $necroStore->deleteBattle($arb, $camp['battles'][0]['id']);
+$undoA = $necroStore->loadGang($gA['id'], $arb);
+$undoB = $necroStore->loadGang($gB['id'], $foe);
+assertTrue(
+    $undoA['credits'] === 330 && $undoA['reputation'] === 1 && $undoB['credits'] === 330 && $undoB['reputation'] === 1
+    && $camp['territories'][0]['holder'] === $gB['id'] && $camp['battles'] === [],
+    'Necromunda : annuler une bataille rétablit exactement l\'état précédent'
+);
+$necroStore->leaveCampaign($foe, $gB['id']);
+assertTrue($necroStore->loadCampaign($camp['id'], $arb)['territories'][0]['holder'] === '', 'Necromunda : quitter la campagne libère les territoires');
+$necroStore->deleteCampaign($arb, $camp['id']);
+assertTrue($necroStore->loadGang($gA['id'], $arb)['campaign_id'] === null, 'Necromunda : supprimer une campagne conserve les gangs');
 
 echo "\n====================================\n";
 echo "RÉSULTAT : {$passed} PASS / {$failed} FAIL\n";

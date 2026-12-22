@@ -1,0 +1,572 @@
+{
+ "version": 1,
+ "starting_credits": 1000,
+ "starting_reputation": 1,
+ "max_weapon_slots": 3,
+ "stat_labels": {"M": "M", "WS": "CC", "BS": "CT", "S": "F", "T": "E", "W": "PV", "I": "I", "A": "A", "Ld": "Cd", "Cl": "SF", "Wil": "Vol", "Int": "Int"},
+ "categories": [
+  {"id": "leader", "name": "Chef"},
+  {"id": "champion", "name": "Champion"},
+  {"id": "ganger", "name": "Ganger"},
+  {"id": "juve", "name": "Kid / Prospect"},
+  {"id": "brute", "name": "Brute"},
+  {"id": "hanger_on", "name": "Acolyte"}
+ ],
+ "item_categories": [
+  {"id": "basic", "name": "Armes de base", "weapon": true},
+  {"id": "melee", "name": "Corps à corps", "weapon": true},
+  {"id": "pistol", "name": "Pistolets", "weapon": true},
+  {"id": "special", "name": "Armes spéciales", "weapon": true},
+  {"id": "heavy", "name": "Armes lourdes", "weapon": true},
+  {"id": "grenade", "name": "Grenades", "weapon": false},
+  {"id": "wargear", "name": "Équipement", "weapon": false}
+ ],
+ "injuries": [
+  {
+   "id": "lecon",
+   "min": 11,
+   "max": 11,
+   "name": "Leçon apprise",
+   "effect": "Convalescence, gagne D3 XP",
+   "recovery": true,
+   "mods": {}
+  },
+  {
+   "id": "ko",
+   "min": 12,
+   "max": 26,
+   "name": "KO",
+   "effect": "Aucun effet durable",
+   "recovery": false,
+   "mods": {}
+  },
+  {
+   "id": "grave",
+   "min": 31,
+   "max": 45,
+   "name": "Blessure grave",
+   "effect": "Convalescence",
+   "recovery": true,
+   "mods": {}
+  },
+  {
+   "id": "humilie",
+   "min": 46,
+   "max": 46,
+   "name": "Humilié",
+   "effect": "Convalescence, Cd et SF dégradés de 1",
+   "recovery": true,
+   "mods": {
+    "Ld": -1,
+    "Cl": -1
+   }
+  },
+  {
+   "id": "tete",
+   "min": 51,
+   "max": 51,
+   "name": "Blessure à la tête",
+   "effect": "Convalescence, Int et Vol dégradés de 1",
+   "recovery": true,
+   "mods": {
+    "Int": -1,
+    "Wil": -1
+   }
+  },
+  {
+   "id": "oeil",
+   "min": 52,
+   "max": 52,
+   "name": "Blessure à l'œil",
+   "effect": "Convalescence, CT dégradée de 1",
+   "recovery": true,
+   "mods": {
+    "BS": -1
+   }
+  },
+  {
+   "id": "main",
+   "min": 53,
+   "max": 53,
+   "name": "Blessure à la main",
+   "effect": "Convalescence, CC dégradée de 1",
+   "recovery": true,
+   "mods": {
+    "WS": -1
+   }
+  },
+  {
+   "id": "boiteux",
+   "min": 54,
+   "max": 54,
+   "name": "Boiteux",
+   "effect": "Convalescence, Mouvement -1",
+   "recovery": true,
+   "mods": {"M": -1}
+  },
+  {
+   "id": "dos",
+   "min": 55,
+   "max": 55,
+   "name": "Blessure à la colonne",
+   "effect": "Convalescence, Force -1",
+   "recovery": true,
+   "mods": {
+    "S": -1
+   }
+  },
+  {
+   "id": "affaibli",
+   "min": 56,
+   "max": 56,
+   "name": "Affaibli",
+   "effect": "Convalescence, Endurance -1",
+   "recovery": true,
+   "mods": {
+    "T": -1
+   }
+  },
+  {
+   "id": "critique",
+   "min": 61,
+   "max": 65,
+   "name": "Blessure critique",
+   "effect": "Meurt s'il n'est pas sauvé par un Doc",
+   "recovery": false,
+   "mods": {}
+  },
+  {
+   "id": "mort",
+   "min": 66,
+   "max": 66,
+   "name": "Mort mémorable",
+   "effect": "Meurt, l'attaquant gagne 1 XP",
+   "recovery": false,
+   "mods": {}
+  }
+ ],
+ "territories": [
+  {
+   "name": "Colonie",
+   "income": "D6x10"
+  },
+  {
+   "name": "Vieilles ruines",
+   "income": "D3x10"
+  },
+  {
+   "name": "Mine",
+   "income": "D6x10"
+  },
+  {
+   "name": "Bazar technologique",
+   "income": "D6x10"
+  },
+  {
+   "name": "Sanctuaire d'ossements",
+   "income": "2D6x5"
+  },
+  {
+   "name": "Dépotoir",
+   "income": "2D6x5"
+  },
+  {
+   "name": "Fournaise à scories",
+   "income": "D6x5"
+  },
+  {
+   "name": "Narco-repaire",
+   "income": "D6x5"
+  },
+  {
+   "name": "Péage",
+   "income": "D6x5"
+  },
+  {
+   "name": "Fonderie",
+   "income": "D6x5"
+  },
+  {
+   "name": "Tunnels",
+   "income": ""
+  },
+  {
+   "name": "Atelier",
+   "income": ""
+  },
+  {
+   "name": "Alambic de synthèse",
+   "income": ""
+  },
+  {
+   "name": "Fosse de combat",
+   "income": ""
+  },
+  {
+   "name": "Débit de boissons",
+   "income": ""
+  },
+  {
+   "name": "Générateurs",
+   "income": ""
+  },
+  {
+   "name": "Échoppe de charcudoc",
+   "income": ""
+  },
+  {
+   "name": "Terres désolées",
+   "income": ""
+  }
+ ],
+ "houses": [
+  {
+   "id": "cawdor",
+   "name": "Maison Cawdor",
+   "emblem": "🔥",
+   "accent": "#b8862d",
+   "description": "Fanatiques masqués de la Rédemption, à l'aise au corps à corps.",
+   "ruleset": "gang_war",
+   "source": "Gangs of Legend, PDF officiel (2017)",
+   "fighters": [
+    {
+     "id": "leader",
+     "category": "leader",
+     "name": "Chef",
+     "cost": 115,
+     "stats": {"M": "5", "WS": "3+", "BS": "4+", "S": "3", "T": "3", "W": "2", "I": "4+", "A": "2", "Ld": "4+", "Cl": "6+", "Wil": "5+", "Int": "5+"},
+     "armour": "Armure composite"
+    },
+    {
+     "id": "champion",
+     "category": "champion",
+     "name": "Champion",
+     "cost": 95,
+     "stats": {"M": "5", "WS": "4+", "BS": "3+", "S": "3", "T": "3", "W": "2", "I": "4+", "A": "2", "Ld": "5+", "Cl": "6+", "Wil": "7+", "Int": "6+"},
+     "armour": "Armure flak"
+    },
+    {
+     "id": "ganger",
+     "category": "ganger",
+     "name": "Ganger",
+     "cost": 45,
+     "stats": {"M": "5", "WS": "4+", "BS": "4+", "S": "3", "T": "3", "W": "1", "I": "4+", "A": "1", "Ld": "7+", "Cl": "7+", "Wil": "7+", "Int": "7+"},
+     "armour": "Armure flak"
+    },
+    {
+     "id": "juve",
+     "category": "juve",
+     "name": "Kid",
+     "cost": 20,
+     "stats": {"M": "6", "WS": "5+", "BS": "5+", "S": "3", "T": "3", "W": "1", "I": "3+", "A": "1", "Ld": "8+", "Cl": "8+", "Wil": "8+", "Int": "9+"},
+     "armour": ""
+    }
+   ],
+   "equipment": [
+    {"id": "fusil_auto", "name": "Fusil automatique", "category": "basic", "cost": 15},
+    {"id": "fusil_laser", "name": "Fusil laser", "category": "basic", "cost": 15},
+    {"id": "fusil_pompe", "name": "Fusil à pompe (balle / chevrotine)", "category": "basic", "cost": 30},
+    {"id": "bolter", "name": "Bolter", "category": "basic", "cost": 55},
+    {"id": "gourdin", "name": "Gourdin, masse ou marteau", "category": "melee", "cost": 5},
+    {"id": "couteau", "name": "Couteau de combat", "category": "melee", "cost": 15},
+    {"id": "fleau", "name": "Fléau", "category": "melee", "cost": 20},
+    {"id": "arme_2m", "name": "Arme à deux mains", "category": "melee", "cost": 20, "unwieldy": true},
+    {"id": "epee", "name": "Épée", "category": "melee", "cost": 25},
+    {"id": "arme_energetique", "name": "Arme énergétique", "category": "melee", "cost": 50},
+    {"id": "stub", "name": "Pistolet stub", "category": "pistol", "cost": 5},
+    {"id": "pistolet_auto", "name": "Pistolet automatique", "category": "pistol", "cost": 10},
+    {"id": "pistolet_laser", "name": "Pistolet laser", "category": "pistol", "cost": 10},
+    {"id": "pistolet_bolter", "name": "Pistolet bolter", "category": "pistol", "cost": 25},
+    {"id": "lance_flammes_poing", "name": "Lance-flammes de poing", "category": "pistol", "cost": 50},
+    {"id": "pistolet_plasma", "name": "Pistolet à plasma", "category": "pistol", "cost": 50},
+    {"id": "lance_grenades", "name": "Lance-grenades (frag / krak)", "category": "special", "cost": 55},
+    {"id": "fusil_plasma", "name": "Fusil à plasma", "category": "special", "cost": 100},
+    {"id": "lance_flammes", "name": "Lance-flammes", "category": "special", "cost": 100},
+    {"id": "fuseur", "name": "Fuseur", "category": "special", "cost": 135},
+    {"id": "mitrailleuse", "name": "Mitrailleuse lourde", "category": "heavy", "cost": 130, "unwieldy": true},
+    {"id": "frag", "name": "Grenades frag", "category": "grenade", "cost": 30},
+    {"id": "krak", "name": "Grenades krak", "category": "grenade", "cost": 45},
+    {"id": "respirateur", "name": "Respirateur", "category": "wargear", "cost": 15},
+    {"id": "medikit", "name": "Medikit", "category": "wargear", "cost": 30},
+    {"id": "lunettes", "name": "Photo-lunettes", "category": "wargear", "cost": 35}
+   ]
+  },
+  {
+   "id": "delaque",
+   "name": "Maison Delaque",
+   "emblem": "👁️",
+   "accent": "#7d6aa8",
+   "description": "Espions et assassins qui frappent depuis l'ombre.",
+   "ruleset": "gang_war",
+   "source": "Gangs of Legend, PDF officiel (2017)",
+   "fighters": [
+    {
+     "id": "leader",
+     "category": "leader",
+     "name": "Chef",
+     "cost": 105,
+     "stats": {"M": "5", "WS": "3+", "BS": "3+", "S": "3", "T": "3", "W": "2", "I": "3+", "A": "2", "Ld": "6+", "Cl": "6+", "Wil": "5+", "Int": "6+"},
+     "armour": "Armure flak"
+    },
+    {
+     "id": "champion",
+     "category": "champion",
+     "name": "Champion",
+     "cost": 95,
+     "stats": {"M": "5", "WS": "3+", "BS": "3+", "S": "3", "T": "3", "W": "2", "I": "4+", "A": "2", "Ld": "7+", "Cl": "6+", "Wil": "6+", "Int": "6+"},
+     "armour": "Armure composite"
+    },
+    {
+     "id": "ganger",
+     "category": "ganger",
+     "name": "Ganger",
+     "cost": 55,
+     "stats": {"M": "5", "WS": "4+", "BS": "4+", "S": "3", "T": "3", "W": "1", "I": "4+", "A": "1", "Ld": "7+", "Cl": "7+", "Wil": "6+", "Int": "7+"},
+     "armour": "Armure composite"
+    },
+    {
+     "id": "juve",
+     "category": "juve",
+     "name": "Kid",
+     "cost": 20,
+     "stats": {"M": "6", "WS": "5+", "BS": "5+", "S": "3", "T": "3", "W": "1", "I": "3+", "A": "1", "Ld": "9+", "Cl": "8+", "Wil": "8+", "Int": "8+"},
+     "armour": ""
+    }
+   ],
+   "equipment": [
+    {"id": "fusil_auto", "name": "Fusil automatique", "category": "basic", "cost": 15},
+    {"id": "fusil_laser", "name": "Fusil laser", "category": "basic", "cost": 15},
+    {"id": "fusil_pompe", "name": "Fusil à pompe (balle / chevrotine)", "category": "basic", "cost": 30},
+    {"id": "bolter", "name": "Bolter", "category": "basic", "cost": 55},
+    {"id": "gourdin", "name": "Gourdin, masse ou marteau", "category": "melee", "cost": 5},
+    {"id": "couteau", "name": "Couteau de combat", "category": "melee", "cost": 15},
+    {"id": "fleau", "name": "Fléau", "category": "melee", "cost": 20},
+    {"id": "arme_2m", "name": "Arme à deux mains", "category": "melee", "cost": 20, "unwieldy": true},
+    {"id": "epee", "name": "Épée", "category": "melee", "cost": 25},
+    {"id": "arme_energetique", "name": "Arme énergétique", "category": "melee", "cost": 50},
+    {"id": "stub", "name": "Pistolet stub", "category": "pistol", "cost": 5},
+    {"id": "pistolet_auto", "name": "Pistolet automatique", "category": "pistol", "cost": 10},
+    {"id": "pistolet_laser", "name": "Pistolet laser", "category": "pistol", "cost": 10},
+    {"id": "pistolet_bolter", "name": "Pistolet bolter", "category": "pistol", "cost": 25},
+    {"id": "lance_flammes_poing", "name": "Lance-flammes de poing", "category": "pistol", "cost": 50},
+    {"id": "pistolet_plasma", "name": "Pistolet à plasma", "category": "pistol", "cost": 50},
+    {"id": "lance_grenades", "name": "Lance-grenades (frag / krak)", "category": "special", "cost": 55},
+    {"id": "fusil_plasma", "name": "Fusil à plasma", "category": "special", "cost": 100},
+    {"id": "lance_flammes", "name": "Lance-flammes", "category": "special", "cost": 100},
+    {"id": "fuseur", "name": "Fuseur", "category": "special", "cost": 135},
+    {"id": "mitrailleuse", "name": "Mitrailleuse lourde", "category": "heavy", "cost": 130, "unwieldy": true},
+    {"id": "frag", "name": "Grenades frag", "category": "grenade", "cost": 30},
+    {"id": "krak", "name": "Grenades krak", "category": "grenade", "cost": 45},
+    {"id": "respirateur", "name": "Respirateur", "category": "wargear", "cost": 15},
+    {"id": "medikit", "name": "Medikit", "category": "wargear", "cost": 30},
+    {"id": "lunettes", "name": "Photo-lunettes", "category": "wargear", "cost": 35}
+   ]
+  },
+  {
+   "id": "escher",
+   "name": "Maison Escher",
+   "emblem": "🧪",
+   "accent": "#c2478f",
+   "description": "Combattantes rapides, expertes en lames et en toxines.",
+   "ruleset": "gang_war",
+   "source": "Gang War (2017)",
+   "fighters": [
+    {
+     "id": "leader",
+     "category": "leader",
+     "name": "Chef",
+     "cost": 120,
+     "stats": {"M": "5", "WS": "3+", "BS": "3+", "S": "3", "T": "3", "W": "2", "I": "2+", "A": "3", "Ld": "5+", "Cl": "6+", "Wil": "6+", "Int": "7+"},
+     "armour": "Armure flak"
+    },
+    {
+     "id": "champion",
+     "category": "champion",
+     "name": "Champion",
+     "cost": 95,
+     "stats": {"M": "5", "WS": "3+", "BS": "3+", "S": "3", "T": "3", "W": "2", "I": "2+", "A": "2", "Ld": "6+", "Cl": "7+", "Wil": "6+", "Int": "6+"},
+     "armour": "Armure flak"
+    },
+    {
+     "id": "ganger",
+     "category": "ganger",
+     "name": "Ganger",
+     "cost": 50,
+     "stats": {"M": "5", "WS": "4+", "BS": "4+", "S": "3", "T": "3", "W": "1", "I": "3+", "A": "1", "Ld": "7+", "Cl": "8+", "Wil": "7+", "Int": "7+"},
+     "armour": "Armure flak"
+    },
+    {
+     "id": "juve",
+     "category": "juve",
+     "name": "Kid",
+     "cost": 20,
+     "stats": {"M": "6", "WS": "4+", "BS": "5+", "S": "2", "T": "3", "W": "1", "I": "2+", "A": "1", "Ld": "8+", "Cl": "9+", "Wil": "8+", "Int": "8+"},
+     "armour": ""
+    }
+   ],
+   "equipment": [
+    {"id": "fusil_auto", "name": "Fusil automatique", "category": "basic", "cost": 15},
+    {"id": "fusil_laser", "name": "Fusil laser", "category": "basic", "cost": 5},
+    {"id": "fusil_pompe", "name": "Fusil à pompe (balle / chevrotine)", "category": "basic", "cost": 30},
+    {"id": "fouet", "name": "Fouet électrique", "category": "melee", "cost": 25},
+    {"id": "stylet", "name": "Couteau stylet", "category": "melee", "cost": 20},
+    {"id": "epee_energetique", "name": "Épée énergétique", "category": "melee", "cost": 45},
+    {"id": "epee_stylet", "name": "Épée stylet", "category": "melee", "cost": 35},
+    {"id": "pistolet_auto", "name": "Pistolet automatique", "category": "pistol", "cost": 10},
+    {"id": "pistolet_laser", "name": "Pistolet laser", "category": "pistol", "cost": 10},
+    {"id": "pistolet_plasma", "name": "Pistolet à plasma", "category": "pistol", "cost": 50},
+    {"id": "combi_aiguilles", "name": "Combi-arme (bolter / fusil à aiguilles)", "category": "special", "cost": 80},
+    {"id": "nightshade", "name": "Projecteur chimique « Nightshade »", "category": "special", "cost": 135},
+    {"id": "frag", "name": "Grenades frag", "category": "grenade", "cost": 30},
+    {"id": "gaz", "name": "Grenades à gaz suffocant", "category": "grenade", "cost": 40},
+    {"id": "krak", "name": "Grenades krak", "category": "grenade", "cost": 45},
+    {"id": "chem_synth", "name": "Chem-synth", "category": "wargear", "cost": 15},
+    {"id": "respirateur", "name": "Respirateur", "category": "wargear", "cost": 15}
+   ]
+  },
+  {
+   "id": "goliath",
+   "name": "Maison Goliath",
+   "emblem": "⛓️",
+   "accent": "#a8552f",
+   "description": "Colosses des fonderies, lents mais très robustes.",
+   "ruleset": "gang_war",
+   "source": "Gang War (2017)",
+   "fighters": [
+    {
+     "id": "leader",
+     "category": "leader",
+     "name": "Chef",
+     "cost": 145,
+     "stats": {"M": "4", "WS": "3+", "BS": "3+", "S": "4", "T": "4", "W": "2", "I": "3+", "A": "3", "Ld": "5+", "Cl": "4+", "Wil": "8+", "Int": "7+"},
+     "armour": "Plaques de fournaise"
+    },
+    {
+     "id": "champion",
+     "category": "champion",
+     "name": "Champion",
+     "cost": 110,
+     "stats": {"M": "4", "WS": "3+", "BS": "4+", "S": "4", "T": "4", "W": "2", "I": "4+", "A": "2", "Ld": "6+", "Cl": "5+", "Wil": "8+", "Int": "8+"},
+     "armour": "Plaques de fournaise"
+    },
+    {
+     "id": "ganger",
+     "category": "ganger",
+     "name": "Ganger",
+     "cost": 60,
+     "stats": {"M": "4", "WS": "4+", "BS": "4+", "S": "4", "T": "4", "W": "1", "I": "4+", "A": "1", "Ld": "8+", "Cl": "5+", "Wil": "9+", "Int": "8+"},
+     "armour": "Plaques de fournaise"
+    },
+    {
+     "id": "juve",
+     "category": "juve",
+     "name": "Kid",
+     "cost": 25,
+     "stats": {"M": "5", "WS": "4+", "BS": "5+", "S": "3", "T": "3", "W": "1", "I": "3+", "A": "1", "Ld": "9+", "Cl": "5+", "Wil": "10+", "Int": "9+"},
+     "armour": ""
+    }
+   ],
+   "equipment": [
+    {"id": "stub_cannon", "name": "Canon stub", "category": "basic", "cost": 20},
+    {"id": "fusil_pompe_combat", "name": "Fusil à pompe de combat", "category": "basic", "cost": 60},
+    {"id": "hache", "name": "Hache", "category": "melee", "cost": 15},
+    {"id": "couteau", "name": "Couteau de combat", "category": "melee", "cost": 10},
+    {"id": "spud_jacker", "name": "Spud-jacker", "category": "melee", "cost": 15},
+    {"id": "fendoir", "name": "Fendoir de brute", "category": "melee", "cost": 20},
+    {"id": "marteau_energetique", "name": "Marteau énergétique", "category": "melee", "cost": 45},
+    {"id": "renderizer", "name": "Hache dentelée « Renderizer »", "category": "melee", "cost": 40, "unwieldy": true},
+    {"id": "stub", "name": "Pistolet stub", "category": "pistol", "cost": 5},
+    {"id": "combi_pistolet", "name": "Combi-pistolet (stub / plasma)", "category": "pistol", "cost": 65},
+    {"id": "lance_grenades", "name": "Lance-grenades (frag / krak)", "category": "special", "cost": 55},
+    {"id": "krumper", "name": "Canon à rivets « Krumper »", "category": "heavy", "cost": 70, "unwieldy": true},
+    {"id": "frag", "name": "Grenades frag", "category": "grenade", "cost": 30},
+    {"id": "krak", "name": "Grenades krak", "category": "grenade", "cost": 45},
+    {"id": "respirateur", "name": "Respirateur", "category": "wargear", "cost": 15},
+    {"id": "stimm_slug", "name": "Réserve de stimm-slugs", "category": "wargear", "cost": 30},
+    {"id": "lunettes", "name": "Photo-lunettes", "category": "wargear", "cost": 35}
+   ]
+  },
+  {
+   "id": "van_saar",
+   "name": "Maison Van Saar",
+   "emblem": "⚙️",
+   "accent": "#3f8f8a",
+   "description": "Techniciens aux tirs précis et au matériel supérieur.",
+   "ruleset": "gang_war",
+   "source": "Gangs of Legend, PDF officiel (2017)",
+   "fighters": [
+    {
+     "id": "leader",
+     "category": "leader",
+     "name": "Chef",
+     "cost": 110,
+     "stats": {"M": "5", "WS": "4+", "BS": "2+", "S": "3", "T": "3", "W": "2", "I": "4+", "A": "2", "Ld": "6+", "Cl": "5+", "Wil": "6+", "Int": "5+"},
+     "armour": "Armure composite"
+    },
+    {
+     "id": "champion",
+     "category": "champion",
+     "name": "Champion",
+     "cost": 105,
+     "stats": {"M": "5", "WS": "3+", "BS": "3+", "S": "3", "T": "3", "W": "2", "I": "4+", "A": "2", "Ld": "6+", "Cl": "5+", "Wil": "7+", "Int": "5+"},
+     "armour": "Armure composite"
+    },
+    {
+     "id": "ganger",
+     "category": "ganger",
+     "name": "Ganger",
+     "cost": 55,
+     "stats": {"M": "5", "WS": "4+", "BS": "4+", "S": "3", "T": "3", "W": "1", "I": "4+", "A": "1", "Ld": "6+", "Cl": "7+", "Wil": "7+", "Int": "5+"},
+     "armour": "Armure composite"
+    },
+    {
+     "id": "juve",
+     "category": "juve",
+     "name": "Kid",
+     "cost": 25,
+     "stats": {"M": "6", "WS": "5+", "BS": "5+", "S": "3", "T": "3", "W": "1", "I": "3+", "A": "1", "Ld": "8+", "Cl": "8+", "Wil": "8+", "Int": "6+"},
+     "armour": ""
+    }
+   ],
+   "equipment": [
+    {"id": "fusil_auto", "name": "Fusil automatique", "category": "basic", "cost": 15},
+    {"id": "fusil_laser", "name": "Fusil laser", "category": "basic", "cost": 15},
+    {"id": "fusil_pompe", "name": "Fusil à pompe (balle / chevrotine)", "category": "basic", "cost": 30},
+    {"id": "bolter", "name": "Bolter", "category": "basic", "cost": 55},
+    {"id": "gourdin", "name": "Gourdin, masse ou marteau", "category": "melee", "cost": 5},
+    {"id": "couteau", "name": "Couteau de combat", "category": "melee", "cost": 15},
+    {"id": "fleau", "name": "Fléau", "category": "melee", "cost": 20},
+    {"id": "arme_2m", "name": "Arme à deux mains", "category": "melee", "cost": 20, "unwieldy": true},
+    {"id": "epee", "name": "Épée", "category": "melee", "cost": 25},
+    {"id": "arme_energetique", "name": "Arme énergétique", "category": "melee", "cost": 50},
+    {"id": "stub", "name": "Pistolet stub", "category": "pistol", "cost": 5},
+    {"id": "pistolet_auto", "name": "Pistolet automatique", "category": "pistol", "cost": 10},
+    {"id": "pistolet_laser", "name": "Pistolet laser", "category": "pistol", "cost": 10},
+    {"id": "pistolet_bolter", "name": "Pistolet bolter", "category": "pistol", "cost": 25},
+    {"id": "lance_flammes_poing", "name": "Lance-flammes de poing", "category": "pistol", "cost": 50},
+    {"id": "pistolet_plasma", "name": "Pistolet à plasma", "category": "pistol", "cost": 50},
+    {"id": "lance_grenades", "name": "Lance-grenades (frag / krak)", "category": "special", "cost": 55},
+    {"id": "fusil_plasma", "name": "Fusil à plasma", "category": "special", "cost": 100},
+    {"id": "lance_flammes", "name": "Lance-flammes", "category": "special", "cost": 100},
+    {"id": "fuseur", "name": "Fuseur", "category": "special", "cost": 135},
+    {"id": "mitrailleuse", "name": "Mitrailleuse lourde", "category": "heavy", "cost": 130, "unwieldy": true},
+    {"id": "frag", "name": "Grenades frag", "category": "grenade", "cost": 30},
+    {"id": "krak", "name": "Grenades krak", "category": "grenade", "cost": 45},
+    {"id": "respirateur", "name": "Respirateur", "category": "wargear", "cost": 15},
+    {"id": "medikit", "name": "Medikit", "category": "wargear", "cost": 30},
+    {"id": "lunettes", "name": "Photo-lunettes", "category": "wargear", "cost": 35}
+   ]
+  },
+  {
+   "id": "libre",
+   "name": "Gang libre",
+   "emblem": "🛠️",
+   "accent": "#7a8794",
+   "description": "Orlock, Enforcers, édition 2026 ou règles maison : vous saisissez les profils et les coûts de votre livre.",
+   "ruleset": "libre",
+   "source": "Saisie par le joueur",
+   "fighters": [],
+   "equipment": []
+  }
+ ]
+}

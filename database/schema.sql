@@ -147,3 +147,54 @@ CREATE TABLE IF NOT EXISTS app_meta (
     meta_key VARCHAR(64) NOT NULL PRIMARY KEY,
     meta_value VARCHAR(190) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 9. Necromunda : campagnes, gangs et batailles
+CREATE TABLE IF NOT EXISTS necro_campaigns (
+    id VARCHAR(80) NOT NULL,
+    owner_id INT UNSIGNED NOT NULL,
+    name VARCHAR(140) NOT NULL,
+    join_code VARCHAR(16) NOT NULL,
+    cycle INT NOT NULL DEFAULT 1,
+    status VARCHAR(16) NOT NULL DEFAULT 'active',
+    territories_json LONGTEXT NOT NULL,
+    notes TEXT NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_necro_campaigns_code (join_code),
+    KEY idx_necro_campaigns_owner (owner_id),
+    CONSTRAINT fk_necro_campaigns_owner FOREIGN KEY (owner_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS necro_gangs (
+    id VARCHAR(80) NOT NULL,
+    user_id INT UNSIGNED NOT NULL,
+    campaign_id VARCHAR(80) NULL DEFAULT NULL,
+    name VARCHAR(140) NOT NULL,
+    house_id VARCHAR(40) NOT NULL,
+    founded TINYINT(1) NOT NULL DEFAULT 0,
+    credits INT NOT NULL DEFAULT 0,
+    reputation INT NOT NULL DEFAULT 0,
+    rating INT NOT NULL DEFAULT 0,
+    fighter_count INT NOT NULL DEFAULT 0,
+    version INT NOT NULL DEFAULT 1,
+    data_json LONGTEXT NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    KEY idx_necro_gangs_user (user_id, updated_at),
+    KEY idx_necro_gangs_campaign (campaign_id),
+    CONSTRAINT fk_necro_gangs_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT fk_necro_gangs_campaign FOREIGN KEY (campaign_id) REFERENCES necro_campaigns (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS necro_battles (
+    id VARCHAR(80) NOT NULL,
+    campaign_id VARCHAR(80) NOT NULL,
+    cycle INT NOT NULL DEFAULT 1,
+    data_json LONGTEXT NOT NULL,
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    KEY idx_necro_battles_campaign (campaign_id, created_at),
+    CONSTRAINT fk_necro_battles_campaign FOREIGN KEY (campaign_id) REFERENCES necro_campaigns (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
