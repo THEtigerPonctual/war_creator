@@ -50,7 +50,7 @@ La page `public/necromunda.php` gère les gangs de **Necromunda Skirmish (éditi
   - **🎲 Générateur Automatique d'Armée V6** (4 styles : Équilibrée, Assaut, Tir & Artillerie, Magie) + **📋 6 Modèles Prédéfinis Iconiques V6** (2 000 pts et Patrouille 500 pts).
   - **📊 Tableau de Bord & Analyse Tactique** : répartition des points par catégorie et par rôle, **Puissance d'Unité (PU)** totale, poses de déploiement, coût moyen par figurine et diagnostic tactique V6.
   - **⚔️ Simulateur de Corps à Corps & Tir V6** : tables officielles CC vs CC, F vs E, modificateurs de sauvegarde d'armure, Coup Fatal, Haine, Poison, Arme lourde et Lance de cavalerie.
-  - **🔎 Bestiaire & Comparateur Global V6** : recherche et comparaison côte à côte jusqu'à 4 unités parmi les 470 unités des 17 armées.
+  - **🔎 Bestiaire & Comparateur Global V6** : recherche et comparaison côte à côte jusqu'à 4 unités, aux points et profils de l'édition affichée.
   - **⚖️ Aide-Mémoire Officiel V6** : toutes les tables du Livre de Règles (Schéma d'armée, CC, F/E, Sauvegardes, Résultat de Combat, Fiascos).
   - **↩️ Historique Annuler/Rétablir (`Ctrl+Z`/`Ctrl+Y`)**, **⬆️⬇️ réorganisation des unités** et **📝 Notes tactiques** imprimées sur la Fiche PDF.
 - **Comptes utilisateurs & Base de données en ligne** :
