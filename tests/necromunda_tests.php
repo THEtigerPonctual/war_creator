@@ -1,0 +1,273 @@
+<?php
+declare(strict_types=1);
+
+// Tests Necromunda : données, composition, achats, après-partie et cycle de campagne.
+foreach (['Config', 'Database', 'NecromundaRepository', 'NecromundaGang', 'NecromundaCampaign', 'NecromundaStore'] as $file) {
+    require_once dirname(__DIR__) . "/src/{$file}.php";
+}
+
+use WarCreator\Config;
+use WarCreator\Database;
+use WarCreator\NecromundaCampaign;
+use WarCreator\NecromundaGang;
+use WarCreator\NecromundaRepository;
+use WarCreator\NecromundaStore;
+
+$passed = 0;
+$failed = 0;
+function check(bool $ok, string $label): void
+{
+    global $passed, $failed;
+    $ok ? $passed++ : $failed++;
+    echo ($ok ? '[PASS] ' : '[FAIL] ') . $label . "\n";
+}
+
+$repo = new NecromundaRepository();
+$gangs = new NecromundaGang($repo);
+$campaign = new NecromundaCampaign($repo, $gangs);
+$do = static function (array &$gang, string $op, array $params = []) use ($campaign): array {
+    $result = $campaign->apply($gang, $op, $params);
+    $gang = $result['gang'];
+    return $result;
+};
+$refuses = static function (array $gang, string $op, array $params, string $needle) use ($campaign): bool {
+    try {
+        $campaign->apply($gang, $op, $params);
+    } catch (RuntimeException $e) {
+        return str_contains($e->getMessage(), $needle);
+    }
+    return false;
+};
+$find = static fn(array $gang, string $uid): ?array => array_values(array_filter($gang['fighters'], static fn(array $f): bool => $f['uid'] === $uid))[0] ?? null;
+
+// --- Données
+$skills = [];
+foreach ($repo->rules()['skill_sets'] as $set) {
+    $skills = array_merge($skills, array_column($set['skills'], 'id'));
+}
+$bad = [];
+foreach ($repo->index()['gangs'] as $meta) {
+    $gang = $repo->gang($meta['id']);
+    $lists = array_merge(array_column($gang['equipment'], 'list'), ['trading_post']);
+    foreach ($gang['fighters'] as $type) {
+        if (count($type['stats']) !== 13 || $type['cost'] <= 0 || $type['subtypes'] === []) {
+            $bad[] = "{$meta['id']}/{$type['id']} profil";
+        }
+        if ($type['buy'] === 'list' && $type['lists'] === [] && $meta['id'] !== 'venator') {
+            $bad[] = "{$meta['id']}/{$type['id']} sans liste";
+        }
+        foreach ($type['lists'] as $list) {
+            if (!in_array($list, $lists, true)) {
+                $bad[] = "{$meta['id']}/{$type['id']} liste {$list}";
+            }
+        }
+    }
+    foreach ($gang['equipment'] as $item) {
+        if ($item['kind'] === 'pet' && $repo->fighterType($gang, $item['fighter']) === null) {
+            $bad[] = "{$meta['id']}/{$item['id']} animal";
+        }
+    }
+}
+check(count($repo->index()['gangs']) === 19 && $bad === [], '19 gangs cohérents ' . implode(', ', $bad));
+foreach (['fighter', 'vehicle', 'spyrer'] as $table) {
+    $covered = 0;
+    foreach ($repo->rules()['injuries'][$table] as $row) {
+        for ($d = $row['from']; $d <= $row['to']; $d++) {
+            $covered += $d % 10 >= 1 && $d % 10 <= 6 ? 1 : 0;
+        }
+    }
+    check($covered === 36, "Table de blessures {$table} : 36 résultats de D66 couverts");
+}
+check($repo->fighterType($repo->gang('house_cawdor'), 'redemptionist_deacon')['cost'] === 100, 'Errata 09/2026 : Redemptionist Deacon à 100 crédits');
+
+// --- Création
+$g = $gangs->create('house_escher', 'Les Vipères');
+$do($g, 'add_fighter', ['type_id' => 'escher_gang_queen', 'name' => 'Vex']);
+$do($g, 'add_fighter', ['type_id' => 'escher_gang_matriarch', 'name' => 'Nyx']);
+check($gangs->evaluate($g)['valid'], 'Un Champion pour un Chef respecte le ratio');
+$do($g, 'add_fighter', ['type_id' => 'escher_death_maiden', 'name' => 'Lame']);
+check(!$gangs->evaluate($g)['valid'], 'Deux Champions pour un seul autre combattant : refusé');
+$do($g, 'add_fighter', ['type_id' => 'escher_gang_sister', 'name' => 'Ash']);
+$do($g, 'add_fighter', ['type_id' => 'escher_little_sister', 'name' => 'Pip']);
+[$vex, $nyx, $lame, $ash, $pip] = array_column($g['fighters'], 'uid');
+check(in_array('Ash : choisissez une spécialisation.', $gangs->evaluate($g)['errors'], true), 'Spécialisation obligatoire');
+$do($g, 'update_fighter', ['uid' => $ash, 'specialization' => 'gunner']);
+$do($g, 'update_fighter', ['uid' => $vex, 'start_skill' => 'Dodge']);
+check($refuses($g, 'update_fighter', ['uid' => $nyx, 'start_skill' => 'Fast Shot'], 'primaires'), 'Compétence de départ : listes primaires uniquement');
+check($refuses($g, 'buy', ['uid' => $vex, 'id' => 'venom_claw', 'list' => 'house_escher'], 'autre type'), 'Venom claw réservée à la Death-Maiden');
+check($refuses($g, 'buy', ['uid' => $vex, 'id' => 'boltgun', 'list' => 'trading_post'], 'pas accessible'), 'Pas de Comptoir à la création');
+$do($g, 'buy', ['uid' => $lame, 'id' => 'venom_claw', 'list' => 'house_escher']);
+$do($g, 'buy', ['uid' => $vex, 'id' => 'autogun', 'list' => 'house_escher', 'upgrades' => ['warp_rounds']]);
+$do($g, 'buy', ['uid' => $vex, 'id' => 'phyrr_cat', 'list' => 'house_escher']);
+$e = $gangs->evaluate($g);
+check($e['rating'] === 135 + 100 + 130 + 40 + 25 + 50 + 30 + 80 && $e['credits'] === 1000 - 590, "Coûts : valeur {$e['rating']}, reste {$e['credits']}");
+check($e['valid'], 'Liste valide ' . implode(' ', $e['errors']));
+$heavy = $g;
+$do($heavy, 'buy', ['uid' => $ash, 'id' => 'heavy_stubber', 'list' => 'house_escher']);
+$do($heavy, 'buy', ['uid' => $ash, 'id' => 'heavy_stubber', 'list' => 'house_escher']);
+check(!$gangs->evaluate($heavy)['valid'], 'Deux armes à deux emplacements : dépassement signalé');
+$tampered = $g;
+$tampered['fighters'][0]['cost'] = 1;
+$tampered['fighters'][0]['equipment'][0]['cost'] = 0;
+check($gangs->evaluate($gangs->normalize($tampered))['rating'] === 590, 'Les coûts envoyés par le navigateur sont ignorés');
+
+// --- Campagne : bataille
+$do($g, 'start_campaign', ['territory' => 'corpse_farm']);
+check($g['credits'] === 410 && $g['phase'] === 'occupation' && count($g['territories']) === 2, 'Lancement : solde versé, deux territoires');
+check($refuses($g, 'buy', ['uid' => $ash, 'id' => 'lasgun', 'list' => 'house_escher'], 'après-cycle'), 'Achats fermés hors après-cycle');
+$before = $g;
+$do($g, 'battle', [
+    'opponent' => 'Les Marteaux', 'result' => 'win', 'credits' => 40, 'stake' => 'tunnels', 'territory' => 'gain', 'held_field' => true,
+    'fighters' => [
+        ['uid' => $vex, 'si' => 1, 'ooa' => 2, 'elite' => 1, 'objective' => true],
+        ['uid' => $nyx, 'fate' => 'ooa', 'injury' => 51],
+        ['uid' => $lame, 'fate' => 'ooa', 'injury' => 64],
+        ['uid' => $ash, 'fate' => 'si', 'succumb' => 2, 'injury' => 61, 'escape' => 3, 'ransom' => 2],
+        ['uid' => $pip, 'ooa' => 3, 'elite' => 3, 'assist' => 2],
+    ],
+]);
+check($find($g, $vex)['xp'] === 61 + 1 + 1 + 4 + 1 + 1, 'XP : participation, blessure, Hors de Combat, élite, objectif');
+check($find($g, $nyx)['status'] === 'recovery' && $gangs->stat($g, $find($g, $nyx), 'BS') === '4+', 'Eye Injury : convalescence et BS 3+ devient 4+');
+check($find($g, $lame)['status'] === 'critical' && $find($g, $ash)['status'] === 'captured' && $find($g, $ash)['ransom'] === 20, 'État critique et capture avec rançon');
+check($g['credits'] === 450 && $g['reputation'] === 2 && count($g['territories']) === 3 && $g['totals']['ooa'] === 5, 'Récompense, réputation, territoire et total');
+check($refuses($g, 'battle', ['result' => 'win', 'fighters' => [['uid' => $nyx]]], 'pas disponible'), 'Un convalescent ne peut pas combattre');
+check($refuses($g, 'battle', ['result' => 'win', 'credits' => 70, 'fighters' => [['uid' => $vex]]], 'Récompense impossible'), 'Récompense hors des bornes des dés refusée');
+$undone = $g;
+$do($undone, 'undo');
+unset($undone['checkpoint'], $before['checkpoint']);
+check($undone === $before, 'Annuler la bataille restaure exactement le gang');
+
+// --- Après-cycle
+$settlement = $g['territories'][0]['uid'];
+$do($g, 'cycle', [
+    'actions' => [
+        ['uid' => $vex, 'action' => 'medical', 'target' => $lame, 'extra' => 1, 'roll' => 3],
+        ['uid' => $pip, 'action' => 'work'],
+    ],
+    'boons' => [$settlement => 'alt'],
+    'ransoms' => [$ash => true],
+]);
+// 450 + 15 (travail) + 25 (Corpse Farm) + 20 (Tunnels) + 20 (réputation) - 80 (Doc) - 20 (rançon)
+check($g['credits'] === 430, "Revenus, Doc et rançon : {$g['credits']} crédits");
+check($find($g, $lame)['status'] === 'recovery' && $find($g, $ash)['status'] === 'recovery', 'Soignée et libérée : convalescence');
+$do($g, 'add_fighter', ['type_id' => 'escher_gang_sister', 'name' => 'Nova']);
+check($g['credits'] === 415 && $g['market']['discounts'] === [], 'Settlement : Ganger à 25 crédits de moins, une seule fois');
+check($refuses($g, 'buy', ['uid' => $vex, 'id' => 'boltgun', 'list' => 'trading_post'], 'Comptoir'), 'Comptoir fermé sans visite');
+
+$do($g, 'update_fighter', ['uid' => end($g['fighters'])['uid'], 'specialization' => 'medic']);
+
+// Avancées : 7 XP déclenche une avancée (FAQ), 13 XP une promotion
+check($gangs->pending($find($g, $pip)) === ['kind' => 'advance', 'threshold' => 4, 'count' => 4], 'Recrue à 13 XP : trois jets puis une promotion');
+check($refuses($g, 'advance', ['uid' => $pip, 'roll' => 5, 'choice' => 's'], 'ne permet pas'), 'Avancée trop chère pour le jet refusée');
+$do($g, 'advance', ['uid' => $pip, 'roll' => 5, 'choice' => 'primary', 'skill' => 'Sprint']);
+$do($g, 'advance', ['uid' => $pip, 'roll' => 9, 'choice' => 'ws']);
+$do($g, 'advance', ['uid' => $pip, 'roll' => 2, 'choice' => 'rand_primary', 'set' => 'agility']);
+$p = $find($g, $pip);
+check(count($p['skills']) === 2 && $gangs->stat($g, $p, 'WS') === '4+' && $p['value_add'] === 30, 'Compétences, WS amélioré et valeur +30');
+check($gangs->pending($p)['kind'] === 'promotion', 'Promotion en attente à 13 XP');
+$do($g, 'advance', ['uid' => $pip, 'specialization' => 'scout']);
+$p = $find($g, $pip);
+check(in_array('Ganger', $p['subtypes'], true) && !in_array('Prospect', $p['subtypes'], true) && $p['value_add'] === 45 && $gangs->pending($p) === null, 'Recrue promue Ganger spécialiste (+15)');
+$do($g, 'close_cycle');
+check($g['cycle'] === 2 && $g['market'] === null && $find($g, $nyx)['status'] === 'active', 'Cycle 2 : convalescences terminées');
+
+// Mort du chef et succession
+$do($g, 'battle', ['opponent' => 'X', 'result' => 'loss', 'held_field' => false, 'fighters' => [['uid' => $vex, 'fate' => 'ooa', 'injury' => 66], ['uid' => $ash]]]);
+check($find($g, $vex) === null && $g['stash'] === [] && count($g['memorial']) === 1, 'Chef mort, terrain perdu : équipement perdu');
+check($gangs->evaluate($g)['leader_candidates'] === [$nyx], 'Succession : le Champion non solitaire est prioritaire');
+check($refuses($g, 'promote_leader', ['uid' => $lame], 'prioritaire'), 'Un Loner passe après');
+$do($g, 'promote_leader', ['uid' => $nyx]);
+check($gangs->access($g, $find($g, $nyx))['primary'] === ['agility', 'savant'] && $gangs->evaluate($g)['valid'], 'Le nouveau chef prend les listes du rôle de chef');
+
+// Comptoir, vente et transfert
+$do($g, 'cycle', ['actions' => [['uid' => $nyx, 'action' => 'trading']]]);
+check($g['market']['tp'] === 2, 'Un chef rapporte 2 TP');
+$do($g, 'buy', ['uid' => $nyx, 'id' => 'boltgun', 'list' => 'trading_post']);
+$gun = $find($g, $nyx)['equipment'][0]['uid'];
+check($g['market']['tp'] === 0 && $refuses($g, 'move', ['item' => $gun, 'to' => 'stash'], 'FAQ'), 'TP dépensés, objet neuf non transférable');
+$do($g, 'close_cycle');
+$do($g, 'cycle');
+$do($g, 'move', ['item' => $gun, 'to' => 'stash']);
+$credits = $g['credits'];
+$do($g, 'sell', ['item' => $gun]);
+check($g['credits'] === $credits + 28, 'Revente à moitié prix, arrondi au supérieur');
+$do($g, 'close_cycle');
+check($g['phase'] === 'downtime', 'Cycle 4 : Trêve');
+check($refuses($g, 'battle', ['result' => 'win', 'fighters' => [['uid' => $nyx]]], 'Trêve'), 'Pas de combat pendant la Trêve');
+$credits = $g['credits'];
+$do($g, 'cycle');
+$afterIncome = $g['credits'];
+$do($g, 'add_fighter', ['type_id' => 'escher_gang_sister']);
+check($g['credits'] === $afterIncome && $g['market']['grant'] === 210, 'Trêve : 250 crédits dépensés avant la réserve');
+$do($g, 'close_cycle');
+$do($g, 'battle', ['result' => 'loss', 'stake' => 'tunnels', 'territory' => 'lose', 'credits' => 60, 'fighters' => [['uid' => $nyx]]]);
+check($g['phase'] === 'takeover' && count($g['territories']) === 2 && $g['reputation'] === 1, 'Conquête : territoire et réputation perdus');
+check($refuses($g, 'battle', ['result' => 'loss', 'stake' => 'settlement', 'territory' => 'lose', 'fighters' => [['uid' => $nyx]]], 'ne peut pas être perdu'), 'Le Settlement est intouchable');
+
+// --- Gangs particuliers
+$v = $gangs->create('venator');
+$do($v, 'add_fighter', ['type_id' => 'house_hunt_leader', 'legacy' => 'house_goliath']);
+$uid = $v['fighters'][0]['uid'];
+$do($v, 'buy', ['uid' => $uid, 'id' => 'sumpkroc', 'list' => 'house_goliath']);
+check($gangs->evaluate($v)['rating'] === 195, 'Venator : animal de sa maison d\'origine');
+$do($v, 'buy', ['uid' => $uid, 'id' => 'meltagun', 'list' => 'trading_post']);
+$do($v, 'buy', ['uid' => $uid, 'id' => 'power_sword', 'list' => 'trading_post']);
+check(!$gangs->evaluate($v)['valid'], 'Venator : 5 TP au maximum à la création');
+$o = $gangs->create('outcast');
+$do($o, 'add_fighter', ['type_id' => 'outcast_leader', 'archetype' => 'gunslinger', 'profile' => 3]);
+check($gangs->access($o, $o['fighters'][0])['primary'] === ['savant', 'shooting'] && $gangs->stat($o, $o['fighters'][0], 'M') === '4"', 'Paria : archétype et profil choisis');
+$m = $gangs->create('blades_of_the_matriarch');
+$do($m, 'add_fighter', ['type_id' => 'escher_huntress']);
+check($gangs->evaluate($m)['valid'], 'Lames de la Matriarche : pas de chef requis');
+$errors = [];
+foreach ($repo->index()['gangs'] as $meta) {
+    $x = $gangs->create($meta['id']);
+    foreach ($repo->gang($meta['id'])['fighters'] as $type) {
+        if (!in_array('Pet', $type['subtypes'], true)) {
+            $do($x, 'add_fighter', ['type_id' => $type['id']]);
+        }
+    }
+    $gangs->evaluate($x);
+    foreach ($x['fighters'] as $f) {
+        foreach ($gangs->shop($x, $f) as $item) {
+            if ($item['why'] === null) {
+                try {
+                    $campaign->apply($x, 'buy', ['uid' => $f['uid'], 'id' => $item['id'], 'list' => $item['list']]);
+                } catch (RuntimeException $ex) {
+                    $errors[] = "{$meta['id']}/{$f['type_id']}/{$item['id']} : {$ex->getMessage()}";
+                }
+            }
+        }
+    }
+}
+check($errors === [], 'Tout objet proposé dans les 19 gangs est achetable ' . implode(' | ', array_slice($errors, 0, 5)));
+
+// --- Enregistrement
+$db = new Database(new Config(null, ['DB_DRIVER' => 'sqlite', 'DB_SQLITE_PATH' => ':memory:']));
+$db->pdo()->exec("INSERT INTO users (id, username, email, password_hash, created_at, updated_at) VALUES (1, 'a', 'a@x', 'h', '2026', '2026'), (2, 'b', 'b@x', 'h', '2026', '2026')");
+$store = new NecromundaStore($db, $gangs);
+$saved = $store->save(1, $g, 0);
+$id = $saved['gang']['id'];
+$loaded = $store->load($id, 1);
+check($loaded['gang'] === $saved['gang'] && $loaded['is_owner'], 'Enregistrement puis relecture identiques, étape annulable comprise');
+$second = $store->save(1, $loaded['gang'], 1);
+$stale = false;
+try {
+    $store->save(1, $loaded['gang'], 1);
+} catch (RuntimeException $ex) {
+    $stale = $ex->getCode() === 409;
+}
+check($second['revision'] === 2 && $stale, 'Une version périmée n\'écrase pas la plus récente');
+$private = false;
+try {
+    $store->load($id, 2);
+} catch (RuntimeException $ex) {
+    $private = $ex->getCode() === 403;
+}
+check($private && !$store->delete(2, $id), 'Gang privé : illisible et non supprimable par un autre compte');
+$copy = $store->save(2, $loaded['gang'], 0);
+check($copy['gang']['id'] !== $id && $store->load($id, 1)['revision'] === 2, 'Un autre compte crée une copie sans toucher l\'original');
+check($store->delete(1, $id) && $store->listForUser(1) === [], 'Suppression');
+
+echo "\nNECROMUNDA : {$passed} PASS / {$failed} FAIL\n";
+exit($failed > 0 ? 1 : 0);
