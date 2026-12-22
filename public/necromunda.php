@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-$version = '8.3';
+$version = '8.4';
 ?>
 <!DOCTYPE html>
 <html lang="fr">

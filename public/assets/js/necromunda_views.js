@@ -41,7 +41,7 @@ export function topbar(state) {
     const account = state.user
         ? `<span class="necro-user">👤 ${esc(state.user.username)}</span>`
         : button('login', '👤 Connexion', { cls: 'btn-account' });
-    if (!state.gang) return account;
+    if (!state.gang) return state.league ? `${button('home', '📂 Mes gangs')}${account}` : account;
     const status = { saved: 'Enregistré', dirty: 'Non enregistré', saving: 'Enregistrement…', conflict: 'Modifié ailleurs' }[state.sync];
     return `
         <span class="sync sync-${state.sync}">${state.owner ? status : 'Lecture seule'}</span>
@@ -53,7 +53,8 @@ export function topbar(state) {
         ${account}`;
 }
 
-export function home(state) {
+/** @param {string} campaigns section des campagnes partagées, déjà rendue */
+export function home(state, campaigns) {
     const groups = [...new Set(state.index.gangs.map(g => g.group))];
     const draft = state.draft
         ? `<section class="next-step">
@@ -66,6 +67,7 @@ export function home(state) {
         : `<p class="empty">${state.user ? 'Aucun gang enregistré. Choisissez une faction ci-dessous pour fonder le premier.' : 'Connectez-vous pour retrouver vos gangs enregistrés. Vous pouvez aussi créer un gang sans compte.'}</p>`;
     return `${draft}
         <section><h2>Mes gangs</h2>${mine}</section>
+        ${campaigns}
         <section><h2>Fonder un gang</h2>
             <p class="muted">${num(state.rules.creation.budget)} crédits, ${esc(state.index.edition.name)}, ${esc(state.index.edition.errata)}.</p>
             ${groups.map(group => `<h3>${esc(group)}</h3><div class="picker">${state.index.gangs.filter(g => g.group === group).map(g => `
@@ -107,6 +109,7 @@ export function gangPage(state) {
             <span class="gang-emblem" aria-hidden="true">${meta.emblem}</span>
             <div><h2>${esc(gang.name)}</h2>
             <p class="muted">${esc(meta.name)} · ${esc(phaseName(state, gang.phase))}${['creation', 'ended'].includes(gang.phase) ? '' : `, cycle ${gang.cycle} sur ${ev.total_cycles}`}${gang.settings.campaign_name ? ` · ${esc(gang.settings.campaign_name)}` : ''}${state.author && !state.owner ? ` · par ${esc(state.author)}` : ''}</p></div>
+            ${state.campaign ? button('open-campaign', `🏆 ${esc(state.campaign.name)}`, { data: { id: state.campaign.id }, title: 'Voir la campagne' }) : ''}
         </header>
         <dl class="tiles">${tiles.map(([label, value, bad]) => `<div${bad ? ' class="bad"' : ''}><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
         ${state.owner ? nextStep(state) : ''}

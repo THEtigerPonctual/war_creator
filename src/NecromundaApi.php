@@ -13,12 +13,14 @@ class NecromundaApi
     private NecromundaRepository $repo;
     private NecromundaGang $gangs;
     private NecromundaStore $store;
+    private NecromundaLeague $league;
 
     public function __construct(Database $db, private Auth $auth)
     {
         $this->repo = new NecromundaRepository();
         $this->gangs = new NecromundaGang($this->repo);
         $this->store = new NecromundaStore($db, $this->gangs);
+        $this->league = new NecromundaLeague($db, $this->repo);
     }
 
     /**
@@ -37,6 +39,7 @@ class NecromundaApi
                     'index' => $this->repo->index(),
                     'rules' => $this->repo->rules(),
                     'gangs' => $user !== null ? $this->store->listForUser($user['id']) : [],
+                    'campaigns' => $user !== null ? $this->league->listForUser($user['id']) : [],
                 ];
 
             case 'necro_catalog':
@@ -67,7 +70,10 @@ class NecromundaApi
 
             case 'necro_load':
                 $loaded = $this->store->load((string)($_GET['id'] ?? ''), $this->auth->currentUserId());
-                return $this->state($loaded['gang']) + ['is_owner' => $loaded['is_owner'], 'author' => $loaded['author'], 'revision' => $loaded['revision']];
+                return $this->state($loaded['gang']) + [
+                    'is_owner' => $loaded['is_owner'], 'author' => $loaded['author'], 'revision' => $loaded['revision'],
+                    'campaign' => $loaded['is_owner'] ? $this->league->forGang($loaded['gang']['id']) : null,
+                ];
 
             case 'necro_save':
                 $requirePost();
@@ -83,8 +89,65 @@ class NecromundaApi
                     throw new RuntimeException('Gang introuvable.', 404);
                 }
                 return ['gangs' => $this->store->listForUser($user['id'])];
+
+            case 'necro_campaign':
+                $user = $this->auth->requireUser();
+                return ['campaign' => $this->league->get($user['id'], (string)($_GET['id'] ?? ''))];
+
+            case 'necro_campaign_preview':
+                $user = $this->auth->requireUser();
+                return ['preview' => $this->league->preview($user['id'], (string)($_GET['code'] ?? ''))];
+
+            case 'necro_campaign_op':
+                $requirePost();
+                return $this->campaignOp($this->auth->requireUser()['id'], $body());
         }
         throw new RuntimeException("Action API inconnue : {$action}", 400);
+    }
+
+    /** Modifie une campagne partagée, puis renvoie son nouvel état (null si le joueur n'y a plus accès). */
+    private function campaignOp(int $userId, array $p): array
+    {
+        $id = (string)($p['id'] ?? '');
+        $rest = null;
+        switch ((string)($p['op'] ?? '')) {
+            case 'create':
+                $id = $this->league->create($userId, (string)($p['name'] ?? ''));
+                break;
+            case 'join':
+                $gangId = (string)($p['gang_id'] ?? '');
+                $id = !empty($p['engage'])
+                    ? $this->league->joinAsMember($userId, $id, $gangId)
+                    : $this->league->join($userId, (string)($p['code'] ?? ''), $gangId);
+                break;
+            case 'update':
+                $this->league->update($userId, $id, $p);
+                break;
+            case 'delete':
+                $this->league->delete($userId, $id);
+                $id = '';
+                break;
+            case 'remove_gang':
+                $this->league->removeGang($userId, $id, (string)($p['gang_id'] ?? ''));
+                break;
+            case 'add_match':
+                $this->league->addMatch($userId, $id, $p);
+                break;
+            case 'draw_matches':
+                $rest = $this->league->drawMatches($userId, $id, NecromundaGang::int($p['cycle'] ?? 1, 1, 99));
+                break;
+            case 'set_result':
+                $this->league->setResult($userId, $id, (int)($p['match'] ?? 0), (string)($p['result'] ?? ''), !empty($p['first_only']));
+                break;
+            case 'delete_match':
+                $this->league->deleteMatch($userId, $id, (int)($p['match'] ?? 0));
+                break;
+            default:
+                throw new RuntimeException('Action de campagne inconnue.', 400);
+        }
+        $campaigns = $this->league->listForUser($userId);
+        $visible = in_array($id, array_column($campaigns, 'id'), true);
+        return ['campaign' => $visible ? $this->league->get($userId, $id) : null, 'campaigns' => $campaigns, 'rest' => $rest];
     }
 
     private function state(array $gang): array

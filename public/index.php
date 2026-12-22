@@ -27,6 +27,7 @@ $editions = $repo->getEditions('wfb');
     <link rel="icon" type="image/png" href="assets/img/logo.png">
     <link rel="apple-touch-icon" href="assets/img/logo.png">
     <link rel="stylesheet" href="assets/css/style.css?v=8.3">
+    <link rel="stylesheet" href="assets/css/journal.css?v=8.4">
 </head>
 <body data-game="wfb" data-mobile-tab="roster">
 <div class="app-shell">
@@ -65,6 +66,7 @@ $editions = $repo->getEditions('wfb');
                     <button type="button" class="dropdown-item" id="btnOpenMagicAssist">🔮 Assistant Magie / Psychique</button>
                     <button type="button" class="dropdown-item" id="btnOpenDeployment">🗺️ Déploiement &amp; Socles</button>
                     <button type="button" class="dropdown-item" id="btnOpenVictoryPts">🏆 Points de Victoire</button>
+                    <button type="button" class="dropdown-item" id="btnOpenJournal">📓 Journal de parties</button>
                     <button type="button" class="dropdown-item" id="btnOpenUnitCards">🃏 Cartes d'Unités</button>
                     <div class="dropdown-divider"></div>
                     <button type="button" class="dropdown-item" id="btnOpenAnalytics">📊 Analyse Tactique</button>
@@ -367,6 +369,7 @@ $editions = $repo->getEditions('wfb');
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenMagicAssist">🔮 Magie</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenDeployment">🗺️ Déploiement</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenVictoryPts">🏆 Pts Victoire</button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenJournal">📓 Journal</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenUnitCards">🃏 Cartes</button>
                 </div>
             </div>
@@ -402,6 +405,6 @@ $editions = $repo->getEditions('wfb');
     <input type="hidden" name="payload" id="printPayloadInput">
 </form>
 
-<script type="module" src="assets/js/app.js?v=8.2"></script>
+<script type="module" src="assets/js/app.js?v=8.4"></script>
 </body>
 </html>

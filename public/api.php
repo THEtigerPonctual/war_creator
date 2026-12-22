@@ -40,7 +40,9 @@ require_once dirname(__DIR__) . '/src/NecromundaRepository.php';
 require_once dirname(__DIR__) . '/src/NecromundaGang.php';
 require_once dirname(__DIR__) . '/src/NecromundaCampaign.php';
 require_once dirname(__DIR__) . '/src/NecromundaStore.php';
+require_once dirname(__DIR__) . '/src/NecromundaLeague.php';
 require_once dirname(__DIR__) . '/src/NecromundaApi.php';
+require_once dirname(__DIR__) . '/src/GameJournal.php';
 
 use WarCreator\Config;
 use WarCreator\Database;
@@ -55,6 +57,7 @@ use WarCreator\Analytics;
 use WarCreator\ArmyGenerator;
 use WarCreator\CombatSimulator;
 use WarCreator\NecromundaApi;
+use WarCreator\GameJournal;
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -126,6 +129,10 @@ try {
     if (str_starts_with($action, 'necro_')) {
         $necromunda = new NecromundaApi($db, $auth);
         $respond(['ok' => true] + $necromunda->handle($action, $readBody, $requirePostAndCsrf));
+    }
+    if (str_starts_with($action, 'journal_')) {
+        $journal = new GameJournal($db, $auth);
+        $respond(['ok' => true] + $journal->handle($action, $readBody, $requirePostAndCsrf));
     }
 
     switch ($action) {

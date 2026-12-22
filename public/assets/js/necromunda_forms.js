@@ -2,7 +2,7 @@ import { escapeHtml as esc } from './unit_editor.js?v=8.2';
 import {
     STATUS, button, byUid, canShop, check, field, gangMeta, itemProfiles, num, option, profilesTable,
     setName, skillLabel, statTable, territory, upgradeNames
-} from './necromunda_views.js?v=8.3';
+} from './necromunda_views.js?v=8.4';
 
 // Formulaires : recrutement, équipement, bataille, après-cycle, avancées.
 
@@ -139,12 +139,14 @@ export function battlePage(state) {
     const ready = gang.fighters.filter(f => f.status === 'active');
     const absent = gang.fighters.filter(f => f.status !== 'active');
     const held = gang.territories.filter(t => !territory(state, t.id).fixed);
+    const planned = state.campaign?.planned.find(m => m.cycle === gang.cycle);
     return `<form data-form="battle" class="page-form">
         <h2>Rapport de bataille, cycle ${gang.cycle}</h2>
         <section class="form-grid">
-            ${field('Adversaire', '<input type="text" name="opponent" maxlength="80">')}
+            ${field('Adversaire', `<input type="text" name="opponent" maxlength="80" list="opponents" value="${esc(planned?.opponent || '')}"><datalist id="opponents">${(state.campaign?.opponents || []).map(name => `<option value="${esc(name)}"></option>`).join('')}</datalist>`,
+                planned ? 'Rencontre prévue ce cycle : son résultat sera reporté dans la campagne.' : '')}
             ${field('Résultat', `<select name="result" required>${option('', 'À choisir', true, true)}${option('win', 'Victoire')}${option('loss', 'Défaite')}${option('draw', 'Égalité')}</select>`)}
-            ${field('Scénario', '<input type="text" name="scenario" maxlength="90">')}
+            ${field('Scénario', `<input type="text" name="scenario" maxlength="90" value="${esc(planned?.scenario || '')}">`)}
             ${field('Territoire en jeu', `<select name="stake">${option('', 'Aucun')}<optgroup label="Tenus par le gang">${held.map(t => option(t.id, territory(state, t.id).name)).join('')}</optgroup><optgroup label="Autres">${territoryOptions(state, t => !heldOf(gang, t.id))}</optgroup></select>`)}
             ${field('Sort du territoire', `<select name="territory">${option('none', 'Inchangé')}${option('gain', 'Gagné (après une victoire)')}${option('lose', 'Perdu (après une défaite)')}</select>`)}
             ${field('Récompense en crédits', '<input type="number" name="credits" min="10" max="120" step="10" placeholder="Lancer pour moi">', `Victoire ${reward.win}, défaite ou égalité ${reward.loss}`)}
