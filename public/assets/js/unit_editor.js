@@ -9,6 +9,19 @@ export function escapeHtml(str) {
 
 let lastRenderedUid = null;
 
+function currentEdition(state) {
+    return (state.editions || []).find(e => e.id === state.roster.edition_id);
+}
+
+/** Édition dont on emprunte les points et profils. Identique à Repository::catalogEditionId(). */
+export function catalogEditionId(state) {
+    return currentEdition(state)?.catalog || state.roster.edition_id;
+}
+
+export function usesV10Profiles(state) {
+    return currentEdition(state)?.profile_format === '40k_v10';
+}
+
 /**
  * Adapte une unité 40K à l'édition jouée (paliers de points et équipement gratuit en V10).
  * Doit rester identique à CostCalculator::unitForEdition().
@@ -72,12 +85,12 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
     lastRenderedUid = entry.uid;
 
     const def = unitForEdition(state.army.units.find(u => u.id === entry.unit_id)
-        || (state.mercenaries || []).find(u => u.id === entry.unit_id), state.roster.edition_id);
+        || (state.mercenaries || []).find(u => u.id === entry.unit_id), catalogEditionId(state));
     const evalEntry = state.evaluation?.entries?.find(e => e.uid === entry.uid);
     if (!def) return;
 
     const is40k = (state.roster.game_system === 'w40k') || (state.army.game_system === 'w40k');
-    const is40kV10 = is40k && (state.roster.edition_id === 'w40k_v10');
+    const is40kV10 = is40k && usesV10Profiles(state);
 
     titleEl.textContent = def.name;
     const effSlot = evalEntry?.slot || def.slot;

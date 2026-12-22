@@ -1,4 +1,4 @@
-import { escapeHtml, slotLabelFr } from './unit_editor.js?v=8.2';
+import { escapeHtml, usesV10Profiles, slotLabelFr } from './unit_editor.js?v=8.2';
 import { openModal, showToast } from './modals.js?v=8.2';
 
 /**
@@ -574,7 +574,7 @@ export function openDeploymentModal(state, onCopyToNotes) {
  * 5. CARTES D'UNITÉS DE TABLE (AIDE DE JEU COMPACTE & IMPRIMABLE V6)
  */
 export function openUnitCardsModal(state) {
-    const isV10 = state.roster.edition_id === 'w40k_v10';
+    const isV10 = usesV10Profiles(state);
     const ev = state.evaluation;
     const entries = ev?.entries || [];
 

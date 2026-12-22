@@ -79,6 +79,17 @@ class Repository
         return $this->getEditions()[0];
     }
 
+    /** Édition dont on emprunte les points et profils quand le site n'a pas ceux de l'édition jouée. */
+    public function catalogEditionId(string $editionId): string
+    {
+        foreach ($this->getEditions() as $ed) {
+            if ($ed['id'] === $editionId) {
+                return (string)($ed['catalog'] ?? $editionId);
+            }
+        }
+        return $editionId;
+    }
+
     /**
      * Retourne l'index des armées pour un système ('wfb', 'w40k' ou 'all').
      * Par défaut 'wfb' pour rétrocompatibilité stricte.

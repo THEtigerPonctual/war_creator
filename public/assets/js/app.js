@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, unitCostLabel } from './unit_editor.js?v=8.2';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitCostLabel } from './unit_editor.js?v=8.2';
 import {
     closeModal,
     showToast,
@@ -443,6 +443,7 @@ function openAccountSettingsFlow() {
 
 function showSavedRostersDialog() {
     openSavedRostersModal(state.savedRosters, {
+        editions: state.editions,
         user: state.user,
         onOpenAuth: (tab) => openAuthFlow(tab, '', () => openRostersManager()),
         onLoad: loadSavedRoster,
@@ -845,12 +846,13 @@ function bindStaticEvents() {
             document.getElementById('pointsLimitInput').value = '500';
             updatePresetButtons(500);
         } else if (state.roster.mode === 'patrol_40k') {
-            const p = state.roster.edition_id === 'w40k_v4' ? 400 : 500;
+            const p = getActiveEdition().presets.find(x => x.mode === 'patrol_40k')?.pts || 500;
             state.roster.points_limit = p;
             document.getElementById('pointsLimitInput').value = String(p);
             updatePresetButtons(p);
-        } else if (state.roster.points_limit <= 500) {
-            const defPts = getActiveEdition().default_points || 2000;
+        } else if (getActiveEdition().mode_rules?.[state.roster.mode] || state.roster.points_limit <= 500) {
+            const ed = getActiveEdition();
+            const defPts = ed.presets.find(x => x.mode === state.roster.mode)?.pts || ed.default_points || 2000;
             state.roster.points_limit = defPts;
             document.getElementById('pointsLimitInput').value = String(defPts);
             updatePresetButtons(defPts);
@@ -1097,7 +1099,7 @@ function renderCatalog() {
     if (!state.army) return;
 
     const is40k = state.roster.game_system === 'w40k';
-    const is40kV10 = is40k && state.roster.edition_id === 'w40k_v10';
+    const is40kV10 = is40k && getActiveEdition().profile_format === '40k_v10';
     const q = state.catalogSearch;
     const filter = state.catalogSlotFilter;
     const catKey = `${state.army.id}|${state.roster.edition_id}|${filter}|${q}`;
@@ -1126,7 +1128,7 @@ function renderCatalog() {
             if (!hay.includes(q)) return false;
         }
         return true;
-    }).map(u => unitForEdition(u, state.roster.edition_id));
+    }).map(u => unitForEdition(u, catalogEditionId(state)));
 
     if (units.length === 0) {
         listEl.innerHTML = `<div class="empty-state">Aucune unité dans ce filtre. ${filter === 'mercenary' ? '(Cette armée interdit les Mercenaires.)' : (filter === 'special_char' ? '' : `(Activez « ${is40k ? 'Héros Épiques' : 'Perso. Spéciaux'} » pour voir les héros nommés.)`)}</div>`;
@@ -1203,7 +1205,7 @@ function renderCatalog() {
 
 function addUnitToRoster(unitId) {
     const def = unitForEdition(state.army?.units?.find(u => u.id === unitId)
-        || (state.mercenaries || []).find(u => u.id === unitId), state.roster.edition_id);
+        || (state.mercenaries || []).find(u => u.id === unitId), catalogEditionId(state));
     if (!def) return;
 
     pushUndoSnapshot();
@@ -1431,6 +1433,9 @@ function renderRoster() {
             <strong>⚠️ Règles ${escapeHtml(ev.edition_name || '')} non respectées (${ev.errors.length}) :</strong>
             <ul>${ev.errors.map(e => `<li>${escapeHtml(e)}</li>`).join('')}</ul>
         </div>`;
+    }
+    if (ev.catalog_notice) {
+        valHtml += `<div class="val-box warn"><strong>📖 ${escapeHtml(ev.catalog_notice)}</strong></div>`;
     }
     if (ev.warnings?.length > 0 && hasEntries) {
         valHtml += `<div class="val-box warn">

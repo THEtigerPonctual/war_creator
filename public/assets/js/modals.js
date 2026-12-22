@@ -161,6 +161,7 @@ export function openMagicLibraryModal(army, magicItems) {
 }
 
 export function openSavedRostersModal(rosters, {
+    editions = [],
     user = null,
     onOpenAuth,
     onLoad,
@@ -210,14 +211,8 @@ export function openSavedRostersModal(rosters, {
             ` : ((!rosters || rosters.length === 0) ? `
                 <div class="empty-state">Aucune liste sauvegardée sur votre compte pour le moment. Cliquez sur <strong>💾 Sauvegarder</strong> pour enregistrer votre armée.</div>
             ` : rosters.map(r => {
-                const edLabel = ({
-                    wfb_v6: 'Battle V6',
-                    wfb_v7: 'Battle V7',
-                    wfb_v8: 'Battle V8',
-                    wfb_tow: 'The Old World',
-                    w40k_v4: '40K V4/V5',
-                    w40k_v10: '40K V10'
-                })[r.edition_id || 'wfb_v6'] || (r.edition_id || 'V6');
+                const edition = editions.find(e => e.id === (r.edition_id || 'wfb_v6'));
+                const edLabel = edition ? edition.short_label.split(' • ')[0].replace(/^V/, 'Battle V') : r.edition_id;
                 return `
                 <div class="saved-roster-row">
                     <div>

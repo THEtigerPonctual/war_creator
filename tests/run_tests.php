@@ -1633,7 +1633,7 @@ assertTrue($authA->currentUser() === null && $cascadedGone, "Auth : suppression 
 $repoSql = new Repository(null, $dbOnline);
 $syncInfo = $repoSql->syncCatalogToDatabase(true);
 $sqlStats = $dbOnline->tableStats();
-assertTrue($sqlStats['game_editions'] === 6, "SQL game_editions : 6 éditions synchronisées (V6, V7, V8, TOW, 40K V4/V5, 40K V10)");
+assertTrue($sqlStats['game_editions'] === 20, "SQL game_editions : 20 éditions synchronisées (9 Battle, 11 Warhammer 40K)");
 assertTrue($sqlStats['armies'] === 33, "SQL armies : 33 armées en table SQL (25 Battle + 8 Warhammer 40K)");
 assertTrue($sqlStats['army_units'] >= 650, "SQL army_units : {$sqlStats['army_units']} unités indexées en SQL");
 assertTrue($sqlStats['army_magic_items'] >= 1000, "SQL army_magic_items : {$sqlStats['army_magic_items']} objets/reliques indexés en SQL");
@@ -1743,6 +1743,54 @@ $oblits = $rulesEngine->validate($repoSql->getArmy('w40k_chaos_space_marines'), 
     'edition_id' => 'w40k_v10', 'entries' => [['uid' => 'x', 'unit_id' => 'csm_obliterators', 'size' => 4]],
 ]);
 assertTrue(count(array_filter($oblits['errors'], fn($e) => str_contains($e, 'effectif maximal'))) === 1, "40K V10 : effectif maximal de la fiche technique appliqué");
+
+// Toutes les éditions : années, catalogue emprunté, schéma d'armée et générateur
+$allEditions = $repoSql->getEditions();
+$editionIds = array_column($allEditions, 'id');
+foreach ($allEditions as $edition) {
+    assertTrue(
+        in_array($edition['catalog'] ?? $edition['id'], $editionIds, true)
+        && ($edition['id'] === ($edition['catalog'] ?? $edition['id']) || ($edition['catalog_notice'] ?? '') !== '')
+        && array_diff(array_column($edition['presets'], 'mode'), array_column($edition['modes'], 'id')) === [],
+        "Édition {$edition['name']} ({$edition['years']}) : catalogue connu, emprunt signalé, formats cohérents"
+    );
+    $invalid = [];
+    foreach ($repoSql->getArmiesIndex($edition['game_system']) as $meta) {
+        $slotsOwned = array_column($repoSql->getArmy($meta['id'])['units'], 'slot');
+        foreach ($edition['modes'] as $m) {
+            // Les Nécrons du catalogue n'ont pas d'Élite : Brigade et Avant-garde leur sont impossibles
+            $impossible = ($edition['mode_rules'][$m['id']]['min_elites'] ?? 0) > 0 && !in_array('elites', $slotsOwned, true);
+            // La Patrouille Frontalière garde ses propres règles, testées plus haut
+            if ($impossible || $m['id'] === 'border_patrol') {
+                continue;
+            }
+            $pts = ['brigade' => 3000, 'double_foc' => 3000, 'incursion' => 1000][$m['id']] ?? 2000;
+            $evalGen = $genMulti->generate($repoSql->getArmy($meta['id']), $pts, 'equilibree', $m['id'], $edition['id'])['evaluation'];
+            if (!$evalGen['valid'] || $evalGen['edition_id'] !== $edition['id']) {
+                $invalid[] = "{$meta['id']}/{$m['id']} : " . implode(' ', $evalGen['errors']);
+            }
+        }
+    }
+    assertTrue($invalid === [], "Générateur {$edition['name']} : listes valides pour toutes les armées et tous les formats" . ($invalid ? ' — ' . implode(' | ', $invalid) : ''));
+}
+
+// Contrôles propres aux éditions ajoutées
+$errorsOf = fn(string $armyId, string $edition, string $mode, array $entries): string => implode(' ', $rulesEngine->validate($repoSql->getArmy($armyId), [
+    'edition_id' => $edition, 'mode' => $mode, 'points_limit' => 1000,
+    'entries' => array_map(fn($e, $i) => ['uid' => "e{$i}", 'unit_id' => $e, 'size' => 5], $entries, array_keys($entries)),
+])['errors']);
+$cannons = $errorsOf('empire', 'wfb_v4', 'standard', array_fill(0, 3, 'empire_great_cannon'));
+assertTrue(str_contains($cannons, 'Machines') && str_contains($cannons, 'Régiments') && str_contains($cannons, 'Aucun Général'), "Battle V4 : machines de guerre limitées à 25 %, régiments à 25 % minimum, Général obligatoire");
+assertTrue($errorsOf('empire', 'wfb_v1', 'standard', ['empire_great_cannon']) === '', "Battle V1 : seule la limite de points est contrôlée");
+$terminators = array_merge(['sm_captain'], array_fill(0, 3, 'sm_terminators'));
+assertTrue(
+    str_contains($errorsOf('w40k_space_marines', 'w40k_v11', 'incursion', $terminators), 'Règle des 2')
+    && !str_contains($errorsOf('w40k_space_marines', 'w40k_v11', 'standard', $terminators), 'Règle des'),
+    "40K V11 : 2 exemplaires par fiche en Incursion, 3 en Force de Frappe"
+);
+assertTrue(str_contains($errorsOf('w40k_space_marines', 'w40k_v8', 'brigade', $terminators), 'minimum 6 choix de Troupes'), "40K V8 : minimums de la Brigade appliqués");
+$tauV2 = $rulesEngine->validate($repoSql->getArmy('w40k_tau_empire'), ['edition_id' => 'w40k_v2', 'entries' => []]);
+assertTrue(str_contains($tauV2['catalog_notice'], "pas encore de livre"), "40K V2 : signale que les Tau n'existaient pas encore");
 
 // Synchronisation du catalogue : rien à faire si les JSON n'ont pas bougé, reprise sinon
 $syncIdle = (new Repository(null, $dbOnline))->syncCatalogToDatabase(false);

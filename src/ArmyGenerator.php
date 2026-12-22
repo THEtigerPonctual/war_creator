@@ -17,7 +17,7 @@ class ArmyGenerator
     }
 
     /**
-     * Génère automatiquement une liste d'armée valide (WFB V6/V7/V8/TOW ou Warhammer 40,000 V4/V5/V10).
+     * Génère automatiquement une liste d'armée valide (toutes les éditions de Warhammer Battle et de Warhammer 40,000).
      * Styles : equilibree | assaut | tir | magie
      */
     public function generate(array $army, int $pointsLimit = 2000, string $style = 'equilibree', string $mode = 'standard', string $editionId = ''): array
@@ -254,6 +254,24 @@ class ArmyGenerator
                 $isPureShooter = (bool)preg_match('/bow|archer|crossbow|handgun|thunderer|quarreller|skink|glade guard/i', strtolower($u['name_en'] ?? ''));
                 $this->addBasicCommand($ce, $u, !$isPureShooter);
                 $entries[] = $ce;
+            }
+        }
+
+        // V8 et The Old World : grossir les unités de Base jusqu'au pourcentage minimum avant le reste
+        $edition = $this->repo->getEdition($editionId);
+        if ($mode === 'standard' && $this->rulesEngine !== null && $edition['schema_type'] === 'percentages') {
+            $coreMinPct = (int)$edition['default_rules']['core_min_pct'];
+            $coreIds = array_column($corePool, null, 'id');
+            $corePoints = fn(array $entries): int => (int)$this->rulesEngine->validate($army, [
+                'edition_id' => $editionId, 'mode' => $mode, 'points_limit' => $pointsLimit, 'entries' => $entries,
+            ])['category_points']['core'];
+            for ($step = 0; $step < 100 && $corePoints($entries) < $pointsLimit * $coreMinPct / 100; $step++) {
+                foreach ($entries as $i => $e) {
+                    $def = $coreIds[$e['unit_id']] ?? null;
+                    if ($def && $def['variable_size'] && $e['size'] < (int)$def['max_size']) {
+                        $entries[$i]['size']++;
+                    }
+                }
             }
         }
 
@@ -646,7 +664,7 @@ class ArmyGenerator
         $pointsLimit = $isPatrol ? max(300, min(1000, $pointsLimit)) : max(500, min(6000, $pointsLimit));
 
         $units = array_values(array_filter($army['units'] ?? [], fn($u) => empty($u['is_special_character'])));
-        $units = array_map(fn($u) => CostCalculator::unitForEdition($u, $edId), $units);
+        $units = array_map(fn($u) => CostCalculator::unitForEdition($u, $this->repo->catalogEditionId($edId)), $units);
         $bySlot = ['hq' => [], 'troops' => [], 'elites' => [], 'fast_attack' => [], 'heavy_support' => [], 'transport' => []];
         foreach ($units as $u) {
             if (isset($bySlot[$u['slot']])) {
@@ -699,8 +717,14 @@ class ArmyGenerator
             return $this->validator->validate($army, $payload);
         };
 
-        $tryAdd = function (array $u, bool $isWarlord = false) use (&$entries, &$unitCounts, $makeEntry, $validate, $pointsLimit): bool {
-            $maxCopies = in_array($u['slot'], ['troops', 'transport'], true) ? 6 : 3;
+        // Les minimums et maximums viennent de l'édition et du mode (détachement, incursion...)
+        $limits = $validate([])['limits'];
+        $isFoc = $limits['schema_type'] === 'foc_40k';
+        $battlelineCopies = $isFoc ? $limits['max_troops'] : $limits['max_battleline_copies'];
+        $minOf = fn(string $slot): int => $isFoc ? (int)($limits["min_{$slot}"] ?? 0) : 0;
+
+        $tryAdd = function (array $u, bool $isWarlord = false) use (&$entries, &$unitCounts, $makeEntry, $validate, $pointsLimit, $limits, $battlelineCopies): bool {
+            $maxCopies = in_array($u['slot'], ['troops', 'transport'], true) ? $battlelineCopies : $limits['max_datasheet_copies'];
             if (($unitCounts[$u['id']] ?? 0) >= $maxCopies) {
                 return false;
             }
@@ -733,12 +757,20 @@ class ArmyGenerator
             }
         }
 
-        // 2. Troupes obligatoires (2 en standard, 1 en patrouille)
-        $minTroops = $isPatrol ? 1 : 2;
+        // 2. Choix obligatoires du schéma, puis Troupes (2 en standard, 1 en patrouille)
+        $slotAdded = ['hq' => 1, 'troops' => 0, 'elites' => 0, 'fast_attack' => 0, 'heavy_support' => 0, 'transport' => 0];
+        foreach (['hq', 'elites', 'fast_attack', 'heavy_support'] as $sk) {
+            $cheapest = $bySlot[$sk];
+            usort($cheapest, fn($a, $b) => ($a['base_cost'] + $a['model_cost'] * $a['min_size']) <=> ($b['base_cost'] + $b['model_cost'] * $b['min_size']));
+            for ($i = $slotAdded[$sk]; $i < $minOf($sk) && $cheapest !== []; $i++) {
+                $slotAdded[$sk] += $tryAdd($cheapest[$i % count($cheapest)]) ? 1 : 0;
+            }
+        }
+        $minTroops = $isPatrol ? 1 : ($isFoc ? $minOf('troops') : 2);
         if (!empty($bySlot['troops'])) {
             for ($i = 0; $i < $minTroops; $i++) {
                 $t = $bySlot['troops'][$i % count($bySlot['troops'])];
-                $tryAdd($t, false);
+                $slotAdded['troops'] += $tryAdd($t, false) ? 1 : 0;
             }
         }
 
@@ -754,7 +786,11 @@ class ArmyGenerator
             ? ['hq' => 1, 'troops' => 3, 'elites' => 1, 'fast_attack' => 0, 'heavy_support' => 0, 'transport' => 1]
             : ['hq' => 2, 'troops' => 5, 'elites' => 3, 'fast_attack' => 3, 'heavy_support' => 3, 'transport' => 2];
 
-        $slotAdded = ['hq' => 1, 'troops' => min($minTroops, count($entries)), 'elites' => 0, 'fast_attack' => 0, 'heavy_support' => 0, 'transport' => 0];
+        if ($isFoc && !$isPatrol) {
+            foreach (['hq', 'troops', 'elites', 'fast_attack', 'heavy_support'] as $sk) {
+                $maxPerSlot[$sk] = max($minOf($sk), min($maxPerSlot[$sk], $limits["max_{$sk}"]));
+            }
+        }
 
         for ($round = 0; $round < 8; $round++) {
             $progress = false;

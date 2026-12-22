@@ -78,6 +78,7 @@ class CostCalculator
         $hasTombKingInArmy = $this->detectTombKingInArmy($armyId, $entriesIn, $unitsById);
         $hasHighElfLionGuard = $this->detectHighElfLionGuard($armyId, $entriesIn);
 
+        $catalogId = $this->repo->catalogEditionId((string)($roster['edition_id'] ?? ''));
         $evaluatedEntries = [];
         $totalPoints = 0;
         $totalModels = 0;
@@ -127,7 +128,7 @@ class CostCalculator
             if (!isset($unitsById[$unitId])) {
                 continue;
             }
-            $def = self::unitForEdition($unitsById[$unitId], (string)($roster['edition_id'] ?? ''));
+            $def = self::unitForEdition($unitsById[$unitId], $catalogId);
 
             $size = (int)($entry['size'] ?? $def['min_size'] ?? 1);
             if (!$def['variable_size']) {
