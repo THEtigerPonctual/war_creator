@@ -777,8 +777,8 @@ class ArmyGenerator
             $cheapest = $bySlot[$sk];
             $minCost = fn(array $u): int => $u['base_cost'] + $u['model_cost'] * $u['min_size'];
             usort($cheapest, fn($a, $b) => $minCost($a) <=> $minCost($b));
-            // Rien de deux fois plus cher que le minimum : une Brigade n'aurait plus de quoi payer ses autres choix
-            $cheapest = array_values(array_filter($cheapest, fn($u) => $minCost($u) <= 2 * $minCost($cheapest[0])));
+            // Rien de 50 % plus cher que le minimum : une Brigade n'aurait plus de quoi payer ses autres choix
+            $cheapest = array_values(array_filter($cheapest, fn($u) => $minCost($u) <= 1.5 * $minCost($cheapest[0])));
             for ($i = $slotAdded[$sk]; $i < $minOf($sk) && $cheapest !== []; $i++) {
                 $slotAdded[$sk] += $tryAdd($cheapest[$i % count($cheapest)]) ? 1 : 0;
             }

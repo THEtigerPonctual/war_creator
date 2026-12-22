@@ -62,7 +62,7 @@ export function pointsSource(unit, edition, armyId) {
 
 /** Étiquette des unités dont les points ne sont pas confirmés dans l'édition jouée. */
 export function pointsSourceTag(source) {
-    if (source === 'borrowed') return '<span class="mini-tag warn" title="Points et profil d\'une autre édition : vérifie-les dans ton livre">📖 Emprunté</span>';
+    if (source === 'borrowed') return '<span class="mini-tag warn" title="Points et profil d\'une autre édition : vérifiez-les dans votre livre">📖 Emprunté</span>';
     if (source === 'single') return '<span class="mini-tag" title="Points trouvés dans une seule source">1 source</span>';
     return '';
 }
@@ -275,13 +275,13 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
     const hasCustomCost = Number.isFinite(entry.custom_cost);
     if (hasCustomCost || currentEdition(state)?.catalog_notice) {
         html += `<div class="editor-block">
-            <h4>Coût d'après ton livre</h4>
+            <h4>Coût d'après votre livre</h4>
             <div class="size-controls">
                 <input type="number" id="edCustomCost" min="0" max="99999" value="${hasCustomCost ? entry.custom_cost : ''}" placeholder="${evalEntry?.costs.catalog_total ?? ''}" aria-label="Coût total de l'unité en points">
                 <span style="font-size:11.5px;color:var(--text-muted);">pts pour toute l'unité, options comprises</span>
                 ${hasCustomCost ? '<button type="button" class="btn btn-sm" id="btnClearCustomCost">Effacer</button>' : ''}
             </div>
-            ${hasCustomCost ? `<p style="font-size:11.5px;color:var(--text-muted);margin:6px 0 0;">Calcul du site : ${evalEntry?.costs.catalog_total ?? '-'} pts. Corrige ton coût si tu changes l'effectif ou les options.</p>` : ''}
+            ${hasCustomCost ? `<p style="font-size:11.5px;color:var(--text-muted);margin:6px 0 0;">Calcul du site : ${evalEntry?.costs.catalog_total ?? '-'} pts. Corrigez votre coût si vous changez l'effectif ou les options.</p>` : ''}
         </div>`;
     }
 
