@@ -79,7 +79,7 @@ class RulesEngine
         $parts = [];
         if ($borrowed !== []) {
             $catalog = $this->repo->getEdition((string)($edition['catalog'] ?? $edition['id']))['name'];
-            $parts[] = "Points et profils empruntés à {$catalog} pour : {$listed($borrowed)}. Vérifie-les dans ton livre.";
+            $parts[] = "Points et profils empruntés à {$catalog} pour : {$listed($borrowed)}. Vérifiez-les dans votre livre.";
         }
         if (($single = $namesFrom('single')) !== []) {
             $parts[] = "Points trouvés dans une seule source pour : {$listed($single)}.";

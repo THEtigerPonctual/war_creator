@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=8.9';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.0';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=8.9';
+} from './modals.js?v=9.0';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=8.9';
+} from './features.js?v=9.0';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,14 +22,14 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=8.9';
-import { openJournalModal } from './journal.js?v=8.9';
+} from './battle_tools.js?v=9.0';
+import { openJournalModal } from './journal.js?v=9.0';
 import {
     openAuthModal,
     openResetPasswordModal,
     openAccountModal
-} from './auth_ui.js?v=8.9';
-import { openRulesEditorModal } from './rules_ui.js?v=8.9';
+} from './auth_ui.js?v=9.0';
+import { openRulesEditorModal } from './rules_ui.js?v=9.0';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 

@@ -89,7 +89,7 @@ echo LegalInfo::pageStart($name, Seo::head(
         <li><?= $h($e['name']) ?> <small><?= $h($e['years']) ?></small></li>
         <?php endforeach; ?>
     </ul>
-    <p>Les points et profils ne sont pas propres à chaque édition. L'outil indique leur origine quand ils viennent d'une autre.</p>
+    <p>Selon l'édition, une partie des points et profils peut venir d'une autre : l'outil le signale sur chaque unité concernée.</p>
 </section>
 <section>
     <h2>Autres armées de <?= $h($game) ?></h2>

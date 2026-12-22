@@ -47,8 +47,8 @@ $editions = $repo->getEditions('wfb');
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo-128.png">
     <link rel="apple-touch-icon" href="assets/img/logo-180.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=8.9">
-    <link rel="stylesheet" href="assets/css/journal.css?v=8.9">
+    <link rel="stylesheet" href="assets/css/style.css?v=9.0">
+    <link rel="stylesheet" href="assets/css/journal.css?v=9.0">
     <?php foreach (Http::modulePreloads('app.js') as $href): ?>
     <link rel="modulepreload" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
     <?php endforeach; ?>
@@ -180,7 +180,7 @@ $editions = $repo->getEditions('wfb');
                         <?php endforeach; ?>
                     </optgroup>
                 </select>
-                <label class="inline-check" id="era2003Wrapper" title="Filtrer uniquement les 12 armées publiées entre 2000 et 2003">
+                <label class="inline-check" id="era2003Wrapper" title="Filtrer uniquement les <?= count(array_filter($armies, fn($a) => !empty($a['era_2003']))) ?> armées publiées entre 2000 et 2003">
                     <input type="checkbox" id="filterEra2003">
                     <span>2000–03</span>
                 </label>
@@ -434,6 +434,6 @@ $editions = $repo->getEditions('wfb');
     <input type="hidden" name="payload" id="printPayloadInput">
 </form>
 
-<script type="module" src="assets/js/app.js?v=8.9"></script>
+<script type="module" src="assets/js/app.js?v=9.0"></script>
 </body>
 </html>

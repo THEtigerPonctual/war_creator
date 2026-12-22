@@ -1,4 +1,4 @@
-import { escapeHtml } from './unit_editor.js?v=8.9';
+import { escapeHtml } from './unit_editor.js?v=9.0';
 
 let modalOpener = null;
 

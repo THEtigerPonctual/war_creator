@@ -1,8 +1,8 @@
-import { escapeHtml as esc } from './unit_editor.js?v=8.9';
+import { escapeHtml as esc } from './unit_editor.js?v=9.0';
 import {
     STATUS, button, byUid, canShop, check, field, gangMeta, itemProfiles, num, option, profilesTable,
     setName, skillLabel, statTable, territory, upgradeNames, pendingReport
-} from './necromunda_views.js?v=8.9';
+} from './necromunda_views.js?v=9.0';
 
 // Formulaires : recrutement, équipement, bataille, après-cycle, avancées.
 

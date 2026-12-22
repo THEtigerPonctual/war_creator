@@ -1,6 +1,6 @@
-import { escapeHtml as h } from './unit_editor.js?v=8.9';
-import { openModal, closeModal, showToast } from './modals.js?v=8.9';
-import { openAuthModal } from './auth_ui.js?v=8.9';
+import { escapeHtml as h } from './unit_editor.js?v=9.0';
+import { openModal, closeModal, showToast } from './modals.js?v=9.0';
+import { openAuthModal } from './auth_ui.js?v=9.0';
 
 const DRAFT_KEY = 'war_creator_necro2017_draft_v1';
 const STATS = ['M', 'WS', 'BS', 'S', 'T', 'W', 'I', 'A', 'Ld', 'Cl', 'Wil', 'Int'];

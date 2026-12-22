@@ -836,7 +836,7 @@ function formatSlotWeightTag(string $slot, array $weights): string
         <?php endif; ?>
 
         <div class="footer-note">
-            <span>Généré par War Creator — Warhammer Fantasy Battles 6e édition (2000–2006)</span>
+            <span>Généré par War Creator — <?= h($eval['edition_name'] ?? 'Warhammer Battle V6') ?></span>
             <span>Date : <?= date('d/m/Y H:i') ?></span>
         </div>
     </div>

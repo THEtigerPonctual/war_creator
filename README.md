@@ -8,7 +8,7 @@ Créateur de listes d'armée multi-éditions en **PHP 8 + JavaScript + SQL (MySQ
   - `users` : comptes utilisateurs (inscription, connexion, profil, préférences).
   - `rosters` : listes d'armée sauvegardées liées au compte (`user_id`, système de jeu, édition, règles personnalisées, partage public/privé).
   - `game_editions` : les 20 éditions officielles et leurs règles par défaut.
-  - `armies`, `army_units`, `army_magic_items` : les **33 armées** (25 Battle + 8 Warhammer 40K), **690 unités** et **1 151 objets / reliques** synchronisés en SQL.
+  - `armies`, `army_units`, `army_magic_items` : les **33 armées** (25 Battle + 8 Warhammer 40K), **694 unités** et **1 160 objets / reliques** synchronisés en SQL.
 - **Warhammer 40,000 intégré (8 factions)** : Space Marines, Astra Militarum, Space Marines du Chaos, Orks, Aeldari, Tyranides, Nécrons et Empire T'au — avec profils classiques V4/V5 (`CC/CT/F/E/PV/I/A/Cd/Svg`) et fiches techniques V10 (`M/E/Svg/PV/Cd/CO`), générateur automatique 40K, export et fiche PDF.
 - **Multi-versions & Règles modulables** (`src/RulesEngine.php`, bouton **⚙️ Règles**) :
   - **Warhammer Battle V6** (choix/slots BRB p. 240 + Patrouille 500 pts), **V7** (rangs de 5), **V8** (pourcentages 25/25/25+/50/25 % + doublons max 3 Spé / 2 Rare), **The Old World** (Personnages ≤ 50 %, Base ≥ 25 %, Mercenaires ≤ 20 %), **40K V3 à V9** (FOC 1–2 QG / 2–6 Troupes / 0–3 Élite-AR-Soutien) et **40K V10** (Seigneur de Guerre, Règle des 3 / Ligne 6, max 3 Améliorations).
@@ -125,7 +125,7 @@ Dans votre dépôt GitHub (**Settings > Secrets and variables > Actions > Secret
 
 À chaque `git push` sur `main`, le workflow GitHub Actions exécute les tests PHP, déploie les fichiers sur alwaysdata, met à jour `.env` (permissions `600`), applique automatiquement les tables SQL (`scripts/migrate.php`) et vérifie `/api.php?action=health`.
 
-> **Passage de SQLite à MySQL** : si le site tournait déjà sans `.env`, ses comptes et ses listes sont dans `storage/war_creator.sqlite`. Au premier déploiement avec MySQL, `scripts/migrate.php` les copie automatiquement dans la base MySQL si elle ne contient encore aucun compte. Le fichier SQLite reste intact.
+> **Passage de SQLite à MySQL** : si le site tournait déjà sans `.env`, ses comptes et ses listes sont dans `storage/war_creator.sqlite`. Au premier déploiement avec MySQL, `scripts/migrate.php` les copie automatiquement dans la base MySQL si elle ne contient encore aucun compte. Une fois tout son contenu retrouvé dans MySQL, le fichier SQLite est effacé.
 
 ### 4. Vérifier que le site est bien connecté à alwaysdata
 Ouvrez dans votre navigateur :
@@ -142,6 +142,7 @@ Vous devez obtenir :
 ```powershell
 C:\xampp\php\php.exe tests/run_tests.php
 C:\xampp\php\php.exe tests/necromunda_tests.php
+C:\xampp\php\php.exe tests/necromunda2017_tests.php
 ```
 
 ## Référencement
