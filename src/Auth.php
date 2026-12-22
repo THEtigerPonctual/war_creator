@@ -91,7 +91,7 @@ class Auth
         }
         $pdo = $this->db->pdo();
         $stmt = $pdo->prepare('
-            SELECT u.id, u.username, u.email, u.role, u.created_at, u.updated_at, u.last_login_at,
+            SELECT u.id, u.username, u.email, u.password_hash, u.role, u.created_at, u.updated_at, u.last_login_at,
                    (SELECT COUNT(*) FROM rosters r WHERE r.user_id = u.id) AS roster_count
             FROM users u
             WHERE u.id = ?
@@ -99,7 +99,8 @@ class Auth
         ');
         $stmt->execute([$uid]);
         $row = $stmt->fetch();
-        if (!$row) {
+        // Changer le mot de passe déconnecte les autres appareils
+        if (!$row || !hash_equals(self::sessionStamp((string)$row['password_hash']), (string)$this->sessionGet('auth_stamp'))) {
             $this->sessionUnset('user_id');
             return null;
         }
@@ -139,6 +140,7 @@ class Auth
             throw new RuntimeException("Ce pseudo est déjà pris. Choisissez-en un autre.", 409);
         }
 
+        $this->recordAttempt('register');
         $hash = password_hash($password, PASSWORD_DEFAULT);
         $now = gmdate('Y-m-d H:i:s');
 
@@ -152,6 +154,7 @@ class Auth
         $this->startSession();
         $this->regenerateSession();
         $this->sessionSet('user_id', $userId);
+        $this->sessionSet('auth_stamp', self::sessionStamp($hash));
         // Rotate CSRF token on privilege change
         $this->sessionSet('csrf_token', bin2hex(random_bytes(32)));
 
@@ -175,6 +178,10 @@ class Auth
             throw new RuntimeException("Veuillez renseigner votre identifiant et votre mot de passe.", 400);
         }
 
+        // Plafond par compte visé, en plus du plafond par adresse IP
+        $account = hash('sha256', 'war_creator_acct|' . mb_strtolower($ident, 'UTF-8'));
+        $this->checkRateLimit('login_account', 50, 3600, $account);
+
         $pdo = $this->db->pdo();
         $stmt = $pdo->prepare('
             SELECT id, username, email, password_hash, role, created_at, updated_at, last_login_at
@@ -185,8 +192,11 @@ class Auth
         $stmt->execute([$ident, $ident]);
         $row = $stmt->fetch();
 
-        if (!$row || !password_verify($password, (string)$row['password_hash'])) {
+        // Même durée de calcul que le compte existe ou non
+        $valid = $row ? password_verify($password, (string)$row['password_hash']) : (password_hash($password, PASSWORD_DEFAULT) === '');
+        if (!$valid) {
             $this->recordAttempt('login');
+            $this->recordAttempt('login_account', $account);
             throw new RuntimeException("Identifiant ou mot de passe incorrect.", 401);
         }
 
@@ -195,15 +205,18 @@ class Auth
             $newHash = password_hash($password, PASSWORD_DEFAULT);
             $upd = $pdo->prepare('UPDATE users SET password_hash = ?, last_login_at = ?, updated_at = ? WHERE id = ?');
             $upd->execute([$newHash, $now, $now, (int)$row['id']]);
+            $row['password_hash'] = $newHash;
         } else {
             $upd = $pdo->prepare('UPDATE users SET last_login_at = ? WHERE id = ?');
             $upd->execute([$now, (int)$row['id']]);
         }
 
         $this->clearAttempts('login');
+        $this->clearAttempts('login_account', $account);
         $this->startSession();
         $this->regenerateSession();
         $this->sessionSet('user_id', (int)$row['id']);
+        $this->sessionSet('auth_stamp', self::sessionStamp((string)$row['password_hash']));
         $this->sessionSet('csrf_token', bin2hex(random_bytes(32)));
 
         return $this->currentUser() ?? $this->formatUser($row);
@@ -271,12 +284,14 @@ class Auth
     public function changePassword(int $userId, string $currentPassword, string $newPassword): void
     {
         $this->validatePassword($newPassword);
+        $this->checkRateLimit('password', 10, 900);
 
         $pdo = $this->db->pdo();
         $stmt = $pdo->prepare('SELECT password_hash FROM users WHERE id = ? LIMIT 1');
         $stmt->execute([$userId]);
         $row = $stmt->fetch();
         if (!$row || !password_verify($currentPassword, (string)$row['password_hash'])) {
+            $this->recordAttempt('password');
             throw new RuntimeException("Le mot de passe actuel est incorrect.", 400);
         }
 
@@ -285,15 +300,18 @@ class Auth
         $upd = $pdo->prepare('UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?');
         $upd->execute([$newHash, $now, $userId]);
         $this->regenerateSession();
+        $this->sessionSet('auth_stamp', self::sessionStamp($newHash));
     }
 
     public function deleteAccount(int $userId, string $password): void
     {
+        $this->checkRateLimit('password', 10, 900);
         $pdo = $this->db->pdo();
         $stmt = $pdo->prepare('SELECT password_hash FROM users WHERE id = ? LIMIT 1');
         $stmt->execute([$userId]);
         $row = $stmt->fetch();
         if (!$row || !password_verify($password, (string)$row['password_hash'])) {
+            $this->recordAttempt('password');
             throw new RuntimeException("Mot de passe incorrect. Suppression annulée.", 400);
         }
 
@@ -359,8 +377,15 @@ class Auth
         return str_replace(' ', 'T', $dt) . 'Z';
     }
 
+    /** Empreinte gardée en session : elle change avec le mot de passe. */
+    private static function sessionStamp(string $passwordHash): string
+    {
+        return hash('sha256', 'war_creator_session|' . $passwordHash);
+    }
+
     private function clientIpHash(): string
     {
+        // Le proxy alwaysdata retire cet en-tête s'il vient du visiteur, puis y met la vraie adresse
         $ip = '';
         if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
             $parts = explode(',', (string)$_SERVER['HTTP_X_FORWARDED_FOR']);
@@ -373,7 +398,7 @@ class Auth
         return hash('sha256', 'war_creator_rl|' . $ip);
     }
 
-    private function checkRateLimit(string $action, int $maxAttempts, int $windowSeconds): void
+    private function checkRateLimit(string $action, int $maxAttempts, int $windowSeconds, ?string $subject = null): void
     {
         $pdo = $this->db->pdo();
         $cutoff = time() - $windowSeconds;
@@ -381,25 +406,25 @@ class Auth
         $pdo->prepare('DELETE FROM auth_attempts WHERE attempted_at < ?')->execute([time() - 3600]);
 
         $stmt = $pdo->prepare('SELECT COUNT(*) FROM auth_attempts WHERE ip_hash = ? AND action = ? AND attempted_at >= ?');
-        $stmt->execute([$this->clientIpHash(), $action, $cutoff]);
+        $stmt->execute([$subject ?? $this->clientIpHash(), $action, $cutoff]);
         $count = (int)$stmt->fetchColumn();
         if ($count >= $maxAttempts) {
             throw new RuntimeException("Trop de tentatives récentes. Veuillez patienter quelques minutes avant de réessayer.", 429);
         }
     }
 
-    private function recordAttempt(string $action): void
+    private function recordAttempt(string $action, ?string $subject = null): void
     {
         $pdo = $this->db->pdo();
         $stmt = $pdo->prepare('INSERT INTO auth_attempts (ip_hash, action, attempted_at) VALUES (?, ?, ?)');
-        $stmt->execute([$this->clientIpHash(), $action, time()]);
+        $stmt->execute([$subject ?? $this->clientIpHash(), $action, time()]);
     }
 
-    private function clearAttempts(string $action): void
+    private function clearAttempts(string $action, ?string $subject = null): void
     {
         $pdo = $this->db->pdo();
         $stmt = $pdo->prepare('DELETE FROM auth_attempts WHERE ip_hash = ? AND action = ?');
-        $stmt->execute([$this->clientIpHash(), $action]);
+        $stmt->execute([$subject ?? $this->clientIpHash(), $action]);
     }
 
     private function regenerateSession(): void

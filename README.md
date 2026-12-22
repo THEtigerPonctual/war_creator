@@ -114,7 +114,7 @@ https://moncompte.alwaysdata.net/api.php?action=health
 ```
 Vous devez obtenir :
 ```json
-{"ok":true,"db_connected":true,"db_driver":"mysql","php_version":"8.x.x","env":"production"}
+{"ok":true,"db_connected":true,"db_driver":"mysql"}
 ```
 
 ## Tests automatisés

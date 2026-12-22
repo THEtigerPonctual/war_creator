@@ -1,5 +1,10 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__) . '/src/Http.php';
+
+use WarCreator\Http;
+
+Http::sendPageHeaders();
 $version = '8.4';
 ?>
 <!DOCTYPE html>
@@ -10,16 +15,19 @@ $version = '8.4';
     <meta name="theme-color" content="#161310">
     <title>Necromunda — War Creator</title>
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-    <link rel="icon" type="image/png" href="assets/img/logo.png">
-    <link rel="apple-touch-icon" href="assets/img/logo.png">
+    <link rel="icon" type="image/png" href="assets/img/logo-128.png">
+    <link rel="apple-touch-icon" href="assets/img/logo-180.png">
     <link rel="stylesheet" href="assets/css/style.css?v=8.4">
     <link rel="stylesheet" href="assets/css/necromunda.css?v=<?= $version ?>">
+    <?php foreach (Http::modulePreloads('necromunda.js') as $href): ?>
+    <link rel="modulepreload" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
+    <?php endforeach; ?>
 </head>
 <body class="necro">
 <header class="topbar">
     <div class="brand">
         <div class="brand-crest">
-            <img src="assets/img/logo.png" alt="" class="brand-logo-img">
+            <img src="assets/img/logo-128.png" alt="" class="brand-logo-img">
         </div>
         <div class="brand-text">
             <h1>WAR CREATOR <span class="edition-pill">Necromunda 2026</span></h1>

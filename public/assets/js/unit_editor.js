@@ -190,7 +190,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
             <div class="size-controls">
                 <button type="button" class="btn btn-sm" data-size-delta="-5">-5</button>
                 <button type="button" class="btn btn-sm" data-size-delta="-1">-1</button>
-                <input type="number" id="edUnitSize" value="${entry.size}" min="${def.min_size}" max="${def.max_size}">
+                <input type="number" id="edUnitSize" value="${escapeHtml(entry.size)}" min="${def.min_size}" max="${def.max_size}">
                 <button type="button" class="btn btn-sm" data-size-delta="1">+1</button>
                 <button type="button" class="btn btn-sm" data-size-delta="5">+5</button>
                 <span style="font-size:11.5px;color:var(--text-muted);">${def.cost_tiers ? unitCostLabel(def) : `${def.model_cost} pts/fig (${def.min_size}–${def.max_size})`}</span>

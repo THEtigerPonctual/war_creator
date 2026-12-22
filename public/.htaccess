@@ -12,6 +12,7 @@ DirectoryIndex index.php
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Strict-Transport-Security "max-age=15552000" "expr=%{HTTP:X-Forwarded-Proto} == 'https'"
     Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
 </IfModule>
 
@@ -19,6 +20,13 @@ DirectoryIndex index.php
 <IfModule mod_headers.c>
     <FilesMatch "\.(js|css)$">
         Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
+# Images : gardées un mois par le navigateur (changer le nom du fichier pour les remplacer)
+<IfModule mod_headers.c>
+    <FilesMatch "\.(png|svg|webp|ico)$">
+        Header set Cache-Control "public, max-age=2592000"
     </FilesMatch>
 </IfModule>
 

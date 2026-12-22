@@ -8,6 +8,8 @@ require_once dirname(__DIR__) . '/src/Repository.php';
 require_once dirname(__DIR__) . '/src/CostCalculator.php';
 require_once dirname(__DIR__) . '/src/V6Validator.php';
 require_once dirname(__DIR__) . '/src/RulesEngine.php';
+require_once dirname(__DIR__) . '/src/Http.php';
+require_once dirname(__DIR__) . '/src/RosterInput.php';
 require_once dirname(__DIR__) . '/src/RosterStore.php';
 require_once dirname(__DIR__) . '/src/Analytics.php';
 
@@ -18,8 +20,12 @@ use WarCreator\Repository;
 use WarCreator\CostCalculator;
 use WarCreator\V6Validator;
 use WarCreator\RulesEngine;
+use WarCreator\Http;
+use WarCreator\RosterInput;
 use WarCreator\RosterStore;
 use WarCreator\Analytics;
+
+Http::sendPageHeaders();
 
 $config = new Config();
 $db = new Database($config);
@@ -43,11 +49,11 @@ try {
     if (!empty($_POST['payload'])) {
         $decoded = json_decode((string)$_POST['payload'], true);
         if (is_array($decoded)) {
-            $roster = $decoded;
+            $roster = RosterInput::roster($decoded);
         }
     } elseif (!empty($_GET['id'])) {
         $auth->startSession();
-        $roster = $store->loadRoster((string)$_GET['id'], $auth->currentUserId());
+        $roster = $store->loadRoster((string)$_GET['id'], $auth->currentUser()['id'] ?? null);
     }
 
     if ($roster === null) {
@@ -71,7 +77,7 @@ try {
         }
     }
 } catch (\Throwable $e) {
-    $error = $e->getMessage();
+    $error = Http::publicMessage($e);
 }
 
 $is40kPrint = (($army['game_system'] ?? ($eval['game_system'] ?? 'wfb')) === 'w40k');
@@ -128,7 +134,7 @@ function formatSlotWeightTag(string $slot, array $weights): string
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <link rel="icon" type="image/png" href="assets/img/logo-128.png">
     <title><?= $error ? 'Erreur' : h(($roster['name'] ?? 'Liste') . ' — Fiche d\'Armée War Creator') ?></title>
     <style>
         :root {
@@ -558,15 +564,15 @@ function formatSlotWeightTag(string $slot, array $weights): string
             <label><input type="checkbox" id="chkCompact"> Mode compact</label>
         </div>
         <div>
-            <button type="button" class="secondary" onclick="window.close()">Fermer</button>
-            <button type="button" onclick="window.print()">🖨️ Imprimer / Enregistrer PDF</button>
+            <button type="button" class="secondary" id="btnClosePrint">Fermer</button>
+            <button type="button" id="btnPrintNow">🖨️ Imprimer / Enregistrer PDF</button>
         </div>
     </div>
 
     <div class="sheet">
         <div class="sheet-header">
             <div style="display:flex;align-items:center;gap:12px;">
-                <img src="assets/img/logo.png" alt="War Creator" style="width:52px;height:52px;border-radius:8px;border:1.5px solid #8a6421;object-fit:cover;flex-shrink:0;" onerror="this.src='assets/img/favicon.svg'">
+                <img src="assets/img/logo-128.png" alt="War Creator" style="width:52px;height:52px;border-radius:8px;border:1.5px solid #8a6421;object-fit:cover;flex-shrink:0;">
                 <div>
                     <h1><?= h(trim((string)($roster['name'] ?? '')) ?: ('Armée ' . $army['name'])) ?></h1>
                     <div class="sheet-meta">
@@ -829,17 +835,7 @@ function formatSlotWeightTag(string $slot, array $weights): string
         </div>
     </div>
 
-    <script>
-        document.getElementById('chkRuleDetails')?.addEventListener('change', e => {
-            document.body.classList.toggle('hide-rule-details', !e.target.checked);
-        });
-        document.getElementById('chkShowLores')?.addEventListener('change', e => {
-            document.body.classList.toggle('hide-lores', !e.target.checked);
-        });
-        document.getElementById('chkCompact')?.addEventListener('change', e => {
-            document.body.classList.toggle('compact-mode', e.target.checked);
-        });
-    </script>
+    <script type="module" src="assets/js/print.js?v=<?= filemtime(__DIR__ . '/assets/js/print.js') ?>"></script>
 <?php endif; ?>
 </body>
 </html>

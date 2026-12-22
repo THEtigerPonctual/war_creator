@@ -319,6 +319,20 @@ async function init() {
     }
 }
 
+// Listes importées (lien, code, fichier) : contenu écrit par quelqu'un d'autre
+function cleanEntries(entries) {
+    const list = v => (Array.isArray(v) ? v : []);
+    return list(entries).filter(e => e && typeof e === 'object').map(e => ({
+        ...e,
+        uid: String(e.uid || '').replace(/[^\w-]/g, '') || 'u_' + Math.random().toString(36).slice(2, 10),
+        size: Math.max(1, parseInt(e.size, 10) || 1),
+        wizard_level: parseInt(e.wizard_level, 10) || 0,
+        options: list(e.options),
+        command: list(e.command),
+        magic_items: list(e.magic_items)
+    }));
+}
+
 function applyLoadedRoster(r, forcedId) {
     const meta = state.armiesIndex.find(a => a.id === r.army_id);
     const sys = r.game_system || meta?.game_system || 'wfb';
@@ -329,12 +343,12 @@ function applyLoadedRoster(r, forcedId) {
         army_id: r.army_id,
         name: r.name || 'Liste chargée',
         mode: r.mode || 'standard',
-        points_limit: r.points_limit || 2000,
+        points_limit: Number(r.points_limit) || 2000,
         allow_special_characters: !!r.allow_special_characters,
         chaos_general_faction: r.chaos_general_faction || 'mortal',
         custom_rules: r.custom_rules || {},
         notes: r.notes || '',
-        entries: r.entries || []
+        entries: cleanEntries(r.entries)
     };
     state.selectedUid = state.roster.entries[0]?.uid || null;
 }

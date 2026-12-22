@@ -8,7 +8,9 @@ require_once dirname(__DIR__) . '/src/Repository.php';
 require_once dirname(__DIR__) . '/src/CostCalculator.php';
 require_once dirname(__DIR__) . '/src/V6Validator.php';
 require_once dirname(__DIR__) . '/src/RulesEngine.php';
+require_once dirname(__DIR__) . '/src/RosterInput.php';
 require_once dirname(__DIR__) . '/src/RosterStore.php';
+require_once dirname(__DIR__) . '/src/Http.php';
 require_once dirname(__DIR__) . '/src/Exporter.php';
 require_once dirname(__DIR__) . '/src/Analytics.php';
 require_once dirname(__DIR__) . '/src/ArmyGenerator.php';
@@ -1761,6 +1763,37 @@ assertTrue(
     && ($loaded40k['custom_rules']['max_enhancements'] ?? 0) === 4,
     "RosterStore SQL : sauvegarde & chargement d'une liste 40K V10 + règles personnalisées liée au compte"
 );
+
+// =========================================================================
+// SÉCURITÉ : contenu des listes partagées, sessions, essais de mot de passe, messages d'erreur
+// =========================================================================
+$xss = '"><img src=x onerror=alert(1)>';
+$hostile = $storeOnline->saveRoster($uB['id'], ['army_id' => 'empire', 'name' => 'Piège', 'custom_rules' => ['x"y' => 1, 'ok' => [1]], 'entries' => [
+    ['uid' => 'a' . $xss, 'unit_id' => 'empire_swordsmen', 'size' => $xss, 'wizard_level' => $xss, 'options' => $xss, 'command' => [[$xss]], 'inconnu' => $xss], 'pas une unité',
+]], $empire, $ev);
+$hostileEntry = $storeOnline->loadRoster($hostile['id'], $uB['id'])['entries'][0];
+assertTrue($hostileEntry['size'] === 1 && $hostileEntry['wizard_level'] === 0 && $hostileEntry['options'] === [] && $hostileEntry['command'] === []
+    && !isset($hostileEntry['inconnu']) && preg_match('/^[\w-]+$/', $hostileEntry['uid']) === 1 && count($hostile['entries']) === 1 && $hostile['custom_rules'] === [],
+    "RosterInput : HTML glissé dans l'effectif, l'identifiant ou les options d'une liste retiré");
+$cleanIn = [['uid' => 'u_1', 'unit_id' => 'empire_swordsmen', 'custom_name' => "Garde d'Altdorf", 'size' => 24, 'options' => ['shield'], 'command' => ['musician'], 'mount' => null, 'wizard_level' => 0, 'lore' => '', 'is_general' => false, 'is_bsb' => false, 'magic_items' => ['a', 'a']]];
+assertTrue(\WarCreator\RosterInput::entries($cleanIn) === $cleanIn, "RosterInput : une unité normale ressort inchangée");
+
+$phone = new Auth($dbOnline, false);
+$phone->login('thorgrim@karaz.v6', 'BarbeLongue99');
+$authB->changePassword($uB['id'], 'BarbeLongue99', 'BarbeLongue100');
+assertTrue($authB->currentUser() !== null && $phone->currentUser() === null, "Auth : changer le mot de passe déconnecte les autres appareils");
+
+$lastCode = 0;
+for ($i = 0; $i < 52; $i++) {
+    $_SERVER['REMOTE_ADDR'] = "10.0.0.{$i}";
+    try { $phone->login('ThorgrimRoi', $i < 51 ? 'x' : 'BarbeLongue100'); } catch (\Throwable $e) { $lastCode = $e->getCode(); }
+}
+unset($_SERVER['REMOTE_ADDR']);
+assertTrue($lastCode === 429 && $phone->currentUser() === null, "Auth : essais limités par compte même en changeant d'adresse IP");
+
+$previousLog = ini_set('error_log', '/dev/null');
+assertTrue(!str_contains(\WarCreator\Http::publicMessage(new PDOException('SQLSTATE secret')), 'secret') && \WarCreator\Http::publicMessage(new RuntimeException('Liste introuvable')) === 'Liste introuvable', "Http : les erreurs SQL ne sont pas montrées aux visiteurs");
+ini_set('error_log', (string)$previousLog);
 
 echo "\n====================================\n";
 echo "RÉSULTAT : {$passed} PASS / {$failed} FAIL\n";
