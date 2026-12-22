@@ -1,0 +1,6 @@
+# api.php reste accessible : Google en a besoin pour afficher les pages.
+# Les listes partagées par les joueurs sont exclues par une balise noindex, que les robots doivent pouvoir lire.
+User-agent: *
+Disallow:
+
+Sitemap: https://war-creator.alwaysdata.net/sitemap.xml

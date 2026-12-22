@@ -1,10 +1,13 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__) . '/src/Config.php';
 require_once dirname(__DIR__) . '/src/Http.php';
 require_once dirname(__DIR__) . '/src/LegalInfo.php';
+require_once dirname(__DIR__) . '/src/Seo.php';
 
 use WarCreator\Http;
 use WarCreator\LegalInfo;
+use WarCreator\Seo;
 
 Http::sendPageHeaders();
 $version = '1';
@@ -15,7 +18,11 @@ $version = '1';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#161310">
-    <title>Necromunda 2017 — War Creator</title>
+    <?= Seo::head(
+        'Necromunda 2017 : gangs et campagnes | War Creator',
+        'Créez votre gang pour Necromunda édition 2017 (Gang War) : Cawdor, Delaque, Escher, Goliath ou Van Saar, avec territoires et suivi de campagne. Gratuit.',
+        'necromunda2017.php'
+    ) ?>
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo-128.png">
     <link rel="apple-touch-icon" href="assets/img/logo-180.png">

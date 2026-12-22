@@ -1,13 +1,20 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__) . '/src/Config.php';
 require_once dirname(__DIR__) . '/src/Http.php';
 require_once dirname(__DIR__) . '/src/LegalInfo.php';
+require_once dirname(__DIR__) . '/src/Seo.php';
 
 use WarCreator\Http;
 use WarCreator\LegalInfo;
+use WarCreator\Seo;
 
 Http::sendPageHeaders();
-echo LegalInfo::pageStart('Mentions légales');
+echo LegalInfo::pageStart('Mentions légales', Seo::head(
+    'Mentions légales | War Creator',
+    'Éditeur, hébergeur, contact et marques citées sur War Creator, site de passionnés non affilié à Games Workshop.',
+    'mentions-legales.php'
+));
 ?>
 <section>
     <h2>Éditeur</h2>

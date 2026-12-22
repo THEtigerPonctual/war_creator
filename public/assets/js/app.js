@@ -316,10 +316,32 @@ async function init() {
             window.history.replaceState(null, '', window.location.pathname);
             if (state.armiesBySystem[wantedSystem]) await switchGameSystem(wantedSystem);
         }
+        // Bouton « Composer une liste » des pages d'armées : index.php?armee=<identifiant>
+        const wantedArmy = params.get('armee');
+        if (wantedArmy && !loadedFromUrl) {
+            window.history.replaceState(null, '', window.location.pathname);
+            await openArmyFromLink(wantedArmy);
+        }
         openResetLink();
     } catch (err) {
         showToast(err.message, true);
     }
+}
+
+async function openArmyFromLink(armyId) {
+    const meta = state.armiesIndex.find(a => a.id === armyId);
+    if (!meta) return;
+    const system = meta.game_system || 'wfb';
+    if (system !== state.roster.game_system) {
+        await switchGameSystem(system);
+        if (system !== state.roster.game_system) return; // le joueur a préféré garder sa liste en cours
+    }
+    if (armyId === state.roster.army_id) return;
+    document.getElementById('filterEra2003').checked = false;
+    populateArmySelect();
+    const sel = document.getElementById('armySelect');
+    sel.value = armyId;
+    sel.dispatchEvent(new Event('change'));
 }
 
 // Listes importées (lien, code, fichier) : contenu écrit par quelqu'un d'autre
