@@ -637,11 +637,11 @@ export function openUnitCardsModal(state) {
                 th{background:#eee;}
                 td:first-child{text-align:left;}
             </style></head><body>
-            <h2>${escapeHtml(state.roster.name)} — ${escapeHtml(state.army?.name || '')} (${ev?.total_points || 0} / ${state.roster.points_limit} pts)</h2>
+            <h2>${escapeHtml(state.roster.name)} — ${escapeHtml(state.army?.name || '')} (${ev?.total_points || 0} / ${escapeHtml(state.roster.points_limit)} pts)</h2>
             ${grid.outerHTML}
-            <script>window.onload=()=>window.print();<\/script>
         </body></html>`);
         win.document.close();
+        setTimeout(() => win.print(), 150);
     });
 }
 

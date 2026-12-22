@@ -664,15 +664,15 @@ class Repository
     private function readJson(string $path): array
     {
         if (!is_file($path)) {
-            throw new RuntimeException("Fichier de données manquant : {$path}");
+            throw new RuntimeException("Fichier de données manquant : " . basename($path));
         }
         $raw = file_get_contents($path);
         if ($raw === false) {
-            throw new RuntimeException("Impossible de lire le fichier : {$path}");
+            throw new RuntimeException("Impossible de lire le fichier : " . basename($path));
         }
         $decoded = json_decode($raw, true);
         if (!is_array($decoded)) {
-            throw new RuntimeException("JSON invalide dans : {$path}");
+            throw new RuntimeException("JSON invalide dans : " . basename($path));
         }
         return $decoded;
     }

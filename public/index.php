@@ -2,11 +2,15 @@
 declare(strict_types=1);
 require_once dirname(__DIR__) . '/src/Config.php';
 require_once dirname(__DIR__) . '/src/Database.php';
+require_once dirname(__DIR__) . '/src/Http.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
 
 use WarCreator\Config;
 use WarCreator\Database;
+use WarCreator\Http;
 use WarCreator\Repository;
+
+Http::sendPageHeaders();
 
 $config = new Config();
 $db = new Database($config);
@@ -24,9 +28,12 @@ $editions = $repo->getEditions('wfb');
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>War Creator — Warhammer Battle &amp; Warhammer 40,000</title>
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-    <link rel="icon" type="image/png" href="assets/img/logo.png">
-    <link rel="apple-touch-icon" href="assets/img/logo.png">
+    <link rel="icon" type="image/png" href="assets/img/logo-128.png">
+    <link rel="apple-touch-icon" href="assets/img/logo-180.png">
     <link rel="stylesheet" href="assets/css/style.css?v=8.3">
+    <?php foreach (Http::modulePreloads('app.js') as $href): ?>
+    <link rel="modulepreload" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
+    <?php endforeach; ?>
 </head>
 <body data-game="wfb" data-mobile-tab="roster">
 <div class="app-shell">
@@ -34,7 +41,7 @@ $editions = $repo->getEditions('wfb');
     <header class="topbar">
         <div class="brand">
             <div class="brand-crest" id="brandCrest">
-                <img src="assets/img/logo.png" alt="Logo War Creator" class="brand-logo-img" onerror="this.src='assets/img/favicon.svg'">
+                <img src="assets/img/logo-128.png" alt="Logo War Creator" class="brand-logo-img">
             </div>
             <div class="brand-text">
                 <h1>WAR CREATOR <span class="edition-pill" id="headerEditionPill">V6 • 2000–2006</span></h1>

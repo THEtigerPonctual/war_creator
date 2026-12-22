@@ -7,6 +7,8 @@ use RuntimeException;
 
 class RosterStore
 {
+    private const MAX_ROSTERS_PER_USER = 500;
+
     private Database $db;
 
     public function __construct(?Database $db = null)
@@ -75,17 +77,8 @@ class RosterStore
             throw new RuntimeException("Cette liste est privée. Connectez-vous avec le compte propriétaire pour y accéder.", 403);
         }
 
-        $entries = json_decode((string)$row['entries_json'], true);
-        if (!is_array($entries)) {
-            $entries = [];
-        }
-        $customRules = null;
-        if (!empty($row['custom_rules_json'])) {
-            $decodedRules = json_decode((string)$row['custom_rules_json'], true);
-            if (is_array($decodedRules)) {
-                $customRules = $decodedRules;
-            }
-        }
+        $entries = RosterInput::entries(json_decode((string)$row['entries_json'], true));
+        $customRules = RosterInput::customRules(json_decode((string)($row['custom_rules_json'] ?? ''), true));
 
         return [
             'id' => (string)$row['id'],
@@ -102,7 +95,7 @@ class RosterStore
             'points_limit' => (int)$row['points_limit'],
             'allow_special_characters' => (bool)$row['allow_special_characters'],
             'chaos_general_faction' => $row['chaos_general_faction'] !== null ? (string)$row['chaos_general_faction'] : null,
-            'custom_rules' => $customRules ?? [],
+            'custom_rules' => $customRules,
             'total_points' => (int)$row['total_points'],
             'character_count' => (int)$row['character_count'],
             'unit_count' => (int)$row['unit_count'],
@@ -116,6 +109,7 @@ class RosterStore
 
     public function saveRoster(int $userId, array $payload, array $army, array $evaluation): array
     {
+        $payload = RosterInput::roster($payload);
         $pdo = $this->db->pdo();
         $nowDb = gmdate('Y-m-d H:i:s');
 
@@ -181,6 +175,9 @@ class RosterStore
             ]);
             $createdAt = (string)$existing['created_at'];
         } else {
+            if ($this->countRostersForUser($userId) >= self::MAX_ROSTERS_PER_USER) {
+                throw new RuntimeException('Vous avez atteint ' . self::MAX_ROSTERS_PER_USER . ' listes. Supprimez-en une avant d\'enregistrer.', 409);
+            }
             $id = $this->generateId($name !== '' ? $name : (string)$army['id']);
             $isPublic = !empty($payload['is_public']) ? 1 : 0;
 

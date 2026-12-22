@@ -8,6 +8,8 @@ use RuntimeException;
 /** Gangs Necromunda enregistrés sur le compte (table necro_gangs). */
 class NecromundaStore
 {
+    private const MAX_GANGS_PER_USER = 200;
+
     public function __construct(private Database $db, private NecromundaGang $gangs)
     {
     }
@@ -83,6 +85,11 @@ class NecromundaStore
         }
 
         // Nouveau gang, ou copie d'un gang public appartenant à un autre joueur.
+        $count = $pdo->prepare('SELECT COUNT(*) FROM necro_gangs WHERE user_id = ?');
+        $count->execute([$userId]);
+        if ((int)$count->fetchColumn() >= self::MAX_GANGS_PER_USER) {
+            throw new RuntimeException('Vous avez atteint ' . self::MAX_GANGS_PER_USER . ' gangs. Supprimez-en un avant d\'enregistrer.', 409);
+        }
         $gang['id'] = 'necro_' . gmdate('Ymd') . '_' . bin2hex(random_bytes(6));
         $insert = $pdo->prepare('
             INSERT INTO necro_gangs (name, gang_id, phase, cycle, rating, wealth, reputation, battles, is_public, data_json,
