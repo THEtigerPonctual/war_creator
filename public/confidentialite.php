@@ -26,7 +26,7 @@ echo LegalInfo::pageStart('Confidentialité');
                 <td>Les enregistrer et vous les rendre</td><td>Le service que vous demandez</td><td>Comme le compte, ou jusqu'à ce que vous les supprimiez</td></tr>
             <tr><th scope="row">Nom d'un adversaire, si un joueur l'écrit dans son journal</th>
                 <td>Tenir son historique de parties, visible de lui seul</td><td>Intérêt légitime du joueur</td><td>Comme le compte du joueur</td></tr>
-            <tr><th scope="row">Empreinte de l'adresse IP lors d'une inscription ou d'un échec de connexion</th>
+            <tr><th scope="row">Empreintes de l'adresse IP et du compte visé, lors d'une inscription, d'un échec de connexion ou d'un mot de passe oublié</th>
                 <td>Bloquer les essais répétés de mots de passe</td><td>Intérêt légitime : la sécurité</td><td>1 heure, effacée au plus tard à la visite du lendemain</td></tr>
             <tr><th scope="row">Journal technique de l'hébergeur : adresse IP, page demandée, date</th>
                 <td>Sécurité et dépannage</td><td>Intérêt légitime : la sécurité</td><td>6 mois</td></tr>

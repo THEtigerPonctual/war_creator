@@ -56,9 +56,9 @@ $version = '1';
 <main id="necroMain" class="necro-main">
     <p class="necro-empty">Chargement…</p>
 </main>
-</div>
-
 <?= LegalInfo::footer() ?>
+
+</div>
 
 <div class="modal-backdrop hidden" id="modalBackdrop">
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">

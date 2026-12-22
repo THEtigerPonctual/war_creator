@@ -329,6 +329,8 @@ $editions = $repo->getEditions('wfb');
         </aside>
     </main>
 
+    <?= LegalInfo::footer() ?>
+
     <!-- MOBILE BOTTOM NAVIGATION BAR -->
     <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Navigation mobile">
         <button type="button" class="mobile-nav-btn" data-mobile-nav="catalog">
@@ -397,8 +399,6 @@ $editions = $repo->getEditions('wfb');
         </div>
     </div>
 </div>
-
-<?= LegalInfo::footer() ?>
 
 <!-- MODAL BACKDROP -->
 <div class="modal-backdrop hidden" id="modalBackdrop">

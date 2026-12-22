@@ -2098,3 +2098,4 @@ body[data-game="w40k"] .toast:not(.error) { background: var(--bg-elevated); }
 .auth-check input { width: 18px; height: 18px; flex: none; }
 .auth-privacy, .auth-field small { font-size: 12.5px; line-height: 1.5; color: var(--text-muted); margin: 0; }
 .auth-privacy a { color: var(--gold-bright); }
+a.btn { text-decoration: none; }

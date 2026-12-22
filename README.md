@@ -18,6 +18,11 @@ Créateur de listes d'armée multi-éditions en **PHP 8 + JavaScript + SQL (MySQ
   - Correction des problèmes d'interface (anti-race-condition sur la validation live, préservation du focus et du scroll dans l'éditeur, menus déroulants protégés contre les débordements).
   - Sur smartphone (`<= 860px`) : barre de navigation fixe en bas (`Catalogue`, `Ma Liste`, `Éditeur`, `Outils`), résumé pliable en haut, tiroir d'outils mobile et modales adaptées au tactile.
 
+## Données personnelles
+
+- **Pages** : `public/mentions-legales.php` et `public/confidentialite.php`, textes communs dans `src/LegalInfo.php` (éditeur, contact, âge minimum, date de mise à jour). Toute nouvelle donnée collectée, tout cookie ou service externe doit y être ajouté.
+- **Compte** (`src/AccountData.php`) : export JSON, suppression avec transmission des campagnes arbitrées, et suppression après 2 ans sans connexion, 30 jours après un e-mail d'avertissement. Ce ménage se lance au plus une fois par jour, à la première visite.
+
 ## Necromunda : gangs et suivi de campagne
 
 La page `public/necromunda.php` gère les gangs de **Necromunda Skirmish (édition 2026, FAQ et errata de septembre 2026)**.
