@@ -19,6 +19,207 @@
   ],
   "editions": [
     {
+      "id": "wfb_v1",
+      "game_system": "wfb",
+      "name": "Warhammer Battle V1",
+      "short_label": "V1 • 1983–1984",
+      "years": "1983–1984",
+      "catalog": "wfb_v6",
+      "catalog_notice": "Points et profils affichés : ceux de la V6, pas ceux de cette édition. Vérifie-les dans ton livre d'armée.",
+      "schema_type": "bands",
+      "profile_format": "wfb",
+      "default_points": 1000,
+      "presets": [
+        { "pts": 500, "mode": "standard", "label": "500" },
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Bataille (limite de points)" },
+        { "id": "narrative", "name": "Jeu Libre / Narratif (sans quotas)" }
+      ],
+      "summary": "Limite de points seule : le site ne contrôle pas la composition, qui dépend de chaque liste d'armée de l'époque.",
+      "highlights": [
+        "Première édition, une boîte de trois livrets.",
+        "Aucun schéma d'armée imposé."
+      ],
+      "absent_armies": ["ogre_kingdoms"],
+      "bands": [],
+      "default_rules": {
+        "schema_type": "bands",
+        "require_general": false,
+        "strict_general_ld": false,
+        "allow_bsb_magic_items_with_banner": true,
+        "enforce_unique_magic_items": false,
+        "enforce_0_1_limits": false
+      }
+    },
+    {
+      "id": "wfb_v2",
+      "game_system": "wfb",
+      "name": "Warhammer Battle V2",
+      "short_label": "V2 • 1984–1987",
+      "years": "1984–1987",
+      "catalog": "wfb_v6",
+      "catalog_notice": "Points et profils affichés : ceux de la V6, pas ceux de cette édition. Vérifie-les dans ton livre d'armée.",
+      "schema_type": "bands",
+      "profile_format": "wfb",
+      "default_points": 1000,
+      "presets": [
+        { "pts": 500, "mode": "standard", "label": "500" },
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Bataille (limite de points)" },
+        { "id": "narrative", "name": "Jeu Libre / Narratif (sans quotas)" }
+      ],
+      "summary": "Limite de points seule : le site ne contrôle pas la composition, qui dépend de chaque liste d'armée de l'époque.",
+      "highlights": [
+        "Les valeurs en points et des listes d'exemple arrivent avec le Battle Bestiary.",
+        "Les listes « Ravening Hordes » paraissent en 1987."
+      ],
+      "absent_armies": ["ogre_kingdoms"],
+      "bands": [],
+      "default_rules": {
+        "schema_type": "bands",
+        "require_general": false,
+        "strict_general_ld": false,
+        "allow_bsb_magic_items_with_banner": true,
+        "enforce_unique_magic_items": false,
+        "enforce_0_1_limits": false
+      }
+    },
+    {
+      "id": "wfb_v3",
+      "game_system": "wfb",
+      "name": "Warhammer Battle V3",
+      "short_label": "V3 • 1987–1992",
+      "years": "1987–1992",
+      "catalog": "wfb_v6",
+      "catalog_notice": "Points et profils affichés : ceux de la V6, pas ceux de cette édition. Vérifie-les dans ton livre d'armée.",
+      "schema_type": "bands",
+      "profile_format": "wfb",
+      "default_points": 2000,
+      "presets": [
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" },
+        { "pts": 3000, "mode": "standard", "label": "3000" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Bataille (limite de points)" },
+        { "id": "narrative", "name": "Jeu Libre / Narratif (sans quotas)" }
+      ],
+      "summary": "Limite de points seule : le site ne contrôle pas la composition, qui dépend de chaque liste d'armée de l'époque.",
+      "highlights": [
+        "Listes officielles réunies dans « Warhammer Armies » (1988).",
+        "Chaque liste fixe ses propres minimums et maximums par type de troupe : à vérifier dans le livre."
+      ],
+      "absent_armies": ["ogre_kingdoms"],
+      "bands": [],
+      "default_rules": {
+        "schema_type": "bands",
+        "require_general": false,
+        "strict_general_ld": false,
+        "allow_bsb_magic_items_with_banner": true,
+        "enforce_unique_magic_items": false,
+        "enforce_0_1_limits": false
+      }
+    },
+    {
+      "id": "wfb_v4",
+      "game_system": "wfb",
+      "name": "Warhammer Battle V4",
+      "short_label": "V4 • 1992–1996",
+      "years": "1992–1996",
+      "catalog": "wfb_v6",
+      "catalog_notice": "Points et profils affichés : ceux de la V6, pas ceux de cette édition. Vérifie-les dans ton livre d'armée.",
+      "schema_type": "bands",
+      "profile_format": "wfb",
+      "default_points": 2000,
+      "presets": [
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" },
+        { "pts": 3000, "mode": "standard", "label": "3000" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Bataille (pourcentages)" },
+        { "id": "narrative", "name": "Jeu Libre / Narratif (sans quotas)" }
+      ],
+      "summary": "Composition en pourcentages : Personnages ≤ 50 %, Régiments ≥ 25 %, Machines de guerre ≤ 25 %, Monstres ≤ 25 %, Alliés ≤ 25 %.",
+      "highlights": [
+        "Première édition avec un livre par armée.",
+        "Personnages : 50 % maximum. Régiments : 25 % minimum.",
+        "Machines de guerre : 25 % maximum. Alliés : 25 % maximum.",
+        "Monstres : 25 % maximum, à vérifier à la main, car le catalogue du site ne les distingue pas des régiments.",
+        "Certains livres d'armée modifient ces pourcentages."
+      ],
+      "absent_armies": ["ogre_kingdoms", "lizardmen"],
+      "bands": [
+        { "id": "characters", "label": "Personnages", "max_pct": 50, "slots": ["lord", "hero"] },
+        { "id": "regiments", "label": "Régiments", "min_pct": 25, "slots": ["core", "special", "rare"] },
+        { "id": "war_machines", "label": "Machines", "max_pct": 25, "flag": "is_war_machine" },
+        { "id": "allies", "label": "Alliés", "max_pct": 25, "flag": "is_mercenary" }
+      ],
+      "default_rules": {
+        "schema_type": "bands",
+        "require_general": true,
+        "strict_general_ld": false,
+        "allow_bsb_magic_items_with_banner": true,
+        "enforce_unique_magic_items": true,
+        "enforce_0_1_limits": false
+      }
+    },
+    {
+      "id": "wfb_v5",
+      "game_system": "wfb",
+      "name": "Warhammer Battle V5",
+      "short_label": "V5 • 1996–2000",
+      "years": "1996–2000",
+      "catalog": "wfb_v6",
+      "catalog_notice": "Points et profils affichés : ceux de la V6, pas ceux de cette édition. Vérifie-les dans ton livre d'armée.",
+      "schema_type": "bands",
+      "profile_format": "wfb",
+      "default_points": 2000,
+      "presets": [
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" },
+        { "pts": 3000, "mode": "standard", "label": "3000" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Bataille (pourcentages)" },
+        { "id": "narrative", "name": "Jeu Libre / Narratif (sans quotas)" }
+      ],
+      "summary": "Composition en pourcentages : Personnages ≤ 50 %, Régiments ≥ 25 %, Machines de guerre ≤ 25 %, Monstres ≤ 25 %, Alliés ≤ 25 %.",
+      "highlights": [
+        "Mêmes pourcentages que la V4.",
+        "Personnages : 50 % maximum. Régiments : 25 % minimum.",
+        "Machines de guerre : 25 % maximum. Alliés : 25 % maximum.",
+        "Monstres : 25 % maximum, à vérifier à la main, car le catalogue du site ne les distingue pas des régiments.",
+        "Certains livres d'armée modifient ces pourcentages."
+      ],
+      "absent_armies": ["ogre_kingdoms"],
+      "bands": [
+        { "id": "characters", "label": "Personnages", "max_pct": 50, "slots": ["lord", "hero"] },
+        { "id": "regiments", "label": "Régiments", "min_pct": 25, "slots": ["core", "special", "rare"] },
+        { "id": "war_machines", "label": "Machines", "max_pct": 25, "flag": "is_war_machine" },
+        { "id": "allies", "label": "Alliés", "max_pct": 25, "flag": "is_mercenary" }
+      ],
+      "default_rules": {
+        "schema_type": "bands",
+        "require_general": true,
+        "strict_general_ld": false,
+        "allow_bsb_magic_items_with_banner": true,
+        "enforce_unique_magic_items": true,
+        "enforce_0_1_limits": false
+      }
+    },
+    {
       "id": "wfb_v6",
       "game_system": "wfb",
       "name": "Warhammer Battle V6",
@@ -69,6 +270,8 @@
     {
       "id": "wfb_v7",
       "game_system": "wfb",
+      "catalog": "wfb_v6",
+      "catalog_notice": "Points et profils affichés : ceux de la V6 : la V7 garde une partie de ces livres, mais plusieurs armées ont reçu un nouveau livre. Vérifie-les dans le tien.",
       "name": "Warhammer Battle V7",
       "short_label": "V7 • 2006–2010",
       "years": "2006–2010",
@@ -116,6 +319,8 @@
     {
       "id": "wfb_v8",
       "game_system": "wfb",
+      "catalog": "wfb_v6",
+      "catalog_notice": "Points et profils affichés : ceux de la V6, pas ceux de cette édition. Vérifie-les dans ton livre d'armée.",
       "name": "Warhammer Battle V8",
       "short_label": "V8 • 2010–2015",
       "years": "2010–2015",
@@ -164,6 +369,8 @@
     {
       "id": "wfb_tow",
       "game_system": "wfb",
+      "catalog": "wfb_v6",
+      "catalog_notice": "Points et profils affichés : ceux de la V6, pas ceux de cette édition. Vérifie-les dans ta liste The Old World.",
       "name": "The Old World",
       "short_label": "TOW • 2024+",
       "years": "2024+",
@@ -211,11 +418,128 @@
       }
     },
     {
+      "id": "w40k_v1",
+      "game_system": "w40k",
+      "name": "Warhammer 40,000 V1",
+      "short_label": "40K V1 • 1987–1993",
+      "years": "1987–1993",
+      "catalog": "w40k_v4",
+      "catalog_notice": "Points et profils affichés : ceux des codex V4/V5, pas ceux de cette édition. Vérifie-les dans ton codex.",
+      "schema_type": "bands",
+      "profile_format": "40k_classic",
+      "default_points": 1000,
+      "presets": [
+        { "pts": 500, "mode": "standard", "label": "500" },
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Bataille (limite de points)" },
+        { "id": "narrative", "name": "Jeu Libre (sans quotas)" }
+      ],
+      "summary": "Limite de points seule : le site ne contrôle pas la composition, qui dépend de chaque liste d'armée de l'époque.",
+      "highlights": [
+        "Édition « Rogue Trader ».",
+        "Une bonne partie de la composition des unités se tirait aux dés."
+      ],
+      "absent_armies": ["w40k_tau_empire", "w40k_necrons"],
+      "bands": [],
+      "default_rules": {
+        "schema_type": "bands",
+        "enforce_unique_magic_items": false,
+        "enforce_0_1_limits": false
+      }
+    },
+    {
+      "id": "w40k_v2",
+      "game_system": "w40k",
+      "name": "Warhammer 40,000 V2",
+      "short_label": "40K V2 • 1993–1998",
+      "years": "1993–1998",
+      "catalog": "w40k_v4",
+      "catalog_notice": "Points et profils affichés : ceux des codex V4/V5, pas ceux de cette édition. Vérifie-les dans ton codex.",
+      "schema_type": "bands",
+      "profile_format": "40k_classic",
+      "default_points": 1500,
+      "presets": [
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" },
+        { "pts": 2500, "mode": "standard", "label": "2500" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Bataille (pourcentages)" },
+        { "id": "narrative", "name": "Jeu Libre (sans quotas)" }
+      ],
+      "summary": "Composition en pourcentages : Personnages ≤ 50 %, Escouades ≥ 25 %, Soutien ≤ 50 %.",
+      "highlights": [
+        "Personnages : 50 % maximum.",
+        "Escouades : 25 % minimum.",
+        "Soutien (véhicules, armes lourdes, alliés) : 50 % maximum.",
+        "Le catalogue du site classe les unités autrement : Troupes, Élite et Attaque Rapide comptent ici comme Escouades, Soutien et Transports comme Soutien."
+      ],
+      "absent_armies": ["w40k_tau_empire"],
+      "bands": [
+        { "id": "characters", "label": "Personnages", "max_pct": 50, "slots": ["hq"] },
+        { "id": "squads", "label": "Escouades", "min_pct": 25, "slots": ["troops", "elites", "fast_attack"] },
+        { "id": "support", "label": "Soutien", "max_pct": 50, "slots": ["heavy_support", "transport"] }
+      ],
+      "default_rules": {
+        "schema_type": "bands",
+        "enforce_unique_magic_items": true,
+        "enforce_0_1_limits": false
+      }
+    },
+    {
+      "id": "w40k_v3",
+      "game_system": "w40k",
+      "name": "Warhammer 40,000 V3",
+      "short_label": "40K V3 • 1998–2004",
+      "years": "1998–2004",
+      "catalog": "w40k_v4",
+      "catalog_notice": "Points et profils affichés : ceux des codex V4/V5, pas ceux de cette édition. Vérifie-les dans ton codex.",
+      "schema_type": "foc_40k",
+      "profile_format": "40k_classic",
+      "default_points": 1500,
+      "presets": [
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Schéma d'Armée Classique (FOC)" },
+        { "id": "narrative", "name": "Jeu Libre (sans quotas)" }
+      ],
+      "summary": "Schéma de Structure d'Armée : 1–2 QG, 2–6 Troupes, 0–3 Élite, 0–3 Attaque Rapide, 0–3 Soutien.",
+      "highlights": [
+        "Première édition à utiliser le Schéma de Structure d'Armée.",
+        "1 à 2 QG et 2 à 6 Troupes obligatoires.",
+        "0–3 Élite, 0–3 Attaque Rapide, 0–3 Soutien."
+      ],
+      "default_rules": {
+        "schema_type": "foc_40k",
+        "min_hq": 1,
+        "max_hq": 2,
+        "min_troops": 2,
+        "max_troops": 6,
+        "min_elites": 0,
+        "max_elites": 3,
+        "min_fast_attack": 0,
+        "max_fast_attack": 3,
+        "min_heavy_support": 0,
+        "max_heavy_support": 3,
+        "enforce_unique_magic_items": true,
+        "enforce_0_1_limits": true
+      }
+    },
+    {
       "id": "w40k_v4",
       "game_system": "w40k",
-      "name": "Warhammer 40,000 V4 / V5",
-      "short_label": "40K V4/V5 • 2004–2012",
-      "years": "2004–2012",
+      "name": "Warhammer 40,000 V4",
+      "short_label": "40K V4 • 2004–2008",
+      "catalog_notice": "Points et profils tirés des codex de 2006 à 2011. Seuls ceux des Aeldari, des T'au et des Space Marines du Chaos datent de la V4, les autres sont ceux de la V5.",
+      "years": "2004–2008",
       "schema_type": "foc_40k",
       "profile_format": "40k_classic",
       "default_points": 1500,
@@ -246,6 +570,255 @@
         "max_troops": 6,
         "max_elites": 3,
         "max_fast_attack": 3,
+        "max_heavy_support": 3,
+        "enforce_unique_magic_items": true,
+        "enforce_0_1_limits": true
+      }
+    },
+    {
+      "id": "w40k_v5",
+      "game_system": "w40k",
+      "name": "Warhammer 40,000 V5",
+      "short_label": "40K V5 • 2008–2012",
+      "years": "2008–2012",
+      "catalog": "w40k_v4",
+      "catalog_notice": "Points et profils tirés des codex de 2006 à 2011. Ceux des Aeldari, des T'au et des Space Marines du Chaos datent de la V4.",
+      "schema_type": "foc_40k",
+      "profile_format": "40k_classic",
+      "default_points": 1500,
+      "presets": [
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" },
+        { "pts": 2500, "mode": "standard", "label": "2500" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Schéma d'Armée Classique (FOC)" },
+        { "id": "narrative", "name": "Jeu Libre (sans quotas)" }
+      ],
+      "summary": "Schéma de Structure d'Armée : 1–2 QG, 2–6 Troupes, 0–3 Élite, 0–3 Attaque Rapide, 0–3 Soutien.",
+      "highlights": [
+        "Même schéma d'armée que la V4.",
+        "1 à 2 QG et 2 à 6 Troupes obligatoires.",
+        "0–3 Élite, 0–3 Attaque Rapide, 0–3 Soutien."
+      ],
+      "default_rules": {
+        "schema_type": "foc_40k",
+        "min_hq": 1,
+        "max_hq": 2,
+        "min_troops": 2,
+        "max_troops": 6,
+        "min_elites": 0,
+        "max_elites": 3,
+        "min_fast_attack": 0,
+        "max_fast_attack": 3,
+        "min_heavy_support": 0,
+        "max_heavy_support": 3,
+        "enforce_unique_magic_items": true,
+        "enforce_0_1_limits": true
+      }
+    },
+    {
+      "id": "w40k_v6",
+      "game_system": "w40k",
+      "name": "Warhammer 40,000 V6",
+      "short_label": "40K V6 • 2012–2014",
+      "years": "2012–2014",
+      "catalog": "w40k_v4",
+      "catalog_notice": "Points et profils affichés : ceux des codex V4/V5, pas ceux de cette édition. Vérifie-les dans ton codex.",
+      "schema_type": "foc_40k",
+      "profile_format": "40k_classic",
+      "default_points": 1500,
+      "presets": [
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" },
+        { "pts": 3000, "mode": "double_foc", "label": "3000" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Schéma d'Armée Classique (FOC)" },
+        { "id": "double_foc", "name": "Double schéma (2 000 pts et plus)" },
+        { "id": "narrative", "name": "Jeu Libre (sans quotas)" }
+      ],
+      "summary": "Schéma de Structure d'Armée : 1–2 QG, 2–6 Troupes, 0–3 Élite, 0–3 Attaque Rapide, 0–3 Soutien. Un second schéma est possible dès 2 000 pts.",
+      "highlights": [
+        "Détachement principal : schéma classique.",
+        "À partir de 2 000 pts, un second détachement principal est permis : choisis le mode « Double schéma ».",
+        "Un détachement allié et une fortification sont permis, mais le site ne les gère pas."
+      ],
+      "mode_rules": {
+        "double_foc": { "min_hq": 2, "max_hq": 4, "min_troops": 4, "max_troops": 12, "max_elites": 6, "max_fast_attack": 6, "max_heavy_support": 6 }
+      },
+      "default_rules": {
+        "schema_type": "foc_40k",
+        "min_hq": 1,
+        "max_hq": 2,
+        "min_troops": 2,
+        "max_troops": 6,
+        "min_elites": 0,
+        "max_elites": 3,
+        "min_fast_attack": 0,
+        "max_fast_attack": 3,
+        "min_heavy_support": 0,
+        "max_heavy_support": 3,
+        "enforce_unique_magic_items": true,
+        "enforce_0_1_limits": true
+      }
+    },
+    {
+      "id": "w40k_v7",
+      "game_system": "w40k",
+      "name": "Warhammer 40,000 V7",
+      "short_label": "40K V7 • 2014–2017",
+      "years": "2014–2017",
+      "catalog": "w40k_v4",
+      "catalog_notice": "Points et profils affichés : ceux des codex V4/V5, pas ceux de cette édition. Vérifie-les dans ton codex.",
+      "schema_type": "foc_40k",
+      "profile_format": "40k_classic",
+      "default_points": 1500,
+      "presets": [
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" },
+        { "pts": 3000, "mode": "double_foc", "label": "3000" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Détachement Interarmes" },
+        { "id": "double_foc", "name": "Deux Détachements Interarmes" },
+        { "id": "narrative", "name": "Armée libre (Unbound)" }
+      ],
+      "summary": "Détachement Interarmes : 1–2 QG, 2–6 Troupes, 0–3 Élite, 0–3 Attaque Rapide, 0–3 Soutien. Ou armée libre, sans schéma.",
+      "highlights": [
+        "Armée réglementaire (Battle-Forged) : un ou plusieurs détachements.",
+        "Armée libre (Unbound) : aucune contrainte de schéma.",
+        "Seigneur de Guerre lourd (Lord of War), fortification, alliés et formations ne sont pas gérés par le site."
+      ],
+      "mode_rules": {
+        "double_foc": { "min_hq": 2, "max_hq": 4, "min_troops": 4, "max_troops": 12, "max_elites": 6, "max_fast_attack": 6, "max_heavy_support": 6 }
+      },
+      "default_rules": {
+        "schema_type": "foc_40k",
+        "min_hq": 1,
+        "max_hq": 2,
+        "min_troops": 2,
+        "max_troops": 6,
+        "min_elites": 0,
+        "max_elites": 3,
+        "min_fast_attack": 0,
+        "max_fast_attack": 3,
+        "min_heavy_support": 0,
+        "max_heavy_support": 3,
+        "enforce_unique_magic_items": true,
+        "enforce_0_1_limits": true
+      }
+    },
+    {
+      "id": "w40k_v8",
+      "game_system": "w40k",
+      "name": "Warhammer 40,000 V8",
+      "short_label": "40K V8 • 2017–2020",
+      "years": "2017–2020",
+      "catalog": "w40k_v10",
+      "catalog_notice": "Points et fiches affichés : ceux de la V10, pas ceux de cette édition. Vérifie-les dans ton codex.",
+      "schema_type": "foc_40k",
+      "profile_format": "40k_v10",
+      "default_points": 2000,
+      "presets": [
+        { "pts": 500, "mode": "patrol_det", "label": "500" },
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Bataillon" },
+        { "id": "patrol_det", "name": "Patrouille" },
+        { "id": "brigade", "name": "Brigade" },
+        { "id": "vanguard", "name": "Avant-garde, Élite (Vanguard)" },
+        { "id": "spearhead", "name": "Fer de lance, Soutien (Spearhead)" },
+        { "id": "outrider", "name": "Attaque Rapide (Outrider)" },
+        { "id": "narrative", "name": "Jeu Libre (sans quotas)" }
+      ],
+      "summary": "Armée par détachements : Bataillon par défaut, ou Patrouille, Brigade, Avant-garde, Fer de lance, Attaque Rapide.",
+      "highlights": [
+        "Bataillon : 2–3 QG, 3–6 Troupes, 0–6 Élite, 0–3 Attaque Rapide, 0–3 Soutien.",
+        "Patrouille : 1–2 QG, 1–3 Troupes, 0–2 de chaque autre type.",
+        "Brigade : 3–5 QG, 6–12 Troupes, 3–8 Élite, 3–5 Attaque Rapide, 3–5 Soutien.",
+        "Le site contrôle un seul détachement par liste. Les volants, Seigneurs de Guerre et points de commandement ne sont pas contrôlés."
+      ],
+      "mode_rules": {
+        "patrol_det": { "min_hq": 1, "max_hq": 2, "min_troops": 1, "max_troops": 3, "min_elites": 0, "max_elites": 2, "min_fast_attack": 0, "max_fast_attack": 2, "min_heavy_support": 0, "max_heavy_support": 2 },
+        "brigade": { "min_hq": 3, "max_hq": 5, "min_troops": 6, "max_troops": 12, "min_elites": 3, "max_elites": 8, "min_fast_attack": 3, "max_fast_attack": 5, "min_heavy_support": 3, "max_heavy_support": 5 },
+        "vanguard": { "min_hq": 1, "max_hq": 2, "min_troops": 0, "max_troops": 3, "min_elites": 3, "max_elites": 6, "min_fast_attack": 0, "max_fast_attack": 2, "min_heavy_support": 0, "max_heavy_support": 2 },
+        "spearhead": { "min_hq": 1, "max_hq": 2, "min_troops": 0, "max_troops": 3, "min_elites": 0, "max_elites": 2, "min_fast_attack": 0, "max_fast_attack": 2, "min_heavy_support": 3, "max_heavy_support": 6 },
+        "outrider": { "min_hq": 1, "max_hq": 2, "min_troops": 0, "max_troops": 3, "min_elites": 0, "max_elites": 2, "min_fast_attack": 3, "max_fast_attack": 6, "min_heavy_support": 0, "max_heavy_support": 2 }
+      },
+      "default_rules": {
+        "schema_type": "foc_40k",
+        "min_hq": 2,
+        "max_hq": 3,
+        "min_troops": 3,
+        "max_troops": 6,
+        "min_elites": 0,
+        "max_elites": 6,
+        "min_fast_attack": 0,
+        "max_fast_attack": 3,
+        "min_heavy_support": 0,
+        "max_heavy_support": 3,
+        "enforce_unique_magic_items": true,
+        "enforce_0_1_limits": true
+      }
+    },
+    {
+      "id": "w40k_v9",
+      "game_system": "w40k",
+      "name": "Warhammer 40,000 V9",
+      "short_label": "40K V9 • 2020–2023",
+      "years": "2020–2023",
+      "catalog": "w40k_v10",
+      "catalog_notice": "Points et fiches affichés : ceux de la V10, pas ceux de cette édition. Vérifie-les dans ton codex.",
+      "schema_type": "foc_40k",
+      "profile_format": "40k_v10",
+      "default_points": 2000,
+      "presets": [
+        { "pts": 500, "mode": "patrol_det", "label": "500" },
+        { "pts": 1000, "mode": "standard", "label": "1000" },
+        { "pts": 1500, "mode": "standard", "label": "1500" },
+        { "pts": 2000, "mode": "standard", "label": "2000" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Bataillon" },
+        { "id": "patrol_det", "name": "Patrouille" },
+        { "id": "brigade", "name": "Brigade" },
+        { "id": "vanguard", "name": "Avant-garde, Élite (Vanguard)" },
+        { "id": "spearhead", "name": "Fer de lance, Soutien (Spearhead)" },
+        { "id": "outrider", "name": "Attaque Rapide (Outrider)" },
+        { "id": "narrative", "name": "Jeu Libre (sans quotas)" }
+      ],
+      "summary": "Armée par détachements : Bataillon par défaut, ou Patrouille, Brigade, Avant-garde, Fer de lance, Attaque Rapide.",
+      "highlights": [
+        "Bataillon : 2–3 QG, 3–6 Troupes, 0–6 Élite, 0–3 Attaque Rapide, 0–3 Soutien.",
+        "Patrouille : 1–2 QG, 1–3 Troupes, 0–2 de chaque autre type.",
+        "Brigade : 3–5 QG, 6–12 Troupes, 3–8 Élite, 3–5 Attaque Rapide, 3–5 Soutien.",
+        "Le site contrôle un seul détachement par liste. Les volants, Seigneurs de Guerre et points de commandement ne sont pas contrôlés."
+      ],
+      "mode_rules": {
+        "patrol_det": { "min_hq": 1, "max_hq": 2, "min_troops": 1, "max_troops": 3, "min_elites": 0, "max_elites": 2, "min_fast_attack": 0, "max_fast_attack": 2, "min_heavy_support": 0, "max_heavy_support": 2 },
+        "brigade": { "min_hq": 3, "max_hq": 5, "min_troops": 6, "max_troops": 12, "min_elites": 3, "max_elites": 8, "min_fast_attack": 3, "max_fast_attack": 5, "min_heavy_support": 3, "max_heavy_support": 5 },
+        "vanguard": { "min_hq": 1, "max_hq": 2, "min_troops": 0, "max_troops": 3, "min_elites": 3, "max_elites": 6, "min_fast_attack": 0, "max_fast_attack": 2, "min_heavy_support": 0, "max_heavy_support": 2 },
+        "spearhead": { "min_hq": 1, "max_hq": 2, "min_troops": 0, "max_troops": 3, "min_elites": 0, "max_elites": 2, "min_fast_attack": 0, "max_fast_attack": 2, "min_heavy_support": 3, "max_heavy_support": 6 },
+        "outrider": { "min_hq": 1, "max_hq": 2, "min_troops": 0, "max_troops": 3, "min_elites": 0, "max_elites": 2, "min_fast_attack": 3, "max_fast_attack": 6, "min_heavy_support": 0, "max_heavy_support": 2 }
+      },
+      "default_rules": {
+        "schema_type": "foc_40k",
+        "min_hq": 2,
+        "max_hq": 3,
+        "min_troops": 3,
+        "max_troops": 6,
+        "min_elites": 0,
+        "max_elites": 6,
+        "min_fast_attack": 0,
+        "max_fast_attack": 3,
+        "min_heavy_support": 0,
         "max_heavy_support": 3,
         "enforce_unique_magic_items": true,
         "enforce_0_1_limits": true
@@ -285,6 +858,48 @@
         "max_datasheet_copies": 3,
         "max_battleline_copies": 6,
         "max_enhancements": 3,
+        "max_enhancements_per_char": 1,
+        "enforce_unique_magic_items": true,
+        "enforce_0_1_limits": true
+      }
+    },
+    {
+      "id": "w40k_v11",
+      "game_system": "w40k",
+      "name": "Warhammer 40,000 V11",
+      "short_label": "40K V11 • 2026+",
+      "years": "2026+",
+      "catalog": "w40k_v10",
+      "catalog_notice": "Points et fiches affichés : ceux de la V10. Les points V11 à jour sont dans l'application officielle Warhammer 40,000.",
+      "schema_type": "v10_40k",
+      "profile_format": "40k_v10",
+      "default_points": 2000,
+      "presets": [
+        { "pts": 1000, "mode": "incursion", "label": "1000" },
+        { "pts": 2000, "mode": "standard", "label": "2000" }
+      ],
+      "modes": [
+        { "id": "standard", "name": "Force de Frappe (2 000 pts)" },
+        { "id": "incursion", "name": "Incursion (1 000 pts)" },
+        { "id": "narrative", "name": "Jeu Libre (sans quotas)" }
+      ],
+      "summary": "Force de Frappe : 3× par fiche technique (6× Ligne et Transports), 4 Améliorations. Incursion : 2× (4×), 2 Améliorations. Héros Épiques uniques.",
+      "highlights": [
+        "Au moins 1 Personnage désigné comme Seigneur de Guerre.",
+        "Force de Frappe (2 000 pts) : 3 exemplaires par fiche, 6 pour la Ligne et les Transports Assignés, 4 Améliorations.",
+        "Incursion (1 000 pts) : 2 exemplaires par fiche, 4 pour la Ligne et les Transports Assignés, 2 Améliorations.",
+        "Points de détachement : 3 en Force de Frappe, 2 en Incursion. Le site ne gère pas encore le choix des détachements.",
+        "Une seule Amélioration par Personnage, aucune pour les Héros Épiques."
+      ],
+      "mode_rules": {
+        "incursion": { "max_datasheet_copies": 2, "max_battleline_copies": 4, "max_enhancements": 2 }
+      },
+      "default_rules": {
+        "schema_type": "v10_40k",
+        "min_characters": 1,
+        "max_datasheet_copies": 3,
+        "max_battleline_copies": 6,
+        "max_enhancements": 4,
         "max_enhancements_per_char": 1,
         "enforce_unique_magic_items": true,
         "enforce_0_1_limits": true

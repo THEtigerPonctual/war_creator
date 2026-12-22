@@ -32,6 +32,7 @@ class RulesEngine
     public function mergeRules(array $edition, array $roster): array
     {
         $defaults = is_array($edition['default_rules'] ?? null) ? $edition['default_rules'] : [];
+        $defaults = array_merge($defaults, $edition['mode_rules'][(string)($roster['mode'] ?? 'standard')] ?? []);
         $custom = is_array($roster['custom_rules'] ?? null) ? $roster['custom_rules'] : [];
         $merged = $defaults;
         foreach ($custom as $k => $v) {
@@ -50,6 +51,17 @@ class RulesEngine
     }
 
     public function validate(array $army, array $roster): array
+    {
+        $res = $this->validateEdition($army, $roster);
+        $edition = $this->repo->getEdition($res['edition_id']);
+        $res['catalog_notice'] = (string)($edition['catalog_notice'] ?? '');
+        if (in_array($army['id'], $edition['absent_armies'] ?? [], true)) {
+            $res['catalog_notice'] .= " Cette armée n'avait pas encore de livre dans cette édition.";
+        }
+        return $res;
+    }
+
+    private function validateEdition(array $army, array $roster): array
     {
         $gameSystem = (string)($army['game_system'] ?? 'wfb');
         $editionId = $this->resolveEditionId($army, $roster);
@@ -70,12 +82,12 @@ class RulesEngine
             return $this->validateWfbSlotsEdition($army, $roster, $edition, $rules, $hasOverrides);
         }
 
-        // Cas 3 : Warhammer Battle V8 / The Old World (pourcentages) ou mode narratif WFB
+        // Cas 3 : Warhammer Battle V1 à V5 (catégories), V8 / The Old World (pourcentages) ou mode narratif WFB
         if ($gameSystem === 'wfb') {
             return $this->validateWfbPercentages($army, $roster, $edition, $rules, $hasOverrides);
         }
 
-        // Cas 4 : Warhammer 40,000 (V4/V5 FOC ou V10 Moderne ou Narratif)
+        // Cas 4 : Warhammer 40,000 (catégories, FOC, V10/V11 ou Narratif)
         return $this->validate40k($army, $roster, $edition, $rules, $hasOverrides);
     }
 
@@ -143,6 +155,7 @@ class RulesEngine
         $specialMaxPct = (int)($rules['special_max_pct'] ?? 50);
         $rareMaxPct = (int)($rules['rare_max_pct'] ?? 25);
         $mercMaxPct = (int)($rules['mercenaries_max_pct'] ?? 20);
+        $isBands = ($rules['schema_type'] ?? '') === 'bands';
         $separateLordHero = !empty($rules['separate_lord_hero_pct']);
 
         $lordPts = (int)($catPts['lord'] ?? 0);
@@ -159,10 +172,10 @@ class RulesEngine
 
         $limits = [
             'mode' => $mode,
-            'schema_type' => ($mode === 'narrative') ? 'narrative' : 'percentages',
+            'schema_type' => ($mode === 'narrative') ? 'narrative' : ($isBands ? 'bands' : 'percentages'),
             'label' => ($mode === 'narrative')
                 ? ($edition['name'] . ' — Jeu Libre / Narratif')
-                : ($edition['name'] . ' — Schéma en pourcentages (' . number_format($pointsLimit, 0, ',', ' ') . ' pts)'),
+                : ($edition['name'] . ($isBands && empty($edition['bands']) ? ' — Limite de points (' : ' — Schéma en pourcentages (') . number_format($pointsLimit, 0, ',', ' ') . ' pts)'),
             'points_limit' => $pointsLimit,
             'separate_lord_hero_pct' => $separateLordHero,
             'lord_max_pct' => $lordMaxPct,
@@ -172,6 +185,7 @@ class RulesEngine
             'special_max_pct' => $specialMaxPct,
             'rare_max_pct' => $rareMaxPct,
             'mercenaries_max_pct' => $mercMaxPct,
+            'bands' => $isBands ? $this->evaluateBands($edition, $entries, $pointsLimit) : [],
             // Compatibilité champs classiques
             'max_characters' => 99,
             'max_lords' => 99,
@@ -190,7 +204,9 @@ class RulesEngine
             return $this->finalizeCustomResult(false, $errors, $warnings, $limits, $eval, 'wfb', $edition, $rules, $hasOverrides);
         }
 
-        if ($mode !== 'narrative') {
+        if ($mode !== 'narrative' && $isBands) {
+            $errors = array_merge($errors, $this->bandErrors($limits['bands'], $edition));
+        } elseif ($mode !== 'narrative') {
             if ($separateLordHero) {
                 if ($lordPts > $maxPts($lordMaxPct)) {
                     $errors[] = "Seigneurs ({$edition['name']}) : {$lordPts} pts ({$pct($lordPts)} %) dépassent le maximum de {$lordMaxPct} % ({$maxPts($lordMaxPct)} pts).";
@@ -263,7 +279,8 @@ class RulesEngine
                 $bsbs[] = $e;
             }
 
-            if ($isChar && !$e['is_special_character']) {
+            // Le budget d'objets magiques du catalogue est celui de la V6 : sans valeur pour les éditions V1 à V5
+            if ($isChar && !$isBands && !$e['is_special_character']) {
                 $allowance = (int)($def['magic_allowance'] ?? 0);
                 if ($e['costs']['magic_items'] > $allowance && !($e['is_bsb'] && empty($rules['allow_bsb_magic_items_with_banner']))) {
                     $errors[] = "« {$e['name']} » dépasse son budget d'objets magiques ({$e['costs']['magic_items']} / {$allowance} pts).";
@@ -276,11 +293,11 @@ class RulesEngine
         }
 
         if ($mode !== 'narrative') {
-            if (count($generals) === 0) {
+            if (count($generals) === 0 && ($rules['require_general'] ?? true)) {
                 $errors[] = "Aucun Général désigné : sélectionnez un Personnage comme Général de l'armée.";
             } elseif (count($generals) > 1) {
                 $errors[] = "Un seul Général est autorisé dans l'armée.";
-            } elseif (!empty($rules['strict_general_ld'])) {
+            } elseif (count($generals) === 1 && !empty($rules['strict_general_ld'])) {
                 $genLd = $this->extractHighestLd($generals[0]['definition']['profiles'] ?? []);
                 if ($highestLd > $genLd) {
                     $errors[] = "Général ({$edition['name']}) : « {$highestLdName} » (Cd {$highestLd}) a un Commandement supérieur à « {$generals[0]['name']} » (Cd {$genLd}) et doit être le Général.";
@@ -331,6 +348,7 @@ class RulesEngine
     private function validate40k(array $army, array $roster, array $edition, array $rules, bool $hasOverrides): array
     {
         $editionId = (string)$edition['id'];
+        $tag = explode(' • ', (string)($edition['short_label'] ?? $edition['name']))[0];
         $eval = $this->calculator->evaluate($army, array_merge($roster, ['edition_id' => $editionId]));
         $mode = (string)($roster['mode'] ?? 'standard');
         $pointsLimit = max(100, (int)($roster['points_limit'] ?? ($edition['default_points'] ?? 2000)));
@@ -358,6 +376,10 @@ class RulesEngine
             'max_hq' => $isPatrol ? 1 : (int)($rules['max_hq'] ?? 2),
             'min_troops' => $isPatrol ? 1 : (int)($rules['min_troops'] ?? 2),
             'max_troops' => (int)($rules['max_troops'] ?? 6),
+            'min_elites' => (int)($rules['min_elites'] ?? 0),
+            'min_fast_attack' => (int)($rules['min_fast_attack'] ?? 0),
+            'min_heavy_support' => (int)($rules['min_heavy_support'] ?? 0),
+            'bands' => $schemaType === 'bands' ? $this->evaluateBands($edition, $entries, $pointsLimit) : [],
             'max_elites' => $isPatrol ? 1 : (int)($rules['max_elites'] ?? 3),
             'max_fast_attack' => $isPatrol ? 1 : (int)($rules['max_fast_attack'] ?? 3),
             'max_heavy_support' => $isPatrol ? 1 : (int)($rules['max_heavy_support'] ?? 3),
@@ -388,7 +410,7 @@ class RulesEngine
             $uid = $e['unit_id'];
             $unitCounts[$uid] = ($unitCounts[$uid] ?? 0) + 1;
 
-            if (!CostCalculator::unitInEdition($def, (string)($edition['id'] ?? ''))) {
+            if (!CostCalculator::unitInEdition($def, $this->repo->catalogEditionId($editionId))) {
                 $errors[] = "« {$e['name']} » n'existe pas en {$edition['name']} : retirez cette unité ou changez de version.";
             }
             if ($e['is_special_character'] && !$allowSpecialChars) {
@@ -415,7 +437,7 @@ class RulesEngine
                 $enhancementIds[$mi['id']] = ($enhancementIds[$mi['id']] ?? 0) + 1;
             }
             if ($schemaType === 'v10_40k' && $enhOnChar > $limits['max_enhancements_per_char']) {
-                $errors[] = "40K V10 : « {$e['name']} » ne peut recevoir qu'au plus {$limits['max_enhancements_per_char']} Amélioration ({$enhOnChar} sélectionnées).";
+                $errors[] = "{$tag} : « {$e['name']} » ne peut recevoir qu'au plus {$limits['max_enhancements_per_char']} Amélioration ({$enhOnChar} sélectionnées).";
             }
             if ($e['is_special_character'] && $enhOnChar > 0) {
                 $errors[] = "40K : un Héros Épique (« {$e['name']} ») ne peut pas recevoir d'Améliorations ou Reliques supplémentaires.";
@@ -423,44 +445,51 @@ class RulesEngine
         }
 
         if ($mode !== 'narrative') {
-            if ($schemaType === 'foc_40k') {
-                // Schéma d'Armée Classique 40K V4/V5
+            if ($schemaType === 'bands') {
+                $errors = array_merge($errors, $this->bandErrors($limits['bands'], $edition));
+            } elseif ($schemaType === 'foc_40k') {
+                // Schéma d'Armée Classique 40K (V3 à V9)
                 if ($slots['hq'] < $limits['min_hq']) {
-                    $errors[] = "Schéma 40K V4/V5 : minimum {$limits['min_hq']} choix QG requis ({$slots['hq']} actuellement).";
+                    $errors[] = "Schéma {$tag} : minimum {$limits['min_hq']} choix QG requis ({$slots['hq']} actuellement).";
                 }
                 if ($slots['hq'] > $limits['max_hq']) {
-                    $errors[] = "Schéma 40K V4/V5 : maximum {$limits['max_hq']} choix QG ({$slots['hq']} actuellement).";
+                    $errors[] = "Schéma {$tag} : maximum {$limits['max_hq']} choix QG ({$slots['hq']} actuellement).";
                 }
                 if ($slots['troops'] < $limits['min_troops']) {
-                    $errors[] = "Schéma 40K V4/V5 : minimum {$limits['min_troops']} choix de Troupes requis ({$slots['troops']} actuellement).";
+                    $errors[] = "Schéma {$tag} : minimum {$limits['min_troops']} choix de Troupes requis ({$slots['troops']} actuellement).";
                 }
                 if ($slots['troops'] > $limits['max_troops']) {
-                    $errors[] = "Schéma 40K V4/V5 : maximum {$limits['max_troops']} choix de Troupes ({$slots['troops']} actuellement).";
+                    $errors[] = "Schéma {$tag} : maximum {$limits['max_troops']} choix de Troupes ({$slots['troops']} actuellement).";
+                }
+                foreach (['elites' => "d'Élite", 'fast_attack' => "d'Attaque Rapide", 'heavy_support' => 'de Soutien'] as $slot => $label) {
+                    if ($slots[$slot] < $limits["min_{$slot}"]) {
+                        $errors[] = "Schéma {$tag} : minimum {$limits["min_{$slot}"]} choix {$label} requis ({$slots[$slot]} actuellement).";
+                    }
                 }
                 if ($slots['elites'] > $limits['max_elites']) {
-                    $errors[] = "Schéma 40K V4/V5 : maximum {$limits['max_elites']} choix d'Élite ({$slots['elites']} actuellement).";
+                    $errors[] = "Schéma {$tag} : maximum {$limits['max_elites']} choix d'Élite ({$slots['elites']} actuellement).";
                 }
                 if ($slots['fast_attack'] > $limits['max_fast_attack']) {
-                    $errors[] = "Schéma 40K V4/V5 : maximum {$limits['max_fast_attack']} choix d'Attaque Rapide ({$slots['fast_attack']} actuellement).";
+                    $errors[] = "Schéma {$tag} : maximum {$limits['max_fast_attack']} choix d'Attaque Rapide ({$slots['fast_attack']} actuellement).";
                 }
                 if ($slots['heavy_support'] > $limits['max_heavy_support']) {
-                    $errors[] = "Schéma 40K V4/V5 : maximum {$limits['max_heavy_support']} choix de Soutien ({$slots['heavy_support']} actuellement).";
+                    $errors[] = "Schéma {$tag} : maximum {$limits['max_heavy_support']} choix de Soutien ({$slots['heavy_support']} actuellement).";
                 }
                 if ($isPatrol && ($slots['elites'] + $slots['fast_attack'] + $slots['heavy_support']) > 1) {
                     $errors[] = "Patrouille 40K : maximum 1 seul choix parmi Élite, Attaque Rapide ou Soutien.";
                 }
             } else {
-                // Schéma Moderne 40K V10
+                // Schéma moderne 40K (V10 et V11)
                 if ($slots['hq'] < $limits['min_characters']) {
-                    $errors[] = "40K V10 : l'armée doit inclure au moins {$limits['min_characters']} Personnage (QG) pour être Seigneur de Guerre.";
+                    $errors[] = "{$tag} : l'armée doit inclure au moins {$limits['min_characters']} Personnage (QG) pour être Seigneur de Guerre.";
                 }
                 if (count($warlords) === 0 && $slots['hq'] > 0) {
-                    $errors[] = "40K V10 : désignez un Personnage comme Seigneur de Guerre (👑).";
+                    $errors[] = "{$tag} : désignez un Personnage comme Seigneur de Guerre (👑).";
                 } elseif (count($warlords) > 1) {
-                    $errors[] = "40K V10 : un seul Seigneur de Guerre est autorisé.";
+                    $errors[] = "{$tag} : un seul Seigneur de Guerre est autorisé.";
                 }
                 if ($enhancementTotal > $limits['max_enhancements']) {
-                    $errors[] = "40K V10 : maximum {$limits['max_enhancements']} Améliorations dans toute l'armée ({$enhancementTotal} actuellement).";
+                    $errors[] = "{$tag} : maximum {$limits['max_enhancements']} Améliorations dans toute l'armée ({$enhancementTotal} actuellement).";
                 }
 
                 // Règle des 3 / Ligne 6 / Héros Épique 1
@@ -475,15 +504,15 @@ class RulesEngine
                     $def = $e['definition'];
                     if (!empty($def['is_special_character']) || !empty($def['is_epic_hero'])) {
                         if ($cnt > 1) {
-                            $errors[] = "40K V10 : le Héros Épique « {$e['name']} » est unique (1 exemplaire max, {$cnt} sélectionnés).";
+                            $errors[] = "{$tag} : le Héros Épique « {$e['name']} » est unique (1 exemplaire max, {$cnt} sélectionnés).";
                         }
                     } elseif (!empty($def['is_battleline']) || !empty($def['is_dedicated_transport']) || in_array($e['slot'], ['troops', 'transport'], true)) {
                         if ($cnt > $limits['max_battleline_copies']) {
-                            $errors[] = "40K V10 (Ligne/Transport) : « {$e['name']} » limitée à {$limits['max_battleline_copies']} exemplaires ({$cnt} sélectionnés).";
+                            $errors[] = "{$tag} (Ligne/Transport) : « {$e['name']} » limitée à {$limits['max_battleline_copies']} exemplaires ({$cnt} sélectionnés).";
                         }
                     } else {
                         if ($cnt > $limits['max_datasheet_copies']) {
-                            $errors[] = "40K V10 (Règle des {$limits['max_datasheet_copies']}) : « {$e['name']} » prise {$cnt} fois (maximum {$limits['max_datasheet_copies']} exemplaires).";
+                            $errors[] = "{$tag} (Règle des {$limits['max_datasheet_copies']}) : « {$e['name']} » prise {$cnt} fois (maximum {$limits['max_datasheet_copies']} exemplaires).";
                         }
                     }
                 }
@@ -507,6 +536,60 @@ class RulesEngine
         $eval['enhancements_used'] = $enhancementTotal;
         $valid = count($errors) === 0;
         return $this->finalizeCustomResult($valid, $errors, $warnings, $limits, $eval, 'w40k', $edition, $rules, $hasOverrides);
+    }
+
+    /**
+     * Points par catégorie des éditions à pourcentages d'avant la V6 (Battle) et la V3 (40K).
+     * Une catégorie « flag » (machines, alliés) passe avant celles définies par emplacement.
+     */
+    private function evaluateBands(array $edition, array $entries, int $pointsLimit): array
+    {
+        $bands = $edition['bands'] ?? [];
+        $points = array_fill(0, count($bands), 0);
+        foreach ($entries as $e) {
+            $match = null;
+            foreach ($bands as $i => $band) {
+                if (isset($band['flag'])) {
+                    if (!empty($e['definition'][$band['flag']]) && !in_array($e['slot'], ['lord', 'hero', 'hq'], true)) {
+                        $match = $i;
+                        break;
+                    }
+                } elseif ($match === null && in_array($e['slot'], $band['slots'], true)) {
+                    $match = $i;
+                }
+            }
+            if ($match !== null) {
+                $points[$match] += (int)$e['costs']['total'];
+            }
+        }
+        $out = [];
+        foreach ($bands as $i => $band) {
+            $min = isset($band['min_pct']) ? (int)ceil($pointsLimit * $band['min_pct'] / 100) : null;
+            $max = isset($band['max_pct']) ? (int)floor($pointsLimit * $band['max_pct'] / 100) : null;
+            $out[] = [
+                'label' => $band['label'],
+                'points' => $points[$i],
+                'min' => $min,
+                'max' => $max,
+                'min_pct' => $band['min_pct'] ?? null,
+                'max_pct' => $band['max_pct'] ?? null,
+                'ok' => ($min === null || $points[$i] >= $min) && ($max === null || $points[$i] <= $max),
+            ];
+        }
+        return $out;
+    }
+
+    /** @return list<string> */
+    private function bandErrors(array $bands, array $edition): array
+    {
+        $errors = [];
+        foreach ($bands as $b) {
+            if (!$b['ok']) {
+                $errors[] = "{$b['label']} ({$edition['name']}) : {$b['points']} pts, "
+                    . ($b['min'] !== null && $b['points'] < $b['min'] ? "sous le minimum de {$b['min_pct']} % ({$b['min']} pts)." : "au-dessus du maximum de {$b['max_pct']} % ({$b['max']} pts).");
+            }
+        }
+        return $errors;
     }
 
     private function finalizeCustomResult(
@@ -577,6 +660,19 @@ class RulesEngine
             ];
         }
 
+        if ($schemaType === 'bands') {
+            $out = array_map(static fn(array $b): array => [
+                'label' => $b['label'],
+                'value' => round($b['points'] / $ptsLimit * 100) . '% / ' . ($b['min'] !== null ? "≥{$b['min_pct']}%" : "≤{$b['max_pct']}%"),
+                'status' => !$hasEntries ? '' : ($b['ok'] ? 'ok' : 'err'),
+                'title' => "{$b['points']} / " . ($b['min'] !== null ? "{$b['min']} pts min" : "{$b['max']} pts max"),
+            ], $lim['bands'] ?? []);
+            return $out ?: [
+                ['label' => 'Perso.', 'value' => (string)($res['character_count'] ?? 0), 'status' => $hasEntries ? 'ok' : '', 'title' => 'Nombre de personnages'],
+                ['label' => 'Unités', 'value' => (string)($res['unit_count'] ?? 0), 'status' => $hasEntries ? 'ok' : '', 'title' => "Nombre d'unités"],
+            ];
+        }
+
         if ($gameSystem === 'wfb' && $schemaType === 'percentages') {
             $pct = fn(int $p): string => round(($p / $ptsLimit) * 100) . '%';
             $maxPts = fn(int $p): int => (int)floor($ptsLimit * ($p / 100));
@@ -607,17 +703,18 @@ class RulesEngine
             $el = (int)($slots['elites'] ?? 0);
             $fa = (int)($slots['fast_attack'] ?? 0);
             $hs = (int)($slots['heavy_support'] ?? 0);
+            $range = static fn(string $s): string => ($lim["min_{$s}"] > 0 ? $lim["min_{$s}"] . '–' : '') . $lim["max_{$s}"];
             return [
                 ['label' => 'QG', 'value' => "{$hq} / {$lim['min_hq']}–{$lim['max_hq']}", 'status' => !$hasEntries ? '' : ($hq >= $lim['min_hq'] && $hq <= $lim['max_hq'] ? 'ok' : 'err'), 'title' => 'Quartier Général'],
                 ['label' => 'Troupes', 'value' => "{$tr} / {$lim['min_troops']}–{$lim['max_troops']}", 'status' => !$hasEntries ? '' : ($tr >= $lim['min_troops'] && $tr <= $lim['max_troops'] ? 'ok' : 'err'), 'title' => 'Troupes obligatoires'],
-                ['label' => 'Élite', 'value' => "{$el} / {$lim['max_elites']}", 'status' => !$hasEntries ? '' : ($el <= $lim['max_elites'] ? 'ok' : 'err'), 'title' => 'Unités d\'Élite'],
-                ['label' => 'Att. Rapide', 'value' => "{$fa} / {$lim['max_fast_attack']}", 'status' => !$hasEntries ? '' : ($fa <= $lim['max_fast_attack'] ? 'ok' : 'err'), 'title' => 'Attaque Rapide'],
-                ['label' => 'Soutien', 'value' => "{$hs} / {$lim['max_heavy_support']}", 'status' => !$hasEntries ? '' : ($hs <= $lim['max_heavy_support'] ? 'ok' : 'err'), 'title' => 'Soutien Lourd'],
+                ['label' => 'Élite', 'value' => "{$el} / " . $range('elites'), 'status' => !$hasEntries ? '' : ($el >= $lim['min_elites'] && $el <= $lim['max_elites'] ? 'ok' : 'err'), 'title' => 'Unités d\'Élite'],
+                ['label' => 'Att. Rapide', 'value' => "{$fa} / " . $range('fast_attack'), 'status' => !$hasEntries ? '' : ($fa >= $lim['min_fast_attack'] && $fa <= $lim['max_fast_attack'] ? 'ok' : 'err'), 'title' => 'Attaque Rapide'],
+                ['label' => 'Soutien', 'value' => "{$hs} / " . $range('heavy_support'), 'status' => !$hasEntries ? '' : ($hs >= $lim['min_heavy_support'] && $hs <= $lim['max_heavy_support'] ? 'ok' : 'err'), 'title' => 'Soutien Lourd'],
             ];
         }
 
         if ($gameSystem === 'w40k') {
-            // V10 Moderne
+            // V10 et V11
             $hq = (int)($slots['hq'] ?? 0);
             $tr = (int)($slots['troops'] ?? 0);
             $oth = (int)($slots['elites'] ?? 0) + (int)($slots['fast_attack'] ?? 0) + (int)($slots['heavy_support'] ?? 0);

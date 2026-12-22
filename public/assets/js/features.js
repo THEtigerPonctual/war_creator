@@ -1,5 +1,5 @@
-import { escapeHtml, slotLabelFr } from './unit_editor.js?v=8.2';
-import { openModal, closeModal, showToast } from './modals.js?v=8.2';
+import { escapeHtml, slotLabelFr } from './unit_editor.js?v=8.7';
+import { openModal, closeModal, showToast } from './modals.js?v=8.7';
 
 /**
  * 1. ANALYSE TACTIQUE & TABLEAU DE BORD V6

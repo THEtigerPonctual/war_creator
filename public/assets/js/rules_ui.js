@@ -1,5 +1,5 @@
-import { openModal, closeModal, showToast } from './modals.js?v=8.2';
-import { escapeHtml } from './unit_editor.js?v=8.2';
+import { openModal, closeModal, showToast } from './modals.js?v=8.7';
+import { escapeHtml } from './unit_editor.js?v=8.7';
 
 export function openRulesEditorModal({
     state,
@@ -12,7 +12,7 @@ export function openRulesEditorModal({
     const activeEd = editions.find(e => e.id === state.roster.edition_id) || editions[0];
     if (!activeEd) return;
 
-    const defaults = activeEd.default_rules || {};
+    const defaults = { ...activeEd.default_rules, ...activeEd.mode_rules?.[state.roster.mode] };
     const custom = state.roster.custom_rules || {};
     const merged = { ...defaults, ...custom };
     const isWfb = sys === 'wfb';
@@ -37,6 +37,7 @@ export function openRulesEditorModal({
                     <div class="rule-control">
                         <label for="ruleSchemaType">Type de schéma d'armée</label>
                         <select id="ruleSchemaType">
+                            ${defaults.schema_type === 'bands' ? `<option value="bands" ${schema === 'bands' ? 'selected' : ''}>Celui de cette édition (${escapeHtml(activeEd.name)})</option>` : ''}
                             <option value="slots" ${schema === 'slots' ? 'selected' : ''}>Par choix / slots (style V6 / V7)</option>
                             <option value="percentages" ${schema === 'percentages' ? 'selected' : ''}>Par pourcentages (style V8 / The Old World)</option>
                         </select>
@@ -127,14 +128,15 @@ export function openRulesEditorModal({
                     <div class="rule-control" style="grid-column:1 / -1;">
                         <label for="rule40kSchema">Schéma d'Armée 40K</label>
                         <select id="rule40kSchema">
-                            <option value="v10_40k" ${schema === 'v10_40k' ? 'selected' : ''}>Moderne V10 (Règle des 3 / Ligne 6 / Améliorations)</option>
-                            <option value="foc_40k" ${schema === 'foc_40k' ? 'selected' : ''}>Classique V4/V5 (FOC : 1–2 QG, 2–6 Troupes, 0–3 Élite/AR/Soutien)</option>
+                            ${defaults.schema_type === 'bands' ? `<option value="bands" ${schema === 'bands' ? 'selected' : ''}>Celui de cette édition (${escapeHtml(activeEd.name)})</option>` : ''}
+                            <option value="v10_40k" ${schema === 'v10_40k' ? 'selected' : ''}>Moderne V10 / V11 (limite par fiche, Améliorations)</option>
+                            <option value="foc_40k" ${schema === 'foc_40k' ? 'selected' : ''}>Classique (Schéma de Structure d'Armée : QG, Troupes, Élite, Attaque Rapide, Soutien)</option>
                         </select>
                     </div>
                 </div>
 
                 <div id="w40kV10Group" class="rules-subsection ${schema !== 'v10_40k' ? 'hidden' : ''}">
-                    <h5>Paramètres 40K V10</h5>
+                    <h5>Paramètres modernes (V10 / V11)</h5>
                     <div class="rules-form-grid">
                         <div class="rule-control">
                             <label for="rule40kDup">Max exemplaires / fiche (Règle des 3)</label>
@@ -156,7 +158,7 @@ export function openRulesEditorModal({
                 </div>
 
                 <div id="w40kFocGroup" class="rules-subsection ${schema !== 'foc_40k' ? 'hidden' : ''}">
-                    <h5>Paramètres FOC Classique (V4 / V5)</h5>
+                    <h5>Paramètres du Schéma de Structure d'Armée</h5>
                     <div class="rules-form-grid">
                         <div class="rule-control">
                             <label for="ruleFocMinHq">QG minimum</label>
@@ -242,9 +244,8 @@ export function openRulesEditorModal({
     });
 
     document.getElementById('rule40kSchema')?.addEventListener('change', e => {
-        const isV10 = e.target.value === 'v10_40k';
-        document.getElementById('w40kV10Group')?.classList.toggle('hidden', !isV10);
-        document.getElementById('w40kFocGroup')?.classList.toggle('hidden', isV10);
+        document.getElementById('w40kV10Group')?.classList.toggle('hidden', e.target.value !== 'v10_40k');
+        document.getElementById('w40kFocGroup')?.classList.toggle('hidden', e.target.value !== 'foc_40k');
     });
 
     document.getElementById('btnCancelRulesModal')?.addEventListener('click', closeModal);

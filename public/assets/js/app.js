@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, unitInEdition, unitCostLabel } from './unit_editor.js?v=8.2';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel } from './unit_editor.js?v=8.7';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=8.2';
+} from './modals.js?v=8.7';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=8.2';
+} from './features.js?v=8.7';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,13 +22,13 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=8.4';
-import { openJournalModal } from './journal.js?v=8.4';
+} from './battle_tools.js?v=8.7';
+import { openJournalModal } from './journal.js?v=8.7';
 import {
     openAuthModal,
     openAccountModal
-} from './auth_ui.js?v=8.2';
-import { openRulesEditorModal } from './rules_ui.js?v=8.2';
+} from './auth_ui.js?v=8.7';
+import { openRulesEditorModal } from './rules_ui.js?v=8.7';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 
@@ -443,6 +443,7 @@ function openAccountSettingsFlow() {
 
 function showSavedRostersDialog() {
     openSavedRostersModal(state.savedRosters, {
+        editions: state.editions,
         user: state.user,
         onOpenAuth: (tab) => openAuthFlow(tab, '', () => openRostersManager()),
         onLoad: loadSavedRoster,
@@ -845,12 +846,13 @@ function bindStaticEvents() {
             document.getElementById('pointsLimitInput').value = '500';
             updatePresetButtons(500);
         } else if (state.roster.mode === 'patrol_40k') {
-            const p = state.roster.edition_id === 'w40k_v4' ? 400 : 500;
+            const p = getActiveEdition().presets.find(x => x.mode === 'patrol_40k')?.pts || 500;
             state.roster.points_limit = p;
             document.getElementById('pointsLimitInput').value = String(p);
             updatePresetButtons(p);
-        } else if (state.roster.points_limit <= 500) {
-            const defPts = getActiveEdition().default_points || 2000;
+        } else if (getActiveEdition().mode_rules?.[state.roster.mode] || state.roster.points_limit <= 500) {
+            const ed = getActiveEdition();
+            const defPts = ed.presets.find(x => x.mode === state.roster.mode)?.pts || ed.default_points || 2000;
             state.roster.points_limit = defPts;
             document.getElementById('pointsLimitInput').value = String(defPts);
             updatePresetButtons(defPts);
@@ -1097,7 +1099,7 @@ function renderCatalog() {
     if (!state.army) return;
 
     const is40k = state.roster.game_system === 'w40k';
-    const is40kV10 = is40k && state.roster.edition_id === 'w40k_v10';
+    const is40kV10 = is40k && getActiveEdition().profile_format === '40k_v10';
     const q = state.catalogSearch;
     const filter = state.catalogSlotFilter;
     const catKey = `${state.army.id}|${state.roster.edition_id}|${filter}|${q}`;
@@ -1109,7 +1111,8 @@ function renderCatalog() {
         ? (state.mercenaries || [])
         : (q.length >= 2 && filter === 'all' ? [...state.army.units, ...(state.mercenaries || [])] : state.army.units);
 
-    const units = sourcePool.filter(u => unitInEdition(u, state.roster.edition_id)).map(u => unitForEdition(u, state.roster.edition_id)).filter(u => {
+    const catalogId = catalogEditionId(state);
+    const units = sourcePool.filter(u => unitInEdition(u, catalogId)).map(u => unitForEdition(u, catalogId)).filter(u => {
         const effSlot = effectiveCatalogSlot(u);
         if (filter === 'mercenary') {
             if (u.is_special_character && !state.roster.allow_special_characters) return false;
@@ -1203,7 +1206,7 @@ function renderCatalog() {
 
 function addUnitToRoster(unitId) {
     const def = unitForEdition(state.army?.units?.find(u => u.id === unitId)
-        || (state.mercenaries || []).find(u => u.id === unitId), state.roster.edition_id);
+        || (state.mercenaries || []).find(u => u.id === unitId), catalogEditionId(state));
     if (!def) return;
 
     pushUndoSnapshot();
@@ -1432,6 +1435,9 @@ function renderRoster() {
             <ul>${ev.errors.map(e => `<li>${escapeHtml(e)}</li>`).join('')}</ul>
         </div>`;
     }
+    if (ev.catalog_notice) {
+        valHtml += `<div class="val-box warn"><strong>📖 ${escapeHtml(ev.catalog_notice)}</strong></div>`;
+    }
     if (ev.warnings?.length > 0 && hasEntries) {
         valHtml += `<div class="val-box warn">
             <strong>💡 Rappels tactiques :</strong>
@@ -1439,7 +1445,7 @@ function renderRoster() {
         </div>`;
     }
     if (ev.valid && hasEntries) {
-        valHtml += `<div class="val-box ok"><strong>✓ Votre liste respecte intégralement les règles ${escapeHtml(ev.edition_name || '')}${ev.has_custom_rules ? ' (règles personnalisées)' : ''} !</strong></div>`;
+        valHtml += `<div class="val-box ok"><strong>✓ ${ev.catalog_notice ? 'La composition de votre liste est permise en' : 'Votre liste respecte intégralement les règles'} ${escapeHtml(ev.edition_name || '')}${ev.has_custom_rules ? ' (règles personnalisées)' : ''} !</strong></div>`;
     }
     valPanel.innerHTML = valHtml;
 
@@ -1513,6 +1519,7 @@ function renderRoster() {
                             ${e.is_general ? `<span class="role-badge role-general">👑 ${is40k ? 'Seign. Guerre' : 'Général'}</span>` : ''}
                             ${e.is_bsb ? '<span class="role-badge role-bsb">🚩 Grande Bannière</span>' : ''}
                             ${e.wizard_level > 0 ? `<span class="role-badge role-wizard">✨ ${is40k ? 'Psyker' : 'Niv.' + e.wizard_level}${e.lore ? ' • ' + escapeHtml(e.lore) : ''}</span>` : ''}
+                            ${e.costs.is_custom ? '<span class="mini-tag">✏️ Coût saisi</span>' : ''}
                             ${e.is_mercenary ? '<span class="mini-tag warn">💰 Mercenaire</span>' : ''}
                             ${multiSlotBadge ? `<span class="mini-tag warn">${escapeHtml(multiSlotBadge)}</span>` : ''}
                         </div>

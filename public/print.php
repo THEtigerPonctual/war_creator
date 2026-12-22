@@ -81,7 +81,7 @@ try {
 }
 
 $is40kPrint = (($army['game_system'] ?? ($eval['game_system'] ?? 'wfb')) === 'w40k');
-$isV10Print = ($eval['edition_id'] ?? '') === 'w40k_v10';
+$isV10Print = ($eval['profile_format'] ?? '') === '40k_v10';
 $slotOrder = $is40kPrint ? [
     'hq' => ['label' => 'QG / Personnages', 'is_char' => true, 'color' => '#9e2121'],
     'troops' => ['label' => 'Troupes / Ligne', 'is_char' => false, 'color' => '#1f6b3a'],
@@ -640,9 +640,13 @@ function formatSlotWeightTag(string $slot, array $weights): string
             </div>
         <?php endif; ?>
 
+        <?php if (!empty($eval['catalog_notice'])): ?>
+            <div class="notes-panel"><strong>📖 <?= h($eval['catalog_notice']) ?></strong></div>
+        <?php endif; ?>
+
         <?php if (!empty($eval['errors'])): ?>
             <div class="errors-box">
-                <strong>Erreurs de validation V6 :</strong>
+                <strong>Erreurs de validation (<?= h($eval['edition_short'] ?? 'V6') ?>) :</strong>
                 <ul style="margin:4px 0 0 18px;padding:0;">
                     <?php foreach ($eval['errors'] as $err): ?>
                         <li><?= h($err) ?></li>
@@ -705,6 +709,7 @@ function formatSlotWeightTag(string $slot, array $weights): string
                             <?php if ($e['wizard_level'] > 0): ?>
                                 <span class="unit-tag tag-wiz">✨ Sorcier Niv. <?= (int)$e['wizard_level'] ?><?= $e['lore'] !== '' ? ' • ' . h($e['lore']) : '' ?></span>
                             <?php endif; ?>
+                            <?php if ($e['costs']['is_custom']): ?><span class="unit-tag">✏️ Coût saisi</span><?php endif; ?>
                             <?php if (!empty($e['is_mercenary'])): ?><span class="unit-tag tag-merc">💰 Mercenaire</span><?php endif; ?>
                             <?php if ($weightTag !== ''): ?><span class="unit-tag"><?= h($weightTag) ?></span><?php endif; ?>
                         </div>

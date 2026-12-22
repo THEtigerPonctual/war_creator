@@ -44,6 +44,10 @@ class RosterInput
             if (isset($entry['size'])) {
                 $clean['size'] = self::int($entry['size'], 1, 9999);
             }
+            // Coût recopié du livre d'armée par le joueur : absent, le calcul du catalogue s'applique
+            if (is_numeric($entry['custom_cost'] ?? null)) {
+                $clean['custom_cost'] = self::int($entry['custom_cost'], 0, 99999);
+            }
             $out[] = $clean + [
                 'options' => self::ids($entry['options'] ?? null),
                 'command' => self::ids($entry['command'] ?? null),

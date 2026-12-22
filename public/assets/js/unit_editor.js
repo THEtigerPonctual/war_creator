@@ -9,6 +9,19 @@ export function escapeHtml(str) {
 
 let lastRenderedUid = null;
 
+function currentEdition(state) {
+    return (state.editions || []).find(e => e.id === state.roster.edition_id);
+}
+
+/** Édition dont on emprunte les points et profils. Identique à Repository::catalogEditionId(). */
+export function catalogEditionId(state) {
+    return currentEdition(state)?.catalog || state.roster.edition_id;
+}
+
+export function usesV10Profiles(state) {
+    return currentEdition(state)?.profile_format === '40k_v10';
+}
+
 /** Unité jouable dans cette édition ? Doit rester identique à CostCalculator::unitInEdition(). */
 export function unitInEdition(unit, editionId) {
     return !unit?.editions?.length || !editionId || unit.editions.includes(editionId);
@@ -78,12 +91,12 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
     lastRenderedUid = entry.uid;
 
     const def = unitForEdition(state.army.units.find(u => u.id === entry.unit_id)
-        || (state.mercenaries || []).find(u => u.id === entry.unit_id), state.roster.edition_id);
+        || (state.mercenaries || []).find(u => u.id === entry.unit_id), catalogEditionId(state));
     const evalEntry = state.evaluation?.entries?.find(e => e.uid === entry.uid);
     if (!def) return;
 
     const is40k = (state.roster.game_system === 'w40k') || (state.army.game_system === 'w40k');
-    const is40kV10 = is40k && (state.roster.edition_id === 'w40k_v10');
+    const is40kV10 = is40k && usesV10Profiles(state);
 
     titleEl.textContent = def.name;
     const effSlot = evalEntry?.slot || def.slot;
@@ -132,7 +145,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
     if (allProfiles.length > 0) {
         if (is40kV10) {
             html += `<div class="editor-block">
-                <h4>Fiche Technique 40K V10</h4>
+                <h4>${currentEdition(state)?.catalog_notice ? "Fiche technique d'une autre édition (V10)" : 'Fiche Technique 40K V10'}</h4>
                 <div class="table-wrap">
                 <table class="stat-table">
                     <thead>
@@ -155,7 +168,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
                 </div>
             </div>`;
         } else {
-            const profHeading = is40k ? 'Profils Classiques 40K (V4/V5)' : 'Profils Officiels';
+            const profHeading = currentEdition(state)?.catalog_notice ? "Profils d'une autre édition" : is40k ? 'Profils Classiques 40K (V4/V5)' : 'Profils Officiels';
             html += `<div class="editor-block">
                 <h4>${profHeading}</h4>
                 <div class="table-wrap">
@@ -207,6 +220,20 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
             </div>
         `}
     </div>`;
+
+    // Coût du livre : pour les éditions qui empruntent leurs points, ou si un coût est déjà saisi
+    const hasCustomCost = Number.isFinite(entry.custom_cost);
+    if (hasCustomCost || currentEdition(state)?.catalog_notice) {
+        html += `<div class="editor-block">
+            <h4>Coût d'après ton livre</h4>
+            <div class="size-controls">
+                <input type="number" id="edCustomCost" min="0" max="99999" value="${hasCustomCost ? entry.custom_cost : ''}" placeholder="${evalEntry?.costs.catalog_total ?? ''}" aria-label="Coût total de l'unité en points">
+                <span style="font-size:11.5px;color:var(--text-muted);">pts pour toute l'unité, options comprises</span>
+                ${hasCustomCost ? '<button type="button" class="btn btn-sm" id="btnClearCustomCost">Effacer</button>' : ''}
+            </div>
+            ${hasCustomCost ? `<p style="font-size:11.5px;color:var(--text-muted);margin:6px 0 0;">Calcul du site : ${evalEntry?.costs.catalog_total ?? '-'} pts. Corrige ton coût si tu changes l'effectif ou les options.</p>` : ''}
+        </div>`;
+    }
 
     // 3. CHARACTER ROLES (GENERAL / BSB)
     if (isChar && (def.can_be_general || def.can_be_bsb)) {
@@ -525,6 +552,15 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
             onUpdateEntry();
         });
     }
+
+    const setCustomCost = value => {
+        const cost = parseInt(value, 10);
+        if (cost >= 0) entry.custom_cost = Math.min(99999, cost);
+        else delete entry.custom_cost;
+        onUpdateEntry();
+    };
+    document.getElementById('edCustomCost')?.addEventListener('change', e => setCustomCost(e.target.value));
+    document.getElementById('btnClearCustomCost')?.addEventListener('click', () => setCustomCost(''));
 
     const sizeInput = document.getElementById('edUnitSize');
     if (sizeInput) {
