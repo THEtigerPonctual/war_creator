@@ -775,7 +775,10 @@ class ArmyGenerator
         $slotAdded = ['hq' => 1, 'troops' => 0, 'elites' => 0, 'fast_attack' => 0, 'heavy_support' => 0, 'transport' => 0];
         foreach (['hq', 'elites', 'fast_attack', 'heavy_support'] as $sk) {
             $cheapest = $bySlot[$sk];
-            usort($cheapest, fn($a, $b) => ($a['base_cost'] + $a['model_cost'] * $a['min_size']) <=> ($b['base_cost'] + $b['model_cost'] * $b['min_size']));
+            $minCost = fn(array $u): int => $u['base_cost'] + $u['model_cost'] * $u['min_size'];
+            usort($cheapest, fn($a, $b) => $minCost($a) <=> $minCost($b));
+            // Rien de deux fois plus cher que le minimum : une Brigade n'aurait plus de quoi payer ses autres choix
+            $cheapest = array_values(array_filter($cheapest, fn($u) => $minCost($u) <= 2 * $minCost($cheapest[0])));
             for ($i = $slotAdded[$sk]; $i < $minOf($sk) && $cheapest !== []; $i++) {
                 $slotAdded[$sk] += $tryAdd($cheapest[$i % count($cheapest)]) ? 1 : 0;
             }
@@ -829,7 +832,7 @@ class ArmyGenerator
         $entries = $this->fillBudget(
             $entries,
             array_column($units, null, 'id'),
-            [...$bySlot['troops'], ...$bySlot['heavy_support'], ...$bySlot['elites'], ...$bySlot['fast_attack']],
+            [...$bySlot['troops'], ...$bySlot['heavy_support'], ...$bySlot['elites'], ...$bySlot['fast_attack'], ...$bySlot['transport']],
             fn(array $u): array => $makeEntry($u),
             $validate,
             $pointsLimit,
