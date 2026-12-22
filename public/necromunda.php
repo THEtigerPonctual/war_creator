@@ -5,7 +5,7 @@ require_once dirname(__DIR__) . '/src/Http.php';
 use WarCreator\Http;
 
 Http::sendPageHeaders();
-$version = '8.3';
+$version = '8.4';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -17,7 +17,7 @@ $version = '8.3';
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo-128.png">
     <link rel="apple-touch-icon" href="assets/img/logo-180.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=8.3">
+    <link rel="stylesheet" href="assets/css/style.css?v=8.4">
     <link rel="stylesheet" href="assets/css/necromunda.css?v=<?= $version ?>">
     <?php foreach (Http::modulePreloads('necromunda.js') as $href): ?>
     <link rel="modulepreload" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
@@ -35,7 +35,8 @@ $version = '8.3';
         </div>
     </div>
     <nav class="game-switch-group" aria-label="Système de jeu">
-        <a class="game-switch-btn" href="index.php">⚔️ Battle &amp; 40K</a>
+        <a class="game-switch-btn" href="index.php?jeu=wfb">⚔️ Battle</a>
+        <a class="game-switch-btn" href="index.php?jeu=w40k">🦅 40K</a>
         <a class="game-switch-btn active" href="necromunda.php" aria-current="page">🏭 Necromunda</a>
     </nav>
     <div class="topbar-actions" id="topbarActions"></div>

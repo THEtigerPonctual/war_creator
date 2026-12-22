@@ -1,5 +1,7 @@
 import { escapeHtml } from './unit_editor.js?v=8.2';
 
+let modalOpener = null;
+
 export function openModal(title, htmlContent, opts = {}) {
     document.getElementById('modalTitle').textContent = title;
     const body = document.getElementById('modalBody');
@@ -7,20 +9,63 @@ export function openModal(title, htmlContent, opts = {}) {
     body.scrollTop = 0;
     const dlg = document.querySelector('#modalBackdrop .modal-dialog');
     if (dlg) dlg.classList.toggle('modal-wide', !!opts.wide);
-    document.getElementById('modalBackdrop').classList.remove('hidden');
+    const backdrop = document.getElementById('modalBackdrop');
+    if (backdrop.classList.contains('hidden')) modalOpener = document.activeElement;
+    backdrop.classList.remove('hidden');
+    document.body.classList.add('modal-open');
+    if (dlg) {
+        dlg.tabIndex = -1;
+        dlg.focus({ preventScroll: true });
+    }
 }
 
 export function closeModal() {
-    document.getElementById('modalBackdrop').classList.add('hidden');
+    const backdrop = document.getElementById('modalBackdrop');
+    if (backdrop.classList.contains('hidden')) return;
+    backdrop.classList.add('hidden');
+    document.body.classList.remove('modal-open');
+    if (modalOpener?.isConnected) modalOpener.focus({ preventScroll: true });
+    modalOpener = null;
 }
 
-export function showToast(msg, isError = false) {
+// Tab reste dans la fenêtre ouverte
+document.addEventListener('keydown', e => {
+    const backdrop = document.getElementById('modalBackdrop');
+    if (e.key !== 'Tab' || !backdrop || backdrop.classList.contains('hidden')) return;
+    const items = [...backdrop.querySelectorAll('button, a[href], input, select, textarea, summary')]
+        .filter(el => !el.disabled && el.getClientRects().length > 0);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    const active = document.activeElement;
+    if (e.shiftKey && (active === first || !items.includes(active))) {
+        e.preventDefault();
+        last.focus();
+    } else if (!e.shiftKey && (active === last || !backdrop.contains(active))) {
+        e.preventDefault();
+        first.focus();
+    }
+});
+
+/** @param action bouton facultatif dans la notification : { label, onClick } */
+export function showToast(msg, isError = false, action = null) {
     const container = document.getElementById('toastContainer');
     const div = document.createElement('div');
     div.className = 'toast' + (isError ? ' error' : '');
     div.textContent = msg;
+    if (action) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'toast-action';
+        btn.textContent = action.label;
+        btn.addEventListener('click', action.onClick);
+        div.appendChild(btn);
+    }
+    div.addEventListener('click', () => div.remove());
+    // Une seule notification d'information à la fois ; les erreurs restent visibles jusqu'à leur terme
+    if (!isError) container.querySelectorAll('.toast:not(.error)').forEach(t => t.remove());
     container.appendChild(div);
-    setTimeout(() => div.remove(), 3200);
+    setTimeout(() => div.remove(), isError || action ? 6000 : 3200);
 }
 
 export function openGrimoireModal(rules, armyLores, highlightLoreName = '') {

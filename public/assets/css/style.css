@@ -1926,3 +1926,155 @@ body[data-game="w40k"] .edition-card.active {
         left: auto;
     }
 }
+
+/* =========================================================================
+   REVUE DU DESIGN : lisibilité, clavier, en-têtes compacts
+   ========================================================================= */
+:root { --text-dim: #9c8f7c; }
+body[data-game="w40k"] {
+    --text-muted: #a3afbd;
+    --text-dim: #8a98a8;
+}
+
+button, input, select, textarea { font-family: inherit; }
+:is(button, a, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 2px;
+}
+.modal-dialog:focus { outline: none; }
+body.modal-open { overflow: hidden; }
+
+/* Plus aucun texte sous 11 px */
+.edition-pill, .config-group > label, .slot-pill .slot-label,
+.mini-tag, .role-badge, .mini-stats small, .mnav-badge { font-size: 11px; }
+.mini-stats, .mini-stats b { font-size: 12px; }
+.brand-text p, .cat-tab, .stat-table, .magic-item-desc, .roster-entry-summary,
+.panel-header small, .preset-btn, .remaining-badge { font-size: 12px; }
+.mini-stats { font-family: inherit; font-variant-numeric: tabular-nums; }
+.cat-unit-cost, .roster-entry-pts, .big-pts { font-variant-numeric: tabular-nums; }
+
+/* Barre de configuration sur une seule ligne */
+.edition-picker-row .btn { white-space: nowrap; min-height: 31px; }
+.inline-check span { white-space: nowrap; }
+.toggles-row { min-height: 31px; }
+button.status-badge { cursor: pointer; }
+button.status-badge:hover { filter: brightness(1.2); }
+
+/* Nom d'unité : vrai bouton, donc accessible au clavier */
+.entry-open {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.empty-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+.game-switch-btn { display: inline-flex; align-items: center; justify-content: center; }
+body[data-game="w40k"] .toast:not(.error) { background: var(--bg-elevated); }
+.toast { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.toast-action {
+    border: 0;
+    background: none;
+    color: var(--gold-bright);
+    font-size: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+    pointer-events: auto;
+    padding: 4px;
+}
+
+#accountUsernameLabel { max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+.config-bar select { text-overflow: ellipsis; }
+.cat-tab { padding: 4px 7px; }
+
+@media (min-width: 1000px) {
+    .topbar { flex-wrap: nowrap; }
+    .topbar-actions { flex-wrap: nowrap; }
+    .topbar .btn, .config-bar .btn { white-space: nowrap; }
+}
+@media (max-width: 1600px) and (min-width: 861px) {
+    body[data-game] .edition-pill { display: none; }
+    #armySelect { min-width: 0; width: 215px; }
+    #editionSelect { min-width: 0; width: 205px; }
+    #modeSelect { width: 175px; }
+    #rosterNameInput { min-width: 0; width: 150px; }
+}
+@media (max-width: 1400px) and (min-width: 861px) {
+    body[data-game] .brand-text { display: none; }
+    .brand { flex-shrink: 0; }
+    .topbar .btn { padding-inline: 10px; }
+    #accountUsernameLabel { max-width: 80px; }
+}
+@media (max-width: 1200px) and (min-width: 861px) {
+    .topbar-actions .btn-label { display: none; }
+    .topbar .btn { padding: 7px 8px; }
+    .game-switch-btn { padding: 5px 8px; }
+}
+
+/* Petits portables et tablettes en paysage : les trois panneaux restent visibles */
+@media (max-width: 1200px) and (min-width: 1000px) {
+    .app-shell { height: 100vh; overflow: hidden; }
+    .workspace { grid-template-columns: 264px minmax(0, 1fr) 320px; overflow: hidden; }
+    .catalog-list, .roster-sections { max-height: none; }
+    .editor-panel { grid-column: auto; min-height: 0; }
+    .editor-body { padding: 10px; }
+    .editor-block { padding: 10px; }
+    .stat-table th, .stat-table td { padding: 3px 2px; }
+    .stat-table td:first-child, .stat-table th:first-child { min-width: 66px; }
+    .roster-header-stats #rosterHeaderStats { display: none; }
+}
+
+@media (max-width: 860px) {
+    /* overflow hidden empêchait la barre du haut de rester collée */
+    html, body { overflow-x: clip; }
+    .topbar { position: relative; }
+    .mobile-summary-bar { position: sticky; top: 0; z-index: 55; }
+    .mobile-config-toggle { min-height: 44px; font-size: 14px; }
+
+    /* Le total est déjà dans la barre collante */
+    .org-points-numbers { display: none; }
+    .org-ribbon { flex-wrap: wrap; align-items: center; }
+    .org-status { order: 2; width: auto; }
+    .org-slots { order: 3; width: auto; flex: 1 1 0; min-width: 0; }
+    .workspace > .panel { min-height: calc(100vh - 290px); }
+    .roster-header-stats #rosterHeaderStats { display: none; }
+    .panel-header .btn-sm { white-space: nowrap; }
+
+    /* Cibles tactiles et zoom automatique d'iOS (sous 16 px) */
+    .topbar-actions .btn, .topbar-actions .nav-dropdown-toggle { min-height: 44px; min-width: 44px; justify-content: center; }
+    #accountUsernameLabel { display: none; }
+    .game-switch-btn, .cat-tab, .preset-btn, .btn-add-unit, .mobile-drawer-grid .btn,
+    .panel-header .btn, .status-badge, .modal-body .btn { min-height: 40px; }
+    .btn-icon { width: 40px; height: 40px; }
+    .opt-row { min-height: 44px; }
+    .stat-table th, .stat-table td { padding: 4px 2px; }
+    .stat-table td:first-child, .stat-table th:first-child { min-width: 66px; }
+    .opt-row input, .inline-check input { width: 20px; height: 20px; }
+    .size-controls .btn { min-width: 44px; min-height: 44px; justify-content: center; }
+    #armySelect, #editionSelect, #rosterNameInput, #modeSelect, #pointsLimitInput,
+    .config-bar select, .catalog-controls input[type="search"], .notes-box textarea,
+    .editor-body :is(input[type="text"], input[type="number"], select),
+    .modal-body :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+        font-size: 16px !important;
+        min-height: 44px;
+    }
+
+    /* Fiche d'unité : nom et points d'abord, boutons sur leur propre ligne */
+    .roster-entry-top { display: contents; }
+    .roster-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+    .roster-entry-title { flex: 1 1 100%; font-size: 15px; }
+    .entry-open { min-height: 32px; }
+    .roster-entry-summary { flex: 1 1 100%; margin: 0; order: 1; font-size: 13px; }
+    .roster-entry-right { order: 2; width: 100%; }
+    .roster-entry-right .btn-icon { width: 40px; height: 40px; font-size: 15px; }
+    .roster-entry-pts { margin-right: auto; font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
