@@ -938,6 +938,639 @@
             }
         },
         {
+            "id": "nec_lychguard",
+            "name": "Factionnaires",
+            "name_en": "Lychguard",
+            "slot": "elites",
+            "slot_weights": {
+                "elites": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 40,
+            "min_size": 5,
+            "max_size": 10,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Factionnaire",
+                    "M": "6\"",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "5",
+                    "E": "5",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "2",
+                    "Cd": "10",
+                    "Svg": "3+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "5\"",
+                    "E_v10": "5",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "",
+                    "PV_v10": "2",
+                    "Cd_v10": "7+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Gardes du Corps",
+                    "description": "Escorte d'élite des nobles Nécrons, spécialisée dans la mêlée."
+                }
+            ],
+            "default_equipment": [
+                "Fauchard"
+            ],
+            "option_groups": [
+                {
+                    "name": "Arme (toute l'unité)",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "nec_lych_shield",
+                            "name": "Épée hyperphase et bouclier de dispersion (4+ Inv.)",
+                            "name_en": "Épée hyperphase et bouclier de dispersion (4+ Inv.)",
+                            "cost": 0,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0,
+                            "cost_v10": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 5,
+                    "cost": 85
+                },
+                {
+                    "models": 10,
+                    "cost": 170
+                }
+            ],
+            "classic": {
+                "name": "Factionnaires",
+                "slot": "elites",
+                "slot_weights": {
+                    "elites": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 5,
+                "max_size": 10,
+                "variable_size": true,
+                "profiles": [
+                    {
+                        "name": "Factionnaires",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "4",
+                        "F": "5",
+                        "E": "5",
+                        "PV": "1",
+                        "I": "2",
+                        "A": "2",
+                        "Cd": "10",
+                        "Svg": "3+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "5\"",
+                        "E_v10": "5",
+                        "Svg_v10": "3+",
+                        "Inv_v10": "",
+                        "PV_v10": "2",
+                        "Cd_v10": "7+",
+                        "CO_v10": "1"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Protocoles de Réanimation",
+                        "description": "Une figurine retirée comme perte se relève sur 5+ à la fin de la phase."
+                    }
+                ],
+                "default_equipment": [
+                    "Fauchard"
+                ],
+                "option_groups": [
+                    {
+                        "name": "Arme (toute l'unité)",
+                        "max": 1,
+                        "options": [
+                            {
+                                "id": "nec_lych_shield",
+                                "name": "Épée hyperphase et bouclier de dispersion (4+ Inv.)",
+                                "name_en": "Épée hyperphase et bouclier de dispersion (4+ Inv.)",
+                                "cost": 0,
+                                "cost_per_model": 5,
+                                "included": false,
+                                "casting_dice": 0,
+                                "dispel_dice": 0,
+                                "profiles": [],
+                                "banner_allowance": 0
+                            }
+                        ]
+                    }
+                ],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
+        },
+        {
+            "id": "nec_deathmarks",
+            "name": "Deathmarks",
+            "name_en": "Deathmarks",
+            "slot": "elites",
+            "slot_weights": {
+                "elites": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 19,
+            "min_size": 5,
+            "max_size": 10,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Deathmark",
+                    "M": "6\"",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "1",
+                    "Cd": "10",
+                    "Svg": "3+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "5\"",
+                    "E_v10": "5",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "",
+                    "PV_v10": "1",
+                    "Cd_v10": "7+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Tireurs d'Élite",
+                    "description": "Tireurs embusqués qui arrivent en Frappe en Profondeur."
+                }
+            ],
+            "default_equipment": [
+                "Désintégrateur synaptique"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 5,
+                    "cost": 60
+                },
+                {
+                    "models": 10,
+                    "cost": 120
+                }
+            ],
+            "classic": {
+                "name": "Deathmarks",
+                "slot": "elites",
+                "slot_weights": {
+                    "elites": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 5,
+                "max_size": 10,
+                "variable_size": true,
+                "profiles": [
+                    {
+                        "name": "Deathmarks",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "4",
+                        "F": "4",
+                        "E": "4",
+                        "PV": "1",
+                        "I": "2",
+                        "A": "1",
+                        "Cd": "10",
+                        "Svg": "3+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "5\"",
+                        "E_v10": "5",
+                        "Svg_v10": "3+",
+                        "Inv_v10": "",
+                        "PV_v10": "1",
+                        "Cd_v10": "7+",
+                        "CO_v10": "1"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Protocoles de Réanimation",
+                        "description": "Une figurine retirée comme perte se relève sur 5+ à la fin de la phase."
+                    },
+                    {
+                        "name": "Frappe en Profondeur",
+                        "description": "L'unité peut arriver de la réserve par téléportation ou par les airs."
+                    }
+                ],
+                "default_equipment": [
+                    "Désintégrateur synaptique"
+                ],
+                "option_groups": [],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
+        },
+        {
+            "id": "nec_flayed_ones",
+            "name": "Dépeceurs",
+            "name_en": "Flayed Ones",
+            "slot": "elites",
+            "slot_weights": {
+                "elites": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": false,
+            "is_chariot": false,
+            "base_cost": 0,
+            "model_cost": 13,
+            "min_size": 5,
+            "max_size": 10,
+            "variable_size": true,
+            "profiles": [
+                {
+                    "name": "Dépeceur",
+                    "M": "6\"",
+                    "CC": "4",
+                    "CT": "1",
+                    "F": "4",
+                    "E": "4",
+                    "PV": "1",
+                    "I": "2",
+                    "A": "3",
+                    "Cd": "10",
+                    "Svg": "4+",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "5\"",
+                    "E_v10": "4",
+                    "Svg_v10": "4+",
+                    "Inv_v10": "",
+                    "PV_v10": "1",
+                    "Cd_v10": "7+",
+                    "CO_v10": "1"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Chasseurs de Chair",
+                    "description": "Infanterie de mêlée sans arme de tir, déployée au plus près de l'ennemi."
+                }
+            ],
+            "default_equipment": [
+                "Griffes de dépeceur"
+            ],
+            "option_groups": [],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 5,
+                    "cost": 60
+                },
+                {
+                    "models": 10,
+                    "cost": 120
+                }
+            ],
+            "classic": {
+                "name": "Dépeceurs",
+                "slot": "elites",
+                "slot_weights": {
+                    "elites": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 5,
+                "max_size": 20,
+                "variable_size": true,
+                "profiles": [
+                    {
+                        "name": "Dépeceurs",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "1",
+                        "F": "4",
+                        "E": "4",
+                        "PV": "1",
+                        "I": "2",
+                        "A": "3",
+                        "Cd": "10",
+                        "Svg": "4+",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "5\"",
+                        "E_v10": "4",
+                        "Svg_v10": "4+",
+                        "Inv_v10": "",
+                        "PV_v10": "1",
+                        "Cd_v10": "7+",
+                        "CO_v10": "1"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Protocoles de Réanimation",
+                        "description": "Une figurine retirée comme perte se relève sur 5+ à la fin de la phase."
+                    },
+                    {
+                        "name": "Frappe en Profondeur",
+                        "description": "L'unité peut arriver de la réserve par téléportation ou par les airs."
+                    }
+                ],
+                "default_equipment": [
+                    "Griffes de dépeceur"
+                ],
+                "option_groups": [],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
+        },
+        {
+            "id": "nec_triarch_stalker",
+            "name": "Rôdeur du Triarcat",
+            "name_en": "Triarch Stalker",
+            "slot": "elites",
+            "slot_weights": {
+                "elites": 1
+            },
+            "is_special_character": false,
+            "is_epic_hero": false,
+            "is_battleline": false,
+            "is_dedicated_transport": false,
+            "chaos_faction": null,
+            "counts_toward_core": false,
+            "max_per_army": null,
+            "is_war_machine": true,
+            "is_chariot": false,
+            "base_cost": 150,
+            "model_cost": 0,
+            "min_size": 1,
+            "max_size": 1,
+            "variable_size": false,
+            "profiles": [
+                {
+                    "name": "Rôdeur du Triarcat",
+                    "M": "6\"",
+                    "CC": "4",
+                    "CT": "4",
+                    "F": "7",
+                    "E": "-",
+                    "PV": "-",
+                    "I": "2",
+                    "A": "3",
+                    "Cd": "-",
+                    "Svg": "",
+                    "Inv": "",
+                    "PU": "1",
+                    "M_v10": "8\"",
+                    "E_v10": "8",
+                    "Svg_v10": "3+",
+                    "Inv_v10": "4+",
+                    "PV_v10": "12",
+                    "Cd_v10": "7+",
+                    "CO_v10": "4"
+                }
+            ],
+            "rules": [
+                {
+                    "name": "Relais de Ciblage",
+                    "description": "Désigne une cible pour aider le tir des unités Nécrons proches."
+                }
+            ],
+            "default_equipment": [
+                "Rayon thermique",
+                "Membres antérieurs"
+            ],
+            "option_groups": [
+                {
+                    "name": "Remplacer le rayon thermique",
+                    "max": 1,
+                    "options": [
+                        {
+                            "id": "nec_stalker_shredder",
+                            "name": "Broyeur à particules",
+                            "name_en": "Broyeur à particules",
+                            "cost": 0,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0,
+                            "cost_v10": 0
+                        },
+                        {
+                            "id": "nec_stalker_gauss",
+                            "name": "Canon gauss lourd jumelé",
+                            "name_en": "Canon gauss lourd jumelé",
+                            "cost": 0,
+                            "cost_per_model": 0,
+                            "included": false,
+                            "casting_dice": 0,
+                            "dispel_dice": 0,
+                            "profiles": [],
+                            "banner_allowance": 0,
+                            "cost_v10": 0
+                        }
+                    ]
+                }
+            ],
+            "command_group": [],
+            "mounts": [],
+            "magic": {
+                "is_wizard": false,
+                "base_level": 0,
+                "max_level": 0,
+                "level_upgrade_cost": 25,
+                "base_casting_dice": 0,
+                "base_dispel_dice": 0
+            },
+            "can_be_general": false,
+            "can_be_bsb": false,
+            "bsb_cost": 0,
+            "magic_allowance": 0,
+            "allowed_magic_categories": [],
+            "unit_banner_allowance": 0,
+            "points_v10": [
+                {
+                    "models": 1,
+                    "cost": 110
+                }
+            ],
+            "classic": {
+                "name": "Rôdeur du Triarcat",
+                "slot": "elites",
+                "slot_weights": {
+                    "elites": 1
+                },
+                "counts_toward_core": false,
+                "min_size": 1,
+                "max_size": 1,
+                "variable_size": false,
+                "profiles": [
+                    {
+                        "name": "Rôdeur du Triarcat (Bl. 11/11/11)",
+                        "M": "6\"",
+                        "CC": "4",
+                        "CT": "4",
+                        "F": "7",
+                        "E": "-",
+                        "PV": "-",
+                        "I": "2",
+                        "A": "3",
+                        "Cd": "-",
+                        "Svg": "",
+                        "Inv": "",
+                        "PU": "1",
+                        "M_v10": "8\"",
+                        "E_v10": "8",
+                        "Svg_v10": "3+",
+                        "Inv_v10": "4+",
+                        "PV_v10": "12",
+                        "Cd_v10": "7+",
+                        "CO_v10": "4"
+                    }
+                ],
+                "rules": [
+                    {
+                        "name": "Bouclier Quantique",
+                        "description": "Blindage 13 à l'avant et sur les flancs jusqu'au premier tir qui le pénètre."
+                    }
+                ],
+                "default_equipment": [
+                    "Rayon thermique"
+                ],
+                "option_groups": [],
+                "command_group": [],
+                "magic": {
+                    "is_wizard": false,
+                    "base_level": 0,
+                    "max_level": 0,
+                    "level_upgrade_cost": 0,
+                    "base_casting_dice": 0,
+                    "base_dispel_dice": 0
+                },
+                "magic_allowance": 0,
+                "allowed_magic_categories": []
+            }
+        },
+        {
             "id": "nec_wraiths",
             "name": "Spectres Canopteks",
             "name_en": "Canoptek Wraiths",
