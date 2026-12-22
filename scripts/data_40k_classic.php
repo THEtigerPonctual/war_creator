@@ -312,6 +312,26 @@ return [
         'name' => 'Immortels Nécrons', 'model' => 17, 'size' => [5, 10], 'profile' => ['4', '4', '4', '4', '1', '2', '1', '10', '3+', ''],
         'equipment' => ['Éclateur à gauss ou carabine tesla'], 'rules' => [$protocols],
     ],
+    'nec_lychguard' => [
+        'name' => 'Factionnaires', 'model' => 40, 'size' => [5, 10], 'profile' => ['4', '4', '5', '5', '1', '2', '2', '10', '3+', ''],
+        'equipment' => ['Fauchard'],
+        'options' => [$g("Arme (toute l'unité)", 1, [$o('nec_lych_shield', 'Épée hyperphase et bouclier de dispersion (4+ Inv.)', 0, 5)])],
+        'rules' => [$protocols],
+    ],
+    'nec_deathmarks' => [
+        'name' => 'Deathmarks', 'model' => 19, 'size' => [5, 10], 'profile' => ['4', '4', '4', '4', '1', '2', '1', '10', '3+', ''],
+        'equipment' => ['Désintégrateur synaptique'], 'rules' => [$protocols, $deepStrike],
+    ],
+    'nec_flayed_ones' => [
+        'name' => 'Dépeceurs', 'model' => 13, 'size' => [5, 20], 'profile' => ['4', '1', '4', '4', '1', '2', '3', '10', '4+', ''],
+        'equipment' => ['Griffes de dépeceur'], 'rules' => [$protocols, $deepStrike],
+    ],
+    // Le prix des armes de remplacement en V5 n'a pas été retrouvé : elles ne sont pas proposées
+    'nec_triarch_stalker' => [
+        'name' => 'Rôdeur du Triarcat', 'armour' => '11/11/11', 'move' => '6"', 'base' => 150, 'profile' => ['4', '4', '7', '-', '-', '2', '3', '-', '', ''],
+        'equipment' => ['Rayon thermique'],
+        'rules' => [$r('Bouclier Quantique', "Blindage 13 à l'avant et sur les flancs jusqu'au premier tir qui le pénètre.")],
+    ],
     'nec_wraiths' => [
         'name' => 'Spectres Canopteks', 'move' => '12"', 'model' => 35, 'size' => [1, 6], 'profile' => ['4', '4', '6', '4', '2', '2', '3', '10', '3+', '3+'],
         'equipment' => ['Griffes spectrales', 'Déphaseur (3+ Inv.)'],

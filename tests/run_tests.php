@@ -1796,12 +1796,9 @@ foreach ($allEditions as $edition) {
     );
     $invalid = [];
     foreach ($repoSql->getArmiesIndex($edition['game_system']) as $meta) {
-        $slotsOwned = array_column($repoSql->getArmy($meta['id'])['units'], 'slot');
         foreach ($edition['modes'] as $m) {
-            // Les Nécrons du catalogue n'ont pas d'Élite : Brigade et Avant-garde leur sont impossibles
-            $impossible = ($edition['mode_rules'][$m['id']]['min_elites'] ?? 0) > 0 && !in_array('elites', $slotsOwned, true);
             // La Patrouille Frontalière garde ses propres règles, testées plus haut
-            if ($impossible || $m['id'] === 'border_patrol') {
+            if ($m['id'] === 'border_patrol') {
                 continue;
             }
             $pts = ['brigade' => 3000, 'double_foc' => 3000, 'incursion' => 1000][$m['id']] ?? 2000;
@@ -1881,6 +1878,8 @@ $editionCosts = [
     ['w40k_tau_empire', 'w40k_v9', 'tau_strike', 10, [], 80], ['w40k_necrons', 'w40k_v7', 'nec_warriors', 10, [], 130],
     ['w40k_necrons', 'w40k_v11', 'nec_warriors', 11, [], 180], ['skaven', 'wfb_v8', 'skaven_clanrats', 45, [], 180],
     ['empire', 'wfb_v8', 'empire_halberdiers', 20, [], 120],
+    ['w40k_necrons', 'w40k_v5', 'nec_lychguard', 5, ['nec_lych_shield'], 225], ['w40k_necrons', 'w40k_v8', 'nec_lychguard', 5, ['nec_lych_shield'], 130],
+    ['w40k_necrons', 'w40k_v9', 'nec_triarch_stalker', 1, ['nec_stalker_gauss'], 125], ['w40k_necrons', 'w40k_v11', 'nec_flayed_ones', 10, [], 100],
 ];
 $editionCostErrors = [];
 foreach ($editionCosts as [$armyId, $edId, $unitId, $size, $options, $expected]) {
