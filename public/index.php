@@ -3,11 +3,13 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/src/Config.php';
 require_once dirname(__DIR__) . '/src/Database.php';
 require_once dirname(__DIR__) . '/src/Http.php';
+require_once dirname(__DIR__) . '/src/LegalInfo.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
 
 use WarCreator\Config;
 use WarCreator\Database;
 use WarCreator\Http;
+use WarCreator\LegalInfo;
 use WarCreator\Repository;
 
 Http::sendPageHeaders();
@@ -395,6 +397,8 @@ $editions = $repo->getEditions('wfb');
         </div>
     </div>
 </div>
+
+<?= LegalInfo::footer() ?>
 
 <!-- MODAL BACKDROP -->
 <div class="modal-backdrop hidden" id="modalBackdrop">

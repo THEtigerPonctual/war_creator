@@ -412,6 +412,7 @@ class Database
             // Migrations non-destructives pour bases existantes
             $this->ensureColumnMysql($pdo, 'users', 'preferred_game', "VARCHAR(16) NOT NULL DEFAULT 'wfb'");
             $this->ensureColumnMysql($pdo, 'users', 'preferred_edition', "VARCHAR(32) NOT NULL DEFAULT 'wfb_v6'");
+            $this->ensureColumnMysql($pdo, 'users', 'inactivity_notice_at', "DATETIME NULL DEFAULT NULL");
             $this->ensureColumnMysql($pdo, 'rosters', 'game_system', "VARCHAR(16) NOT NULL DEFAULT 'wfb'");
             $this->ensureColumnMysql($pdo, 'rosters', 'edition_id', "VARCHAR(32) NOT NULL DEFAULT 'wfb_v6'");
             $this->ensureColumnMysql($pdo, 'rosters', 'custom_rules_json', "TEXT NULL DEFAULT NULL");
@@ -705,6 +706,7 @@ class Database
             // Migrations non-destructives pour SQLite existant
             $this->ensureColumnSqlite($pdo, 'users', 'preferred_game', "TEXT NOT NULL DEFAULT 'wfb'");
             $this->ensureColumnSqlite($pdo, 'users', 'preferred_edition', "TEXT NOT NULL DEFAULT 'wfb_v6'");
+            $this->ensureColumnSqlite($pdo, 'users', 'inactivity_notice_at', "TEXT NULL");
             $this->ensureColumnSqlite($pdo, 'rosters', 'game_system', "TEXT NOT NULL DEFAULT 'wfb'");
             $this->ensureColumnSqlite($pdo, 'rosters', 'edition_id', "TEXT NOT NULL DEFAULT 'wfb_v6'");
             $this->ensureColumnSqlite($pdo, 'rosters', 'custom_rules_json', "TEXT NULL");

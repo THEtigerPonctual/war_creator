@@ -178,10 +178,6 @@ class Auth
             throw new RuntimeException("Veuillez renseigner votre identifiant et votre mot de passe.", 400);
         }
 
-        // Plafond par compte visé, en plus du plafond par adresse IP
-        $account = hash('sha256', 'war_creator_acct|' . mb_strtolower($ident, 'UTF-8'));
-        $this->checkRateLimit('login_account', 50, 3600, $account);
-
         $pdo = $this->db->pdo();
         $stmt = $pdo->prepare('
             SELECT id, username, email, password_hash, role, created_at, updated_at, last_login_at
@@ -191,6 +187,10 @@ class Auth
         ');
         $stmt->execute([$ident, $ident]);
         $row = $stmt->fetch();
+
+        // Plafond par compte visé (pseudo et e-mail confondus), en plus du plafond par adresse IP
+        $account = hash('sha256', 'war_creator_acct|' . ($row ? 'id:' . $row['id'] : mb_strtolower($ident, 'UTF-8')));
+        $this->checkRateLimit('login_account', 10, 3600, $account);
 
         // Même durée de calcul que le compte existe ou non
         $valid = $row ? password_verify($password, (string)$row['password_hash']) : (password_hash($password, PASSWORD_DEFAULT) === '');
@@ -315,8 +315,7 @@ class Auth
             throw new RuntimeException("Mot de passe incorrect. Suppression annulée.", 400);
         }
 
-        $del = $pdo->prepare('DELETE FROM users WHERE id = ?');
-        $del->execute([$userId]);
+        (new AccountData($this->db))->delete($userId);
         $this->logout();
     }
 
@@ -350,6 +349,12 @@ class Auth
         }
         if ($len > 128) {
             throw new RuntimeException("Le mot de passe ne doit pas dépasser 128 caractères.", 400);
+        }
+        // Exemple de la CNIL pour un accès limité en nombre d'essais : 8 caractères de 3 types différents
+        $types = preg_match('/\p{Ll}/u', $password) + preg_match('/\p{Lu}/u', $password)
+            + preg_match('/\d/', $password) + preg_match('/[^\p{L}\d]/u', $password);
+        if ($types < 3) {
+            throw new RuntimeException("Le mot de passe doit mélanger au moins 3 de ces types : minuscule, majuscule, chiffre, caractère spécial.", 400);
         }
     }
 

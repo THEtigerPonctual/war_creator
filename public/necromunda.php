@@ -1,8 +1,10 @@
 <?php
 declare(strict_types=1);
 require_once dirname(__DIR__) . '/src/Http.php';
+require_once dirname(__DIR__) . '/src/LegalInfo.php';
 
 use WarCreator\Http;
+use WarCreator\LegalInfo;
 
 Http::sendPageHeaders();
 $version = '8.4';
@@ -49,6 +51,8 @@ $version = '8.4';
 <main id="necroApp" class="necro-main" aria-live="polite">
     <p class="necro-loading">Chargement…</p>
 </main>
+
+<?= LegalInfo::footer() ?>
 
 <div class="modal-backdrop hidden" id="modalBackdrop">
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">

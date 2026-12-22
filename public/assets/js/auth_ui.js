@@ -45,12 +45,15 @@ export function openAuthModal({
             </div>
             <div class="auth-field">
                 <label for="regPassword">Mot de passe</label>
-                <input type="password" id="regPassword" autocomplete="new-password" minlength="8" placeholder="8 caractères minimum" required>
+                <input type="password" id="regPassword" autocomplete="new-password" minlength="8" aria-describedby="regPasswordHelp" required>
+                <small id="regPasswordHelp">8 caractères minimum, avec 3 types parmi : minuscule, majuscule, chiffre, caractère spécial.</small>
             </div>
             <div class="auth-field">
                 <label for="regPasswordConfirm">Confirmer le mot de passe</label>
                 <input type="password" id="regPasswordConfirm" autocomplete="new-password" minlength="8" placeholder="Répétez le mot de passe" required>
             </div>
+            <label class="auth-check"><input type="checkbox" id="regAge" required> <span>J'ai 15 ans ou plus.</span></label>
+            <p class="auth-privacy">Ces informations servent à TheTIger, éditeur du site, à gérer votre compte. Tous les champs sont obligatoires. Vous pouvez consulter, corriger ou supprimer vos données à tout moment. <a href="confidentialite.php" target="_blank" rel="noopener">En savoir plus sur vos données et vos droits</a></p>
             <div class="auth-actions">
                 <button type="submit" class="btn btn-gold" id="btnSubmitRegister">Créer mon compte</button>
             </div>
@@ -133,11 +136,16 @@ export function openAuthModal({
             return;
         }
 
+        if (!document.getElementById('regAge')?.checked) {
+            showErr('Il faut avoir 15 ans ou plus pour créer un compte.');
+            return;
+        }
+
         const btn = document.getElementById('btnSubmitRegister');
         btn.disabled = true;
         btn.textContent = 'Création du compte...';
         try {
-            await onRegister({ username, email, password });
+            await onRegister({ username, email, password, age_confirmed: true });
             closeModal();
         } catch (err) {
             showErr(err.message || "Échec de l'inscription.");
@@ -198,7 +206,7 @@ export function openAccountModal(user, { onUpdateProfile, onChangePassword, onDe
                     <input type="password" id="curPassword" autocomplete="current-password" required>
                 </div>
                 <div class="auth-field">
-                    <label for="newPassword">Nouveau mot de passe (8 caractères min.)</label>
+                    <label for="newPassword">Nouveau mot de passe (8 caractères, 3 types parmi minuscule, majuscule, chiffre, spécial)</label>
                     <input type="password" id="newPassword" autocomplete="new-password" minlength="8" required>
                 </div>
                 <div class="auth-field">
@@ -211,10 +219,16 @@ export function openAccountModal(user, { onUpdateProfile, onChangePassword, onDe
             </form>
         </div>
 
+        <div class="account-section">
+            <h4>Mes données</h4>
+            <p class="auth-privacy">Un fichier avec votre profil, vos listes, vos gangs, vos campagnes et votre journal. <a href="confidentialite.php" target="_blank" rel="noopener">Confidentialité</a></p>
+            <div class="auth-actions"><a class="btn btn-primary" href="api.php?action=auth_export" download>Télécharger mes données</a></div>
+        </div>
+
         <div class="account-section danger-zone">
             <h4>Zone de danger</h4>
             <p style="font-size:12px;color:var(--text-muted);margin:0 0 8px;">
-                La suppression de votre compte efface définitivement votre profil ainsi que toutes vos listes d'armée sauvegardées.
+                La suppression de votre compte efface définitivement votre profil, vos listes, vos gangs et votre journal de parties. Une campagne que vous arbitrez passe à un autre participant ; s'il n'y en a pas, elle est effacée aussi.
             </p>
             <form id="formDeleteAccount" class="auth-form" novalidate>
                 <div class="auth-field">
@@ -300,7 +314,7 @@ export function openAccountModal(user, { onUpdateProfile, onChangePassword, onDe
             showErr('Saisissez votre mot de passe pour confirmer la suppression.');
             return;
         }
-        if (!confirm('Êtes-vous sûr de vouloir supprimer définitivement votre compte et toutes vos listes sauvegardées ?')) {
+        if (!confirm('Êtes-vous sûr de vouloir supprimer définitivement votre compte et tout son contenu ?')) {
             return;
         }
         const btn = document.getElementById('btnDeleteAccount');

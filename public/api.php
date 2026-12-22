@@ -28,6 +28,8 @@ register_shutdown_function(static function (): void {
 require_once dirname(__DIR__) . '/src/Config.php';
 require_once dirname(__DIR__) . '/src/Database.php';
 require_once dirname(__DIR__) . '/src/Auth.php';
+require_once dirname(__DIR__) . '/src/AccountData.php';
+require_once dirname(__DIR__) . '/src/LegalInfo.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
 require_once dirname(__DIR__) . '/src/CostCalculator.php';
 require_once dirname(__DIR__) . '/src/V6Validator.php';
@@ -53,6 +55,8 @@ require_once dirname(__DIR__) . '/src/GameJournal.php';
 use WarCreator\Config;
 use WarCreator\Database;
 use WarCreator\Auth;
+use WarCreator\AccountData;
+use WarCreator\LegalInfo;
 use WarCreator\Repository;
 use WarCreator\CostCalculator;
 use WarCreator\V6Validator;
@@ -222,6 +226,9 @@ try {
         case 'auth_register':
             $requirePostAndCsrf();
             $payload = $readBody();
+            if (empty($payload['age_confirmed'])) {
+                throw new \RuntimeException('Il faut avoir ' . LegalInfo::MIN_AGE . ' ans ou plus pour créer un compte.', 400);
+            }
             $user = $auth->register(
                 (string)($payload['username'] ?? ''),
                 (string)($payload['email'] ?? ''),
@@ -282,6 +289,11 @@ try {
             $respond([
                 'ok' => true,
             ]);
+
+        case 'auth_export':
+            $user = $auth->requireUser();
+            header('Content-Disposition: attachment; filename="war-creator-mes-donnees.json"');
+            $respond((new AccountData($db))->export($user['id']));
 
         case 'auth_delete_account':
             $requirePostAndCsrf();

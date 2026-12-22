@@ -388,8 +388,8 @@ function openAuthFlow(initialTab = 'login', reasonMessage = '', afterAuthCallbac
             showToast(`Bienvenue, ${state.user.username} !`);
             if (afterAuthCallback) await afterAuthCallback();
         },
-        onRegister: async ({ username, email, password }) => {
-            const res = await apiPost('auth_register', { username, email, password });
+        onRegister: async (account) => {
+            const res = await apiPost('auth_register', account);
             state.user = res.user;
             state.csrfToken = res.csrf_token || state.csrfToken;
             state.savedRosters = res.rosters || [];
@@ -436,7 +436,7 @@ function openAccountSettingsFlow() {
             state.savedRosters = [];
             state.roster.id = null;
             renderAccountBar();
-            showToast('Votre compte et vos listes ont été supprimés.');
+            showToast('Votre compte et son contenu ont été supprimés.');
         },
         onLogout: logoutUser
     });
