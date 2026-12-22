@@ -105,6 +105,8 @@ Dans votre dépôt GitHub (**Settings > Secrets and variables > Actions > Secret
 
 À chaque `git push` sur `main`, le workflow GitHub Actions exécute les tests PHP, déploie les fichiers sur alwaysdata, met à jour `.env` (permissions `600`), applique automatiquement les tables SQL (`scripts/migrate.php`) et vérifie `/api.php?action=health`.
 
+> **Passage de SQLite à MySQL** : si le site tournait déjà sans `.env`, ses comptes et ses listes sont dans `storage/war_creator.sqlite`. Au premier déploiement avec MySQL, `scripts/migrate.php` les copie automatiquement dans la base MySQL si elle ne contient encore aucun compte. Le fichier SQLite reste intact.
+
 ### 4. Vérifier que le site est bien connecté à alwaysdata
 Ouvrez dans votre navigateur :
 ```
