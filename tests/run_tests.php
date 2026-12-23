@@ -2049,6 +2049,43 @@ $orphan = $journal->listForUser($uB['id'])[0];
 assertTrue($orphan['roster_id'] === null && $orphan['roster_name'] === 'Ma liste', "Journal : la partie survit à la suppression de la liste");
 
 // =========================================================================
+// COLLECTION ET PEINTURE
+// =========================================================================
+require_once dirname(__DIR__) . '/src/Collection.php';
+$collectionRepo = new Repository();
+$collection = new \WarCreator\Collection($dbOnline, $authA, $collectionRepo, new CostCalculator($collectionRepo));
+$owner = $uB['id'];
+$collection->save($owner, [
+    ['unit_id' => 'dwarfs_2001_warriors', 'army_id' => 'dwarfs_2001', 'to_build' => 5, 'to_paint' => '10', 'painted' => 15],
+    ['unit_id' => 'dogs_of_war_cannon', 'army_id' => 'dogs_of_war', 'painted' => 1],
+]);
+$warriors2006 = ['army_id' => 'dwarfs_2006', 'edition_id' => 'wfb_v6', 'entries' => [
+    ['unit_id' => 'dwarfs_2006_dwarf_warriors', 'size' => 20], ['unit_id' => 'dwarfs_2006_dwarf_warriors', 'size' => 20],
+    ['unit_id' => 'dwarfs_2006_cannon', 'size' => 1],
+]];
+$checked = $collection->check($owner, $warriors2006);
+assertTrue(
+    count($checked['units']) === 2 && $checked['units'][0]['needed'] === 40 && $checked['units'][0]['owned'] === 30 && $checked['units'][0]['missing'] === 10
+        && $checked['units'][0]['painted'] === 15 && $checked['missing'] === 11,
+    "Collection : deux régiments s'additionnent, les Guerriers Nains servent aux deux livres, un canon mercenaire n'est pas un canon nain"
+);
+$mercRoster = ['army_id' => 'empire', 'edition_id' => 'wfb_v6', 'entries' => [['unit_id' => 'merc__dogs_of_war_cannon']]];
+$mercCheck = $collection->check($owner, $mercRoster);
+assertTrue($mercCheck['missing'] === 0 && $mercCheck['units'][0]['unit_id'] === 'dogs_of_war_cannon', "Collection : un mercenaire recruté par une autre armée est reconnu");
+assertTrue($collection->check(9001, $mercRoster)['missing'] === 1 && $collection->listForUser(9001) === [], "Collection : propre à chaque compte");
+$collection->save($owner, [['unit_id' => 'dogs_of_war_cannon', 'army_id' => 'dogs_of_war', 'to_build' => -3]]);
+assertTrue(array_column($collection->listForUser($owner), 'unit_id') === ['dwarfs_2001_warriors'], "Collection : une unité à zéro disparaît");
+$failsBefore = $collection->listForUser($owner);
+assertTrue(
+    $journalRefuses(fn() => $collection->save($owner, [['unit_id' => 'dwarfs_2001_warriors', 'army_id' => 'dwarfs_2001', 'painted' => 1], ['unit_id' => 'inconnue', 'army_id' => 'empire', 'painted' => 1]])) === 400
+        && $journalRefuses(fn() => $collection->save($owner, [['unit_id' => 'x', 'army_id' => '../empire', 'painted' => 1]])) === 400
+        && $journalRefuses(fn() => $collection->save($owner, 'x')) === 400 && $collection->listForUser($owner) === $failsBefore,
+    "Collection : une unité inconnue est refusée sans rien enregistrer"
+);
+$keys = static fn(string ...$armies): array => array_map(static fn(string $a): string => \WarCreator\Collection::modelKey($a, 'Spearmen'), $armies);
+assertTrue($keys('empire')[0] === $keys('army_of_middenland')[0] && $keys('empire')[0] !== $keys('high_elves')[0], "Collection : les Lanciers de l'Empire ne sont pas ceux des Hauts Elfes");
+
+// =========================================================================
 // DONNÉES PERSONNELLES
 // =========================================================================
 $weak = static function (string $password) use ($authA): bool {
@@ -2063,7 +2100,7 @@ assertTrue($weak('motdepasse') && $weak('Motdepasse') && $weak('motdepasse1'), "
 
 $accounts = new \WarCreator\AccountData($dbOnline);
 $export = $accounts->export($uB['id']);
-assertTrue($export['compte']['email'] === 'thorgrim@karaz.v6' && count($export['journal']) === 1 && !str_contains((string)json_encode($export), '$2y$'), "Compte : l'export contient le profil et le journal, sans le mot de passe");
+assertTrue($export['compte']['email'] === 'thorgrim@karaz.v6' && count($export['journal']) === 1 && $export['collection'][0]['painted'] === 15 && !str_contains((string)json_encode($export), '$2y$'), "Compte : l'export contient le profil et le journal, sans le mot de passe");
 
 $pdoAcc = $dbOnline->pdo();
 $now = strtotime('2026-12-22 12:00:00 UTC');

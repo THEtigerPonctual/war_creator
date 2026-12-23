@@ -252,6 +252,18 @@ CREATE TABLE IF NOT EXISTS necro17_battles (
     CONSTRAINT fk_necro17_battles_campaign FOREIGN KEY (campaign_id) REFERENCES necro17_campaigns (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS collection_items (
+    user_id INT UNSIGNED NOT NULL,
+    unit_id VARCHAR(160) NOT NULL,
+    army_id VARCHAR(64) NOT NULL,
+    to_build SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    to_paint SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    painted SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (user_id, unit_id),
+    CONSTRAINT fk_collection_items_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS game_logs (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     user_id INT UNSIGNED NOT NULL,
