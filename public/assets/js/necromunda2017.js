@@ -461,8 +461,8 @@ function renderCampaign() {
     const gangName = (id) => c.gangs.find(g => g.id === id)?.name || 'Personne';
     main.innerHTML = `<div class="necro-wrap">
         <div class="necro-head"><h2>${h(c.name)}</h2>
-            <div class="necro-row">${arb ? `<button type="button" class="btn btn-ghost" data-act="edit-campaign">Modifier</button>
-                <button type="button" class="btn" data-act="next-cycle">Passer au cycle ${c.cycle + 1}</button>
+            <div class="necro-row">${arb ? `<button type="button" class="btn btn-ghost" data-act="edit-campaign">Modifier</button>` : ''}
+                ${arb && c.status !== 'finished' ? `<button type="button" class="btn" data-act="next-cycle">Passer au cycle ${c.cycle + 1}</button>
                 <button type="button" class="btn btn-gold" data-act="battle" ${c.gangs.length < 2 ? 'disabled title="Il faut au moins deux gangs"' : ''}>Enregistrer une bataille</button>` : ''}</div></div>
         <p class="necro-muted">${c.status === 'finished' ? 'Campagne terminée' : `Cycle ${c.cycle}`}, ${arb ? 'vous êtes l\'arbitre' : `arbitre : ${h(c.arbitrator)}`}</p>
         ${arb && c.status !== 'finished' ? `<p>Code d'invitation : <span class="necro-code">${h(c.join_code)}</span>

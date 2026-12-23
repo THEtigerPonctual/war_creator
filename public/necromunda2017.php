@@ -10,7 +10,7 @@ use WarCreator\LegalInfo;
 use WarCreator\Seo;
 
 Http::sendPageHeaders();
-$version = '1';
+$version = '2';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
