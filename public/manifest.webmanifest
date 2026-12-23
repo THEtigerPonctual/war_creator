@@ -1,0 +1,23 @@
+{
+    "id": "index.php",
+    "name": "War Creator",
+    "short_name": "War Creator",
+    "description": "Listes d'armée Warhammer Battle et 40K, gangs Necromunda et mode partie, même sans réseau.",
+    "lang": "fr",
+    "start_url": "index.php",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#0f0e0d",
+    "theme_color": "#161310",
+    "categories": ["games", "utilities"],
+    "icons": [
+        { "src": "assets/img/icone-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "assets/img/icone-512.png", "sizes": "512x512", "type": "image/png" },
+        { "src": "assets/img/icone-pleine-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ],
+    "shortcuts": [
+        { "name": "Mode partie", "url": "index.php?ouvrir=partie", "icons": [{ "src": "assets/img/icone-192.png", "sizes": "192x192" }] },
+        { "name": "Mes listes", "url": "index.php?ouvrir=listes", "icons": [{ "src": "assets/img/icone-192.png", "sizes": "192x192" }] },
+        { "name": "Necromunda", "url": "necromunda.php", "icons": [{ "src": "assets/img/icone-192.png", "sizes": "192x192" }] }
+    ]
+}

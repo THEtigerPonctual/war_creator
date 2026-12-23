@@ -1,4 +1,4 @@
-import { escapeHtml as esc } from './unit_editor.js?v=9.5';
+import { escapeHtml as esc } from './unit_editor.js?v=9.6';
 
 // Armée engagée dans une campagne Battle ou 40K : fiche, rapport de partie et choix de progression (HTML seulement).
 

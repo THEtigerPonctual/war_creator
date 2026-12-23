@@ -58,6 +58,8 @@ echo LegalInfo::pageStart('Confidentialité', Seo::head(
     <ul>
         <li><strong>war_creator_sid</strong> : cookie de connexion et de sécurité, valable 7 jours. Il est indispensable, c'est pourquoi le site ne vous demande pas de l'accepter.</li>
         <li><strong>Brouillon</strong> : votre liste, votre gang, votre partie ou votre feuille de score en cours reste dans votre navigateur pour ne pas être perdu. Il s'efface avec les données de navigation.</li>
+        <li><strong>Copie hors réseau</strong> : les pages du site, les armées consultées et, si vous êtes connecté, votre pseudo, vos listes et vos gangs restent dans votre navigateur pour s'ouvrir sans réseau. La déconnexion efface votre pseudo, vos listes et vos gangs de cette copie.</li>
+        <li><strong>Couleurs du site</strong> : votre choix, gardé sur cet appareil.</li>
     </ul>
     <p>Aucun autre traceur n'est utilisé.</p>
 </section>

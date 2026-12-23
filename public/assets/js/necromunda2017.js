@@ -1,8 +1,11 @@
-import { escapeHtml as h } from './unit_editor.js?v=9.5';
-import { openModal, closeModal, showToast } from './modals.js?v=9.5';
-import { openAuthModal } from './auth_ui.js?v=9.5';
+import { escapeHtml as h } from './unit_editor.js?v=9.6';
+import { openModal, closeModal, showToast } from './modals.js?v=9.6';
+import { openAuthModal } from './auth_ui.js?v=9.6';
+import { forgetPlayer, isOffline, kept, keptBoot, request } from './offline.js?v=9.6';
+import { followArmy } from './theme.js?v=9.6';
 
 const DRAFT_KEY = 'war_creator_necro2017_draft_v1';
+const MAX_KEPT_GANGS = 20;
 const STATS = ['M', 'WS', 'BS', 'S', 'T', 'W', 'I', 'A', 'Ld', 'Cl', 'Wil', 'Int'];
 const STATUS_LABELS = { active: 'Disponible', recovery: 'En convalescence', captured: 'Capturé', dead: 'Mort', retired: 'Parti du gang' };
 const RESULT_LABELS = { a: 'Victoire de', b: 'Victoire de', draw: 'Égalité' };
@@ -19,9 +22,11 @@ let currentHash = '';
 
 // --- Serveur -------------------------------------------------------------------
 
-async function api(action, { body = null, query = '' } = {}) {
-    const res = await fetch(`api.php?action=${action}${query}`, body === null
-        ? { credentials: 'same-origin' }
+async function api(action, { body = null, query = '', signal } = {}) {
+    // Page ouverte sans réseau : la session se retrouve au premier envoi
+    if (body !== null && !state.csrf) await refreshLists();
+    const res = await request(`api.php?action=${action}${query}`, body === null
+        ? { credentials: 'same-origin', signal }
         : {
             method: 'POST',
             credentials: 'same-origin',
@@ -41,7 +46,7 @@ async function api(action, { body = null, query = '' } = {}) {
 }
 
 async function refreshLists() {
-    const boot = await api('necro17_bootstrap');
+    const boot = await keptBoot('necro17', signal => api('necro17_bootstrap', { signal }));
     state.user = boot.user;
     state.csrf = boot.csrf_token;
     state.allowRegistration = boot.allow_registration;
@@ -53,6 +58,9 @@ async function refreshLists() {
         ? `👤 <span class="necro-account-name">${h(state.user.username)}</span> Déconnexion`
         : '👤 Connexion';
 }
+
+/** Gang ou campagne, dont la dernière version vue reste consultable sans réseau. */
+const readKept = (kind, id) => kept(`necro17-${kind}:${id}`, () => api(`necro17_${kind}`, { query: `&id=${encodeURIComponent(id)}` }));
 
 /** Affiche toute erreur au lieu de la laisser se perdre dans la console. */
 function guard(fn) {
@@ -156,6 +164,7 @@ const confirmModal = (title, text, label, onConfirm) => modalForm(title, `<p>${h
 // --- Liste des gangs -------------------------------------------------------------
 
 function renderGangs() {
+    followArmy('');
     const draft = readDraft();
     main.innerHTML = `<div class="necro-wrap">
         <div class="necro-head"><h2>Mes gangs</h2><button type="button" class="btn btn-gold" data-act="new-gang">Créer un gang</button></div>
@@ -212,6 +221,7 @@ function renderGang() {
     const g = state.gang;
     const ev = state.evaluation;
     const hs = house(g.house_id);
+    followArmy(hs.accent);
     const edit = canEdit();
     const active = document.activeElement;
     const focus = active && main.contains(active) && active.dataset.key
@@ -448,6 +458,7 @@ async function saveGang(found = false) {
 // --- Campagnes ---------------------------------------------------------------------
 
 function renderCampaigns() {
+    followArmy('');
     main.innerHTML = `<div class="necro-wrap">
         <div class="necro-head"><h2>Campagnes</h2><div class="necro-row">
             <button type="button" class="btn" data-act="join-campaign">Rejoindre avec un code</button>
@@ -460,6 +471,7 @@ function renderCampaigns() {
 }
 
 function renderCampaign() {
+    followArmy('');
     const c = state.campaign;
     const arb = c.is_arbitrator;
     const gangName = (id) => c.gangs.find(g => g.id === id)?.name || 'Personne';
@@ -763,6 +775,7 @@ document.getElementById('btnNecroAccount').addEventListener('click', guard(async
     if (!state.user) return requireLogin('', route);
     if (state.dirty && state.gang?.id) return showToast('Sauvegardez le gang avant de vous déconnecter.', true);
     await api('auth_logout', { body: {} });
+    await forgetPlayer();
     await refreshLists();
     if (location.hash === '#/gangs') renderGangs();
     else location.hash = '#/gangs';
@@ -802,15 +815,16 @@ async function route() {
         state.evaluation = null;
         state.dirty = true;
         renderGang();
-        await evaluate();
+        // Sans réseau, le brouillon s'affiche quand même, sans ses totaux
+        await evaluate().catch(err => { if (!err.offline) throw err; });
     } else if (view === 'gang' && id && id !== 'brouillon') {
-        const res = await api('necro17_gang', { query: `&id=${encodeURIComponent(id)}` });
+        const res = await readKept('gang', id);
         state.gang = res.gang;
         state.evaluation = res.evaluation;
         state.dirty = false;
         renderGang();
     } else if (view === 'campagne' && id) {
-        const res = await api('necro17_campaign', { query: `&id=${encodeURIComponent(id)}` });
+        const res = await readKept('campaign', id);
         state.campaign = res.campaign;
         renderCampaign();
     } else if (view === 'campagnes') {
@@ -831,7 +845,27 @@ const safeRoute = async () => {
 };
 window.addEventListener('hashchange', safeRoute);
 
+/** Garde les gangs du compte pour les consulter sans réseau. */
+async function keepGangsOffline() {
+    if (!state.user || isOffline() || navigator.connection?.saveData) return;
+    for (const g of state.gangs.slice(0, MAX_KEPT_GANGS)) {
+        await readKept('gang', g.id);
+    }
+}
+
+window.addEventListener('war-creator:reseau', guard(async () => {
+    // Page ouverte sans réseau ni copie : rien n'est chargé, on repart du début
+    if (!state.catalog) location.reload();
+    else if (!state.csrf) await refreshLists();
+}));
+
 guard(async () => {
-    await refreshLists();
+    try {
+        await refreshLists();
+    } catch (err) {
+        main.innerHTML = `<div class="necro-wrap"><p class="necro-empty">${h(err.message)}</p></div>`;
+        return;
+    }
     await safeRoute();
+    await keepGangsOffline().catch(() => {});
 })();

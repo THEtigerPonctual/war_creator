@@ -1,6 +1,6 @@
-import { escapeHtml as esc, slotLabelFr } from './unit_editor.js?v=9.5';
-import { openModal, showToast } from './modals.js?v=9.5';
-import { drawHtml, drawTitle, openDrawModal } from './missions.js?v=9.5';
+import { escapeHtml as esc, slotLabelFr } from './unit_editor.js?v=9.6';
+import { openModal, showToast } from './modals.js?v=9.6';
+import { drawHtml, drawTitle, openDrawModal } from './missions.js?v=9.6';
 
 // Mode partie : la liste ouverte en grand, avec les pertes à cocher. Tout reste dans le navigateur jusqu'au journal.
 
@@ -153,12 +153,12 @@ async function keepScreenOn() {
 /**
  * @param {object} ctx
  * @param {object} ctx.state état de la page
- * @param {(query: string) => Promise<object>} ctx.apiGet lit la progression d'une liste engagée en campagne
+ * @param {(rosterId: string) => Promise<object>} ctx.readVeterans lit la progression d'une liste engagée en campagne
  * @param {(gameSystem: string, mission: string) => void} ctx.onScore ouvre la feuille de score (40K) ou les points de victoire (Battle)
  * @param {(report: object) => void} ctx.onLog ouvre le journal prérempli
  * @param {() => void} ctx.onReset efface aussi la feuille de score
  */
-export function openGameMode({ state, apiGet, onScore, onLog, onReset }) {
+export function openGameMode({ state, readVeterans, onScore, onLog, onReset }) {
     let game = currentGame(state);
     let campaign = null;
     const is40k = game.game_system === 'w40k';
@@ -283,7 +283,7 @@ export function openGameMode({ state, apiGet, onScore, onLog, onReset }) {
             save();
         } else if (act === 'draw') {
             save();
-            drawForGame(state, () => openGameMode({ state, apiGet, onScore, onLog, onReset }));
+            drawForGame(state, () => openGameMode({ state, readVeterans, onScore, onLog, onReset }));
         } else if (act === 'score') {
             save();
             onScore(game.game_system, game.draw ? drawTitle(game.draw) : '');
@@ -298,14 +298,14 @@ export function openGameMode({ state, apiGet, onScore, onLog, onReset }) {
         } else {
             clearGame();
             onReset();
-            openGameMode({ state, apiGet, onScore, onLog, onReset });
+            openGameMode({ state, readVeterans, onScore, onLog, onReset });
         }
     };
     render();
     keepScreenOn();
     if (state.user && game.roster_id) {
         // Sans réseau, la partie se joue quand même
-        apiGet(`action=war_roster&roster_id=${encodeURIComponent(game.roster_id)}`).then(({ progress }) => {
+        readVeterans(game.roster_id).then(({ progress }) => {
             if (!progress || !document.querySelector('.play-head')) return;
             campaign = progress;
             render();

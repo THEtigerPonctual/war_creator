@@ -4,6 +4,8 @@ Créateur de listes d'armée multi-éditions en **PHP 8 + JavaScript + SQL (MySQ
 
 ## Nouveautés majeures
 
+- **Application installable, utilisable sans réseau** (`public/manifest.webmanifest`, `public/sw.js`, `assets/js/offline.js`) : le réseau passe toujours en premier, la copie ne sert que s'il manque ou tarde. Sans réseau, les listes et gangs se consultent et le mode partie fonctionne ; les changements demandent le serveur, qui seul calcule les règles.
+- **Couleurs du site selon l'armée ouverte** (`assets/js/theme.js`) : palette tirée du champ `accent` des données, éclaircie jusqu'à rester lisible.
 - **Base de données SQL complète** (`database/schema.sql`, `src/Database.php`, `scripts/migrate.php`) :
   - `users` : comptes utilisateurs (inscription, connexion, profil, préférences).
   - `rosters` : listes d'armée sauvegardées liées au compte (`user_id`, système de jeu, édition, règles personnalisées, partage public/privé).

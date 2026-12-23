@@ -1,5 +1,6 @@
 # War Creator V6 — Configuration Apache (alwaysdata)
 AddDefaultCharset UTF-8
+AddType application/manifest+json .webmanifest
 DirectoryIndex index.php
 
 # Bloquer l'accès direct aux fichiers cachés (.htaccess, .env, etc.)

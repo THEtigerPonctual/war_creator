@@ -39,8 +39,9 @@ class LegalInfo
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
                 <meta name="theme-color" content="#161310">
+                <link rel="manifest" href="manifest.webmanifest">
                 {$head}                <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-                <link rel="stylesheet" href="assets/css/style.css?v=9.5">
+                <link rel="stylesheet" href="assets/css/style.css?v=9.6">
                 <link rel="stylesheet" href="assets/css/legal.css?v=3">
             </head>
             <body class="legal">

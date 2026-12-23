@@ -1,12 +1,17 @@
-import { closeModal, openModal, showToast } from './modals.js?v=9.5';
-import { openAuthModal } from './auth_ui.js?v=9.5';
-import { escapeHtml as esc } from './unit_editor.js?v=9.5';
-import { createLeague, homeSection, leaguePage } from './necromunda_league.js?v=9.5';
-import * as views from './necromunda_views.js?v=9.5';
-import * as forms from './necromunda_forms.js?v=9.5';
+import { closeModal, openModal, showToast } from './modals.js?v=9.6';
+import { openAuthModal } from './auth_ui.js?v=9.6';
+import { escapeHtml as esc } from './unit_editor.js?v=9.6';
+import { createLeague, homeSection, leaguePage } from './necromunda_league.js?v=9.6';
+import { isOffline, kept, keptBoot, keptKeys, forget, recall, remember, request } from './offline.js?v=9.6';
+import { followArmy } from './theme.js?v=9.6';
+import * as views from './necromunda_views.js?v=9.6';
+import * as forms from './necromunda_forms.js?v=9.6';
 
 const DRAFT_KEY = 'war_creator_necro_draft_v1';
 const AUTOSAVE_DELAY = 1200;
+const MAX_KEPT_GANGS = 20;
+const DRAFT_COPY = 'brouillon:gang';
+const gangCopy = id => `gang:${id}`;
 
 const state = {
     user: null, csrf: null, allowRegistration: true,
@@ -21,9 +26,12 @@ let saveTimer = null;
 
 // ------------------------------------------------------------------ Serveur
 
-async function call(action, body = null, query = '') {
-    const res = await fetch(`api.php?action=${action}${query}`, {
+async function call(action, body = null, query = '', signal = undefined) {
+    // Page ouverte sans réseau : la session se retrouve au premier envoi
+    if (body !== null && !state.csrf) await refreshSession();
+    const res = await request(`api.php?action=${action}${query}`, {
         credentials: 'same-origin',
+        signal,
         ...(body === null ? {} : {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', ...(state.csrf ? { 'X-CSRF-Token': state.csrf } : {}) },
@@ -85,6 +93,7 @@ function touched() {
 }
 
 function storeDraft() {
+    remember(DRAFT_COPY, { gang: state.gang, evaluation: state.ev, items: state.items });
     try {
         localStorage.setItem(DRAFT_KEY, JSON.stringify({ gang: state.gang, revision: state.revision }));
     } catch {
@@ -94,6 +103,7 @@ function storeDraft() {
 
 function clearDraft() {
     localStorage.removeItem(DRAFT_KEY);
+    forget(DRAFT_COPY);
     state.draft = null;
 }
 
@@ -123,6 +133,8 @@ function save(silent = false) {
             state.gangs = data.gangs;
             state.sync = 'saved';
             clearDraft();
+            remember(gangCopy(state.gang.id), { ...data, gangs: undefined, is_owner: true, author: '', campaign: state.campaign });
+            remember(`date-gang:${state.gang.id}`, state.gangs.find(g => g.id === state.gang.id)?.updated_at);
             setUrl(state.gang.id);
             if (!silent) showToast('Gang enregistré.');
         } catch (err) {
@@ -168,7 +180,7 @@ function login(reason = '', after = null) {
 }
 
 async function refreshSession() {
-    const data = await call('necro_bootstrap');
+    const data = await keptBoot('necro', signal => call('necro_bootstrap', null, '', signal));
     Object.assign(state, {
         user: data.user, csrf: data.csrf_token, allowRegistration: data.allow_registration,
         index: data.index, rules: data.rules, gangs: data.gangs, campaigns: data.campaigns
@@ -185,8 +197,39 @@ async function show(data, { revision = 0, owner = true, author = '', sync = 'sav
     window.scrollTo(0, 0);
 }
 
+const loadGang = id => kept(gangCopy(id), () => call('necro_load', null, `&id=${encodeURIComponent(id)}`));
+
+/** Copies hors réseau des gangs du compte, sans retarder la page. */
+async function keepGangsOffline() {
+    if (!state.user || isOffline() || navigator.connection?.saveData) return;
+    try {
+        const ids = state.gangs.map(g => gangCopy(g.id));
+        for (const key of await keptKeys('gang:')) {
+            if (!ids.includes(key)) await forget(key);
+        }
+        for (const g of state.gangs.slice(0, MAX_KEPT_GANGS)) {
+            if ((await recall(`date-gang:${g.id}`)) === g.updated_at && await recall(gangCopy(g.id))) continue;
+            const { gang } = await loadGang(g.id);
+            // sw.js garde le catalogue au passage
+            await call('necro_catalog', null, `&id=${encodeURIComponent(gang.gang_id)}`);
+            await remember(`date-gang:${g.id}`, g.updated_at);
+        }
+    } catch { /* réseau coupé : la suite se fera à la prochaine visite */ }
+}
+
+/** Sans réseau, le dernier état connu d'un brouillon remplace le calcul du serveur. */
+async function evaluateDraft(gang) {
+    try {
+        return await call('necro_evaluate', { gang });
+    } catch (err) {
+        const copy = err.offline ? await recall(DRAFT_COPY) : null;
+        if (!copy || copy.gang.gang_id !== gang.gang_id || copy.gang.id !== gang.id) throw err;
+        return copy;
+    }
+}
+
 async function openGang(id) {
-    const data = await call('necro_load', null, `&id=${encodeURIComponent(id)}`);
+    const data = await loadGang(id);
     const draft = readDraft();
     if (data.is_owner && draft?.gang.id === id && draft.revision === data.revision) {
         await resume(draft, data.campaign);
@@ -199,7 +242,7 @@ async function openGang(id) {
 }
 
 async function resume(draft, campaign = null) {
-    await show(await call('necro_evaluate', { gang: draft.gang }), { revision: draft.revision, sync: 'dirty', campaign });
+    await show(await evaluateDraft(draft.gang), { revision: draft.revision, sync: 'dirty', campaign });
     state.draft = null;
     touched();
     renderTopbar();
@@ -215,6 +258,7 @@ function renderTopbar() {
 
 function render() {
     renderTopbar();
+    followArmy(state.gang ? views.gangMeta(state, state.gang.gang_id).accent : '');
     if (state.league) {
         app.innerHTML = leaguePage(state);
         document.title = `${state.league.name} — Necromunda`;
@@ -556,6 +600,17 @@ async function openCampaignLink(id) {
     login('Connectez-vous pour voir cette campagne.', () => guard(null, () => league.open(id)));
 }
 
+window.addEventListener('war-creator:reseau', () => guard(null, async () => {
+    // Page ouverte sans réseau ni copie : rien n'est chargé, on repart du début
+    if (!state.index) {
+        location.reload();
+        return;
+    }
+    if (!state.csrf) await refreshSession();
+    if (state.gang?.id && state.user && state.owner && state.sync === 'dirty') await save(true);
+    renderTopbar();
+}));
+
 (async () => {
     try {
         await refreshSession();
@@ -572,5 +627,6 @@ async function openCampaignLink(id) {
         showToast(err.message, true);
     }
     render();
+    keepGangsOffline();
     if (params.has('code')) await guard(null, () => league.invitation(params.get('code')));
 })();
