@@ -33,8 +33,10 @@ echo LegalInfo::pageStart('Confidentialité', Seo::head(
                 <td>Les enregistrer et vous les rendre</td><td>Le service que vous demandez</td><td>Comme le compte, ou jusqu'à ce que vous les supprimiez</td></tr>
             <tr><th scope="row">Nom d'un adversaire, si un joueur l'écrit dans son journal</th>
                 <td>Tenir son historique de parties, visible de lui seul</td><td>Intérêt légitime du joueur</td><td>Comme le compte du joueur</td></tr>
-            <tr><th scope="row">Empreintes de l'adresse IP et du compte visé, lors d'une inscription, d'un échec de connexion ou d'un mot de passe oublié</th>
-                <td>Bloquer les essais répétés de mots de passe</td><td>Intérêt légitime : la sécurité</td><td>1 heure, effacée au plus tard à la visite du lendemain</td></tr>
+            <tr><th scope="row">Erreur que vous signalez : votre message, la page, le navigateur, et votre pseudo si vous êtes connecté</th>
+                <td>Corriger le site et vous répondre</td><td>Intérêt légitime : un site qui fonctionne</td><td>6 mois, ou la suppression du compte</td></tr>
+            <tr><th scope="row">Empreintes de l'adresse IP et du compte visé, lors d'une inscription, d'un échec de connexion, d'un mot de passe oublié ou d'un signalement</th>
+                <td>Bloquer les essais répétés de mots de passe et les envois en masse</td><td>Intérêt légitime : la sécurité</td><td>1 heure, effacée au plus tard à la visite du lendemain</td></tr>
             <tr><th scope="row">Journal technique de l'hébergeur : adresse IP, page demandée, date</th>
                 <td>Sécurité et dépannage</td><td>Intérêt légitime : la sécurité</td><td>6 mois</td></tr>
         </tbody>
@@ -46,7 +48,7 @@ echo LegalInfo::pageStart('Confidentialité', Seo::head(
     <ul>
         <li><strong>Les autres joueurs</strong> ne voient jamais votre e-mail. Vos listes et vos gangs sont privés, sauf si vous les rendez publics. Votre pseudo accompagne alors le lien.</li>
         <li><strong>Les participants d'une campagne</strong> que vous rejoignez voient votre pseudo et votre gang, sans vos notes.</li>
-        <li><strong>L'éditeur du site</strong> y accède seulement pour le faire fonctionner ou répondre à votre demande.</li>
+        <li><strong>L'éditeur du site</strong> y accède seulement pour le faire fonctionner ou répondre à votre demande. Sa page de gestion montre des totaux et les erreurs signalées, pas vos listes.</li>
         <li><strong>L'hébergeur, alwaysdata</strong>, stocke les données et envoie les e-mails du site. Il s'engage à ne pas les transférer hors de l'Union européenne.</li>
     </ul>
     <p>Aucune décision vous concernant n'est prise par profilage.</p>
@@ -68,7 +70,7 @@ echo LegalInfo::pageStart('Confidentialité', Seo::head(
     <ul>
         <li><strong>Consulter et récupérer</strong> vos données : bouton « Télécharger mes données » dans Mon compte.</li>
         <li><strong>Corriger</strong> votre pseudo ou votre e-mail : dans Mon compte.</li>
-        <li><strong>Effacer</strong> : « Supprimer mon compte » agit tout de suite. Les sauvegardes de l'hébergeur s'effacent d'elles-mêmes sous 30 jours. Une campagne que vous arbitrez passe à un autre participant, sans votre nom.</li>
+        <li><strong>Effacer</strong> : « Supprimer mon compte » agit tout de suite. Les sauvegardes du site et de l'hébergeur s'effacent d'elles-mêmes sous 30 jours. Si l'une d'elles sert à réparer le site, les comptes supprimés entre-temps ne reviennent pas. Une campagne que vous arbitrez passe à un autre participant, sans votre nom.</li>
         <li><strong>Vous opposer</strong> à un usage ou le <strong>limiter</strong> : écrivez à l'adresse ci-dessous.</li>
     </ul>
     <p>Vous pouvez aussi demander tout cela à <?= LegalInfo::contactLink() ?>, même sans compte, par exemple si un joueur a écrit votre nom. La réponse arrive sous un mois. Si elle ne vous convient pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noreferrer">CNIL</a>.</p>

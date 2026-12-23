@@ -367,6 +367,25 @@ class Auth
         $this->clearAttempts('login_account', self::accountKey('id:' . $userId));
     }
 
+    /** Redemande le mot de passe avant une action sensible. */
+    public function confirmPassword(int $userId, string $password): void
+    {
+        $this->checkRateLimit('password', 10, 900);
+        $stmt = $this->db->pdo()->prepare('SELECT password_hash FROM users WHERE id = ? LIMIT 1');
+        $stmt->execute([$userId]);
+        if (!password_verify($password, (string)$stmt->fetchColumn())) {
+            $this->recordAttempt('password');
+            throw new RuntimeException("Mot de passe incorrect. Rien n'a été fait.", 400);
+        }
+    }
+
+    /** Limite une action ouverte aux visiteurs, par adresse IP et sur une heure au plus. */
+    public function throttle(string $action, int $max, int $windowSeconds): void
+    {
+        $this->checkRateLimit($action, $max, $windowSeconds);
+        $this->recordAttempt($action);
+    }
+
     private function deleteResets(int $userId): void
     {
         $this->db->pdo()->prepare('DELETE FROM password_resets WHERE user_id = ?')->execute([$userId]);
@@ -374,16 +393,7 @@ class Auth
 
     public function deleteAccount(int $userId, string $password): void
     {
-        $this->checkRateLimit('password', 10, 900);
-        $pdo = $this->db->pdo();
-        $stmt = $pdo->prepare('SELECT password_hash FROM users WHERE id = ? LIMIT 1');
-        $stmt->execute([$userId]);
-        $row = $stmt->fetch();
-        if (!$row || !password_verify($password, (string)$row['password_hash'])) {
-            $this->recordAttempt('password');
-            throw new RuntimeException("Mot de passe incorrect. Suppression annulée.", 400);
-        }
-
+        $this->confirmPassword($userId, $password);
         (new AccountData($this->db))->delete($userId);
         $this->logout();
     }

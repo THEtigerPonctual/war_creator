@@ -58,6 +58,8 @@ use WarCreator\Config;
 use WarCreator\Database;
 use WarCreator\Auth;
 use WarCreator\AccountData;
+use WarCreator\Backup;
+use WarCreator\SiteAdmin;
 use WarCreator\LegalInfo;
 use WarCreator\Mailer;
 use WarCreator\Repository;
@@ -202,14 +204,21 @@ try {
             } catch (\Throwable $e) {
                 $dbError = Http::publicMessage($e);
             }
-            // Ménage quotidien des comptes inactifs, une fois la réponse partie
+            // Sauvegarde puis ménage quotidiens, une fois la réponse partie
             register_shutdown_function(static function () use ($config, $db): void {
                 session_write_close();
                 if (function_exists('fastcgi_finish_request')) {
                     fastcgi_finish_request();
                 }
+                $sendMail = [new Mailer($config), 'send'];
                 try {
-                    (new AccountData($db))->dailyCleanup([new Mailer($config), 'send']);
+                    (new Backup($db))->daily();
+                } catch (\Throwable $e) {
+                    error_log((string)$e);
+                    (new SiteAdmin($db))->alert('backup', 'la sauvegarde du jour a échoué', 'La sauvegarde automatique de la base a échoué. Lancez-en une à la main :', $sendMail);
+                }
+                try {
+                    (new AccountData($db))->dailyCleanup($sendMail);
                 } catch (\Throwable $e) {
                     error_log((string)$e);
                 }

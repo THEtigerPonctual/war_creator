@@ -25,6 +25,13 @@ Créateur de listes d'armée multi-éditions en **PHP 8 + JavaScript + SQL (MySQ
 - **Pages** : `public/mentions-legales.php` et `public/confidentialite.php`, textes communs dans `src/LegalInfo.php` (éditeur, contact, âge minimum, date de mise à jour). Toute nouvelle donnée collectée, tout cookie ou service externe doit y être ajouté.
 - **Compte** (`src/AccountData.php`) : export JSON, suppression avec transmission des campagnes arbitrées, et suppression après 2 ans sans connexion, 30 jours après un e-mail d'avertissement. Ce ménage se lance au plus une fois par jour, à la première visite.
 
+## Sauvegardes et gestion du site
+
+- **Sauvegardes** (`src/Backup.php`) : toutes les données des joueurs, dans `storage/backups/` sur le serveur, à la première visite du jour et avant chaque déploiement. Chaque fichier est relu après écriture. Une par jour pendant 7 jours, puis une par semaine, 30 jours au plus. Le dossier n'est ni servi par le site, ni versionné : il contient des données personnelles.
+- **Restaurer** : sur GitHub, **Actions > Entretien du site > Run workflow**, action `lister` pour voir les fichiers, puis `restaurer` avec le nom du fichier. L'état actuel est sauvegardé juste avant, et un compte supprimé entre-temps ne revient pas. Une copie téléchargée se remet d'abord dans `storage/backups/` par SFTP, sous son nom d'origine.
+- **Page de gestion** (`public/gestion.php`, `src/SiteAdmin.php`) : totaux du site, erreurs signalées, sauvegardes. Réservée au rôle `admin`, donné par l'action `donner-gestion` du même workflow avec le pseudo du compte ; le site lui-même ne peut pas donner ce rôle.
+- **Signaler une erreur** (`public/signaler.php`, table `error_reports`) : ouvert à tous, limité à 5 envois par heure et par adresse IP, effacé après 6 mois.
+
 ## Necromunda : gangs et suivi de campagne
 
 La page `public/necromunda.php` gère les gangs de **Necromunda Skirmish (édition 2026, FAQ et errata de septembre 2026)**.

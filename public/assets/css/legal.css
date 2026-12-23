@@ -34,3 +34,21 @@ html:has(body.legal), body.legal { height: auto; min-height: 100%; overflow: aut
 .legal main .army-links li { margin: 0; }
 .legal main .army-links a { display: inline-block; padding: 4px 0; }
 .legal small { color: var(--text-muted); font-size: 14px; }
+
+/* Formulaires : signaler.php et gestion.php */
+.page-form { max-width: 560px; }
+.page-form :is(input, select, textarea) { width: 100%; padding: 10px 12px; font: inherit; color: var(--text); background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 6px; }
+.page-form :is(input, select, textarea) { font-size: 16px; min-height: 44px; }
+.page-form textarea { resize: vertical; }
+.legal .btn { min-height: 40px; }
+.page-notice { padding: 10px 14px; border-radius: 6px; background: #264d36; color: #e7f8ee; }
+.site-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin: 0; }
+.site-stats div { padding: 12px 14px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 6px; }
+.site-stats dt { font-size: 13px; line-height: 1.35; color: var(--text-muted); }
+.site-stats dd { margin: 4px 0 0; font: 600 24px/1.2 var(--font-display); color: var(--gold-bright); }
+.report { padding: 14px 0; border-bottom: 1px solid var(--border); }
+.report h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.report-done :is(h3, .report-message) { color: var(--text-muted); }
+.legal main .report-message { margin-bottom: 6px; overflow-wrap: anywhere; }
+.report small { display: block; font-size: 13px; overflow-wrap: anywhere; }
+.report-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }

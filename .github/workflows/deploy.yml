@@ -67,6 +67,19 @@ jobs:
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
           chmod 644 ~/.ssh/known_hosts
 
+      - name: Sauvegarder les données avant la mise à jour
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          REMOTE_DIR: ${{ vars.ALWAYSDATA_REMOTE_DIR || 'www/war_creator' }}
+        run: |
+          # Avec le code encore en place. Un échec n'empêche pas de déployer une correction.
+          ssh -o BatchMode=yes "${SSH_USER}@${SSH_HOST}" "
+            if [ -f ~/${REMOTE_DIR}/scripts/manage.php ]; then
+              php ~/${REMOTE_DIR}/scripts/manage.php sauvegarder mise-a-jour || echo '::warning::Sauvegarde avant mise à jour impossible.'
+            fi
+          "
+
       - name: Deploy files via rsync over SSH
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
@@ -87,6 +100,7 @@ jobs:
             --exclude='storage/rosters/*.json' \
             --exclude='storage/*.sqlite*' \
             --exclude='storage/sessions/' \
+            --exclude='storage/backups/' \
             ./ "${SSH_USER}@${SSH_HOST}:${REMOTE_DIR}/"
 
           ssh -o BatchMode=yes "${SSH_USER}@${SSH_HOST}" "chmod 755 ~/${REMOTE_DIR} ~/${REMOTE_DIR}/public && chmod 775 ~/${REMOTE_DIR}/storage ~/${REMOTE_DIR}/storage/rosters"

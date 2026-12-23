@@ -308,7 +308,23 @@ CREATE TABLE IF NOT EXISTS password_resets (
     CONSTRAINT fk_password_resets_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 10. Empreintes du schéma et du catalogue (évitent de tout revérifier à chaque requête)
+-- 10. Table SQL des erreurs signalées par les joueurs
+CREATE TABLE IF NOT EXISTS error_reports (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    user_id INT UNSIGNED NULL DEFAULT NULL,
+    topic VARCHAR(16) NOT NULL DEFAULT 'autre',
+    subject VARCHAR(120) NOT NULL DEFAULT '',
+    message TEXT NOT NULL,
+    page VARCHAR(190) NOT NULL DEFAULT '',
+    browser VARCHAR(190) NOT NULL DEFAULT '',
+    status VARCHAR(10) NOT NULL DEFAULT 'open',
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    KEY idx_error_reports_user (user_id),
+    CONSTRAINT fk_error_reports_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 11. Empreintes du schéma et du catalogue (évitent de tout revérifier à chaque requête)
 CREATE TABLE IF NOT EXISTS app_meta (
     meta_key VARCHAR(64) NOT NULL PRIMARY KEY,
     meta_value VARCHAR(190) NOT NULL
