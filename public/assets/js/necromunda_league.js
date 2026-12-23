@@ -1,6 +1,6 @@
-import { closeModal, openModal, showToast } from './modals.js?v=9.6';
-import { escapeHtml as esc } from './unit_editor.js?v=9.6';
-import { button, check, field, gangMeta, num, option, phaseName, territory } from './necromunda_views.js?v=9.6';
+import { closeModal, openModal, showToast } from './modals.js?v=9.7';
+import { escapeHtml as esc } from './unit_editor.js?v=9.7';
+import { button, check, field, gangMeta, num, option, phaseName, territory } from './necromunda_views.js?v=9.7';
 
 // Campagnes partagées : page de la campagne, invitation, classement et rencontres.
 

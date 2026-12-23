@@ -1,4 +1,4 @@
-import { forget, kept, keptKeys, recall, remember } from './offline.js?v=9.6';
+import { forget, keepCatalog, kept, keptKeys, recall, remember } from './offline.js?v=9.7';
 
 // Listes consultables sans réseau : chacune est gardée avec son évaluation, que seul le serveur sait calculer.
 
@@ -52,8 +52,7 @@ export async function syncRosters(saved, { apiGet, evaluate, toRoster }) {
             const { roster } = await readRoster(apiGet, id);
             const opened = toRoster(roster);
             const evaluation = await evaluate(opened);
-            // Passe aussi par sw.js, qui garde le catalogue de l'armée
-            await apiGet(`action=army&id=${encodeURIComponent(opened.army_id)}`);
+            await keepCatalog(`action=army&id=${encodeURIComponent(opened.army_id)}`);
             await readVeterans(apiGet, id);
             await remember(`liste:${id}`, { updated_at, at: Date.now(), signature: signature(opened), evaluation });
         }

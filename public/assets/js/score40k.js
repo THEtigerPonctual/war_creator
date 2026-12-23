@@ -1,5 +1,5 @@
-import { escapeHtml as esc } from './unit_editor.js?v=9.6';
-import { openModal, showToast } from './modals.js?v=9.6';
+import { escapeHtml as esc } from './unit_editor.js?v=9.7';
+import { openModal, showToast } from './modals.js?v=9.7';
 
 // Feuille de score 40K, remplie pendant la partie. Elle reste dans le navigateur jusqu'à la partie suivante.
 

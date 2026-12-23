@@ -48,11 +48,11 @@ $editions = $repo->getEditions('wfb');
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo-128.png">
     <link rel="apple-touch-icon" href="assets/img/logo-180.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=9.6">
-    <link rel="stylesheet" href="assets/css/journal.css?v=9.6">
-    <link rel="stylesheet" href="assets/css/play.css?v=9.6">
-    <link rel="stylesheet" href="assets/css/collection.css?v=9.6">
-    <link rel="stylesheet" href="assets/css/war.css?v=9.6">
+    <link rel="stylesheet" href="assets/css/style.css?v=9.7">
+    <link rel="stylesheet" href="assets/css/journal.css?v=9.7">
+    <link rel="stylesheet" href="assets/css/play.css?v=9.7">
+    <link rel="stylesheet" href="assets/css/collection.css?v=9.7">
+    <link rel="stylesheet" href="assets/css/war.css?v=9.7">
     <?php foreach (Http::modulePreloads('app.js') as $href): ?>
     <link rel="modulepreload" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
     <?php endforeach; ?>
@@ -457,6 +457,6 @@ $editions = $repo->getEditions('wfb');
     <input type="hidden" name="payload" id="printPayloadInput">
 </form>
 
-<script type="module" src="assets/js/app.js?v=9.6"></script>
+<script type="module" src="assets/js/app.js?v=9.7"></script>
 </body>
 </html>

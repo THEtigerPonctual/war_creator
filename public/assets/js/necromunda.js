@@ -1,11 +1,11 @@
-import { closeModal, openModal, showToast } from './modals.js?v=9.6';
-import { openAuthModal } from './auth_ui.js?v=9.6';
-import { escapeHtml as esc } from './unit_editor.js?v=9.6';
-import { createLeague, homeSection, leaguePage } from './necromunda_league.js?v=9.6';
-import { isOffline, kept, keptBoot, keptKeys, forget, recall, remember, request } from './offline.js?v=9.6';
-import { followArmy } from './theme.js?v=9.6';
-import * as views from './necromunda_views.js?v=9.6';
-import * as forms from './necromunda_forms.js?v=9.6';
+import { closeModal, openModal, showToast } from './modals.js?v=9.7';
+import { openAuthModal } from './auth_ui.js?v=9.7';
+import { escapeHtml as esc } from './unit_editor.js?v=9.7';
+import { createLeague, homeSection, leaguePage } from './necromunda_league.js?v=9.7';
+import { isOffline, keepCatalog, kept, keptBoot, keptKeys, forget, recall, remember, request } from './offline.js?v=9.7';
+import { followArmy } from './theme.js?v=9.7';
+import * as views from './necromunda_views.js?v=9.7';
+import * as forms from './necromunda_forms.js?v=9.7';
 
 const DRAFT_KEY = 'war_creator_necro_draft_v1';
 const AUTOSAVE_DELAY = 1200;
@@ -191,6 +191,7 @@ async function refreshSession() {
 
 async function show(data, { revision = 0, owner = true, author = '', sync = 'saved', campaign = null } = {}) {
     const { catalog } = await call('necro_catalog', null, `&id=${encodeURIComponent(data.gang.gang_id)}`);
+    keepCatalog(`action=necro_catalog&id=${encodeURIComponent(data.gang.gang_id)}`).catch(() => {});
     receive(data);
     Object.assign(state, { catalog, revision, owner, author, sync, campaign, league: null, tab: 'fighters', form: null });
     render();
@@ -210,8 +211,7 @@ async function keepGangsOffline() {
         for (const g of state.gangs.slice(0, MAX_KEPT_GANGS)) {
             if ((await recall(`date-gang:${g.id}`)) === g.updated_at && await recall(gangCopy(g.id))) continue;
             const { gang } = await loadGang(g.id);
-            // sw.js garde le catalogue au passage
-            await call('necro_catalog', null, `&id=${encodeURIComponent(gang.gang_id)}`);
+            await keepCatalog(`action=necro_catalog&id=${encodeURIComponent(gang.gang_id)}`);
             await remember(`date-gang:${g.id}`, g.updated_at);
         }
     } catch { /* réseau coupé : la suite se fera à la prochaine visite */ }

@@ -1,6 +1,6 @@
-import { escapeHtml as esc } from './unit_editor.js?v=9.6';
-import { openModal, closeModal, showToast } from './modals.js?v=9.6';
-import { armyPage, button, check, field, honourForm, needsDie, option, reportData, reportForm, requisitionForm, resolveForm, rollForm, rosterForm, rulesHtml, submit, unitForm } from './war_army.js?v=9.6';
+import { escapeHtml as esc } from './unit_editor.js?v=9.7';
+import { openModal, closeModal, showToast } from './modals.js?v=9.7';
+import { armyPage, button, check, field, honourForm, needsDie, option, reportData, reportForm, requisitionForm, resolveForm, rollForm, rosterForm, rulesHtml, submit, unitForm } from './war_army.js?v=9.7';
 
 // Campagnes Battle et 40K : invitation, classement, rencontres et progression des armées, dans une fenêtre de la page.
 

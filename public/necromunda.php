@@ -10,7 +10,7 @@ use WarCreator\LegalInfo;
 use WarCreator\Seo;
 
 Http::sendPageHeaders();
-$version = '8.6';
+$version = '8.7';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -27,7 +27,7 @@ $version = '8.6';
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo-128.png">
     <link rel="apple-touch-icon" href="assets/img/logo-180.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=9.6">
+    <link rel="stylesheet" href="assets/css/style.css?v=9.7">
     <link rel="stylesheet" href="assets/css/necromunda.css?v=<?= $version ?>">
     <?php foreach (Http::modulePreloads('necromunda.js') as $href): ?>
     <link rel="modulepreload" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">

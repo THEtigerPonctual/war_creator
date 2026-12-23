@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.6';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.7';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=9.6';
+} from './modals.js?v=9.7';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=9.6';
+} from './features.js?v=9.7';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,23 +22,23 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=9.6';
-import { openCollectionModal } from './collection.js?v=9.6';
-import { openCompareModal } from './compare.js?v=9.6';
-import { openJournalModal } from './journal.js?v=9.6';
-import { openWarModal } from './war_campaign.js?v=9.6';
-import { openScore40kModal, score40kReport, clearScore40k } from './score40k.js?v=9.6';
-import { openGameMode, drawForGame, gameReport, lostShares, clearGame } from './game_mode.js?v=9.6';
+} from './battle_tools.js?v=9.7';
+import { openCollectionModal } from './collection.js?v=9.7';
+import { openCompareModal } from './compare.js?v=9.7';
+import { openJournalModal } from './journal.js?v=9.7';
+import { openWarModal } from './war_campaign.js?v=9.7';
+import { openScore40kModal, score40kReport, clearScore40k } from './score40k.js?v=9.7';
+import { openGameMode, drawForGame, gameReport, lostShares, clearGame } from './game_mode.js?v=9.7';
 import {
     openAuthModal,
     openResetPasswordModal,
     openAccountModal
-} from './auth_ui.js?v=9.6';
-import { openRulesEditorModal } from './rules_ui.js?v=9.6';
-import { followArmy } from './theme.js?v=9.6';
-import { openAppSettings } from './app_settings.js?v=9.6';
-import { BOOT_PATIENCE, forgetPlayer, isOffline, keptBoot, request } from './offline.js?v=9.6';
-import { readRoster, readVeterans, recallEvaluation, rememberOpenRoster, syncRosters } from './offline_rosters.js?v=9.6';
+} from './auth_ui.js?v=9.7';
+import { openRulesEditorModal } from './rules_ui.js?v=9.7';
+import { followArmy } from './theme.js?v=9.7';
+import { openAppSettings } from './app_settings.js?v=9.7';
+import { BOOT_PATIENCE, forgetPlayer, isOffline, keepCatalog, keptBoot, request } from './offline.js?v=9.7';
+import { readRoster, readVeterans, recallEvaluation, rememberOpenRoster, syncRosters } from './offline_rosters.js?v=9.7';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 /** Partie finie sans réseau, à noter dans le journal dès son retour. */
@@ -1258,6 +1258,7 @@ async function loadArmy(armyId, resetFilter = true) {
         return;
     }
     state.army = data.army;
+    keepCatalog(`action=army&id=${encodeURIComponent(armyId)}`).catch(() => {});
     state.mercenaries = data.mercenaries || [];
     state.magicItems = data.magic_items || [];
     state.lores = data.lores || [];

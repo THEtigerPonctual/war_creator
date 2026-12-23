@@ -115,6 +115,20 @@ const stripPlayer = boot => ({ ...boot, ...Object.fromEntries(['rosters', 'gangs
 
 // ------------------------------------------------------------------ Démarrage
 
+/** Résolu quand sw.js voit passer les requêtes de la page ; à la toute première visite, il arrive après elles. */
+const controlled = new Promise(resolve => {
+    const worker = navigator.serviceWorker;
+    if (worker?.controller) resolve();
+    else worker?.addEventListener('controllerchange', () => resolve(), { once: true });
+});
+
+/** Fait garder par sw.js un catalogue de api.php, s'il ne l'a pas déjà. */
+export async function keepCatalog(query) {
+    await controlled;
+    const url = `api.php?${query}`;
+    if (!await caches.match(url)) await request(url, { credentials: 'same-origin' });
+}
+
 /** Demande au navigateur de ne pas effacer les copies pour faire de la place. */
 export const askToPersist = () => navigator.storage?.persist?.().catch(() => false);
 
