@@ -269,6 +269,7 @@ CREATE TABLE IF NOT EXISTS game_logs (
     score_against INT NULL DEFAULT NULL,
     scenario VARCHAR(120) NOT NULL DEFAULT '',
     notes TEXT NOT NULL,
+    losses_json LONGTEXT NULL DEFAULT NULL,
     created_at DATETIME NOT NULL,
     PRIMARY KEY (id),
     KEY idx_game_logs_user (user_id, played_on),

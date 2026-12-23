@@ -1,5 +1,6 @@
-import { escapeHtml as esc } from './unit_editor.js?v=9.1';
-import { openModal, showToast } from './modals.js?v=9.1';
+import { escapeHtml as esc } from './unit_editor.js?v=9.2';
+import { openModal, showToast } from './modals.js?v=9.2';
+import { record, statsHtml } from './journal_stats.js?v=9.2';
 
 // Journal des parties Battle et 40K : bilan, historique et saisie d'un résultat.
 
@@ -9,38 +10,29 @@ const today = () => {
     return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 };
 const frenchDate = iso => iso.split('-').reverse().join('/');
-const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
-
-/** Victoires, défaites, égalités et taux de victoire d'un ensemble de parties. */
-export function record(games) {
-    const count = result => games.filter(g => g.result === result).length;
-    const wins = count('win');
-    return { played: games.length, wins, losses: count('loss'), draws: count('draw'), rate: games.length ? Math.round(100 * wins / games.length) : 0 };
-}
-
-/** Bilan par armée jouée ou affrontée, de la plus fréquente à la plus rare. */
-export function recordBy(games, key) {
-    const groups = new Map();
-    for (const game of games) {
-        if (game[key]) groups.set(game[key], [...(groups.get(game[key]) || []), game]);
-    }
-    return [...groups].map(([name, list]) => ({ name, ...record(list) })).sort((a, b) => b.played - a.played || a.name.localeCompare(b.name));
-}
 
 /**
  * @param {object} ctx
  * @param {object} ctx.state état de la page (liste ouverte, listes enregistrées, éditions)
- * @param {{score_for?: number, score_against?: number, result?: string}|null} ctx.prefill ouvre directement la saisie
+ * @param {{score_for?: number, score_against?: number, result?: string, losses?: object}|null} ctx.prefill ouvre directement la saisie
+ * @param {() => void} ctx.onLogged appelé quand une partie arrivée avec ses pertes est enregistrée
  */
-export async function openJournalModal({ state, apiGet, apiPost, prefill = null }) {
+export async function openJournalModal({ state, apiGet, apiPost, prefill = null, onLogged = () => {} }) {
     openModal('📓 Journal de parties', '<div class="empty-state">Chargement du journal…</div>', { wide: true });
     let games = (await apiGet('action=journal_list')).games;
     let filter = 'all';
+    let year = 'all';
+    let stats = false;
     const body = document.getElementById('modalBody');
 
-    const breakdown = (title, rows) => rows.length ? `<section class="sim-box"><h4>${title}</h4><table class="journal-table">
-        <thead><tr><th scope="col">Armée</th><th scope="col">Parties</th><th scope="col">V / D / É</th><th scope="col">Victoires</th></tr></thead>
-        <tbody>${rows.slice(0, 8).map(r => `<tr><th scope="row">${esc(r.name)}</th><td>${r.played}</td><td>${r.wins} / ${r.losses} / ${r.draws}</td><td>${r.rate} %</td></tr>`).join('')}</tbody></table></section>` : '';
+    const STATUS = { half: 'moitié ou moins', destroyed: 'détruite', fled: 'en fuite' };
+    const lossesHtml = losses => {
+        const units = (losses?.units || []).filter(u => u.status !== 'intact' || u.kills);
+        const line = u => [STATUS[u.status], u.size > 1 && u.alive < u.size && u.alive ? `${u.alive} / ${u.size} figurines` : '',
+            u.wounds_lost ? `${u.wounds_lost} PV perdu${u.wounds_lost > 1 ? 's' : ''}` : '',
+            u.kills ? `${u.kills} ennemi${u.kills > 1 ? 's' : ''} détruit${u.kills > 1 ? 's' : ''}` : ''].filter(Boolean).join(', ');
+        return units.length ? `<details><summary>Pertes et faits d'armes</summary><ul class="journal-losses">${units.map(u => `<li>${esc(u.name)} : ${line(u)}</li>`).join('')}</ul></details>` : '';
+    };
 
     const row = g => {
         const score = g.score_for !== null && g.score_against !== null ? ` ${g.score_for} à ${g.score_against}` : '';
@@ -51,26 +43,29 @@ export async function openJournalModal({ state, apiGet, apiPost, prefill = null 
             <strong>${esc(g.army_name)}</strong>${against ? ` contre ${esc(against)}` : ''}
             <span class="journal-result journal-${g.result}">${RESULT[g.result]}${score}</span>
             <small>${esc(details.join(' · '))}</small>
-            ${g.notes ? `<details><summary>Notes</summary><p>${esc(g.notes).replaceAll('\n', '<br>')}</p></details>` : ''}</div>
+            ${g.notes ? `<details><summary>Notes</summary><p>${esc(g.notes).replaceAll('\n', '<br>')}</p></details>` : ''}${lossesHtml(g.losses)}</div>
             <div class="journal-actions"><button type="button" class="btn btn-sm btn-ghost" data-journal="edit" data-id="${g.id}">Modifier</button>
             <button type="button" class="btn btn-sm btn-danger-outline" data-journal="delete" data-id="${g.id}">Supprimer</button></div></article>`;
     };
 
     function showList() {
-        const shown = filter === 'all' ? games : games.filter(g => g.game_system === filter);
+        const years = [...new Set(games.map(g => g.played_on.slice(0, 4)))];
+        const shown = games.filter(g => (filter === 'all' || g.game_system === filter) && (year === 'all' || g.played_on.startsWith(year)));
         const total = record(shown);
+        const select = (id, label, value, options) => `<label>${label} <select id="${id}">${options.map(([v, l]) => `<option value="${v}"${v === value ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
         body.innerHTML = `<div class="journal-bar">
                 <button type="button" class="btn btn-gold" data-journal="new">➕ Ajouter une partie</button>
-                <label>Jeu <select id="journalFilter">${[['all', 'Tous'], ['wfb', 'Battle'], ['w40k', '40K']].map(([v, l]) => `<option value="${v}"${v === filter ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+                ${games.length ? `<button type="button" class="btn btn-ghost" data-journal="stats">${stats ? '📓 Parties' : '📊 Statistiques'}</button>` : ''}
+                ${select('journalFilter', 'Jeu', filter, [['all', 'Tous'], ['wfb', 'Battle'], ['w40k', '40K']])}
+                ${years.length > 1 ? select('journalYear', 'Année', year, [['all', 'Toutes'], ...years.map(y => [y, y])]) : ''}
             </div>
-            ${shown.length ? `<div class="analytics-grid">
+            ${!shown.length ? `<div class="empty-state">${games.length ? 'Aucune partie pour ce choix.' : 'Aucune partie notée. Ajoutez votre dernière bataille pour commencer votre bilan.'}</div>`
+            : stats ? statsHtml(shown, state.editions) : `<div class="analytics-grid">
                 <div class="kpi-card"><small>Parties</small><strong>${total.played}</strong></div>
                 <div class="kpi-card"><small>V / D / É</small><strong>${total.wins} / ${total.losses} / ${total.draws}</strong></div>
                 <div class="kpi-card"><small>Victoires</small><strong>${total.rate} %</strong></div>
                 <div class="kpi-card"><small>5 dernières</small><strong>${shown.slice(0, 5).map(g => RESULT[g.result][0]).join(' ')}</strong></div></div>
-                <div class="sim-grid">${breakdown('Mes armées', recordBy(shown, 'army_name'))}${breakdown('Armées affrontées', recordBy(shown, 'opponent_army'))}</div>
-                ${shown.map(row).join('')}`
-            : '<div class="empty-state">Aucune partie notée. Ajoutez votre dernière bataille pour commencer votre bilan.</div>'}`;
+                ${shown.map(row).join('')}`}`;
     }
 
     function showForm(game) {
@@ -83,6 +78,7 @@ export async function openJournalModal({ state, apiGet, apiPost, prefill = null 
         const editions = state.editions.map(e => `<option value="${esc(e.id)}"${e.id === game.edition_id ? ' selected' : ''}>${esc(e.name)}</option>`).join('');
         body.innerHTML = `<form id="journalForm">
             <h4>${editing ? 'Modifier la partie' : 'Nouvelle partie'}</h4>
+            ${!editing && game.losses ? '<p class="score-context">Les pertes notées en mode partie seront gardées avec le résultat.</p>' : ''}
             <div class="journal-form">
                 ${field('Date', input('played_on', 'type="date" required'))}
                 ${field('Résultat', `<select name="result" required><option value="" disabled${game.result ? '' : ' selected'}>À choisir</option>${Object.entries(RESULT).map(([v, l]) => `<option value="${v}"${v === game.result ? ' selected' : ''}>${l}</option>`).join('')}</select>`)}
@@ -119,10 +115,13 @@ export async function openJournalModal({ state, apiGet, apiPost, prefill = null 
                 games = (await apiPost('journal_save', {
                     ...data,
                     id: game.id || 0,
+                    // Une correction ne renvoie pas les pertes : le serveur garde celles de la partie
+                    ...(!editing && game.losses ? { losses: game.losses } : {}),
                     // Le nom d'une liste supprimée depuis reste attaché à la partie.
                     roster_name: roster?.name || (editing && !game.roster_id ? game.roster_name : ''),
                     game_system: state.editions.find(e => e.id === data.edition_id)?.game_system || 'wfb'
                 })).games;
+                if (!editing && game.losses) onLogged();
                 showToast('Partie enregistrée.');
                 showList();
             } catch (err) {
@@ -162,11 +161,14 @@ export async function openJournalModal({ state, apiGet, apiPost, prefill = null 
         const button = event.target.closest('[data-journal]');
         if (!button) return;
         const game = games.find(g => g.id === Number(button.dataset.id));
-        ({ new: () => showForm(blank()), list: showList, edit: () => showForm(game), delete: () => remove(button) })[button.dataset.journal]();
+        ({ new: () => showForm(blank()), list: showList, stats: () => { stats = !stats; showList(); }, edit: () => showForm(game), delete: () => remove(button) })[button.dataset.journal]();
     };
     body.onchange = event => {
         if (event.target.id === 'journalFilter') {
             filter = event.target.value;
+            showList();
+        } else if (event.target.id === 'journalYear') {
+            year = event.target.value;
             showList();
         }
     };

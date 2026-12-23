@@ -1,5 +1,5 @@
-import { escapeHtml as esc } from './unit_editor.js?v=9.1';
-import { openModal, showToast } from './modals.js?v=9.1';
+import { escapeHtml as esc } from './unit_editor.js?v=9.2';
+import { openModal, showToast } from './modals.js?v=9.2';
 
 // Feuille de score 40K, remplie pendant la partie. Elle reste dans le navigateur jusqu'à la partie suivante.
 
@@ -56,7 +56,44 @@ export function sideTotal(side, editionId) {
 
 const isStarted = game => SIDES.some(s => game[s].painted || game[s].cp > 0 || KINDS.some(k => game[s][k].some(v => v !== null)));
 
-export function openScore40kModal(state, onLogGame) {
+/** Champs du journal tirés d'une feuille de score. */
+function reportOf(game, state) {
+    const totals = Object.fromEntries(SIDES.map(s => [s, sideTotal(game[s], game.edition_id)]));
+    const gap = totals.me.total - totals.foe.total;
+    const rounds = Array.from({ length: formatOf(game.edition_id).rounds }, (_, i) => i)
+        .filter(i => SIDES.some(s => KINDS.some(k => game[s][k][i] !== null)))
+        .map(i => `Tour ${i + 1} : ${SIDES.map(s => KINDS.map(k => game[s][k][i] ?? 0).join('+')).join(' contre ')}`);
+    return {
+        edition_id: game.edition_id,
+        army_name: game.army_name,
+        points: game.points,
+        roster_id: (state.savedRosters || []).some(r => r.id === game.roster_id) ? game.roster_id : null,
+        opponent: game.opponent,
+        opponent_army: game.opponent_army,
+        scenario: game.scenario,
+        score_for: totals.me.total,
+        score_against: totals.foe.total,
+        result: gap === 0 ? 'draw' : gap > 0 ? 'win' : 'loss',
+        notes: rounds.join('\n')
+    };
+}
+
+/** Score déjà noté pour cette armée, ou {} : le mode partie le joint au journal. */
+export function score40kReport(state, armyName, editionId) {
+    try {
+        const game = normalize(JSON.parse(localStorage.getItem(STORE_KEY)), {});
+        return isStarted(game) && game.army_name === armyName && game.edition_id === editionId ? reportOf(game, state) : {};
+    } catch {
+        return {};
+    }
+}
+
+export function clearScore40k() {
+    localStorage.removeItem(STORE_KEY);
+}
+
+/** @param {{mission?: string, onBack?: () => void}} link partie en cours d'où vient la feuille */
+export function openScore40kModal(state, onLogGame, { mission = '', onBack = null } = {}) {
     const fresh = () => normalize({
         edition_id: state.roster.edition_id,
         army_name: state.army?.name,
@@ -74,6 +111,7 @@ export function openScore40kModal(state, onLogGame) {
         const { opponent, opponent_army, scenario } = game;
         game = { ...fresh(), opponent, opponent_army, scenario };
     }
+    if (mission) game.scenario = text(mission);
 
     const save = () => {
         try {
@@ -95,6 +133,7 @@ export function openScore40kModal(state, onLogGame) {
         const field = (key, label) => `<label class="journal-field"><span>${label}</span><input type="text" maxlength="${key === 'opponent' ? 80 : 120}" data-info="${key}" value="${esc(game[key])}"></label>`;
 
         document.getElementById('modalBody').innerHTML = `
+            ${onBack ? '<p><button type="button" class="btn btn-ghost" data-score-action="back">← Retour à la partie</button></p>' : ''}
             <p class="score-context">${esc(game.army_name)} · ${esc(edition?.name || 'Warhammer 40,000')} · ${game.points} pts</p>
             <div class="score-board" role="status">
                 ${SIDES.map(s => `<div><small>${sideLabel[s]}</small><strong data-total="${s}"></strong></div>`).join('<span data-verdict></span>')}
@@ -133,7 +172,6 @@ export function openScore40kModal(state, onLogGame) {
         });
         const gap = totals.me.total - totals.foe.total;
         body.querySelector('[data-verdict]').textContent = !isStarted(game) ? 'à' : gap === 0 ? 'Égalité' : gap > 0 ? `+${gap}` : `−${-gap}`;
-        return { totals, gap };
     }
 
     function log() {
@@ -141,24 +179,7 @@ export function openScore40kModal(state, onLogGame) {
             showToast('Notez au moins un score avant de remplir le journal.', true);
             return;
         }
-        const { totals, gap } = refresh();
-        const format = formatOf(game.edition_id);
-        const rounds = Array.from({ length: format.rounds }, (_, i) => i)
-            .filter(i => SIDES.some(s => KINDS.some(k => game[s][k][i] !== null)))
-            .map(i => `Tour ${i + 1} : ${SIDES.map(s => KINDS.map(k => game[s][k][i] ?? 0).join('+')).join(' contre ')}`);
-        onLogGame({
-            edition_id: game.edition_id,
-            army_name: game.army_name,
-            points: game.points,
-            roster_id: (state.savedRosters || []).some(r => r.id === game.roster_id) ? game.roster_id : null,
-            opponent: game.opponent,
-            opponent_army: game.opponent_army,
-            scenario: game.scenario,
-            score_for: totals.me.total,
-            score_against: totals.foe.total,
-            result: gap === 0 ? 'draw' : gap > 0 ? 'win' : 'loss',
-            notes: rounds.join('\n')
-        });
+        onLogGame(reportOf(game, state));
     }
 
     openModal('🏆 Score de la partie', '');
@@ -185,6 +206,8 @@ export function openScore40kModal(state, onLogGame) {
             body.querySelector(`[data-cp-value="${button.dataset.cp}"]`).textContent = side.cp;
             refresh();
             save();
+        } else if (button.dataset.scoreAction === 'back') {
+            onBack();
         } else if (button.dataset.scoreAction === 'log') {
             log();
         } else if (isStarted(game) && !button.dataset.armed) {
@@ -199,4 +222,5 @@ export function openScore40kModal(state, onLogGame) {
         }
     };
     render();
+    if (mission) save();
 }

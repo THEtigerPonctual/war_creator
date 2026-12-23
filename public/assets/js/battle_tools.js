@@ -1,5 +1,5 @@
-import { escapeHtml, usesV10Profiles, slotLabelFr } from './unit_editor.js?v=9.1';
-import { battleV6Notice, openModal, showToast } from './modals.js?v=9.1';
+import { escapeHtml, usesV10Profiles, slotLabelFr } from './unit_editor.js?v=9.2';
+import { battleV6Notice, openModal, showToast } from './modals.js?v=9.2';
 
 /**
  * Tableau Officiel des Fiascos V6 (Livre de Règles p. 137 — 2D6).
@@ -191,14 +191,20 @@ export function openMagicAssistantModal(state) {
 /**
  * 2. CALCULATEUR DE POINTS DE VICTOIRE & RÉSULTAT DE BATAILLE V6 (BRB p. 198)
  */
-export function openVictoryPointsModal(state, onLogGame) {
+/**
+ * @param {Record<string, number>} lost part perdue de chaque unité (0, 0.5 ou 1), notée en mode partie
+ * @param {(() => void)|null} onBack retour à la partie en cours
+ */
+export function openVictoryPointsModal(state, onLogGame, lost = {}, onBack = null) {
     const ev = state.evaluation;
     const entries = ev?.entries || [];
     const ptsLimit = state.roster.points_limit || 2000;
 
     // État par unité : 0 = intacte, 0.5 = demi-effectif / blessé <=50%, 1 = détruite / en fuite
-    const unitStatuses = {};
-    entries.forEach(e => { unitStatuses[e.uid] = 0; });
+    const option = (uid, value, label) => `<option value="${value}"${(lost[uid] || 0) === value ? ' selected' : ''}>${label}</option>`;
+    const general = entries.find(e => e.is_general);
+    const bsb = entries.find(e => e.is_bsb);
+    const checked = entry => entry && lost[entry.uid] === 1 ? ' checked' : '';
 
     const computeVerdict = (diff, formatPts) => {
         // Tableau officiel BRB V6 p. 198 adapté par tranche de format
@@ -216,9 +222,10 @@ export function openVictoryPointsModal(state, onLogGame) {
     };
 
     openModal('🏆 Calculateur de Points de Victoire V6 (BRB p. 198)', `
+        ${onBack ? '<p><button type="button" class="btn btn-ghost" id="btnVpBack">← Retour à la partie</button></p>' : ''}
         ${battleV6Notice(state)}
         <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
-            Cochez l'état de fin de bataille de vos unités et les objectifs V6 pour calculer les <strong>Points de Victoire (PV)</strong> et le résultat officiel (Format ${ptsLimit} pts).
+            ${Object.keys(lost).length ? 'Les pertes notées en mode partie sont déjà reportées. ' : ''}Cochez l'état de fin de bataille de vos unités et les objectifs V6 pour calculer les <strong>Points de Victoire (PV)</strong> et le résultat officiel (Format ${ptsLimit} pts).
         </div>
         <div class="sim-grid" style="margin-bottom:12px;">
             <div class="sim-box">
@@ -236,8 +243,8 @@ export function openVictoryPointsModal(state, onLogGame) {
                 <label class="sim-field"><span>Vos étendards perdus (+100 PV chacun) :</span><input type="number" id="vpLostBanners" value="0" min="0" max="20"></label>
                 <label class="sim-field"><span>Quarts de table adverses (+100 PV chacun) :</span><input type="number" id="vpEnemyQuarters" value="0" min="0" max="4"></label>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:12px;">
-                    <label class="inline-check"><input type="checkbox" id="vpMyGen"><span>Votre Général tué (+100)</span></label>
-                    <label class="inline-check"><input type="checkbox" id="vpMyBsb"><span>Votre GB capturée (+100)</span></label>
+                    <label class="inline-check"><input type="checkbox" id="vpMyGen"${checked(general)}><span>Votre Général tué (+100)</span></label>
+                    <label class="inline-check"><input type="checkbox" id="vpMyBsb"${checked(bsb)}><span>Votre GB capturée (+100)</span></label>
                     <label class="inline-check"><input type="checkbox" id="vpExtra100"><span>Bonus spécial Cœur Pur / Slann (+100)</span></label>
                 </div>
             </div>
@@ -258,9 +265,9 @@ export function openVictoryPointsModal(state, onLogGame) {
                                 <td style="color:var(--gold);">${e.costs.total} pts</td>
                                 <td>
                                     <select class="vp-unit-sel" aria-label="État de ${escapeHtml(e.name)}" data-uid="${escapeHtml(e.uid)}" data-cost="${e.costs.total}" style="background:var(--bg-card);color:var(--text);border:1px solid var(--border);padding:3px 6px;border-radius:4px;font-size:11.5px;">
-                                        <option value="0">Intacte (0%)</option>
-                                        <option value="0.5">≤ 50% effectif / PV (50%)</option>
-                                        <option value="1">Détruite ou en fuite (100%)</option>
+                                        ${option(e.uid, 0, 'Intacte (0%)')}
+                                        ${option(e.uid, 0.5, '≤ 50% effectif / PV (50%)')}
+                                        ${option(e.uid, 1, 'Détruite ou en fuite (100%)')}
                                     </select>
                                 </td>
                                 <td class="vp-unit-lost" data-uid="${escapeHtml(e.uid)}">0 PV</td>
@@ -316,6 +323,7 @@ export function openVictoryPointsModal(state, onLogGame) {
         el.addEventListener('input', recalc);
     });
     recalc();
+    document.getElementById('btnVpBack')?.addEventListener('click', onBack);
     document.getElementById('btnVpLog').addEventListener('click', () => onLogGame(outcome));
 }
 

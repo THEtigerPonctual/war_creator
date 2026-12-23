@@ -29,7 +29,7 @@ echo LegalInfo::pageStart('Confidentialité', Seo::head(
             <tr><th scope="row">Pseudo, e-mail, empreinte du mot de passe, dates d'inscription et de dernière connexion</th>
                 <td>Créer votre compte, vous connecter, vous prévenir avant une suppression</td><td>Le service que vous demandez en créant un compte</td>
                 <td>Jusqu'à la suppression du compte, ou 2 ans sans connexion</td></tr>
-            <tr><th scope="row">Listes, gangs, campagnes, journal de parties et notes</th>
+            <tr><th scope="row">Listes, gangs, campagnes, journal de parties (résultats, pertes) et notes</th>
                 <td>Les enregistrer et vous les rendre</td><td>Le service que vous demandez</td><td>Comme le compte, ou jusqu'à ce que vous les supprimiez</td></tr>
             <tr><th scope="row">Nom d'un adversaire, si un joueur l'écrit dans son journal</th>
                 <td>Tenir son historique de parties, visible de lui seul</td><td>Intérêt légitime du joueur</td><td>Comme le compte du joueur</td></tr>
@@ -55,7 +55,7 @@ echo LegalInfo::pageStart('Confidentialité', Seo::head(
     <h2>Cookie et stockage dans votre navigateur</h2>
     <ul>
         <li><strong>war_creator_sid</strong> : cookie de connexion et de sécurité, valable 7 jours. Il est indispensable, c'est pourquoi le site ne vous demande pas de l'accepter.</li>
-        <li><strong>Brouillon</strong> : votre liste, votre gang ou votre feuille de score en cours reste dans votre navigateur pour ne pas être perdu. Il s'efface avec les données de navigation.</li>
+        <li><strong>Brouillon</strong> : votre liste, votre gang, votre partie ou votre feuille de score en cours reste dans votre navigateur pour ne pas être perdu. Il s'efface avec les données de navigation.</li>
     </ul>
     <p>Aucun autre traceur n'est utilisé.</p>
 </section>

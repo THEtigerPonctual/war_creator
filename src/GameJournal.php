@@ -10,6 +10,8 @@ use RuntimeException;
 class GameJournal
 {
     private const MAX_GAMES = 2000;
+    private const MAX_UNITS = 200;
+    private const UNIT_STATUSES = ['intact', 'hurt', 'half', 'destroyed', 'fled'];
 
     public function __construct(private Database $db, private Auth $auth)
     {
@@ -50,7 +52,7 @@ class GameJournal
     {
         $stmt = $this->db->pdo()->prepare('
             SELECT id, roster_id, roster_name, game_system, edition_id, army_name, points, opponent, opponent_army,
-                   played_on, result, score_for, score_against, scenario, notes
+                   played_on, result, score_for, score_against, scenario, notes, losses_json
             FROM game_logs WHERE user_id = ? ORDER BY played_on DESC, id DESC
         ');
         $stmt->execute([$userId]);
@@ -61,6 +63,8 @@ class GameJournal
             foreach (['score_for', 'score_against'] as $key) {
                 $row[$key] = $row[$key] === null ? null : (int)$row[$key];
             }
+            $row['losses'] = $row['losses_json'] === null ? null : json_decode($row['losses_json'], true);
+            unset($row['losses_json']);
             return $row;
         }, $stmt->fetchAll());
     }
@@ -114,15 +118,38 @@ class GameJournal
         }
         $pdo->prepare('
             INSERT INTO game_logs (roster_id, roster_name, game_system, edition_id, army_name, points, opponent, opponent_army,
-                                   played_on, result, score_for, score_against, scenario, notes, user_id, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ')->execute([...$values, $userId, gmdate('Y-m-d H:i:s')]);
+                                   played_on, result, score_for, score_against, scenario, notes, losses_json, user_id, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ')->execute([...$values, self::losses($in['losses'] ?? null), $userId, gmdate('Y-m-d H:i:s')]);
     }
 
     public function delete(int $userId, int $id): void
     {
         $this->requireOwned($userId, $id);
         $this->db->pdo()->prepare('DELETE FROM game_logs WHERE id = ? AND user_id = ?')->execute([$id, $userId]);
+    }
+
+    /** État final des unités noté en mode partie, remis à plat ; null si la partie n'en a pas. */
+    private static function losses(mixed $in): ?string
+    {
+        if (!is_array($in) || !is_array($in['units'] ?? null)) {
+            return null;
+        }
+        $int = static fn(mixed $value, int $max): int => is_numeric($value) ? max(0, min($max, (int)$value)) : 0;
+        $text = static fn(mixed $value, int $max): string => is_scalar($value) ? mb_substr((string)$value, 0, $max, 'UTF-8') : '';
+        $units = [];
+        foreach (array_slice(array_values($in['units']), 0, self::MAX_UNITS) as $unit) {
+            if (!is_array($unit) || !in_array($unit['status'] ?? null, self::UNIT_STATUSES, true)) {
+                continue;
+            }
+            $size = max(1, $int($unit['size'] ?? 1, 9999));
+            $units[] = [
+                'uid' => $text($unit['uid'] ?? '', 64), 'unit_id' => $text($unit['unit_id'] ?? '', 160), 'name' => $text($unit['name'] ?? '', 160),
+                'points' => $int($unit['points'] ?? 0, 99999), 'size' => $size, 'alive' => $int($unit['alive'] ?? 0, $size),
+                'wounds_lost' => $int($unit['wounds_lost'] ?? 0, 999), 'status' => $unit['status'], 'kills' => $int($unit['kills'] ?? 0, 99),
+            ];
+        }
+        return $units === [] ? null : json_encode(['turns' => $int($in['turns'] ?? 0, 20), 'units' => $units], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
     }
 
     private function requireOwned(int $userId, int $id): void

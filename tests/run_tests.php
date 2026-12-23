@@ -2044,6 +2044,19 @@ assertTrue(
     $journalRefuses(fn() => $journal->save($uB['id'], ['played_on' => '2026-02-31'] + $game)) === 400 && $journalRefuses(fn() => $journal->save($uB['id'], ['result' => 'x'] + $game)) === 400,
     "Journal : date ou résultat invalide refusé"
 );
+$losses = ['turns' => 5, 'units' => [
+    ['uid' => 'u1', 'unit_id' => 'sm_intercessors', 'name' => 'Intercessors', 'points' => 80, 'size' => 5, 'alive' => 12, 'wounds_lost' => 1, 'status' => 'half', 'kills' => 2, 'html' => '<b>'],
+    ['uid' => 'u2', 'status' => 'inconnu'], 'x',
+]];
+$journal->save(9001, ['played_on' => '2026-12-21', 'losses' => $losses] + $game);
+$played = $journal->listForUser(9001)[0];
+assertTrue(
+    $played['losses'] === ['turns' => 5, 'units' => [['uid' => 'u1', 'unit_id' => 'sm_intercessors', 'name' => 'Intercessors', 'points' => 80, 'size' => 5, 'alive' => 5, 'wounds_lost' => 1, 'status' => 'half', 'kills' => 2]]],
+    "Journal : les pertes du mode partie sont gardées, bornées et sans champ inconnu"
+);
+$journal->save(9001, ['id' => $played['id'], 'result' => 'loss'] + $game);
+$corrected = array_values(array_filter($journal->listForUser(9001), static fn(array $g): bool => $g['id'] === $played['id']))[0];
+assertTrue($corrected['result'] === 'loss' && $corrected['losses'] === $played['losses'], "Journal : corriger une partie garde ses pertes");
 $storeOnline->deleteRoster($uB['id'], $saved40k['id']);
 $orphan = $journal->listForUser($uB['id'])[0];
 assertTrue($orphan['roster_id'] === null && $orphan['roster_name'] === 'Ma liste', "Journal : la partie survit à la suppression de la liste");

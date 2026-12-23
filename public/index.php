@@ -47,8 +47,9 @@ $editions = $repo->getEditions('wfb');
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo-128.png">
     <link rel="apple-touch-icon" href="assets/img/logo-180.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=9.1">
-    <link rel="stylesheet" href="assets/css/journal.css?v=9.1">
+    <link rel="stylesheet" href="assets/css/style.css?v=9.2">
+    <link rel="stylesheet" href="assets/css/journal.css?v=9.2">
+    <link rel="stylesheet" href="assets/css/play.css?v=9.2">
     <?php foreach (Http::modulePreloads('app.js') as $href): ?>
     <link rel="modulepreload" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
     <?php endforeach; ?>
@@ -84,6 +85,9 @@ $editions = $repo->getEditions('wfb');
             <div class="nav-dropdown desktop-only" id="ddBattleTools">
                 <button type="button" class="btn btn-ghost nav-dropdown-toggle" aria-expanded="false">⚔️ Outils <span class="caret">▾</span></button>
                 <div class="nav-dropdown-menu" role="menu">
+                    <button type="button" class="dropdown-item" data-drawer-trigger="btnOpenGameMode">📱 Mode partie</button>
+                    <button type="button" class="dropdown-item" id="btnOpenDraw">🎲 Mission et terrain</button>
+                    <div class="dropdown-divider"></div>
                     <button type="button" class="dropdown-item" id="btnOpenSimulator" data-only-game="wfb">⚔️ Simulateur Combat &amp; Tir</button>
                     <button type="button" class="dropdown-item" id="btnOpenCombatRes" data-only-game="wfb">🛡️ Résultat Combat &amp; Moral</button>
                     <button type="button" class="dropdown-item" id="btnOpenMagicAssist" data-only-game="wfb">🔮 Assistant Magie</button>
@@ -302,6 +306,7 @@ $editions = $repo->getEditions('wfb');
                     <small id="rosterFormatHint">Schéma officiel</small>
                 </div>
                 <div class="roster-header-stats">
+                    <button type="button" class="btn btn-sm btn-gold" id="btnOpenGameMode" title="Suivre la partie : pertes, mission et score">▶ Jouer</button>
                     <button type="button" class="btn btn-sm btn-ghost" id="btnToggleNotes" title="Afficher / masquer les notes tactiques">📝 Notes</button>
                     <button type="button" class="btn btn-sm btn-danger-outline" id="btnNewRoster" title="Vider la liste actuelle">🗑️ Vider</button>
                     <span id="rosterHeaderStats"></span>
@@ -394,6 +399,8 @@ $editions = $repo->getEditions('wfb');
             <div class="mobile-drawer-section">
                 <div class="mobile-drawer-title">Outils de Bataille</div>
                 <div class="mobile-drawer-grid">
+                    <button type="button" class="btn btn-gold" data-drawer-trigger="btnOpenGameMode">📱 Mode partie</button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenDraw">🎲 Mission, terrain</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenAnalytics">📊 Analyse</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenSimulator" data-only-game="wfb">⚔️ Simulateur</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenCombatRes" data-only-game="wfb">🛡️ Combat &amp; Moral</button>
@@ -436,6 +443,6 @@ $editions = $repo->getEditions('wfb');
     <input type="hidden" name="payload" id="printPayloadInput">
 </form>
 
-<script type="module" src="assets/js/app.js?v=9.1"></script>
+<script type="module" src="assets/js/app.js?v=9.2"></script>
 </body>
 </html>
