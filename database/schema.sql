@@ -264,6 +264,66 @@ CREATE TABLE IF NOT EXISTS collection_items (
     CONSTRAINT fk_collection_items_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS war_campaigns (
+    id VARCHAR(64) NOT NULL,
+    owner_id INT UNSIGNED NOT NULL,
+    name VARCHAR(120) NOT NULL,
+    notes TEXT NOT NULL,
+    join_code VARCHAR(16) NOT NULL,
+    status VARCHAR(10) NOT NULL DEFAULT 'open',
+    game_system VARCHAR(16) NOT NULL,
+    edition_id VARCHAR(32) NOT NULL,
+    phase SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+    counted_games SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_war_campaigns_code (join_code),
+    KEY idx_war_campaigns_owner (owner_id),
+    CONSTRAINT fk_war_campaigns_owner FOREIGN KEY (owner_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS war_campaign_armies (
+    id VARCHAR(64) NOT NULL,
+    campaign_id VARCHAR(64) NULL DEFAULT NULL,
+    user_id INT UNSIGNED NOT NULL,
+    roster_id VARCHAR(80) NULL DEFAULT NULL,
+    name VARCHAR(140) NOT NULL,
+    army_id VARCHAR(64) NOT NULL,
+    army_name VARCHAR(120) NOT NULL,
+    edition_id VARCHAR(32) NOT NULL,
+    data_json LONGTEXT NOT NULL,
+    revision INT UNSIGNED NOT NULL DEFAULT 1,
+    joined_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_war_campaign_armies_roster (campaign_id, roster_id),
+    KEY idx_war_campaign_armies_user (user_id),
+    CONSTRAINT fk_war_campaign_armies_campaign FOREIGN KEY (campaign_id) REFERENCES war_campaigns (id) ON DELETE SET NULL,
+    CONSTRAINT fk_war_campaign_armies_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT fk_war_campaign_armies_roster FOREIGN KEY (roster_id) REFERENCES rosters (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS war_campaign_matches (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    campaign_id VARCHAR(64) NOT NULL,
+    phase SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+    army_a VARCHAR(64) NULL DEFAULT NULL,
+    army_b VARCHAR(64) NULL DEFAULT NULL,
+    name_a VARCHAR(140) NOT NULL,
+    name_b VARCHAR(140) NOT NULL,
+    scenario VARCHAR(120) NOT NULL DEFAULT '',
+    result VARCHAR(10) NOT NULL DEFAULT 'planned',
+    reported_a TINYINT(1) NOT NULL DEFAULT 0,
+    reported_b TINYINT(1) NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    KEY idx_war_campaign_matches_campaign (campaign_id, phase),
+    CONSTRAINT fk_war_campaign_matches_campaign FOREIGN KEY (campaign_id) REFERENCES war_campaigns (id) ON DELETE CASCADE,
+    CONSTRAINT fk_war_campaign_matches_a FOREIGN KEY (army_a) REFERENCES war_campaign_armies (id) ON DELETE SET NULL,
+    CONSTRAINT fk_war_campaign_matches_b FOREIGN KEY (army_b) REFERENCES war_campaign_armies (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS game_logs (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     user_id INT UNSIGNED NOT NULL,

@@ -34,6 +34,7 @@ jobs:
           php tests/run_tests.php
           php tests/necromunda_tests.php
           php tests/necromunda2017_tests.php
+          php tests/war_campaign_tests.php
 
   deploy:
     name: Déploiement SSH vers alwaysdata

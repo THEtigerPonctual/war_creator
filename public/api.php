@@ -53,6 +53,7 @@ require_once dirname(__DIR__) . '/src/Necromunda2017Store.php';
 require_once dirname(__DIR__) . '/src/Necromunda2017Api.php';
 require_once dirname(__DIR__) . '/src/GameJournal.php';
 require_once dirname(__DIR__) . '/src/Collection.php';
+require_once dirname(__DIR__) . '/src/WarCampaign.php';
 
 use WarCreator\Config;
 use WarCreator\Database;
@@ -77,6 +78,7 @@ use WarCreator\Necromunda2017Api;
 use WarCreator\NecromundaApi;
 use WarCreator\GameJournal;
 use WarCreator\Collection;
+use WarCreator\WarCampaign;
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -168,6 +170,11 @@ try {
     if (str_starts_with($action, 'collection_')) {
         $collection = new Collection($db, $auth, $repo, $calculator);
         $respond(['ok' => true] + $collection->handle($action, $readBody, $requirePostAndCsrf));
+    }
+
+    if (str_starts_with($action, 'war_')) {
+        $campaigns = new WarCampaign($db, $auth, $repo, $rulesEngine, $store, new GameJournal($db, $auth), new Collection($db, $auth, $repo, $calculator));
+        $respond(['ok' => true] + $campaigns->handle($action, $readBody, $requirePostAndCsrf));
     }
 
     switch ($action) {

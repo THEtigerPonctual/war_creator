@@ -33,6 +33,8 @@ class AccountData
             'gangs_necromunda' => $this->rows('SELECT * FROM necro_gangs WHERE user_id = ?', $userId),
             'campagnes_arbitrees' => $this->rows('SELECT * FROM necro_campaigns WHERE owner_id = ?', $userId),
             'gangs_necromunda_2017' => $this->rows('SELECT * FROM necro17_gangs WHERE user_id = ?', $userId),
+            'campagnes_battle_40k_arbitrees' => $this->rows('SELECT * FROM war_campaigns WHERE owner_id = ?', $userId),
+            'armees_en_campagne' => $this->rows('SELECT * FROM war_campaign_armies WHERE user_id = ?', $userId),
             'signalements' => $this->rows('SELECT * FROM error_reports WHERE user_id = ?', $userId),
             'campagnes_arbitrees_2017' => $this->rows('SELECT * FROM necro17_campaigns WHERE owner_id = ?', $userId),
         ];
@@ -64,6 +66,14 @@ class AccountData
                 ', [$campaign['id'], $userId]);
                 if ($heir !== null) {
                     $pdo->prepare('UPDATE necro17_campaigns SET owner_id = ? WHERE id = ?')->execute([$heir, $campaign['id']]);
+                }
+            }
+            foreach ($this->rows('SELECT id FROM war_campaigns WHERE owner_id = ?', $userId) as $campaign) {
+                $heir = $this->value('
+                    SELECT user_id FROM war_campaign_armies WHERE campaign_id = ? AND user_id <> ? ORDER BY joined_at, id LIMIT 1
+                ', [$campaign['id'], $userId]);
+                if ($heir !== null) {
+                    $pdo->prepare('UPDATE war_campaigns SET owner_id = ? WHERE id = ?')->execute([$heir, $campaign['id']]);
                 }
             }
             $pdo->prepare('DELETE FROM users WHERE id = ?')->execute([$userId]);

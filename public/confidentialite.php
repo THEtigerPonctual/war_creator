@@ -47,7 +47,7 @@ echo LegalInfo::pageStart('Confidentialité', Seo::head(
     <h2>Qui peut voir vos données ?</h2>
     <ul>
         <li><strong>Les autres joueurs</strong> ne voient jamais votre e-mail. Vos listes et vos gangs sont privés, sauf si vous les rendez publics. Votre pseudo accompagne alors le lien.</li>
-        <li><strong>Les participants d'une campagne</strong> que vous rejoignez voient votre pseudo et votre gang, sans vos notes.</li>
+        <li><strong>Les participants d'une campagne</strong> que vous rejoignez voient votre pseudo et votre gang, ou le nom de votre liste, ses unités et leur progression, sans vos notes.</li>
         <li><strong>L'éditeur du site</strong> y accède seulement pour le faire fonctionner ou répondre à votre demande. Sa page de gestion montre des totaux et les erreurs signalées, pas vos listes.</li>
         <li><strong>L'hébergeur, alwaysdata</strong>, stocke les données et envoie les e-mails du site. Il s'engage à ne pas les transférer hors de l'Union européenne.</li>
     </ul>

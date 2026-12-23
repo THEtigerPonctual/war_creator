@@ -47,10 +47,11 @@ $editions = $repo->getEditions('wfb');
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo-128.png">
     <link rel="apple-touch-icon" href="assets/img/logo-180.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=9.4">
-    <link rel="stylesheet" href="assets/css/journal.css?v=9.4">
-    <link rel="stylesheet" href="assets/css/play.css?v=9.4">
-    <link rel="stylesheet" href="assets/css/collection.css?v=9.4">
+    <link rel="stylesheet" href="assets/css/style.css?v=9.5">
+    <link rel="stylesheet" href="assets/css/journal.css?v=9.5">
+    <link rel="stylesheet" href="assets/css/play.css?v=9.5">
+    <link rel="stylesheet" href="assets/css/collection.css?v=9.5">
+    <link rel="stylesheet" href="assets/css/war.css?v=9.5">
     <?php foreach (Http::modulePreloads('app.js') as $href): ?>
     <link rel="modulepreload" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
     <?php endforeach; ?>
@@ -96,6 +97,7 @@ $editions = $repo->getEditions('wfb');
                     <button type="button" class="dropdown-item" id="btnOpenVictoryPts" data-only-game="wfb">🏆 Points de Victoire</button>
                     <button type="button" class="dropdown-item" id="btnOpenScore40k" data-only-game="w40k">🏆 Score de la partie</button>
                     <button type="button" class="dropdown-item" id="btnOpenJournal">📓 Journal de parties</button>
+                    <button type="button" class="dropdown-item" id="btnOpenWar">🏰 Campagnes</button>
                     <button type="button" class="dropdown-item" id="btnOpenCollection">🎨 Ma collection &amp; peinture</button>
                     <button type="button" class="dropdown-item" id="btnOpenCompare">🆚 Comparer deux listes</button>
                     <div class="dropdown-divider" data-only-game="wfb"></div>
@@ -414,6 +416,7 @@ $editions = $repo->getEditions('wfb');
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenVictoryPts" data-only-game="wfb">🏆 Pts Victoire</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenScore40k" data-only-game="w40k">🏆 Score</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenJournal">📓 Journal</button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenWar">🏰 Campagnes</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenCollection">🎨 Collection</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenCompare">🆚 Comparer</button>
                 </div>
@@ -450,6 +453,6 @@ $editions = $repo->getEditions('wfb');
     <input type="hidden" name="payload" id="printPayloadInput">
 </form>
 
-<script type="module" src="assets/js/app.js?v=9.4"></script>
+<script type="module" src="assets/js/app.js?v=9.5"></script>
 </body>
 </html>

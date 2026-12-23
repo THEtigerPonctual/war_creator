@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.4';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.5';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=9.4';
+} from './modals.js?v=9.5';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=9.4';
+} from './features.js?v=9.5';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,18 +22,19 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=9.4';
-import { openCollectionModal } from './collection.js?v=9.4';
-import { openCompareModal } from './compare.js?v=9.4';
-import { openJournalModal } from './journal.js?v=9.4';
-import { openScore40kModal, score40kReport, clearScore40k } from './score40k.js?v=9.4';
-import { openGameMode, drawForGame, gameReport, lostShares, clearGame } from './game_mode.js?v=9.4';
+} from './battle_tools.js?v=9.5';
+import { openCollectionModal } from './collection.js?v=9.5';
+import { openCompareModal } from './compare.js?v=9.5';
+import { openJournalModal } from './journal.js?v=9.5';
+import { openWarModal } from './war_campaign.js?v=9.5';
+import { openScore40kModal, score40kReport, clearScore40k } from './score40k.js?v=9.5';
+import { openGameMode, drawForGame, gameReport, lostShares, clearGame } from './game_mode.js?v=9.5';
 import {
     openAuthModal,
     openResetPasswordModal,
     openAccountModal
-} from './auth_ui.js?v=9.4';
-import { openRulesEditorModal } from './rules_ui.js?v=9.4';
+} from './auth_ui.js?v=9.5';
+import { openRulesEditorModal } from './rules_ui.js?v=9.5';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 
@@ -326,6 +327,12 @@ async function init() {
             window.history.replaceState(null, '', window.location.pathname);
             await openArmyFromLink(wantedArmy);
         }
+        // Invitation à une campagne : index.php?campagne=<code>
+        const invitation = params.get('campagne');
+        if (invitation) {
+            window.history.replaceState(null, '', window.location.pathname);
+            openWar({ code: invitation });
+        }
         openResetLink();
     } catch (err) {
         showToast(err.message, true);
@@ -522,7 +529,21 @@ async function openJournal(prefill = null) {
         return;
     }
     try {
-        await openJournalModal({ state, apiGet, apiPost, prefill, onLogged: () => { clearGame(); clearScore40k(); } });
+        await openJournalModal({ state, apiGet, apiPost, prefill, onCampaign: openWar, onLogged: () => { clearGame(); clearScore40k(); } });
+    } catch (err) {
+        closeModal();
+        showToast(err.message, true);
+    }
+}
+
+/** Campagnes Battle et 40K ; start ouvre une invitation (code) ou porte une partie du journal dans une armée (army, game). */
+async function openWar(start = {}) {
+    if (!state.user) {
+        openAuthFlow('login', start.code ? 'Connectez-vous ou créez un compte pour rejoindre la campagne.' : 'Connectez-vous pour jouer une campagne et faire progresser vos unités.', () => openWar(start));
+        return;
+    }
+    try {
+        await openWarModal({ state, apiGet, apiPost, loadRoster: loadSavedRoster, start });
     } catch (err) {
         closeModal();
         showToast(err.message, true);
@@ -541,6 +562,7 @@ const openVictoryPoints = (onBack = null) => openVictoryPointsModal(state, logGa
 function openGame() {
     openGameMode({
         state,
+        apiGet,
         onScore: (gameSystem, mission) => (gameSystem === 'w40k' ? openScore({ mission, onBack: openGame }) : openVictoryPoints(openGame)),
         onLog: report => logGame({ ...report, ...score40kReport(state, report.army_name, report.edition_id) }),
         onReset: clearScore40k
@@ -1076,6 +1098,7 @@ function bindStaticEvents() {
     document.getElementById('btnOpenGameMode').addEventListener('click', openGame);
     document.getElementById('btnOpenDraw').addEventListener('click', () => drawForGame(state, openGame));
     document.getElementById('btnOpenJournal').addEventListener('click', () => openJournal());
+    document.getElementById('btnOpenWar').addEventListener('click', () => openWar());
     document.getElementById('btnOpenCollection').addEventListener('click', () => openCollection());
     document.getElementById('btnCheckCollection').addEventListener('click', () => openCollection('roster'));
     document.getElementById('btnOpenCompare').addEventListener('click', openCompare);

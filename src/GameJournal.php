@@ -33,8 +33,8 @@ class GameJournal
             case 'journal_save':
                 $requirePost();
                 $user = $this->auth->requireUser();
-                $this->save($user['id'], $body());
-                break;
+                $saved = $this->save($user['id'], $body());
+                return ['games' => $this->listForUser($user['id']), 'saved' => $saved];
 
             case 'journal_delete':
                 $requirePost();
@@ -69,7 +69,8 @@ class GameJournal
         }, $stmt->fetchAll());
     }
 
-    public function save(int $userId, array $in): void
+    /** @return int identifiant de la partie enregistrée */
+    public function save(int $userId, array $in): int
     {
         $text = static fn(string $key, int $max): string => mb_substr(trim((string)(is_scalar($in[$key] ?? null) ? $in[$key] : '')), 0, $max, 'UTF-8');
         $score = static fn(string $key): ?int => is_numeric($in[$key] ?? null) ? max(-99999, min(99999, (int)$in[$key])) : null;
@@ -109,7 +110,7 @@ class GameJournal
                        opponent = ?, opponent_army = ?, played_on = ?, result = ?, score_for = ?, score_against = ?, scenario = ?, notes = ?
                 WHERE id = ? AND user_id = ?
             ')->execute([...$values, $id, $userId]);
-            return;
+            return $id;
         }
         $count = $pdo->prepare('SELECT COUNT(*) FROM game_logs WHERE user_id = ?');
         $count->execute([$userId]);
@@ -121,6 +122,7 @@ class GameJournal
                                    played_on, result, score_for, score_against, scenario, notes, losses_json, user_id, created_at)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ')->execute([...$values, self::losses($in['losses'] ?? null), $userId, gmdate('Y-m-d H:i:s')]);
+        return (int)$pdo->lastInsertId();
     }
 
     public function delete(int $userId, int $id): void
