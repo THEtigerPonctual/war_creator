@@ -1737,6 +1737,8 @@ body[data-game="w40k"] .edition-card.active {
         overflow: visible;
     }
 
+    .roster-panel .panel-header { flex-wrap: wrap; }
+
     /* Onglets de catégories scrollables au doigt */
     .cat-tabs {
         flex-wrap: nowrap;

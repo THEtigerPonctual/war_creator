@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.3';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.4';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=9.3';
+} from './modals.js?v=9.4';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=9.3';
+} from './features.js?v=9.4';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,16 +22,18 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=9.3';
-import { openJournalModal } from './journal.js?v=9.3';
-import { openScore40kModal, score40kReport, clearScore40k } from './score40k.js?v=9.3';
-import { openGameMode, drawForGame, gameReport, lostShares, clearGame } from './game_mode.js?v=9.3';
+} from './battle_tools.js?v=9.4';
+import { openCollectionModal } from './collection.js?v=9.4';
+import { openCompareModal } from './compare.js?v=9.4';
+import { openJournalModal } from './journal.js?v=9.4';
+import { openScore40kModal, score40kReport, clearScore40k } from './score40k.js?v=9.4';
+import { openGameMode, drawForGame, gameReport, lostShares, clearGame } from './game_mode.js?v=9.4';
 import {
     openAuthModal,
     openResetPasswordModal,
     openAccountModal
-} from './auth_ui.js?v=9.3';
-import { openRulesEditorModal } from './rules_ui.js?v=9.3';
+} from './auth_ui.js?v=9.4';
+import { openRulesEditorModal } from './rules_ui.js?v=9.4';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 
@@ -496,6 +498,7 @@ function showSavedRostersDialog() {
         onToggleVisibility: toggleRosterVisibility,
         onCopyShareLink: copyRosterShareLink,
         onDelete: deleteSavedRoster,
+        onCompare: openCompare,
         onImportJson: importRosterJson,
         onImportShareCode: (code) => importRosterJson(decodeShareCode(code))
     });
@@ -542,6 +545,24 @@ function openGame() {
         onLog: report => logGame({ ...report, ...score40kReport(state, report.army_name, report.edition_id) }),
         onReset: clearScore40k
     });
+}
+
+/** Figurines du joueur ; tab « roster » ouvre directement ce qui manque pour la liste affichée. */
+async function openCollection(tab = 'items') {
+    if (!state.user) {
+        openAuthFlow('login', 'Connectez-vous pour noter vos figurines et suivre leur peinture.', () => openCollection(tab));
+        return;
+    }
+    try {
+        await openCollectionModal({ state, apiGet, apiPost, ensureBestiary, tab });
+    } catch (err) {
+        closeModal();
+        showToast(err.message, true);
+    }
+}
+
+function openCompare() {
+    openCompareModal({ state, apiGet, apiPost });
 }
 
 function openRulesModalFlow() {
@@ -1055,6 +1076,9 @@ function bindStaticEvents() {
     document.getElementById('btnOpenGameMode').addEventListener('click', openGame);
     document.getElementById('btnOpenDraw').addEventListener('click', () => drawForGame(state, openGame));
     document.getElementById('btnOpenJournal').addEventListener('click', () => openJournal());
+    document.getElementById('btnOpenCollection').addEventListener('click', () => openCollection());
+    document.getElementById('btnCheckCollection').addEventListener('click', () => openCollection('roster'));
+    document.getElementById('btnOpenCompare').addEventListener('click', openCompare);
     document.getElementById('btnOpenBestiary').addEventListener('click', () => openBestiaryModal({ state, ensureBestiary }));
     document.getElementById('btnOpenReference').addEventListener('click', () => openReferenceModal(state));
     document.getElementById('btnOpenGrimoire').addEventListener('click', () => openGrimoireModal(getActiveRules(), state.lores));

@@ -29,7 +29,7 @@ echo LegalInfo::pageStart('Confidentialité', Seo::head(
             <tr><th scope="row">Pseudo, e-mail, empreinte du mot de passe, dates d'inscription et de dernière connexion</th>
                 <td>Créer votre compte, vous connecter, vous prévenir avant une suppression</td><td>Le service que vous demandez en créant un compte</td>
                 <td>Jusqu'à la suppression du compte, ou 2 ans sans connexion</td></tr>
-            <tr><th scope="row">Listes, gangs, campagnes, journal de parties (résultats, pertes) et notes</th>
+            <tr><th scope="row">Listes, gangs, campagnes, journal de parties (résultats, pertes), collection de figurines et notes</th>
                 <td>Les enregistrer et vous les rendre</td><td>Le service que vous demandez</td><td>Comme le compte, ou jusqu'à ce que vous les supprimiez</td></tr>
             <tr><th scope="row">Nom d'un adversaire, si un joueur l'écrit dans son journal</th>
                 <td>Tenir son historique de parties, visible de lui seul</td><td>Intérêt légitime du joueur</td><td>Comme le compte du joueur</td></tr>

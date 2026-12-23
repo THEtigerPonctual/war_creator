@@ -1,4 +1,4 @@
-import { escapeHtml } from './unit_editor.js?v=9.3';
+import { escapeHtml } from './unit_editor.js?v=9.4';
 
 let modalOpener = null;
 
@@ -179,6 +179,7 @@ export function openSavedRostersModal(rosters, {
     onDuplicate,
     onToggleVisibility,
     onCopyShareLink,
+    onCompare,
     onImportJson,
     onImportShareCode
 }) {
@@ -190,6 +191,7 @@ export function openSavedRostersModal(rosters, {
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
             <span style="font-size:12px;color:var(--text-muted);">${headerNote}</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-ghost" id="btnCompareRosters">🆚 Comparer</button>
                 <button type="button" class="btn btn-sm btn-gold" id="btnPasteShareCode">🔗 Importer Code Partage</button>
                 <label class="btn btn-sm btn-accent" style="cursor:pointer;">
                     📥 Importer JSON
@@ -278,6 +280,7 @@ export function openSavedRostersModal(rosters, {
     document.querySelectorAll('.btn-del-roster').forEach(btn => {
         btn.addEventListener('click', () => onDelete(btn.dataset.id));
     });
+    document.getElementById('btnCompareRosters').addEventListener('click', onCompare);
     document.getElementById('btnPasteShareCode')?.addEventListener('click', () => {
         const box = document.getElementById('shareCodeImportBox');
         box?.classList.toggle('hidden');
