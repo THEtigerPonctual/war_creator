@@ -1,0 +1,52 @@
+name: Entretien du site
+
+# À lancer à la main : onglet Actions > Entretien du site > Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Que faire ?"
+        type: choice
+        required: true
+        default: lister
+        options:
+          - lister
+          - sauvegarder
+          - restaurer
+          - donner-gestion
+          - retirer-gestion
+      valeur:
+        description: "Fichier à restaurer, ou pseudo du compte (vide sinon)"
+        type: string
+        required: false
+
+permissions: {}
+
+concurrency:
+  group: deploy-alwaysdata
+  cancel-in-progress: false
+
+jobs:
+  entretien:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lancer l'action sur alwaysdata
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          REMOTE_DIR: ${{ vars.ALWAYSDATA_REMOTE_DIR || 'www/war_creator' }}
+          ACTION: ${{ inputs.action }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          case "$ACTION" in
+            lister|sauvegarder|restaurer|donner-gestion|retirer-gestion) ;;
+            *) echo "::error::Action inconnue."; exit 1 ;;
+          esac
+          # La valeur est lue dans l'évènement et passée par l'entrée standard : elle n'apparaît pas dans ce journal public
+          jq -r '.inputs.valeur // ""' "$GITHUB_EVENT_PATH" \
+            | ssh -o BatchMode=yes "${SSH_USER}@${SSH_HOST}" "php ~/${REMOTE_DIR}/scripts/manage.php ${ACTION}"
