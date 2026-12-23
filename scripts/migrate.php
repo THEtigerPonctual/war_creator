@@ -6,9 +6,13 @@ require_once dirname(__DIR__) . '/src/Config.php';
 require_once dirname(__DIR__) . '/src/Database.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
 require_once dirname(__DIR__) . '/src/SqliteImporter.php';
+foreach (['NecromundaRepository', 'NecromundaGang', 'NecromundaStore', 'Necromunda2017Import'] as $file) {
+    require_once dirname(__DIR__) . "/src/{$file}.php";
+}
 
 use WarCreator\Config;
 use WarCreator\Database;
+use WarCreator\Necromunda2017Import;
 use WarCreator\Repository;
 use WarCreator\SqliteImporter;
 
@@ -27,6 +31,10 @@ try {
         echo '[OK] Données SQLite transférées vers MySQL (' . implode(', ', $lines) . ").\n";
     } elseif ($import['status'] === 'target_not_empty') {
         echo "::warning::La base MySQL contient déjà des comptes : les données SQLite n'ont pas été transférées.\n";
+    }
+    $necro = (new Necromunda2017Import($db))->run();
+    if (array_sum($necro) > 0) {
+        echo "[OK] Necromunda 2017 : {$necro['gangs']} gangs et {$necro['campaigns']} campagnes repris au format commun.\n";
     }
     $old = $importer->retire();
     if ($old['status'] === 'deleted') {

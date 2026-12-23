@@ -4,6 +4,8 @@
 const STORE = 'war-creator-perso';
 /** Ce que le navigateur garde aussi pour un visiteur sans compte, et après une déconnexion. */
 const DRAFT = 'brouillon:';
+/** Partie finie sans réseau, à noter au journal ; elle appartient au joueur connecté. */
+export const PENDING_LOG_KEY = 'war_creator_partie_a_noter_v1';
 export const BOOT_PATIENCE = 8000;
 const PROBE_EVERY = 30000;
 

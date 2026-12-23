@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.7';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.8';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=9.7';
+} from './modals.js?v=9.8';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=9.7';
+} from './features.js?v=9.8';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,27 +22,27 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=9.7';
-import { openCollectionModal } from './collection.js?v=9.7';
-import { openCompareModal } from './compare.js?v=9.7';
-import { openJournalModal } from './journal.js?v=9.7';
-import { openWarModal } from './war_campaign.js?v=9.7';
-import { openScore40kModal, score40kReport, clearScore40k } from './score40k.js?v=9.7';
-import { openGameMode, drawForGame, gameReport, lostShares, clearGame } from './game_mode.js?v=9.7';
+} from './battle_tools.js?v=9.8';
+import { openCollectionModal } from './collection.js?v=9.8';
+import { openCompareModal } from './compare.js?v=9.8';
+import { openJournalModal } from './journal.js?v=9.8';
+import { openWarModal } from './war_campaign.js?v=9.8';
+import { openScore40kModal, score40kReport, clearScore40k } from './score40k.js?v=9.8';
+import { openGameMode, drawForGame, gameReport, lostShares, clearGame } from './game_mode.js?v=9.8';
 import {
     openAuthModal,
     openResetPasswordModal,
     openAccountModal
-} from './auth_ui.js?v=9.7';
-import { openRulesEditorModal } from './rules_ui.js?v=9.7';
-import { followArmy } from './theme.js?v=9.7';
-import { openAppSettings } from './app_settings.js?v=9.7';
-import { BOOT_PATIENCE, forgetPlayer, isOffline, keepCatalog, keptBoot, request } from './offline.js?v=9.7';
-import { readRoster, readVeterans, recallEvaluation, rememberOpenRoster, syncRosters } from './offline_rosters.js?v=9.7';
+} from './auth_ui.js?v=9.8';
+import { openRulesEditorModal } from './rules_ui.js?v=9.8';
+import { followArmy } from './theme.js?v=9.8';
+import { openAppSettings } from './app_settings.js?v=9.8';
+import { bindDropdowns, closeAllDropdowns, showAccount } from './menus.js?v=9.8';
+import { PENDING_LOG_KEY, BOOT_PATIENCE, forgetPlayer, isOffline, keepCatalog, keptBoot, request } from './offline.js?v=9.8';
+import { readRoster, readVeterans, recallEvaluation, rememberOpenRoster, syncRosters } from './offline_rosters.js?v=9.8';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 /** Partie finie sans réseau, à noter dans le journal dès son retour. */
-const PENDING_LOG_KEY = 'war_creator_partie_a_noter_v1';
 
 const state = {
     user: null,
@@ -128,27 +128,6 @@ function scrollToWorkspace() {
 
 function closeMobileDrawer() {
     document.getElementById('mobileDrawerBackdrop')?.classList.add('hidden');
-}
-
-function closeAllDropdowns() {
-    document.querySelectorAll('.nav-dropdown.open').forEach(dd => {
-        dd.classList.remove('open');
-        dd.querySelector('.nav-dropdown-toggle')?.setAttribute('aria-expanded', 'false');
-    });
-}
-
-function clampDropdownPosition(dd) {
-    const menu = dd.querySelector('.nav-dropdown-menu');
-    if (!menu) return;
-    menu.classList.remove('nav-dropdown-right');
-    if (dd.id === 'ddAccount') {
-        menu.classList.add('nav-dropdown-right');
-        return;
-    }
-    const rect = menu.getBoundingClientRect();
-    if (rect.right > window.innerWidth - 10) {
-        menu.classList.add('nav-dropdown-right');
-    }
 }
 
 async function parseApiResponse(res) {
@@ -476,24 +455,8 @@ async function rememberPlayer() {
 }
 
 function renderAccountBar() {
-    const btnAuth = document.getElementById('btnAuthTrigger');
-    const ddAccount = document.getElementById('ddAccount');
-    if (!btnAuth || !ddAccount) return;
-
-    if (state.user) {
-        btnAuth.classList.add('hidden');
-        ddAccount.classList.remove('hidden');
-        document.getElementById('accountUsernameLabel').textContent = state.user.username;
-        document.getElementById('accountMenuName').textContent = state.user.username;
-        document.getElementById('accountMenuEmail').textContent = state.user.email;
-        document.getElementById('linkSiteAdmin').classList.toggle('hidden', state.user.role !== 'admin');
-        const countEl = document.getElementById('accountRosterCount');
-        if (countEl) countEl.textContent = `(${state.savedRosters.length})`;
-    } else {
-        btnAuth.classList.remove('hidden');
-        ddAccount.classList.add('hidden');
-        document.getElementById('accountRosterCount').textContent = '';
-    }
+    showAccount(state.user);
+    document.getElementById('accountRosterCount').textContent = state.user ? `(${state.savedRosters.length})` : '';
 }
 
 function openAuthFlow(initialTab = 'login', reasonMessage = '', afterAuthCallback = null) {
@@ -560,8 +523,8 @@ function openAccountSettingsFlow() {
         openAuthFlow('login');
         return;
     }
-    const userWithCount = { ...state.user, roster_count: state.savedRosters.length };
-    openAccountModal(userWithCount, {
+    openAccountModal(state.user, {
+        saved: ['Listes en ligne', state.savedRosters.length],
         onUpdateProfile: async ({ username, email }) => {
             const res = await apiPost('auth_update_profile', { username, email });
             state.user = res.user;
@@ -935,23 +898,7 @@ function bindStaticEvents() {
     document.getElementById('btnConfigRules')?.addEventListener('click', openRulesModalFlow);
 
     // Topbar dropdown menus (avec détection anti-débordement)
-    document.querySelectorAll('.nav-dropdown').forEach(dd => {
-        const toggle = dd.querySelector('.nav-dropdown-toggle');
-        toggle?.addEventListener('click', e => {
-            e.stopPropagation();
-            const wasOpen = dd.classList.contains('open');
-            closeAllDropdowns();
-            if (!wasOpen) {
-                dd.classList.add('open');
-                toggle.setAttribute('aria-expanded', 'true');
-                clampDropdownPosition(dd);
-            }
-        });
-        dd.querySelectorAll('.dropdown-item').forEach(item => {
-            item.addEventListener('click', () => closeAllDropdowns());
-        });
-    });
-    document.addEventListener('click', () => closeAllDropdowns());
+    bindDropdowns();
 
     // Mobile summary bar & config collapse
     const btnMobCfg = document.getElementById('btnToggleMobileConfig');
@@ -1197,7 +1144,10 @@ function bindStaticEvents() {
     document.getElementById('btnOpenCollection').addEventListener('click', () => openCollection());
     document.getElementById('btnCheckCollection').addEventListener('click', () => openCollection('roster'));
     document.getElementById('btnOpenCompare').addEventListener('click', openCompare);
-    document.getElementById('btnOpenAppSettings').addEventListener('click', () => openAppSettings(state));
+    document.getElementById('btnOpenAppSettings').addEventListener('click', () => openAppSettings({
+        groups: [['Battle', state.armiesBySystem.wfb], ['40K', state.armiesBySystem.w40k]],
+        user: state.user
+    }));
     document.getElementById('btnOpenBestiary').addEventListener('click', () => openBestiaryModal({ state, ensureBestiary }));
     document.getElementById('btnOpenReference').addEventListener('click', () => openReferenceModal(state));
     document.getElementById('btnOpenGrimoire').addEventListener('click', () => openGrimoireModal(getActiveRules(), state.lores));

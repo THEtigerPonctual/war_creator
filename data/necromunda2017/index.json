@@ -1,0 +1,81 @@
+{
+  "edition": {
+    "id": "necro_2017",
+    "name": "Necromunda édition 2017 (Gang War)",
+    "errata": "profils et coûts de Gang War et Gangs of Legend"
+  },
+  "gangs": [
+    {
+      "id": "cawdor",
+      "name": "Maison Cawdor",
+      "name_en": "Maison Cawdor",
+      "group": "Maisons de clan",
+      "emblem": "🔥",
+      "accent": "#b8862d",
+      "composition": "gang_war",
+      "fighters": 4,
+      "items": 26,
+      "note": "Fanatiques masqués de la Rédemption, à l'aise au corps à corps."
+    },
+    {
+      "id": "delaque",
+      "name": "Maison Delaque",
+      "name_en": "Maison Delaque",
+      "group": "Maisons de clan",
+      "emblem": "👁️",
+      "accent": "#7d6aa8",
+      "composition": "gang_war",
+      "fighters": 4,
+      "items": 26,
+      "note": "Espions et assassins qui frappent depuis l'ombre."
+    },
+    {
+      "id": "escher",
+      "name": "Maison Escher",
+      "name_en": "Maison Escher",
+      "group": "Maisons de clan",
+      "emblem": "🧪",
+      "accent": "#c2478f",
+      "composition": "gang_war",
+      "fighters": 4,
+      "items": 17,
+      "note": "Combattantes rapides, expertes en lames et en toxines."
+    },
+    {
+      "id": "goliath",
+      "name": "Maison Goliath",
+      "name_en": "Maison Goliath",
+      "group": "Maisons de clan",
+      "emblem": "⛓️",
+      "accent": "#a8552f",
+      "composition": "gang_war",
+      "fighters": 4,
+      "items": 17,
+      "note": "Colosses des fonderies, lents mais très robustes."
+    },
+    {
+      "id": "van_saar",
+      "name": "Maison Van Saar",
+      "name_en": "Maison Van Saar",
+      "group": "Maisons de clan",
+      "emblem": "⚙️",
+      "accent": "#3f8f8a",
+      "composition": "gang_war",
+      "fighters": 4,
+      "items": 26,
+      "note": "Techniciens aux tirs précis et au matériel supérieur."
+    },
+    {
+      "id": "libre",
+      "name": "Gang libre",
+      "name_en": "Gang libre",
+      "group": "Autres gangs",
+      "emblem": "🛠️",
+      "accent": "#7a8794",
+      "composition": "leader",
+      "fighters": 0,
+      "items": 0,
+      "note": "Orlock ou toute autre faction de 2017 : vous saisissez vous-même les profils et les coûts."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
-import { escapeHtml as esc } from './unit_editor.js?v=9.7';
-import { openModal, closeModal, showToast } from './modals.js?v=9.7';
-import { armyPage, button, check, field, honourForm, needsDie, option, reportData, reportForm, requisitionForm, resolveForm, rollForm, rosterForm, rulesHtml, submit, unitForm } from './war_army.js?v=9.7';
+import { escapeHtml as esc } from './unit_editor.js?v=9.8';
+import { openModal, closeModal, showToast } from './modals.js?v=9.8';
+import { armyPage, button, check, field, honourForm, needsDie, option, reportData, reportForm, requisitionForm, resolveForm, rollForm, rosterForm, rulesHtml, submit, unitForm } from './war_army.js?v=9.8';
 
 // Campagnes Battle et 40K : invitation, classement, rencontres et progression des armées, dans une fenêtre de la page.
 
@@ -10,7 +10,7 @@ const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
 /**
  * @param {object} ctx
  * @param {object} ctx.state état de la page
- * @param {(id: string) => Promise<void>} ctx.loadRoster ouvre une liste enregistrée
+ * @param {(id: string) => Promise<void>} ctx.loadRoster ouvre une liste sauvegardée
  * @param {{code?: string, army?: string, game?: number}} ctx.start invitation à ouvrir, ou partie du journal à porter dans une armée
  */
 export async function openWarModal({ state, apiGet, apiPost, loadRoster, start = {} }) {
@@ -46,7 +46,7 @@ export async function openWarModal({ state, apiGet, apiPost, loadRoster, start =
         const free = home.free_armies.map(a => `<article class="saved-roster-row"><div class="journal-text"><strong>${esc(a.name)}</strong><small>${esc(`${a.army_name} · ${editionName(a.edition_id)}`)}</small></div>
             <div class="journal-actions">${button('open-army', 'Voir', { data: { id: a.id } })}</div></article>`).join('');
         show(`<div class="war-tools">${button('create-form', '➕ Créer une campagne', { cls: 'btn-gold' })}${button('code-form', '🔑 Rejoindre avec un code')}</div>
-            ${rows || '<div class="empty-state">Engagez une liste enregistrée : ses unités gagnent de l\'expérience, des honneurs et des cicatrices de partie en partie. Jouez seul, ou invitez vos adversaires avec un code.</div>'}
+            ${rows || '<div class="empty-state">Engagez une liste sauvegardée : ses unités gagnent de l\'expérience, des honneurs et des cicatrices de partie en partie. Jouez seul, ou invitez vos adversaires avec un code.</div>'}
             ${free ? `<h4 class="war-section">Armées sans campagne</h4><p class="score-context">Leurs vétérans peuvent rejoindre une nouvelle campagne.</p>${free}` : ''}
             <p class="score-context">Pour Necromunda, les campagnes sont sur la <a href="necromunda.php">page Necromunda</a>.</p>`);
     }
@@ -74,7 +74,7 @@ export async function openWarModal({ state, apiGet, apiPost, loadRoster, start =
 
     function joinForm({ code = '', edition_id: edition, rosters, veterans }, intro, back) {
         if (!rosters.length) {
-            show(`${intro}<div class="empty-state">Il vous faut une liste enregistrée en ${esc(editionName(edition))}, avec au moins une unité, qui ne suit pas déjà une campagne. Composez-la, sauvegardez-la, puis revenez ici.</div><div class="journal-bar">${button(back, '← Retour')}</div>`);
+            show(`${intro}<div class="empty-state">Il vous faut une liste sauvegardée en ${esc(editionName(edition))}, avec au moins une unité, qui ne suit pas déjà une campagne. Composez-la, sauvegardez-la, puis revenez ici.</div><div class="journal-bar">${button(back, '← Retour')}</div>`);
             return;
         }
         show(`<form data-war-form="join" data-code="${esc(code)}" class="war-form"><h4>Engager une armée</h4>${intro}

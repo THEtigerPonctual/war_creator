@@ -129,6 +129,7 @@ body[data-game="wfb"] [data-only-game="w40k"] { display: none !important; }
 }
 .topbar-actions {
     display: flex;
+    margin-left: auto;
     align-items: center;
     gap: 6px;
     flex-wrap: wrap;
@@ -1307,7 +1308,17 @@ body[data-game="w40k"] {
     --gold-bright: #a6d1ff;
 }
 
-/* Sélecteur de système de jeu (Battle / 40K) */
+/* Necromunda, toutes éditions : orange des fonderies */
+body[data-game="necromunda"] {
+    --gold: #e0873a;
+    --gold-rgb: 224, 135, 58;
+    --gold-deep: #b8671f;
+    --on-gold: #160b03;
+    --gold-bright: #ffc187;
+    --border-gold: #7d4a22;
+}
+
+/* Sélecteur de système de jeu */
 .game-switch-group {
     display: inline-flex;
     background: rgba(0, 0, 0, 0.35);
@@ -2085,7 +2096,8 @@ a.btn { text-decoration: none; }
 .edition-card.active { scroll-margin-block: 12px; }
 @media (max-width: 860px) {
     .btn, .auth-tab, .entry-open { min-height: 40px; }
-    .necro-editions .btn { min-width: 44px; justify-content: center; }
+    .dropdown-item { min-height: 44px; font-size: 14px; }
+    .topbar-actions .caret { display: none; }
 }
 
 /* Sans réseau, application installée, couleurs de l'armée */

@@ -1,6 +1,6 @@
-import { escapeHtml as esc, slotLabelFr } from './unit_editor.js?v=9.7';
-import { openModal, showToast } from './modals.js?v=9.7';
-import { drawHtml, drawTitle, openDrawModal } from './missions.js?v=9.7';
+import { escapeHtml as esc, slotLabelFr } from './unit_editor.js?v=9.8';
+import { openModal, showToast } from './modals.js?v=9.8';
+import { drawHtml, drawTitle, openDrawModal } from './missions.js?v=9.8';
 
 // Mode partie : la liste ouverte en grand, avec les pertes à cocher. Tout reste dans le navigateur jusqu'au journal.
 

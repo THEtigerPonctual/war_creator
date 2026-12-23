@@ -1,17 +1,28 @@
-import { closeModal, openModal, showToast } from './modals.js?v=9.7';
-import { openAuthModal } from './auth_ui.js?v=9.7';
-import { escapeHtml as esc } from './unit_editor.js?v=9.7';
-import { createLeague, homeSection, leaguePage } from './necromunda_league.js?v=9.7';
-import { isOffline, keepCatalog, kept, keptBoot, keptKeys, forget, recall, remember, request } from './offline.js?v=9.7';
-import { followArmy } from './theme.js?v=9.7';
-import * as views from './necromunda_views.js?v=9.7';
-import * as forms from './necromunda_forms.js?v=9.7';
+import { closeModal, openModal, showToast } from './modals.js?v=9.8';
+import { openAccountModal, openAuthModal } from './auth_ui.js?v=9.8';
+import { openAppSettings } from './app_settings.js?v=9.8';
+import { bindDropdowns, showAccount } from './menus.js?v=9.8';
+import { escapeHtml as esc } from './unit_editor.js?v=9.8';
+import { createLeague, homeSection, leaguePage } from './necromunda_league.js?v=9.8';
+import { PENDING_LOG_KEY, isOffline, keepCatalog, kept, keptBoot, keptKeys, forget, forgetPlayer, recall, remember, request } from './offline.js?v=9.8';
+import { followArmy } from './theme.js?v=9.8';
+import * as views from './necromunda_views.js?v=9.8';
+import * as forms from './necromunda_forms.js?v=9.8';
 
-const DRAFT_KEY = 'war_creator_necro_draft_v1';
+// Une page par édition, avec le même code : chacune garde ses brouillons et ses copies à part.
+const EDITION = document.body.dataset.edition;
+const LATEST = EDITION === '2026';
+const PAGE = LATEST ? 'necromunda.php' : `necromunda${EDITION}.php`;
+const EDITION_PARAM = LATEST ? '' : `&edition=${EDITION}`;
+const DRAFT_KEY = LATEST ? 'war_creator_necro_draft_v1' : `war_creator_necro_draft_${EDITION}_v1`;
+/** Brouillon de 2017 d'avant la page commune ; le serveur sait le convertir. */
+const OLD_2017_DRAFT = 'war_creator_necro2017_draft_v1';
 const AUTOSAVE_DELAY = 1200;
 const MAX_KEPT_GANGS = 20;
-const DRAFT_COPY = 'brouillon:gang';
-const gangCopy = id => `gang:${id}`;
+const COPIES = LATEST ? 'gang:' : `gang${EDITION}:`;
+const DRAFT_COPY = `brouillon:${LATEST ? 'gang' : `gang${EDITION}`}`;
+const gangCopy = id => COPIES + id;
+const catalogQuery = id => `action=necro_catalog&id=${encodeURIComponent(id)}${EDITION_PARAM}`;
 
 const state = {
     user: null, csrf: null, allowRegistration: true,
@@ -29,7 +40,7 @@ let saveTimer = null;
 async function call(action, body = null, query = '', signal = undefined) {
     // Page ouverte sans réseau : la session se retrouve au premier envoi
     if (body !== null && !state.csrf) await refreshSession();
-    const res = await request(`api.php?action=${action}${query}`, {
+    const res = await request(`api.php?action=${action}${query}${action.startsWith('necro_') ? EDITION_PARAM : ''}`, {
         credentials: 'same-origin',
         signal,
         ...(body === null ? {} : {
@@ -81,7 +92,7 @@ function op(name, params = {}, { quiet = false } = {}) {
     });
 }
 
-// ------------------------------------------------------------------ Enregistrement
+// ------------------------------------------------------------------ Sauvegarde
 
 function touched() {
     if (state.sync !== 'conflict') state.sync = 'dirty';
@@ -97,19 +108,22 @@ function storeDraft() {
     try {
         localStorage.setItem(DRAFT_KEY, JSON.stringify({ gang: state.gang, revision: state.revision }));
     } catch {
-        // Stockage local plein ou bloqué : le gang reste enregistrable sur le compte.
+        // Stockage local plein ou bloqué : le gang peut toujours être sauvegardé sur le compte.
     }
 }
 
 function clearDraft() {
     localStorage.removeItem(DRAFT_KEY);
+    if (EDITION === '2017') localStorage.removeItem(OLD_2017_DRAFT);
     forget(DRAFT_COPY);
     state.draft = null;
 }
 
 function readDraft() {
     try {
-        const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+        const old = EDITION === '2017' ? JSON.parse(localStorage.getItem(OLD_2017_DRAFT) || 'null') : null;
+        const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null')
+            || (old?.house_id ? { gang: { ...old, gang_id: old.house_id }, revision: 0 } : null);
         return draft?.gang?.gang_id ? draft : null;
     } catch {
         return null;
@@ -121,7 +135,7 @@ function save(silent = false) {
     return enqueue(async () => {
         if (!state.gang || !state.owner) return;
         if (!state.user) {
-            login('Connectez-vous pour enregistrer ce gang et le retrouver sur tous vos appareils.', () => save());
+            login('Connectez-vous pour sauvegarder ce gang et le retrouver sur tous vos appareils.', () => save());
             return;
         }
         state.sync = 'saving';
@@ -136,7 +150,7 @@ function save(silent = false) {
             remember(gangCopy(state.gang.id), { ...data, gangs: undefined, is_owner: true, author: '', campaign: state.campaign });
             remember(`date-gang:${state.gang.id}`, state.gangs.find(g => g.id === state.gang.id)?.updated_at);
             setUrl(state.gang.id);
-            if (!silent) showToast('Gang enregistré.');
+            if (!silent) showToast('Gang sauvegardé.');
         } catch (err) {
             state.sync = err.status === 409 ? 'conflict' : 'dirty';
             showToast(err.message, true);
@@ -147,11 +161,11 @@ function save(silent = false) {
 }
 
 function conflictDialog() {
-    openModal('Gang modifié ailleurs', `<p>Ce gang a été enregistré depuis un autre onglet ou un autre appareil. Rechargez la version du compte, ou gardez la vôtre comme un nouveau gang.</p>
+    openModal('Gang modifié ailleurs', `<p>Ce gang a été sauvegardé depuis un autre onglet ou un autre appareil. Rechargez la version du compte, ou gardez la vôtre comme un nouveau gang.</p>
         <div class="toolbar">${views.button('reload-gang', 'Recharger la version du compte', { cls: 'btn-gold' })}${views.button('copy-gang', 'Garder la mienne en copie')}</div>`);
 }
 
-const setPageUrl = params => history.replaceState(null, '', `necromunda.php${Object.keys(params).length ? `?${new URLSearchParams(params)}` : ''}`);
+const setPageUrl = params => history.replaceState(null, '', `${PAGE}${Object.keys(params).length ? `?${new URLSearchParams(params)}` : ''}`);
 const setUrl = id => setPageUrl(id ? { id } : {});
 
 function login(reason = '', after = null) {
@@ -179,8 +193,43 @@ function login(reason = '', after = null) {
     });
 }
 
+/** Plus de joueur : ses gangs et leurs copies quittent la page et l'appareil. */
+async function signedOut(message) {
+    Object.assign(state, { gang: null, league: null, form: null, campaign: null, draft: readDraft() });
+    localStorage.removeItem(PENDING_LOG_KEY);
+    await forgetPlayer();
+    await refreshSession();
+    setUrl('');
+    closeModal();
+    render();
+    showToast(message);
+}
+
+async function logout() {
+    await leaveGang();
+    await call('auth_logout', {});
+    await signedOut('Vous êtes déconnecté.');
+}
+
+function accountSettings() {
+    openAccountModal(state.user, {
+        saved: ['Gangs en ligne', state.gangs.length],
+        onUpdateProfile: async profile => {
+            state.user = (await call('auth_update_profile', profile)).user;
+            renderTopbar();
+        },
+        onChangePassword: passwords => call('auth_change_password', passwords),
+        onDeleteAccount: async password => {
+            await call('auth_delete_account', password);
+            clearDraft();
+            await signedOut('Votre compte et son contenu ont été supprimés.');
+        },
+        onLogout: logout
+    });
+}
+
 async function refreshSession() {
-    const data = await keptBoot('necro', signal => call('necro_bootstrap', null, '', signal));
+    const data = await keptBoot(LATEST ? 'necro' : `necro${EDITION}`, signal => call('necro_bootstrap', null, '', signal));
     Object.assign(state, {
         user: data.user, csrf: data.csrf_token, allowRegistration: data.allow_registration,
         index: data.index, rules: data.rules, gangs: data.gangs, campaigns: data.campaigns
@@ -191,7 +240,7 @@ async function refreshSession() {
 
 async function show(data, { revision = 0, owner = true, author = '', sync = 'saved', campaign = null } = {}) {
     const { catalog } = await call('necro_catalog', null, `&id=${encodeURIComponent(data.gang.gang_id)}`);
-    keepCatalog(`action=necro_catalog&id=${encodeURIComponent(data.gang.gang_id)}`).catch(() => {});
+    keepCatalog(catalogQuery(data.gang.gang_id)).catch(() => {});
     receive(data);
     Object.assign(state, { catalog, revision, owner, author, sync, campaign, league: null, tab: 'fighters', form: null });
     render();
@@ -205,13 +254,13 @@ async function keepGangsOffline() {
     if (!state.user || isOffline() || navigator.connection?.saveData) return;
     try {
         const ids = state.gangs.map(g => gangCopy(g.id));
-        for (const key of await keptKeys('gang:')) {
+        for (const key of await keptKeys(COPIES)) {
             if (!ids.includes(key)) await forget(key);
         }
         for (const g of state.gangs.slice(0, MAX_KEPT_GANGS)) {
             if ((await recall(`date-gang:${g.id}`)) === g.updated_at && await recall(gangCopy(g.id))) continue;
             const { gang } = await loadGang(g.id);
-            await keepCatalog(`action=necro_catalog&id=${encodeURIComponent(gang.gang_id)}`);
+            await keepCatalog(catalogQuery(gang.gang_id));
             await remember(`date-gang:${g.id}`, g.updated_at);
         }
     } catch { /* réseau coupé : la suite se fera à la prochaine visite */ }
@@ -253,7 +302,15 @@ async function resume(draft, campaign = null) {
 const app = document.getElementById('necroApp');
 
 function renderTopbar() {
-    document.getElementById('topbarActions').innerHTML = views.topbar(state);
+    const show = (id, visible) => document.getElementById(id).classList.toggle('hidden', !visible);
+    showAccount(state.user);
+    document.getElementById('gangCount').textContent = state.user ? `(${state.gangs.length})` : '';
+    show('btnPrintGang', !!state.gang);
+    show('btnSaveGang', state.gang && state.owner);
+    show('btnCopyGang', state.gang && !state.owner);
+    const sync = document.getElementById('gangSync');
+    sync.textContent = !state.gang ? '' : state.owner ? views.SYNC[state.sync] : 'Lecture seule';
+    sync.className = `sync sync-${state.gang ? state.sync : ''}`;
 }
 
 function render() {
@@ -332,7 +389,7 @@ async function equipOp(name, params) {
 
 // ------------------------------------------------------------------ Actions
 
-/** Le gang ouvert devient une copie, enregistrée à part ; l'original reste tel quel sur le compte. */
+/** Le gang ouvert devient une copie, sauvegardée à part ; l'original reste tel quel sur le compte. */
 function detach() {
     state.gang.id = '';
     state.gang.is_public = false;
@@ -340,7 +397,7 @@ function detach() {
     return save();
 }
 
-/** Enregistre puis referme le gang ouvert. */
+/** Sauvegarde puis referme le gang ouvert. */
 async function leaveGang() {
     if (state.gang) {
         if (state.sync === 'dirty' && state.user && state.gang.id) await save(true);
@@ -354,7 +411,7 @@ const league = createLeague({ state, call, render, login, leaveGang, setUrl: set
 
 const actions = {
     ...league.actions,
-    login: () => login(),
+    'app-settings': () => openAppSettings({ groups: [[`Necromunda ${EDITION}`, state.index.gangs]], user: state.user }),
     save: () => save(),
     print: () => window.print(),
     'close-modal': closeModal,
@@ -388,6 +445,7 @@ const actions = {
     clone: d => op('clone_fighter', { uid: d.uid }),
     remove: d => op('remove_fighter', { uid: d.uid }),
     edit: d => editModal(d.uid),
+    'remove-injury': async d => { if (await op('remove_injury', { uid: d.uid, injury: d.injury })) editModal(d.uid); },
     'toggle-option': async d => { if (await op('toggle_option', { uid: d.uid, id: d.id })) editModal(d.uid); },
     'toggle-mutation': async d => { if (await op('toggle_mutation', { uid: d.uid, id: d.id })) editModal(d.uid); },
     equip: d => { state.shopQuery = ''; return equipModal(d.uid); },
@@ -410,6 +468,10 @@ const actions = {
     },
     'close-cycle': async () => {
         const data = await op('close_cycle');
+        if (data) report(data.message, data);
+    },
+    'end-campaign': async () => {
+        const data = await op('end_campaign');
         if (data) report(data.message, data);
     },
     'advance-form': d => advanceModal(d.uid),
@@ -488,9 +550,15 @@ const changes = {
 const submits = {
     ...league.submits,
     custom: async form => {
-        const data = Object.fromEntries(new FormData(form));
-        const stats = Object.fromEntries(Object.keys(state.rules.stats).map(k => [k, data[`stat_${k}`]]));
-        if (await op('add_custom', { name: data.name, cost: data.cost, xp: data.xp, type: data.type, subtypes: [data.subtype], stats })) actions.recruit();
+        if (await op('add_custom', forms.customParams(state, form))) actions.recruit();
+    },
+    'custom-edit': async form => {
+        const { uid } = form.dataset;
+        if (await op('update_fighter', { uid, custom: forms.customParams(state, form) })) editModal(uid);
+    },
+    'custom-item': form => {
+        const { two_slots: twoSlots, ...item } = Object.fromEntries(new FormData(form));
+        return equipOp('buy_custom', { uid: document.querySelector('[data-equip]').dataset.equip, ...item, two_slots: !!twoSlots });
     },
     start: async form => {
         const { territory, ...settings } = Object.fromEntries(new FormData(form));
@@ -522,7 +590,7 @@ const submits = {
     'next-campaign': async form => {
         const values = new FormData(form);
         const { mode, bonus, territory, campaign_name, occupation_cycles, takeover_cycles, copy } = Object.fromEntries(values);
-        // La copie part de l'état enregistré : l'original garde ses derniers changements.
+        // La copie part de l'état sauvegardé : l'original garde ses derniers changements.
         if (copy && state.sync === 'dirty') await save(true);
         if (copy && state.sync !== 'saved') return;
         const settings = { campaign_name, occupation_cycles, takeover_cycles };
@@ -592,7 +660,24 @@ document.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeModal();
 });
 
+document.getElementById('editionSelect').addEventListener('change', event => guard(null, async () => {
+    const { value } = event.target;
+    await leaveGang();
+    location.href = value;
+}));
+document.getElementById('btnAuthTrigger').addEventListener('click', () => login());
+document.getElementById('btnAccountSettings').addEventListener('click', accountSettings);
+document.getElementById('btnAccountLogout').addEventListener('click', () => guard(null, logout));
+bindDropdowns();
+
 // ------------------------------------------------------------------ Démarrage
+
+/** Liens de l'ancienne page 2017 : necromunda2017.php#/gang/ID et #/campagne/ID. */
+function oldLink() {
+    const [, kind, id] = /^#\/(gang|campagne)\/([\w-]+)$/.exec(location.hash) || [];
+    if (!kind || id === 'brouillon') return {};
+    return { [kind === 'gang' ? 'id' : 'campagne']: id };
+}
 
 async function openCampaignLink(id) {
     if (state.user) return league.open(id);
@@ -618,7 +703,7 @@ window.addEventListener('war-creator:reseau', () => guard(null, async () => {
         app.innerHTML = `<div class="notice error"><strong>Chargement impossible</strong><p>${esc(err.message)}</p></div>`;
         return;
     }
-    const params = new URLSearchParams(location.search);
+    const params = new URLSearchParams({ ...oldLink(), ...Object.fromEntries(new URLSearchParams(location.search)) });
     state.draft = readDraft();
     try {
         if (params.has('id')) return await openGang(params.get('id'));

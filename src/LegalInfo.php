@@ -41,7 +41,7 @@ class LegalInfo
                 <meta name="theme-color" content="#161310">
                 <link rel="manifest" href="manifest.webmanifest">
                 {$head}                <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-                <link rel="stylesheet" href="assets/css/style.css?v=9.7">
+                <link rel="stylesheet" href="assets/css/style.css?v=9.8">
                 <link rel="stylesheet" href="assets/css/legal.css?v=3">
             </head>
             <body class="legal">

@@ -137,6 +137,7 @@ CREATE TABLE IF NOT EXISTS rosters (
 CREATE TABLE IF NOT EXISTS necro_gangs (
     id VARCHAR(80) NOT NULL,
     user_id INT UNSIGNED NOT NULL,
+    edition VARCHAR(8) NOT NULL DEFAULT '2026',
     name VARCHAR(140) NOT NULL,
     gang_id VARCHAR(64) NOT NULL,
     phase VARCHAR(16) NOT NULL DEFAULT 'creation',
@@ -158,6 +159,7 @@ CREATE TABLE IF NOT EXISTS necro_gangs (
 CREATE TABLE IF NOT EXISTS necro_campaigns (
     id VARCHAR(80) NOT NULL,
     owner_id INT UNSIGNED NOT NULL,
+    edition VARCHAR(8) NOT NULL DEFAULT '2026',
     name VARCHAR(120) NOT NULL,
     notes TEXT NOT NULL,
     join_code VARCHAR(12) NOT NULL,
@@ -201,7 +203,7 @@ CREATE TABLE IF NOT EXISTS necro_campaign_matches (
     CONSTRAINT fk_necro_campaign_matches_b FOREIGN KEY (gang_b) REFERENCES necro_gangs (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Necromunda édition 2017 : gangs et campagnes séparés de ceux de 2026
+-- Necromunda 2017 : anciennes tables, recopiées dans necro_* par src/Necromunda2017Import.php (« moved » : déjà recopié)
 CREATE TABLE IF NOT EXISTS necro17_campaigns (
     id VARCHAR(80) NOT NULL,
     owner_id INT UNSIGNED NOT NULL,
@@ -213,6 +215,7 @@ CREATE TABLE IF NOT EXISTS necro17_campaigns (
     notes TEXT NOT NULL,
     created_at DATETIME NOT NULL,
     updated_at DATETIME NOT NULL,
+    moved VARCHAR(40) NULL DEFAULT NULL,
     PRIMARY KEY (id),
     UNIQUE KEY uq_necro17_campaigns_code (join_code),
     KEY idx_necro17_campaigns_owner (owner_id),
@@ -234,6 +237,7 @@ CREATE TABLE IF NOT EXISTS necro17_gangs (
     data_json LONGTEXT NOT NULL,
     created_at DATETIME NOT NULL,
     updated_at DATETIME NOT NULL,
+    moved VARCHAR(40) NULL DEFAULT NULL,
     PRIMARY KEY (id),
     KEY idx_necro17_gangs_user (user_id, updated_at),
     KEY idx_necro17_gangs_campaign (campaign_id),

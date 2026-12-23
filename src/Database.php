@@ -525,6 +525,12 @@ class Database
             $this->ensureColumnMysql($pdo, 'rosters', 'game_system', "VARCHAR(16) NOT NULL DEFAULT 'wfb'");
             $this->ensureColumnMysql($pdo, 'rosters', 'edition_id', "VARCHAR(32) NOT NULL DEFAULT 'wfb_v6'");
             $this->ensureColumnMysql($pdo, 'rosters', 'custom_rules_json', "TEXT NULL DEFAULT NULL");
+            foreach (['necro_gangs', 'necro_campaigns'] as $table) {
+                $this->ensureColumnMysql($pdo, $table, 'edition', "VARCHAR(8) NOT NULL DEFAULT '2026'");
+            }
+            foreach (['necro17_gangs', 'necro17_campaigns'] as $table) {
+                $this->ensureColumnMysql($pdo, $table, 'moved', "VARCHAR(40) NULL DEFAULT NULL");
+            }
             $this->ensureColumnMysql($pdo, 'necro_campaigns', 'territories_json', "TEXT NULL DEFAULT NULL");
             $this->ensureColumnMysql($pdo, 'necro_campaign_gangs', 'arbiter_writes', "TINYINT(1) NOT NULL DEFAULT 0");
             $this->ensureColumnMysql($pdo, 'necro_campaign_matches', 'applied_json', "TEXT NULL DEFAULT NULL");
@@ -922,6 +928,12 @@ class Database
             $this->ensureColumnSqlite($pdo, 'rosters', 'game_system', "TEXT NOT NULL DEFAULT 'wfb'");
             $this->ensureColumnSqlite($pdo, 'rosters', 'edition_id', "TEXT NOT NULL DEFAULT 'wfb_v6'");
             $this->ensureColumnSqlite($pdo, 'rosters', 'custom_rules_json', "TEXT NULL");
+            foreach (['necro_gangs', 'necro_campaigns'] as $table) {
+                $this->ensureColumnSqlite($pdo, $table, 'edition', "TEXT NOT NULL DEFAULT '2026'");
+            }
+            foreach (['necro17_gangs', 'necro17_campaigns'] as $table) {
+                $this->ensureColumnSqlite($pdo, $table, 'moved', "TEXT NULL");
+            }
             $this->ensureColumnSqlite($pdo, 'necro_campaigns', 'territories_json', "TEXT NULL");
             $this->ensureColumnSqlite($pdo, 'necro_campaign_gangs', 'arbiter_writes', "INTEGER NOT NULL DEFAULT 0");
             $this->ensureColumnSqlite($pdo, 'necro_campaign_matches', 'applied_json', "TEXT NULL");

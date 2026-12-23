@@ -1,0 +1,13 @@
+{
+  "id": "libre",
+  "name": "Gang libre",
+  "name_en": "Gang libre",
+  "group": "Autres gangs",
+  "emblem": "🛠️",
+  "accent": "#7a8794",
+  "composition": "leader",
+  "source": "Saisie par le joueur",
+  "description": "Orlock ou toute autre faction de 2017 : vous saisissez vous-même les profils et les coûts.",
+  "fighters": [],
+  "equipment": []
+}

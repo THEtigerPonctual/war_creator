@@ -1,0 +1,419 @@
+{
+  "edition": {
+    "id": "necro_2017",
+    "name": "Necromunda édition 2017 (Gang War)",
+    "errata": "profils et coûts de Gang War et Gangs of Legend"
+  },
+  "manual": true,
+  "creation": {
+    "budget": 1000,
+    "reputation": 1,
+    "min_reputation": 0,
+    "weapon_slots": 3
+  },
+  "stats": {
+    "M": [
+      1,
+      12,
+      "up"
+    ],
+    "WS": [
+      2,
+      6,
+      "target"
+    ],
+    "BS": [
+      2,
+      6,
+      "target"
+    ],
+    "S": [
+      1,
+      10,
+      "up"
+    ],
+    "T": [
+      1,
+      10,
+      "up"
+    ],
+    "W": [
+      1,
+      10,
+      "up"
+    ],
+    "I": [
+      2,
+      6,
+      "target"
+    ],
+    "A": [
+      1,
+      10,
+      "up"
+    ],
+    "Ld": [
+      2,
+      12,
+      "target"
+    ],
+    "Cl": [
+      2,
+      12,
+      "target"
+    ],
+    "Wil": [
+      2,
+      12,
+      "target"
+    ],
+    "Int": [
+      2,
+      12,
+      "target"
+    ]
+  },
+  "stat_names": {
+    "M": "Mouvement",
+    "WS": "Capacité de Combat",
+    "BS": "Capacité de Tir",
+    "S": "Force",
+    "T": "Endurance",
+    "W": "Points de Vie",
+    "I": "Initiative",
+    "A": "Attaques",
+    "Ld": "Commandement",
+    "Cl": "Sang-froid",
+    "Wil": "Volonté",
+    "Int": "Intelligence"
+  },
+  "stat_labels": {
+    "M": "M",
+    "WS": "CC",
+    "BS": "CT",
+    "S": "F",
+    "T": "E",
+    "W": "PV",
+    "I": "I",
+    "A": "A",
+    "Ld": "Cd",
+    "Cl": "SF",
+    "Wil": "Vol",
+    "Int": "Int"
+  },
+  "subtypes": {
+    "Leader": "Chef",
+    "Champion": "Champion",
+    "Ganger": "Ganger",
+    "Prospect": "Kid",
+    "Brute": "Brute",
+    "Hanger-on": "Acolyte"
+  },
+  "xp": {
+    "ranks": [],
+    "titles": [],
+    "prospect_promotion": 0,
+    "champion_promotion": 0,
+    "battle": null
+  },
+  "advancements": [],
+  "skill_sets": [],
+  "specializations": [],
+  "injuries": {
+    "fighter": [
+      {
+        "from": 11,
+        "to": 11,
+        "id": "lecon",
+        "name": "Leçon apprise",
+        "fr": "Convalescence, gagne D3 XP",
+        "xp_d3": true,
+        "recovery": true
+      },
+      {
+        "from": 12,
+        "to": 26,
+        "id": "ko",
+        "name": "KO",
+        "fr": "Aucun effet durable"
+      },
+      {
+        "from": 31,
+        "to": 45,
+        "id": "grave",
+        "name": "Blessure grave",
+        "fr": "Convalescence",
+        "recovery": true
+      },
+      {
+        "from": 46,
+        "to": 46,
+        "id": "humilie",
+        "name": "Humilié",
+        "fr": "Convalescence, Cd et SF dégradés de 1",
+        "recovery": true,
+        "mark": true,
+        "mods": {
+          "Ld": -1,
+          "Cl": -1
+        }
+      },
+      {
+        "from": 51,
+        "to": 51,
+        "id": "tete",
+        "name": "Blessure à la tête",
+        "fr": "Convalescence, Int et Vol dégradés de 1",
+        "recovery": true,
+        "mark": true,
+        "mods": {
+          "Int": -1,
+          "Wil": -1
+        }
+      },
+      {
+        "from": 52,
+        "to": 52,
+        "id": "oeil",
+        "name": "Blessure à l'œil",
+        "fr": "Convalescence, CT dégradée de 1",
+        "recovery": true,
+        "mark": true,
+        "mods": {
+          "BS": -1
+        }
+      },
+      {
+        "from": 53,
+        "to": 53,
+        "id": "main",
+        "name": "Blessure à la main",
+        "fr": "Convalescence, CC dégradée de 1",
+        "recovery": true,
+        "mark": true,
+        "mods": {
+          "WS": -1
+        }
+      },
+      {
+        "from": 54,
+        "to": 54,
+        "id": "boiteux",
+        "name": "Boiteux",
+        "fr": "Convalescence, Mouvement -1",
+        "recovery": true,
+        "mark": true,
+        "mods": {
+          "M": -1
+        }
+      },
+      {
+        "from": 55,
+        "to": 55,
+        "id": "dos",
+        "name": "Blessure à la colonne",
+        "fr": "Convalescence, Force -1",
+        "recovery": true,
+        "mark": true,
+        "mods": {
+          "S": -1
+        }
+      },
+      {
+        "from": 56,
+        "to": 56,
+        "id": "affaibli",
+        "name": "Affaibli",
+        "fr": "Convalescence, Endurance -1",
+        "recovery": true,
+        "mark": true,
+        "mods": {
+          "T": -1
+        }
+      },
+      {
+        "from": 61,
+        "to": 65,
+        "id": "critique",
+        "name": "Blessure critique",
+        "fr": "Meurt s'il n'est pas sauvé par un Doc",
+        "critical": true
+      },
+      {
+        "from": 66,
+        "to": 66,
+        "id": "mort",
+        "name": "Mort mémorable",
+        "fr": "Meurt, l'attaquant gagne 1 XP",
+        "dead": true
+      }
+    ]
+  },
+  "campaign": {
+    "phases": {
+      "occupation": {
+        "name": "Campagne"
+      }
+    },
+    "rewards": null,
+    "reputation_income": 0,
+    "work_income": 0,
+    "work_max": 0,
+    "terrorise_income": 0,
+    "downtime_grant": 0
+  },
+  "tactics": [],
+  "territories": [
+    {
+      "id": "colonie",
+      "name": "Colonie",
+      "fr": "Colonie",
+      "income": "D6x10"
+    },
+    {
+      "id": "vieilles_ruines",
+      "name": "Vieilles ruines",
+      "fr": "Vieilles ruines",
+      "income": "D3x10"
+    },
+    {
+      "id": "mine",
+      "name": "Mine",
+      "fr": "Mine",
+      "income": "D6x10"
+    },
+    {
+      "id": "bazar_technologique",
+      "name": "Bazar technologique",
+      "fr": "Bazar technologique",
+      "income": "D6x10"
+    },
+    {
+      "id": "sanctuaire_d_ossements",
+      "name": "Sanctuaire d'ossements",
+      "fr": "Sanctuaire d'ossements",
+      "income": "2D6x5"
+    },
+    {
+      "id": "depotoir",
+      "name": "Dépotoir",
+      "fr": "Dépotoir",
+      "income": "2D6x5"
+    },
+    {
+      "id": "fournaise_a_scories",
+      "name": "Fournaise à scories",
+      "fr": "Fournaise à scories",
+      "income": "D6x5"
+    },
+    {
+      "id": "narco_repaire",
+      "name": "Narco-repaire",
+      "fr": "Narco-repaire",
+      "income": "D6x5"
+    },
+    {
+      "id": "peage",
+      "name": "Péage",
+      "fr": "Péage",
+      "income": "D6x5"
+    },
+    {
+      "id": "fonderie",
+      "name": "Fonderie",
+      "fr": "Fonderie",
+      "income": "D6x5"
+    },
+    {
+      "id": "tunnels",
+      "name": "Tunnels",
+      "fr": "Tunnels",
+      "income": ""
+    },
+    {
+      "id": "atelier",
+      "name": "Atelier",
+      "fr": "Atelier",
+      "income": ""
+    },
+    {
+      "id": "alambic_de_synthese",
+      "name": "Alambic de synthèse",
+      "fr": "Alambic de synthèse",
+      "income": ""
+    },
+    {
+      "id": "fosse_de_combat",
+      "name": "Fosse de combat",
+      "fr": "Fosse de combat",
+      "income": ""
+    },
+    {
+      "id": "debit_de_boissons",
+      "name": "Débit de boissons",
+      "fr": "Débit de boissons",
+      "income": ""
+    },
+    {
+      "id": "generateurs",
+      "name": "Générateurs",
+      "fr": "Générateurs",
+      "income": ""
+    },
+    {
+      "id": "echoppe_de_charcudoc",
+      "name": "Échoppe de charcudoc",
+      "fr": "Échoppe de charcudoc",
+      "income": ""
+    },
+    {
+      "id": "terres_desolees",
+      "name": "Terres désolées",
+      "fr": "Terres désolées",
+      "income": ""
+    }
+  ],
+  "scenario": null,
+  "triumphs": [
+    {
+      "id": "dominator",
+      "name": "Territoires tenus",
+      "fr": "Territoires tenus",
+      "bonus": ""
+    },
+    {
+      "id": "slaughterer",
+      "name": "Ennemis mis Hors de Combat",
+      "fr": "Ennemis mis Hors de Combat",
+      "bonus": ""
+    },
+    {
+      "id": "creditor",
+      "name": "Richesse",
+      "fr": "Richesse",
+      "bonus": ""
+    },
+    {
+      "id": "warmonger",
+      "name": "Batailles livrées",
+      "fr": "Batailles livrées",
+      "bonus": ""
+    },
+    {
+      "id": "powerbroker",
+      "name": "Réputation",
+      "fr": "Réputation",
+      "bonus": ""
+    }
+  ],
+  "next_campaign": {
+    "credits": 0,
+    "reputation": 0,
+    "xp": 0,
+    "xp_each": 0
+  },
+  "wyrd_powers": {},
+  "vehicle_skills": [],
+  "walker_skills": [],
+  "archetypes": {}
+}

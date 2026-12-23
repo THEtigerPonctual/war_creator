@@ -1,4 +1,4 @@
-import { escapeHtml as esc } from './unit_editor.js?v=9.7';
+import { escapeHtml as esc } from './unit_editor.js?v=9.8';
 
 // Armée engagée dans une campagne Battle ou 40K : fiche, rapport de partie et choix de progression (HTML seulement).
 
@@ -274,7 +274,7 @@ export function unitForm(army, u) {
 
 export function rosterForm(army) {
     return `<form data-war-form="roster" class="war-form"><h4>Liste suivie</h4>
-        <p>Les unités de la campagne suivent votre liste enregistrée : ajoutez, renforcez ou retirez une unité, l'armée se met à jour toute seule.</p>
+        <p>Les unités de la campagne suivent votre liste sauvegardée : ajoutez, renforcez ou retirez une unité, l'armée se met à jour toute seule.</p>
         ${army.roster_id ? `<div class="journal-bar">${button('load-roster', '📂 Ouvrir la liste', { cls: 'btn-gold', data: { roster: army.roster_id } })}</div>` : ''}
         ${army.rosters.length ? `${field('Suivre une autre liste', `<select name="roster_id" required>${option('', 'À choisir')}${army.rosters.map(r => option(r.id, `${r.name} (${r.total_points} pts)`)).join('')}</select>`)}
             <p class="score-context">Les unités identiques gardent leur expérience. Les autres vont en réserve.</p>${submit('Suivre cette liste', 'army')}`

@@ -5,12 +5,12 @@ namespace WarCreator;
 
 use RuntimeException;
 
-/** Gangs Necromunda enregistrés sur le compte (table necro_gangs). */
+/** Gangs Necromunda enregistrés sur le compte (table necro_gangs), pour une édition à la fois. */
 class NecromundaStore
 {
     private const MAX_GANGS_PER_USER = 200;
 
-    public function __construct(private Database $db, private NecromundaGang $gangs)
+    public function __construct(private Database $db, private NecromundaGang $gangs, private string $edition = '2026')
     {
     }
 
@@ -18,9 +18,9 @@ class NecromundaStore
     {
         $stmt = $this->db->pdo()->prepare('
             SELECT id, name, gang_id, phase, cycle, rating, wealth, reputation, battles, is_public, updated_at
-            FROM necro_gangs WHERE user_id = ? ORDER BY updated_at DESC
+            FROM necro_gangs WHERE user_id = ? AND edition = ? ORDER BY updated_at DESC
         ');
-        $stmt->execute([$userId]);
+        $stmt->execute([$userId, $this->edition]);
         return array_map(static fn(array $row): array => [
             'id' => (string)$row['id'],
             'name' => (string)$row['name'],
@@ -40,9 +40,9 @@ class NecromundaStore
     public function load(string $id, ?int $viewerId): array
     {
         $stmt = $this->db->pdo()->prepare('
-            SELECT g.*, u.username FROM necro_gangs g JOIN users u ON u.id = g.user_id WHERE g.id = ? LIMIT 1
+            SELECT g.*, u.username FROM necro_gangs g JOIN users u ON u.id = g.user_id WHERE g.id = ? AND g.edition = ? LIMIT 1
         ');
-        $stmt->execute([$id]);
+        $stmt->execute([$id, $this->edition]);
         $row = $stmt->fetch();
         if (!$row) {
             throw new RuntimeException('Gang introuvable.', 404);
@@ -73,8 +73,8 @@ class NecromundaStore
         $gang = $this->gangs->normalize($rawGang);
         $pdo = $this->db->pdo();
         $now = gmdate('Y-m-d H:i:s');
-        $stmt = $pdo->prepare('SELECT user_id, revision FROM necro_gangs WHERE id = ? LIMIT 1');
-        $stmt->execute([$gang['id']]);
+        $stmt = $pdo->prepare('SELECT user_id, revision FROM necro_gangs WHERE id = ? AND edition = ? LIMIT 1');
+        $stmt->execute([$gang['id'], $this->edition]);
         $existing = $gang['id'] !== '' ? $stmt->fetch() : false;
 
         if ($existing && (int)$existing['user_id'] === $userId) {
@@ -85,7 +85,7 @@ class NecromundaStore
             ');
             $update->execute([...$this->columns($gang), $now, $gang['id'], $userId, $revision]);
             if ($update->rowCount() === 0) {
-                throw new RuntimeException('Ce gang a été modifié ailleurs. Rechargez-le avant d\'enregistrer.', 409);
+                throw new RuntimeException('Ce gang a été modifié ailleurs. Rechargez-le avant de le sauvegarder.', 409);
             }
             return ['gang' => $gang, 'revision' => $revision + 1];
         }
@@ -94,22 +94,26 @@ class NecromundaStore
         $count = $pdo->prepare('SELECT COUNT(*) FROM necro_gangs WHERE user_id = ?');
         $count->execute([$userId]);
         if ((int)$count->fetchColumn() >= self::MAX_GANGS_PER_USER) {
-            throw new RuntimeException('Vous avez atteint ' . self::MAX_GANGS_PER_USER . ' gangs. Supprimez-en un avant d\'enregistrer.', 409);
+            throw new RuntimeException('Vous avez atteint ' . self::MAX_GANGS_PER_USER . ' gangs. Supprimez-en un avant de sauvegarder celui-ci.', 409);
         }
         $gang['id'] = 'necro_' . gmdate('Ymd') . '_' . bin2hex(random_bytes(6));
         $insert = $pdo->prepare('
             INSERT INTO necro_gangs (name, gang_id, phase, cycle, rating, wealth, reputation, battles, is_public, data_json,
-                                     updated_at, id, user_id, revision, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
+                                     updated_at, id, user_id, edition, revision, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
         ');
-        $insert->execute([...$this->columns($gang), $now, $gang['id'], $userId, $now]);
+        $insert->execute([...$this->columns($gang), $now, $gang['id'], $userId, $this->edition, $now]);
         return ['gang' => $gang, 'revision' => 1];
     }
 
     public function delete(int $userId, string $id): bool
     {
-        $stmt = $this->db->pdo()->prepare('DELETE FROM necro_gangs WHERE id = ? AND user_id = ?');
-        $stmt->execute([$id, $userId]);
+        $stmt = $this->db->pdo()->prepare('DELETE FROM necro_gangs WHERE id = ? AND user_id = ? AND edition = ?');
+        $stmt->execute([$id, $userId, $this->edition]);
+        if ($this->edition === '2017') {
+            // Copie d'avant la fusion des deux éditions (voir Necromunda2017Import).
+            $this->db->pdo()->prepare('DELETE FROM necro17_gangs WHERE id = ? AND user_id = ?')->execute([$id, $userId]);
+        }
         return $stmt->rowCount() > 0;
     }
 
@@ -130,7 +134,8 @@ class NecromundaStore
         return (bool)$stmt->fetchColumn();
     }
 
-    private function columns(array $gang): array
+    /** Valeurs des colonnes de necro_gangs, de name à data_json. */
+    public function columns(array $gang): array
     {
         $summary = $this->gangs->evaluate($gang);
         return [
