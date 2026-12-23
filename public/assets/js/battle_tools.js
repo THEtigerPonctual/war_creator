@@ -223,9 +223,9 @@ export function openVictoryPointsModal(state, onLogGame) {
         <div class="sim-grid" style="margin-bottom:12px;">
             <div class="sim-box">
                 <h4>⚔️ Vos Points de Victoire gagnés</h4>
-                <div class="sim-field"><span>Unités ennemies détruites / demi-effectif (pts) :</span><input type="number" id="vpEnemyUnits" value="0" min="0" max="10000" step="10"></div>
-                <div class="sim-field"><span>Étendards ennemis capturés (+100 PV chacun) :</span><input type="number" id="vpMyBanners" value="0" min="0" max="20"></div>
-                <div class="sim-field"><span>Quarts de table tenus (+100 PV chacun) :</span><input type="number" id="vpMyQuarters" value="0" min="0" max="4"></div>
+                <label class="sim-field"><span>Unités ennemies détruites / demi-effectif (pts) :</span><input type="number" id="vpEnemyUnits" value="0" min="0" max="10000" step="10"></label>
+                <label class="sim-field"><span>Étendards ennemis capturés (+100 PV chacun) :</span><input type="number" id="vpMyBanners" value="0" min="0" max="20"></label>
+                <label class="sim-field"><span>Quarts de table tenus (+100 PV chacun) :</span><input type="number" id="vpMyQuarters" value="0" min="0" max="4"></label>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:12px;">
                     <label class="inline-check"><input type="checkbox" id="vpEnemyGen"><span>Général ennemi tué (+100)</span></label>
                     <label class="inline-check"><input type="checkbox" id="vpEnemyBsb"><span>GB ennemie capturée (+100)</span></label>
@@ -233,8 +233,8 @@ export function openVictoryPointsModal(state, onLogGame) {
             </div>
             <div class="sim-box">
                 <h4>🛡️ Bonus concédés à l'adversaire</h4>
-                <div class="sim-field"><span>Vos étendards perdus (+100 PV chacun) :</span><input type="number" id="vpLostBanners" value="0" min="0" max="20"></div>
-                <div class="sim-field"><span>Quarts de table adverses (+100 PV chacun) :</span><input type="number" id="vpEnemyQuarters" value="0" min="0" max="4"></div>
+                <label class="sim-field"><span>Vos étendards perdus (+100 PV chacun) :</span><input type="number" id="vpLostBanners" value="0" min="0" max="20"></label>
+                <label class="sim-field"><span>Quarts de table adverses (+100 PV chacun) :</span><input type="number" id="vpEnemyQuarters" value="0" min="0" max="4"></label>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:12px;">
                     <label class="inline-check"><input type="checkbox" id="vpMyGen"><span>Votre Général tué (+100)</span></label>
                     <label class="inline-check"><input type="checkbox" id="vpMyBsb"><span>Votre GB capturée (+100)</span></label>
@@ -257,7 +257,7 @@ export function openVictoryPointsModal(state, onLogGame) {
                                 <td><strong>${escapeHtml(e.custom_name || e.name)}</strong> ${e.is_general ? '👑' : ''}${e.is_bsb ? '🚩' : ''}</td>
                                 <td style="color:var(--gold);">${e.costs.total} pts</td>
                                 <td>
-                                    <select class="vp-unit-sel" data-uid="${escapeHtml(e.uid)}" data-cost="${e.costs.total}" style="background:var(--bg-card);color:var(--text);border:1px solid var(--border);padding:3px 6px;border-radius:4px;font-size:11.5px;">
+                                    <select class="vp-unit-sel" aria-label="État de ${escapeHtml(e.name)}" data-uid="${escapeHtml(e.uid)}" data-cost="${e.costs.total}" style="background:var(--bg-card);color:var(--text);border:1px solid var(--border);padding:3px 6px;border-radius:4px;font-size:11.5px;">
                                         <option value="0">Intacte (0%)</option>
                                         <option value="0.5">≤ 50% effectif / PV (50%)</option>
                                         <option value="1">Détruite ou en fuite (100%)</option>
@@ -328,11 +328,11 @@ export function openCombatResModal(state) {
         <div class="sim-grid" style="margin-bottom:12px;">
             <div class="sim-box">
                 <h4>⚔️ Camp A (Votre camp)</h4>
-                <div class="sim-field"><span>Blessures infligées :</span><input type="number" id="crAWounds" value="3" min="0" max="50"></div>
-                <div class="sim-field"><span>Rangs complets (4 figs+, max +3) :</span><input type="number" id="crARanks" value="3" min="0" max="3"></div>
-                <div class="sim-field"><span>Puissance d'Unité totale (PU) :</span><input type="number" id="crAPu" value="20" min="1" max="100"></div>
-                <div class="sim-field"><span>Bonus divers (Bannière de Guerre…) :</span><input type="number" id="crAMisc" value="0" min="0" max="10"></div>
-                <div class="sim-field"><span>Commandement (Cd) :</span><input type="number" id="crALd" value="8" min="2" max="10"></div>
+                <label class="sim-field"><span>Blessures infligées :</span><input type="number" id="crAWounds" value="3" min="0" max="50"></label>
+                <label class="sim-field"><span>Rangs complets (4 figs+, max +3) :</span><input type="number" id="crARanks" value="3" min="0" max="3"></label>
+                <label class="sim-field"><span>Puissance d'Unité totale (PU) :</span><input type="number" id="crAPu" value="20" min="1" max="100"></label>
+                <label class="sim-field"><span>Bonus divers (Bannière de Guerre…) :</span><input type="number" id="crAMisc" value="0" min="0" max="10"></label>
+                <label class="sim-field"><span>Commandement (Cd) :</span><input type="number" id="crALd" value="8" min="2" max="10"></label>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;font-size:11.5px;">
                     <label class="inline-check"><input type="checkbox" id="crAStd" checked><span>Étendard (+1)</span></label>
                     <label class="inline-check"><input type="checkbox" id="crABsb"><span>Grande Bannière (+1)</span></label>
@@ -345,11 +345,11 @@ export function openCombatResModal(state) {
             </div>
             <div class="sim-box">
                 <h4>🛡️ Camp B (Adversaire)</h4>
-                <div class="sim-field"><span>Blessures infligées :</span><input type="number" id="crBWounds" value="1" min="0" max="50"></div>
-                <div class="sim-field"><span>Rangs complets (4 figs+, max +3) :</span><input type="number" id="crBRanks" value="2" min="0" max="3"></div>
-                <div class="sim-field"><span>Puissance d'Unité totale (PU) :</span><input type="number" id="crBPu" value="15" min="1" max="100"></div>
-                <div class="sim-field"><span>Bonus divers :</span><input type="number" id="crBMisc" value="0" min="0" max="10"></div>
-                <div class="sim-field"><span>Commandement (Cd) :</span><input type="number" id="crBLd" value="7" min="2" max="10"></div>
+                <label class="sim-field"><span>Blessures infligées :</span><input type="number" id="crBWounds" value="1" min="0" max="50"></label>
+                <label class="sim-field"><span>Rangs complets (4 figs+, max +3) :</span><input type="number" id="crBRanks" value="2" min="0" max="3"></label>
+                <label class="sim-field"><span>Puissance d'Unité totale (PU) :</span><input type="number" id="crBPu" value="15" min="1" max="100"></label>
+                <label class="sim-field"><span>Bonus divers :</span><input type="number" id="crBMisc" value="0" min="0" max="10"></label>
+                <label class="sim-field"><span>Commandement (Cd) :</span><input type="number" id="crBLd" value="7" min="2" max="10"></label>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;font-size:11.5px;">
                     <label class="inline-check"><input type="checkbox" id="crBStd" checked><span>Étendard (+1)</span></label>
                     <label class="inline-check"><input type="checkbox" id="crBBsb"><span>Grande Bannière (+1)</span></label>
@@ -523,7 +523,7 @@ export function openDeploymentModal(state, onCopyToNotes) {
                 if (!list.length) return '';
                 return `<div class="sim-box" style="margin-bottom:10px;">
                     <h4>${meta.icon} ${meta.title}</h4>
-                    <div class="table-wrap">
+                    <div class="table-wrap" tabindex="0" role="group" aria-label="Tableau de déploiement">
                     <table class="stat-table">
                         <thead><tr><th>Unité</th><th>Eff.</th><th>Socle V6</th><th>Formation & Emprise (mm)</th><th>Bonus rangs V6</th></tr></thead>
                         <tbody>
@@ -599,11 +599,11 @@ export function openUnitCardsModal(state) {
                     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px;border-bottom:1px solid var(--border);padding-bottom:4px;">
                         <div>
                             <strong style="color:var(--gold-bright);font-size:13.5px;">${e.variable_size ? `${e.size}× ` : ''}${escapeHtml(e.custom_name || e.name)}</strong>
-                            <div style="font-size:10.5px;color:var(--text-muted);">${slotLabelFr(e.slot)}${e.is_general ? ' • 👑 Général' : ''}${e.is_bsb ? ' • 🚩 Grande Bannière' : ''}${e.wizard_level > 0 ? ` • ✨ Niv.${e.wizard_level}${e.lore ? ' (' + escapeHtml(e.lore) + ')' : ''}` : ''}</div>
+                            <div style="font-size:12px;color:var(--text-muted);">${slotLabelFr(e.slot)}${e.is_general ? ' • 👑 Général' : ''}${e.is_bsb ? ' • 🚩 Grande Bannière' : ''}${e.wizard_level > 0 ? ` • ✨ Niv.${e.wizard_level}${e.lore ? ' (' + escapeHtml(e.lore) + ')' : ''}` : ''}</div>
                         </div>
                         <strong style="color:var(--gold);white-space:nowrap;">${e.costs.total} pts</strong>
                     </div>
-                    ${profs.length ? `<div class="table-wrap"><table class="stat-table" style="font-size:10.5px;margin-bottom:6px;">
+                    ${profs.length ? `<div class="table-wrap"><table class="stat-table" style="font-size:12px;margin-bottom:6px;">
                         <thead><tr><th>Profil</th>${isV10 ? '<th>M</th><th>E</th><th>Svg</th><th>PV</th><th>Cd</th><th>CO</th>' : '<th>M</th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>PV</th><th>I</th><th>A</th><th>Cd</th><th>Svg</th>'}</tr></thead>
                         <tbody>${profs.map(p => isV10 ? `<tr>
                             <td><strong>${escapeHtml(p.name)}</strong></td>
@@ -620,7 +620,7 @@ export function openUnitCardsModal(state) {
                     </table></div>` : ''}
                     ${eq.length ? `<div style="font-size:11px;margin-bottom:4px;"><strong>Équipement :</strong> ${escapeHtml(eq.join(', '))}</div>` : ''}
                     ${(e.resolved_magic_items || []).length ? `<div style="font-size:11px;color:#e8c766;margin-bottom:4px;"><strong>Objets Magiques :</strong> ${escapeHtml(e.resolved_magic_items.map(m => `${m.name} (${m.cost})`).join(', '))}</div>` : ''}
-                    ${(e.rules || []).length ? `<div style="font-size:10.5px;color:var(--text-muted);"><strong>Règles :</strong> ${escapeHtml(e.rules.map(r => r.name).join(' • '))}</div>` : ''}
+                    ${(e.rules || []).length ? `<div style="font-size:12px;color:var(--text-muted);"><strong>Règles :</strong> ${escapeHtml(e.rules.map(r => r.name).join(' • '))}</div>` : ''}
                 </div>`;
             }).join('')}
         </div>`;

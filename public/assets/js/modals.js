@@ -146,8 +146,8 @@ export function openMagicLibraryModal(army, magicItems) {
 
     openModal(`✨ Objets Magiques — ${army?.name || ''}`, `
         <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-            <input type="text" id="mlSearch" placeholder="Rechercher un objet ou effet..." style="flex:1;min-width:200px;background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;">
-            <select id="mlCat" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;">
+            <input type="text" id="mlSearch" aria-label="Rechercher un objet" placeholder="Rechercher un objet ou effet..." style="flex:1;min-width:200px;background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;">
+            <select id="mlCat" aria-label="Catégorie" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;">
                 <option value="all">Toutes les catégories (${magicItems.length})</option>
                 ${cats.map(ck => {
                     const label = magicItems.find(x => x.category === ck)?.category_fr || ck;
@@ -329,7 +329,7 @@ export async function openExportModal(roster, fetchExport, encodeShareCodeFn = n
                 <button type="button" class="btn btn-sm btn-accent" id="btnDownloadExport">⬇️ Télécharger</button>
             </div>
         </div>
-        <textarea class="export-textarea" id="exportOutput" readonly>Génération en cours...</textarea>
+        <textarea class="export-textarea" id="exportOutput" aria-label="Liste exportée" readonly>Génération en cours...</textarea>
     `);
 
     let currentFormat = 'text';

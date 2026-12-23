@@ -230,6 +230,9 @@ export function openRulesEditorModal({
         </div>
     `, { wide: true });
 
+    // La liste des éditions est longue : on arrive sur celle qui est jouée
+    document.querySelector('.edition-card.active')?.scrollIntoView({ block: 'nearest' });
+
     document.querySelectorAll('[data-pick-ed]').forEach(btn => {
         btn.addEventListener('click', async () => {
             const nextEd = btn.dataset.pickEd;

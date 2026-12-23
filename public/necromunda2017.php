@@ -10,7 +10,7 @@ use WarCreator\LegalInfo;
 use WarCreator\Seo;
 
 Http::sendPageHeaders();
-$version = '2';
+$version = '3';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -26,7 +26,7 @@ $version = '2';
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo-128.png">
     <link rel="apple-touch-icon" href="assets/img/logo-180.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=9.0">
+    <link rel="stylesheet" href="assets/css/style.css?v=9.1">
     <link rel="stylesheet" href="assets/css/necromunda2017.css?v=<?= $version ?>">
     <?php foreach (Http::modulePreloads('necromunda2017.js') as $href): ?>
     <link rel="modulepreload" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
@@ -73,7 +73,7 @@ $version = '2';
             <h3 id="modalTitle"></h3>
             <button type="button" class="btn-icon modal-close" id="btnCloseModal" aria-label="Fermer">✕</button>
         </div>
-        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-body" id="modalBody" tabindex="0"></div>
     </div>
 </div>
 <div class="toast-container" id="toastContainer" role="status"></div>

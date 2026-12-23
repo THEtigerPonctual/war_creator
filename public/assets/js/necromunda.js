@@ -235,6 +235,10 @@ function render() {
         return;
     }
     app.innerHTML = views.gangPage(state);
+    // Sur téléphone, les onglets défilent : l'onglet ouvert reste visible
+    const tabs = app.querySelector('.tabs');
+    const active = tabs?.querySelector('.tab.active');
+    if (active) tabs.scrollLeft = active.offsetLeft - (tabs.clientWidth - active.offsetWidth) / 2;
 }
 
 function openForm(form) {

@@ -78,7 +78,7 @@ export function openGeneratorModal({ state, onGenerate, onLoadTemplate }) {
                 Génère instantanément une liste d'armée <strong>${escapeHtml(state.army?.name || '')}</strong> valide pour <strong>${state.roster.points_limit} pts</strong> (${escapeHtml([edition?.name, mode?.name].filter(Boolean).join(', '))}).
             </p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                <select id="genStyleSelect" style="background:#141210;border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:6px;">
+                <select id="genStyleSelect" aria-label="Style de l'armée" style="background:#141210;border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:6px;">
                     <option value="equilibree">⚖️ Armée Équilibrée (polyvalente)</option>
                     <option value="assaut">⚔️ Assaut & Corps à Corps</option>
                     <option value="tir">🏹 Tir & Artillerie</option>
@@ -136,7 +136,7 @@ export async function openSimulatorModal({ state, ensureBestiary, apiSimulate })
         ${battleV6Notice(state)}
         <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center;flex-wrap:wrap;">
             <strong style="font-size:12px;color:var(--gold);">Phase :</strong>
-            <select id="simMode" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:5px 9px;border-radius:6px;">
+            <select id="simMode" aria-label="Phase" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:5px 9px;border-radius:6px;">
                 <option value="melee">⚔️ Corps à Corps (Table CC officielle V6)</option>
                 <option value="shooting">🏹 Tir (Table CT officielle V6)</option>
             </select>
@@ -147,26 +147,26 @@ export async function openSimulatorModal({ state, ensureBestiary, apiSimulate })
             <div class="sim-box">
                 <h4>⚔️ Attaquant</h4>
                 ${myUnits.length > 0 ? `
-                    <div class="sim-field">
+                    <label class="sim-field">
                         <span>Depuis ma liste :</span>
                         <select id="simPickAtt">
                             <option value="">— Choisir une unité —</option>
                             ${myUnits.map(e => `<option value="${escapeHtml(e.uid)}">${escapeHtml(e.name)} (${e.size} figs)</option>`).join('')}
                         </select>
-                    </div>
+                    </label>
                 ` : ''}
-                <div class="sim-field"><span>Nombre d'attaques / tirs :</span><input type="number" id="simAttacks" value="10" min="1" max="100"></div>
-                <div class="sim-field"><span>CC Attaquant :</span><input type="number" id="simWsAtt" value="4" min="1" max="10"></div>
-                <div class="sim-field"><span>CT Attaquant :</span><input type="number" id="simBsAtt" value="3" min="1" max="10"></div>
-                <div class="sim-field"><span>Force de base (F) :</span><input type="number" id="simStr" value="3" min="1" max="10"></div>
-                <div class="sim-field"><span>Modificateur Tir (mvt/portée/couvert) :</span>
+                <label class="sim-field"><span>Nombre d'attaques / tirs :</span><input type="number" id="simAttacks" value="10" min="1" max="100"></label>
+                <label class="sim-field"><span>CC Attaquant :</span><input type="number" id="simWsAtt" value="4" min="1" max="10"></label>
+                <label class="sim-field"><span>CT Attaquant :</span><input type="number" id="simBsAtt" value="3" min="1" max="10"></label>
+                <label class="sim-field"><span>Force de base (F) :</span><input type="number" id="simStr" value="3" min="1" max="10"></label>
+                <label class="sim-field"><span>Modificateur Tir (mvt/portée/couvert) :</span>
                     <select id="simShootMod">
                         <option value="0">Aucun (0)</option>
                         <option value="-1">-1 (Longue portée ou Mvt)</option>
                         <option value="-2">-2 (Longue portée + Mvt / Couvert lourd)</option>
                         <option value="-3">-3</option>
                     </select>
-                </div>
+                </label>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:11.5px;">
                     <label class="inline-check"><input type="checkbox" id="simGW"><span>Arme lourde (+2 F)</span></label>
                     <label class="inline-check"><input type="checkbox" id="simLance"><span>Lance en charge (+2 F)</span></label>
@@ -179,16 +179,16 @@ export async function openSimulatorModal({ state, ensureBestiary, apiSimulate })
 
             <div class="sim-box">
                 <h4>🛡️ Défenseur</h4>
-                <div class="sim-field">
+                <label class="sim-field">
                     <span>Unité adverse :</span>
                     <select id="simPickDef">
                         <option value="">— Profil personnalisé —</option>
                         ${bestiary.filter(u => !u.is_special_character).map(u => `<option value="${escapeHtml(u.id)}">${escapeHtml(`${u.army_name} — ${u.name}`)}</option>`).join('')}
                     </select>
-                </div>
-                <div class="sim-field"><span>CC Défenseur :</span><input type="number" id="simWsDef" value="3" min="1" max="10"></div>
-                <div class="sim-field"><span>Endurance (E) :</span><input type="number" id="simTough" value="3" min="1" max="10"></div>
-                <div class="sim-field"><span>Sauvegarde d'armure :</span>
+                </label>
+                <label class="sim-field"><span>CC Défenseur :</span><input type="number" id="simWsDef" value="3" min="1" max="10"></label>
+                <label class="sim-field"><span>Endurance (E) :</span><input type="number" id="simTough" value="3" min="1" max="10"></label>
+                <label class="sim-field"><span>Sauvegarde d'armure :</span>
                     <select id="simArmour">
                         <option value="7">Aucune</option>
                         <option value="6">6+</option>
@@ -198,8 +198,8 @@ export async function openSimulatorModal({ state, ensureBestiary, apiSimulate })
                         <option value="2">2+</option>
                         <option value="1">1+</option>
                     </select>
-                </div>
-                <div class="sim-field"><span>Sauvegarde invulnérable :</span>
+                </label>
+                <label class="sim-field"><span>Sauvegarde invulnérable :</span>
                     <select id="simWard">
                         <option value="7" selected>Aucune</option>
                         <option value="6">6+</option>
@@ -207,7 +207,7 @@ export async function openSimulatorModal({ state, ensureBestiary, apiSimulate })
                         <option value="4">4+</option>
                         <option value="3">3+</option>
                     </select>
-                </div>
+                </label>
             </div>
         </div>
 
@@ -378,7 +378,7 @@ export async function openBestiaryModal({ state, ensureBestiary }) {
                     const p = u.profile || {};
                     const checked = comparedIds.includes(u.id);
                     return `<tr>
-                        <td><input type="checkbox" class="bst-cmp-cb" value="${escapeHtml(u.id)}" ${checked ? 'checked' : ''}></td>
+                        <td><input type="checkbox" class="bst-cmp-cb" aria-label="Comparer ${escapeHtml(u.name)}" value="${escapeHtml(u.id)}" ${checked ? 'checked' : ''}></td>
                         <td><strong>${escapeHtml(u.name)}</strong></td>
                         <td>${escapeHtml(u.army_emblem + ' ' + u.army_name)}</td>
                         <td><span class="mini-tag slot-${u.slot}">${slotLabelFr(u.slot)}</span></td>
@@ -416,12 +416,12 @@ export async function openBestiaryModal({ state, ensureBestiary }) {
     openModal('🔎 Bestiaire & Comparateur', `
         <div class="compare-tray" id="bstCompare"></div>
         <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-            <input type="text" id="bstSearch" placeholder="Rechercher parmi ${bestiary.length} unités..." style="flex:1;min-width:180px;background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:6px 9px;border-radius:6px;">
-            <select id="bstArmy" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:6px 9px;border-radius:6px;">
+            <input type="text" id="bstSearch" aria-label="Rechercher une unité" placeholder="Rechercher parmi ${bestiary.length} unités..." style="flex:1;min-width:180px;background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:6px 9px;border-radius:6px;">
+            <select id="bstArmy" aria-label="Armée" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:6px 9px;border-radius:6px;">
                 <option value="all">Toutes les armées (${armies.length})</option>
                 ${armies.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.emblem + ' ' + a.name)}</option>`).join('')}
             </select>
-            <select id="bstSlot" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:6px 9px;border-radius:6px;">
+            <select id="bstSlot" aria-label="Catégorie" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text);padding:6px 9px;border-radius:6px;">
                 <option value="all">Tous choix</option>
                 ${slots.map(sl => `<option value="${escapeHtml(sl)}">${slotLabelFr(sl)}</option>`).join('')}
             </select>

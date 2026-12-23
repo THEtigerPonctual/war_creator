@@ -13,9 +13,9 @@ export function openAuthModal({
 
     openModal('👤 Compte War Creator', `
         ${reasonMessage ? `<div class="auth-info-banner">${escapeHtml(reasonMessage)}</div>` : ''}
-        <div class="auth-tabs" role="tablist">
-            <button type="button" class="auth-tab ${startTab === 'login' ? 'active' : ''}" data-auth-tab="login">Connexion</button>
-            ${allowRegistration ? `<button type="button" class="auth-tab ${startTab === 'register' ? 'active' : ''}" data-auth-tab="register">Créer un compte</button>` : ''}
+        <div class="auth-tabs" role="group" aria-label="Connexion ou création de compte">
+            <button type="button" class="auth-tab ${startTab === 'login' ? 'active' : ''}" data-auth-tab="login" aria-pressed="${startTab === 'login'}">Connexion</button>
+            ${allowRegistration ? `<button type="button" class="auth-tab ${startTab === 'register' ? 'active' : ''}" data-auth-tab="register" aria-pressed="${startTab === 'register'}">Créer un compte</button>` : ''}
         </div>
 
         <div id="authErrorBox" class="auth-error hidden"></div>
@@ -77,7 +77,10 @@ export function openAuthModal({
         tab.addEventListener('click', () => {
             clearErr();
             const target = tab.dataset.authTab;
-            document.querySelectorAll('[data-auth-tab]').forEach(t => t.classList.toggle('active', t === tab));
+            document.querySelectorAll('[data-auth-tab]').forEach(t => {
+                t.classList.toggle('active', t === tab);
+                t.setAttribute('aria-pressed', String(t === tab));
+            });
             document.getElementById('formLogin')?.classList.toggle('hidden', target !== 'login');
             document.getElementById('formRegister')?.classList.toggle('hidden', target !== 'register');
             if (target === 'login') document.getElementById('loginIdentifier')?.focus();

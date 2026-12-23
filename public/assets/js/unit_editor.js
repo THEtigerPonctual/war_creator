@@ -251,13 +251,13 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
     html += `<div class="editor-block">
         <h4>Effectif & Identification</h4>
         <div style="margin-bottom:8px;">
-            <input type="text" id="edCustomName" value="${escapeHtml(entry.custom_name || '')}" placeholder="Nom personnalisé (ex: Garde du Comte)..." style="width:100%;">
+            <input type="text" id="edCustomName" aria-label="Nom personnalisé" value="${escapeHtml(entry.custom_name || '')}" placeholder="Nom personnalisé (ex: Garde du Comte)..." style="width:100%;">
         </div>
         ${def.variable_size ? `
             <div class="size-controls">
                 <button type="button" class="btn btn-sm" data-size-delta="-5">-5</button>
                 <button type="button" class="btn btn-sm" data-size-delta="-1">-1</button>
-                <input type="number" id="edUnitSize" value="${escapeHtml(entry.size)}" min="${def.min_size}" max="${def.max_size}">
+                <input type="number" id="edUnitSize" aria-label="Effectif" value="${escapeHtml(entry.size)}" min="${def.min_size}" max="${def.max_size}">
                 <button type="button" class="btn btn-sm" data-size-delta="1">+1</button>
                 <button type="button" class="btn btn-sm" data-size-delta="5">+5</button>
                 <span style="font-size:11.5px;color:var(--text-muted);">${def.cost_tiers ? unitCostLabel(def) : `${def.base_cost ? `${def.base_cost} + ` : ''}${def.model_cost} pts/fig (${def.min_size}–${def.max_size})`}</span>
@@ -322,7 +322,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
                 const extraCost = (l - def.magic.base_level) * (def.magic.level_upgrade_cost ?? 35);
                 levels.push(`<option value="${l}" ${curLvl === l ? 'selected' : ''}>Sorcier Niveau ${l} ${extraCost > 0 ? `(+${extraCost} pts)` : '(base)'}</option>`);
             }
-            levelHtml = `<select id="edWizardLevel">${levels.join('')}</select>`;
+            levelHtml = `<select id="edWizardLevel" aria-label="Niveau de magie">${levels.join('')}</select>`;
         } else {
             levelHtml = `<div style="font-size:12px;color:var(--gold);font-weight:600;">Sorcier Niveau ${evalEntry.wizard_level} (+${evalEntry.casting_dice}D Pouvoir / +${evalEntry.dispel_dice}D Dissip.)</div>`;
         }
@@ -331,7 +331,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
             <div style="display:flex;flex-direction:column;gap:7px;">
                 ${levelHtml}
                 ${lores.length > 0 ? `
-                    <select id="edWizardLore">
+                    <select id="edWizardLore" aria-label="Domaine de magie">
                         <option value="">— Choisir un Domaine de Magie —</option>
                         ${lores.map(l => `<option value="${escapeHtml(l.name)}" ${entry.lore === l.name ? 'selected' : ''}>${escapeHtml(l.name)}</option>`).join('')}
                     </select>
@@ -355,7 +355,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
     (def.option_groups || []).forEach((grp, gIdx) => {
         const isRadio = grp.max === 1 && grp.options.length > 1;
         const maxHint = (grp.max > 0 && grp.max < 99 && grp.options.length > 1)
-            ? `<span style="font-size:10px;color:var(--text-muted);">Max ${grp.max}</span>`
+            ? `<span style="font-size:12px;color:var(--text-muted);">Max ${grp.max}</span>`
             : '';
         html += `<div class="editor-block">
             <h4>${escapeHtml(grp.name)} ${maxHint}</h4>
@@ -429,7 +429,7 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
         };
         html += `<div class="editor-block">
             <h4>Monture</h4>
-            <select id="edMountSelect" style="width:100%;">
+            <select id="edMountSelect" aria-label="Monture" style="width:100%;">
                 <option value="">À pied (aucune monture)</option>
                 ${def.mounts.map(m => `
                     <option value="${escapeHtml(m.id)}" ${entry.mount === m.id ? 'selected' : ''}>
@@ -518,9 +518,9 @@ export function renderUnitEditor({ state, onUpdateEntry, onOpenLore }) {
                 <span>${escapeHtml(budgetText)}</span>
             </div>
             <div style="display:flex;gap:6px;margin-bottom:7px;">
-                <input type="text" id="edMagicSearch" value="${escapeHtml(state.editorMagicSearch || '')}" placeholder="Filtrer objets..." style="flex:1;padding:4px 7px;font-size:11.5px;">
+                <input type="text" id="edMagicSearch" aria-label="Filtrer les objets" value="${escapeHtml(state.editorMagicSearch || '')}" placeholder="Filtrer objets..." style="flex:1;padding:4px 7px;font-size:11.5px;">
                 ${catsAvailable.length > 1 ? `
-                    <select id="edMagicCat" style="padding:4px 6px;font-size:11.5px;">
+                    <select id="edMagicCat" aria-label="Catégorie d'objets" style="padding:4px 6px;font-size:11.5px;">
                         <option value="all">Toutes cat.</option>
                         ${catsAvailable.map(ck => {
                             const label = eligibleItems.find(x => x.category === ck)?.category_fr || ck;

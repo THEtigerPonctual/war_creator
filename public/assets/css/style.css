@@ -223,7 +223,7 @@ body[data-game="wfb"] [data-only-game="w40k"] { display: none !important; }
 .btn-accent { background: #283f5e; border-color: #426899; color: #e7f1ff; }
 .btn-accent:hover { background: #324f75; }
 .btn-gold { background: linear-gradient(180deg, #d7ab52, #a87f2d); border-color: #e4bf72; color: #19130a; }
-.btn-gold:hover { filter: brightness(1.08); }
+.btn-gold:hover { background: linear-gradient(180deg, #d7ab52, #a87f2d); border-color: #e4bf72; filter: brightness(1.08); }
 .btn-danger-outline { background: transparent; border-color: #6b252a; color: #e88e94; }
 .btn-danger-outline:hover { background: var(--crimson-soft); }
 .btn-sm { padding: 4px 8px; font-size: 11.5px; }
@@ -895,11 +895,7 @@ body[data-game="wfb"] [data-only-game="w40k"] { display: none !important; }
     overflow-y: auto;
     flex: 1;
 }
-.modal-body input[type="text"],
-.modal-body input[type="email"],
-.modal-body input[type="password"],
-.modal-body input[type="number"],
-.modal-body input[type="search"],
+.modal-body input:not([type="checkbox"], [type="radio"], [type="range"]),
 .modal-body select,
 .modal-body textarea {
     background: var(--bg-card);
@@ -2016,7 +2012,8 @@ body[data-game="w40k"] .toast:not(.error) { background: var(--bg-elevated); }
     #rosterNameInput { min-width: 0; width: 150px; }
 }
 @media (max-width: 1400px) and (min-width: 861px) {
-    body[data-game] .brand-text { display: none; }
+    /* Caché à l'œil, mais le titre de la page reste lu par les lecteurs d'écran */
+    body[data-game] .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .brand { flex-shrink: 0; }
     .topbar .btn { padding-inline: 10px; }
     #accountUsernameLabel { max-width: 80px; }
@@ -2099,3 +2096,12 @@ body[data-game="w40k"] .toast:not(.error) { background: var(--bg-elevated); }
 .auth-privacy, .auth-field small { font-size: 12.5px; line-height: 1.5; color: var(--text-muted); margin: 0; }
 .auth-privacy a { color: var(--gold-bright); }
 a.btn { text-decoration: none; }
+
+/* =========================================================================
+   Audit téléphone et accessibilité
+   ========================================================================= */
+.edition-card.active { scroll-margin-block: 12px; }
+@media (max-width: 860px) {
+    .btn, .auth-tab, .entry-open { min-height: 40px; }
+    .necro-editions .btn { min-width: 44px; justify-content: center; }
+}

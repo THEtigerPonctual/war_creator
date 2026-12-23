@@ -34,7 +34,7 @@
 .score-table :is(th, td) { padding: 4px 3px; }
 .score-table :is(th, td):first-child { width: 48px; }
 .score-table thead tr:first-child :is(th, td) { color: var(--text); border-top: 0; }
-.score-table small { color: var(--text-muted); }
+.score-table small { font-size: 12px; color: var(--text-muted); }
 .score-table input { width: 100%; min-height: 40px; padding: 6px 2px; font: inherit; font-size: 16px; text-align: center; color: var(--text); background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; appearance: textfield; }
 .score-table input::-webkit-inner-spin-button { appearance: none; }
 .score-table input:out-of-range { border-color: var(--amber); }

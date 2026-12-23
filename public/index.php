@@ -47,8 +47,8 @@ $editions = $repo->getEditions('wfb');
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo-128.png">
     <link rel="apple-touch-icon" href="assets/img/logo-180.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=9.0">
-    <link rel="stylesheet" href="assets/css/journal.css?v=9.0">
+    <link rel="stylesheet" href="assets/css/style.css?v=9.1">
+    <link rel="stylesheet" href="assets/css/journal.css?v=9.1">
     <?php foreach (Http::modulePreloads('app.js') as $href): ?>
     <link rel="modulepreload" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
     <?php endforeach; ?>
@@ -67,9 +67,9 @@ $editions = $repo->getEditions('wfb');
             </div>
         </div>
 
-        <div class="game-switch-group" role="tablist" aria-label="Système de jeu">
-            <button type="button" class="game-switch-btn active" data-game-switch="wfb" aria-selected="true">⚔️ Battle</button>
-            <button type="button" class="game-switch-btn" data-game-switch="w40k" aria-selected="false">🦅 40K</button>
+        <div class="game-switch-group" role="group" aria-label="Système de jeu">
+            <button type="button" class="game-switch-btn active" data-game-switch="wfb" aria-pressed="true">⚔️ Battle</button>
+            <button type="button" class="game-switch-btn" data-game-switch="w40k" aria-pressed="false">🦅 40K</button>
             <a class="game-switch-btn" href="necromunda.php">🏭 Necromunda</a>
         </div>
 
@@ -147,7 +147,7 @@ $editions = $repo->getEditions('wfb');
     </div>
 
     <!-- ROSTER CONFIGURATION BAR -->
-    <section class="config-bar" id="configBar">
+    <section class="config-bar" id="configBar" aria-label="Réglages de la liste">
         <div class="config-group edition-picker-group">
             <label for="editionSelect">Version / Règles</label>
             <div class="edition-picker-row">
@@ -237,7 +237,7 @@ $editions = $repo->getEditions('wfb');
     </section>
 
     <!-- LIVE FORCE ORGANIZATION RIBBON -->
-    <section class="org-ribbon" id="orgRibbon">
+    <section class="org-ribbon" id="orgRibbon" aria-label="Points et schéma d'armée">
         <div class="org-points">
             <div class="org-points-numbers">
                 <span id="totalPointsDisplay" class="big-pts">0</span>
@@ -251,7 +251,7 @@ $editions = $repo->getEditions('wfb');
             </div>
         </div>
 
-        <div class="org-slots" id="orgSlots">
+        <div class="org-slots" id="orgSlots" role="group" aria-label="Schéma d'armée" tabindex="0">
             <!-- Rempli dynamiquement selon la version (V6/V7 slots, V8/TOW %, 40K FOC, 40K V10) -->
         </div>
 
@@ -271,7 +271,7 @@ $editions = $repo->getEditions('wfb');
     <!-- MAIN 3-COLUMN WORKSPACE (Tabs sur téléphone) -->
     <main class="workspace">
         <!-- LEFT PANEL: OFFICIAL ARMY CATALOGUE -->
-        <aside class="panel catalog-panel" data-panel="catalog">
+        <aside class="panel catalog-panel" aria-label="Catalogue" data-panel="catalog">
             <div class="panel-header">
                 <div>
                     <h2 id="catalogArmyTitle">L'Empire</h2>
@@ -295,7 +295,7 @@ $editions = $repo->getEditions('wfb');
         </aside>
 
         <!-- CENTER PANEL: CURRENT ARMY ROSTER & LIVE VALIDATION -->
-        <section class="panel roster-panel" data-panel="roster">
+        <section class="panel roster-panel" aria-label="Ma liste" data-panel="roster">
             <div class="panel-header">
                 <div>
                     <h2>Composition de l'Armée</h2>
@@ -325,7 +325,7 @@ $editions = $repo->getEditions('wfb');
         </section>
 
         <!-- RIGHT PANEL: DETAILED UNIT EDITOR -->
-        <aside class="panel editor-panel" id="editorPanel" data-panel="editor">
+        <aside class="panel editor-panel" aria-label="Éditeur d'unité" id="editorPanel" data-panel="editor">
             <div class="panel-header">
                 <div class="editor-header-left">
                     <button type="button" class="btn btn-sm btn-ghost mobile-back-btn" id="btnMobileBackToRoster">← Liste</button>
@@ -424,7 +424,7 @@ $editions = $repo->getEditions('wfb');
             <h3 id="modalTitle">Titre</h3>
             <button type="button" class="btn-icon modal-close" id="btnCloseModal" aria-label="Fermer">✕</button>
         </div>
-        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-body" id="modalBody" tabindex="0"></div>
     </div>
 </div>
 
