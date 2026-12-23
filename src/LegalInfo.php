@@ -14,7 +14,7 @@ class LegalInfo
     public const MIN_AGE = 15;
 
     /** Date de la dernière modification du contenu des pages légales. */
-    public const UPDATED_ON = '22 décembre 2026';
+    public const UPDATED_ON = '23 décembre 2026';
 
     public static function contactLink(): string
     {
@@ -40,7 +40,7 @@ class LegalInfo
                 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
                 <meta name="theme-color" content="#161310">
                 {$head}                <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-                <link rel="stylesheet" href="assets/css/style.css?v=9.1">
+                <link rel="stylesheet" href="assets/css/style.css?v=9.2">
                 <link rel="stylesheet" href="assets/css/legal.css?v=2">
             </head>
             <body class="legal">

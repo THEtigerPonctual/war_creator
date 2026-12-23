@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.1';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.2';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=9.1';
+} from './modals.js?v=9.2';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=9.1';
+} from './features.js?v=9.2';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,15 +22,17 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=9.1';
-import { openJournalModal } from './journal.js?v=9.1';
-import { openScore40kModal } from './score40k.js?v=9.1';
+} from './battle_tools.js?v=9.2';
+import { openCollectionModal } from './collection.js?v=9.2';
+import { openCompareModal } from './compare.js?v=9.2';
+import { openJournalModal } from './journal.js?v=9.2';
+import { openScore40kModal } from './score40k.js?v=9.2';
 import {
     openAuthModal,
     openResetPasswordModal,
     openAccountModal
-} from './auth_ui.js?v=9.1';
-import { openRulesEditorModal } from './rules_ui.js?v=9.1';
+} from './auth_ui.js?v=9.2';
+import { openRulesEditorModal } from './rules_ui.js?v=9.2';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 
@@ -494,6 +496,7 @@ function showSavedRostersDialog() {
         onToggleVisibility: toggleRosterVisibility,
         onCopyShareLink: copyRosterShareLink,
         onDelete: deleteSavedRoster,
+        onCompare: openCompare,
         onImportJson: importRosterJson,
         onImportShareCode: (code) => importRosterJson(decodeShareCode(code))
     });
@@ -522,6 +525,24 @@ async function openJournal(prefill = null) {
         closeModal();
         showToast(err.message, true);
     }
+}
+
+/** Figurines du joueur ; tab « roster » ouvre directement ce qui manque pour la liste affichée. */
+async function openCollection(tab = 'items') {
+    if (!state.user) {
+        openAuthFlow('login', 'Connectez-vous pour noter vos figurines et suivre leur peinture.', () => openCollection(tab));
+        return;
+    }
+    try {
+        await openCollectionModal({ state, apiGet, apiPost, ensureBestiary, tab });
+    } catch (err) {
+        closeModal();
+        showToast(err.message, true);
+    }
+}
+
+function openCompare() {
+    openCompareModal({ state, apiGet, apiPost });
 }
 
 function openRulesModalFlow() {
@@ -1033,6 +1054,9 @@ function bindStaticEvents() {
     document.getElementById('btnOpenVictoryPts').addEventListener('click', () => openVictoryPointsModal(state, openJournal));
     document.getElementById('btnOpenScore40k').addEventListener('click', () => openScore40kModal(state, openJournal));
     document.getElementById('btnOpenJournal').addEventListener('click', () => openJournal());
+    document.getElementById('btnOpenCollection').addEventListener('click', () => openCollection());
+    document.getElementById('btnCheckCollection').addEventListener('click', () => openCollection('roster'));
+    document.getElementById('btnOpenCompare').addEventListener('click', openCompare);
     document.getElementById('btnOpenBestiary').addEventListener('click', () => openBestiaryModal({ state, ensureBestiary }));
     document.getElementById('btnOpenReference').addEventListener('click', () => openReferenceModal(state));
     document.getElementById('btnOpenGrimoire').addEventListener('click', () => openGrimoireModal(getActiveRules(), state.lores));

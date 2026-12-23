@@ -373,6 +373,20 @@ class Database
             ");
 
             $pdo->exec("
+                CREATE TABLE IF NOT EXISTS collection_items (
+                    user_id INT UNSIGNED NOT NULL,
+                    unit_id VARCHAR(160) NOT NULL,
+                    army_id VARCHAR(64) NOT NULL,
+                    to_build SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+                    to_paint SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+                    painted SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+                    updated_at DATETIME NOT NULL,
+                    PRIMARY KEY (user_id, unit_id),
+                    CONSTRAINT fk_collection_items_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+
+            $pdo->exec("
                 CREATE TABLE IF NOT EXISTS game_logs (
                     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
                     user_id INT UNSIGNED NOT NULL,
@@ -678,6 +692,20 @@ class Database
             $pdo->exec("CREATE INDEX IF NOT EXISTS idx_necro17_gangs_user ON necro17_gangs (user_id, updated_at)");
             $pdo->exec("CREATE INDEX IF NOT EXISTS idx_necro17_gangs_campaign ON necro17_gangs (campaign_id)");
             $pdo->exec("CREATE INDEX IF NOT EXISTS idx_necro17_battles_campaign ON necro17_battles (campaign_id, created_at)");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS collection_items (
+                    user_id INTEGER NOT NULL,
+                    unit_id TEXT NOT NULL,
+                    army_id TEXT NOT NULL,
+                    to_build INTEGER NOT NULL DEFAULT 0,
+                    to_paint INTEGER NOT NULL DEFAULT 0,
+                    painted INTEGER NOT NULL DEFAULT 0,
+                    updated_at TEXT NOT NULL,
+                    PRIMARY KEY (user_id, unit_id),
+                    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+                )
+            ");
 
             $pdo->exec("
                 CREATE TABLE IF NOT EXISTS game_logs (

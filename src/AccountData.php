@@ -25,6 +25,7 @@ class AccountData
             'compte' => $this->rows('SELECT username, email, created_at, updated_at, last_login_at FROM users WHERE id = ?', $userId)[0] ?? [],
             'listes' => $this->rows('SELECT * FROM rosters WHERE user_id = ?', $userId),
             'journal' => $this->rows('SELECT * FROM game_logs WHERE user_id = ?', $userId),
+            'collection' => $this->rows('SELECT * FROM collection_items WHERE user_id = ?', $userId),
             'gangs_necromunda' => $this->rows('SELECT * FROM necro_gangs WHERE user_id = ?', $userId),
             'campagnes_arbitrees' => $this->rows('SELECT * FROM necro_campaigns WHERE owner_id = ?', $userId),
             'gangs_necromunda_2017' => $this->rows('SELECT * FROM necro17_gangs WHERE user_id = ?', $userId),

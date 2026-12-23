@@ -75,6 +75,8 @@ La page `public/necromunda2017.php` gère les gangs de l'édition 2017 : Cawdor,
   - Sauvegarde des listes d'armée en **base de données MySQL/MariaDB** (production **alwaysdata**) ou **SQLite** (automatique en local sans configuration).
   - **Partage de listes en ligne** : bascule Privée / Publique avec lien direct (`?roster=<id>`) et impression PDF (`print.php?id=<id>`).
 - **📓 Journal de parties** (`src/GameJournal.php`, table `game_logs`) : date, adversaire, score, scénario et notes de chaque partie Battle ou 40K, bilan par armée jouée et affrontée. Le calculateur de Points de Victoire (Battle) et la feuille de score (40K) y reportent directement le résultat.
+- **🎨 Ma collection et peinture** (`src/Collection.php`, table `collection_items`, `public/assets/js/collection.js`) : figurines de chaque unité à monter, à peindre ou peintes. « Pour ma liste » dit ce qui manque pour jouer la liste affichée. Les livres d'une même gamme (Nains 2001 et 2006, Empire et Middenland…) partagent leurs figurines : voir `Collection::modelKey()`.
+- **🆚 Comparer deux listes** (`public/assets/js/compare.js`) : points, composition et unités côte à côte, depuis ses listes ou un lien de partage, et laquelle est jouable avec sa collection.
 - **🏆 Score de la partie 40K** (`public/assets/js/score40k.js`) : primaire et secondaire tour par tour, armée peinte, points de commandement. Plafonds appliqués en V9, V10 et V11 ; saisie libre avant. La feuille reste dans le navigateur.
 - **Exportation** en Texte clair, BBCode (forum), JSON, Code Partage (`WCV6:...`) et **Fiche d'Armée imprimable / PDF** (`public/print.php`).
 
