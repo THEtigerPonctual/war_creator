@@ -1,6 +1,6 @@
-import { closeModal, openModal, showToast } from './modals.js?v=9.0';
-import { escapeHtml as esc } from './unit_editor.js?v=9.0';
-import { button, check, field, gangMeta, num, option, phaseName, territory } from './necromunda_views.js?v=9.0';
+import { closeModal, openModal, showToast } from './modals.js?v=9.1';
+import { escapeHtml as esc } from './unit_editor.js?v=9.1';
+import { button, check, field, gangMeta, num, option, phaseName, territory } from './necromunda_views.js?v=9.1';
 
 // Campagnes partagées : page de la campagne, invitation, classement et rencontres.
 
@@ -82,12 +82,14 @@ function matches(c) {
     return tools + cycles.map((cycle, i) => {
         const list = c.matches.filter(m => m.cycle === cycle);
         const left = list.filter(m => m.result === 'planned').length;
+        // L'arbitre ne peut saisir une bataille que pour des gangs qui ont lancé leur campagne
+        const toLaunch = m => c.standings.filter(s => [m.gang_a, m.gang_b].includes(s.id) && s.phase === 'creation').map(s => s.name);
         return `<details class="cycle-matches"${i === 0 || left ? ' open' : ''}><summary>Cycle ${cycle} · ${left ? `${left} à jouer` : 'terminé'}</summary><ul class="rows">${list.map(m => `<li class="split">
-            <span><strong>${esc(m.name_a)}</strong> contre <strong>${esc(m.name_b)}</strong>${m.scenario ? `<small>${esc(m.scenario)}</small>` : ''}${c.is_arbiter && open && m.result === 'planned' && m.waiting.length ? `<small>Saisie par l'arbitre : accord attendu pour ${esc(m.waiting.join(' et '))}.</small>` : ''}</span>
+            <span><strong>${esc(m.name_a)}</strong> contre <strong>${esc(m.name_b)}</strong>${m.scenario ? `<small>${esc(m.scenario)}</small>` : ''}${c.is_arbiter && open && m.result === 'planned' && m.waiting.length ? `<small>Saisie par l'arbitre : accord attendu pour ${esc(m.waiting.join(' et '))}.</small>` : ''}${c.is_arbiter && open && m.result === 'planned' && !m.waiting.length && toLaunch(m).length ? `<small>Saisie par l'arbitre : campagne à lancer par le joueur pour ${esc(toLaunch(m).join(' et '))}.</small>` : ''}</span>
             <span class="actions">${m.can_report && open
                 ? `<select data-change="match-result" data-match="${m.id}" aria-label="Résultat de ${esc(m.name_a)} contre ${esc(m.name_b)}">${Object.entries(label(m)).map(([v, l]) => option(v, l, v === m.result)).join('')}</select>`
                 : `<span class="tag">${esc(label(m)[m.result])}</span>`}
-            ${c.is_arbiter && open && m.result === 'planned' && !m.waiting.length ? button('battle-entry', '⚔️ Saisir la bataille', { cls: 'btn-gold', data: { match: m.id } }) : ''}
+            ${c.is_arbiter && open && m.result === 'planned' && !m.waiting.length && !toLaunch(m).length ? button('battle-entry', '⚔️ Saisir la bataille', { cls: 'btn-gold', data: { match: m.id } }) : ''}
             ${m.applied ? '<span class="muted">Portée dans les deux gangs</span>' : ''}
             ${m.applied && c.is_arbiter && open ? button('cancel-battle', '↩️ Annuler la bataille', { data: { match: m.id, confirm: 1 } }) : ''}
             ${c.is_arbiter && open && !m.applied ? button('delete-match', 'Supprimer', { cls: 'btn-danger-outline', data: { match: m.id, confirm: 1 } }) : ''}</span>

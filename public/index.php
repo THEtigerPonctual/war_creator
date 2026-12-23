@@ -436,6 +436,6 @@ $editions = $repo->getEditions('wfb');
     <input type="hidden" name="payload" id="printPayloadInput">
 </form>
 
-<script type="module" src="assets/js/app.js?v=9.0"></script>
+<script type="module" src="assets/js/app.js?v=9.1"></script>
 </body>
 </html>

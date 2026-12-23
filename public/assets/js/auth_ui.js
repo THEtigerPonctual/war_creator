@@ -1,5 +1,5 @@
-import { escapeHtml } from './unit_editor.js?v=9.0';
-import { openModal, closeModal, showToast } from './modals.js?v=9.0';
+import { escapeHtml } from './unit_editor.js?v=9.1';
+import { openModal, closeModal, showToast } from './modals.js?v=9.1';
 
 export function openAuthModal({
     initialTab = 'login',
