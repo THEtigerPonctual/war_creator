@@ -1,0 +1,559 @@
+{
+ "by_edition": {
+  "wfb_v1": {
+   "system": "feats_v5",
+   "from": "wfb_v5"
+  },
+  "wfb_v2": {
+   "system": "feats_v5",
+   "from": "wfb_v5"
+  },
+  "wfb_v3": {
+   "system": "feats_v5",
+   "from": "wfb_v5"
+  },
+  "wfb_v4": {
+   "system": "feats_v5",
+   "from": "wfb_v5"
+  },
+  "wfb_v5": {
+   "system": "feats_v5",
+   "from": null
+  },
+  "wfb_v6": {
+   "system": "glory_tow",
+   "from": "wfb_tow"
+  },
+  "wfb_v7": {
+   "system": "glory_tow",
+   "from": "wfb_tow"
+  },
+  "wfb_v8": {
+   "system": "glory_tow",
+   "from": "wfb_tow"
+  },
+  "wfb_tow": {
+   "system": "glory_tow",
+   "from": null
+  },
+  "w40k_v1": {
+   "system": "crusade_v10",
+   "from": "w40k_v10"
+  },
+  "w40k_v2": {
+   "system": "crusade_v10",
+   "from": "w40k_v10"
+  },
+  "w40k_v3": {
+   "system": "crusade_v10",
+   "from": "w40k_v10"
+  },
+  "w40k_v4": {
+   "system": "crusade_v10",
+   "from": "w40k_v10"
+  },
+  "w40k_v5": {
+   "system": "crusade_v10",
+   "from": "w40k_v10"
+  },
+  "w40k_v6": {
+   "system": "crusade_v10",
+   "from": "w40k_v10"
+  },
+  "w40k_v7": {
+   "system": "crusade_v10",
+   "from": "w40k_v10"
+  },
+  "w40k_v8": {
+   "system": "crusade_v10",
+   "from": "w40k_v10"
+  },
+  "w40k_v9": {
+   "system": "crusade_v9",
+   "from": null
+  },
+  "w40k_v10": {
+   "system": "crusade_v10",
+   "from": null
+  },
+  "w40k_v11": {
+   "system": "crusade_v10",
+   "from": null
+  }
+ },
+ "systems": {
+  "crusade_v10": {
+   "family": "crusade",
+   "name": "Croisade",
+   "xp": {
+    "battle": 1,
+    "kills_per_xp": 3,
+    "marked": 3
+   },
+   "ranks": [
+    {
+     "xp": 0,
+     "name": "Prête au combat",
+     "en": "Battle-ready"
+    },
+    {
+     "xp": 6,
+     "name": "Éprouvée",
+     "en": "Blooded"
+    },
+    {
+     "xp": 16,
+     "name": "Endurcie",
+     "en": "Battle-hardened"
+    },
+    {
+     "xp": 31,
+     "name": "Héroïque",
+     "en": "Heroic"
+    },
+    {
+     "xp": 51,
+     "name": "Légendaire",
+     "en": "Legendary"
+    }
+   ],
+   "unit_xp_cap": 30,
+   "unit_rank_cap": 2,
+   "honours_max": 3,
+   "honours_max_character": 6,
+   "scars_max": 3,
+   "blow": "honour",
+   "rp_start": 5,
+   "rp_max": 10,
+   "supply_start": 1000,
+   "supply_step": 200,
+   "supply_unit": "pts",
+   "honours": [
+    {
+     "id": "trait",
+     "name": "Trait de bataille"
+    },
+    {
+     "id": "weapon",
+     "name": "Arme modifiée"
+    },
+    {
+     "id": "relic",
+     "name": "Relique de croisade"
+    }
+   ],
+   "relics": [
+    {
+     "id": "artificer",
+     "name": "Relique d'artisan",
+     "rank": 0,
+     "cp": 1
+    },
+    {
+     "id": "antiquity",
+     "name": "Relique antique",
+     "rank": 3,
+     "cp": 2
+    },
+    {
+     "id": "legendary",
+     "name": "Relique légendaire",
+     "rank": 4,
+     "cp": 3
+    }
+   ],
+   "traits": [
+    {
+     "for": "Personnage (hors monstre et véhicule)",
+     "list": [
+      {
+       "name": "Chasseur né",
+       "text": "Scouts 9\""
+      },
+      {
+       "name": "Brûlures de bio-acide",
+       "text": "Feel No Pain 5+ pour les Personnages de l'unité"
+      },
+      {
+       "name": "Chef naturel",
+       "text": "Relance les tests d'Ébranlement et de Commandement"
+      },
+      {
+       "name": "Combattant redoutable",
+       "text": "Armes de mêlée des Personnages : Sustained Hits 1"
+      },
+      {
+       "name": "Rôdeur des ombres",
+       "text": "Stealth"
+      },
+      {
+       "name": "Mort incarnée",
+       "text": "Commandement des ennemis à 6\" ou moins dégradé de 1"
+      }
+     ]
+    },
+    {
+     "for": "Infanterie",
+     "list": [
+      {
+       "name": "Résistance balafrée",
+       "text": "Feel No Pain 6+"
+      },
+      {
+       "name": "Éclaireurs d'avant-garde",
+       "text": "Scouts 9\""
+      },
+      {
+       "name": "Obéissance inflexible",
+       "text": "+1 en Contrôle d'Objectif"
+      },
+      {
+       "name": "Vétérans résolus",
+       "text": "+1 aux tests d'Ébranlement, de Commandement et de Fuite désespérée"
+      },
+      {
+       "name": "Seuls les rapides survivent",
+       "text": "+1 aux jets d'Avance et de Charge"
+      },
+      {
+       "name": "Chasseurs de têtes",
+       "text": "Une unité ennemie choisie au début de la partie : relance des 1 pour toucher et pour blesser contre elle"
+      }
+     ]
+    },
+    {
+     "for": "Monté",
+     "list": [
+      {
+       "name": "Célérité du chasseur",
+       "text": "+2\" de Mouvement"
+      },
+      {
+       "name": "Tir à grande vitesse",
+       "text": "Après une Avance, les armes de tir ont Assault"
+      },
+      {
+       "name": "Instinct de prédateur",
+       "text": "Relance les jets de Charge"
+      },
+      {
+       "name": "Guérilla montée",
+       "text": "Peut charger après s'être Désengagée"
+      },
+      {
+       "name": "Débordement",
+       "text": "En Réserves stratégiques, compte le round de bataille comme supérieur de 1"
+      },
+      {
+       "name": "Pillards infatigables",
+       "text": "Peut tirer au contact, seulement sur les ennemis au contact"
+      }
+     ]
+    },
+    {
+     "for": "Véhicule (hors Marcheur)",
+     "list": [
+      {
+       "name": "Coque bénie",
+       "text": "Sauvegarde invulnérable 5+"
+      },
+      {
+       "name": "Tireurs concentrés",
+       "text": "Pas de malus pour toucher en tirant au contact"
+      },
+      {
+       "name": "Superstructure renforcée",
+       "text": "Pénétration réduite de 1 pour les attaques de Force 7 ou moins"
+      },
+      {
+       "name": "Équipage d'élite",
+       "text": "Relance les 1 pour toucher"
+      },
+      {
+       "name": "Cellule d'énergie archéotech",
+       "text": "+2\" de Mouvement"
+      },
+      {
+       "name": "Nodes d'autoréparation",
+       "text": "Une figurine regagne 1 PV au début de votre phase de Commandement"
+      }
+     ]
+    }
+   ],
+   "weapon_mods": [
+    {
+     "name": "Équilibrée",
+     "text": "CT ou CC de l'arme améliorée de 1"
+    },
+    {
+     "name": "Brutale",
+     "text": "+1 en Force"
+    },
+    {
+     "name": "Perforante",
+     "text": "Pénétration améliorée de 1"
+    },
+    {
+     "name": "Chef-d'œuvre",
+     "text": "+1 en Dégâts"
+    },
+    {
+     "name": "Héritage",
+     "text": "+1 en Attaques"
+    },
+    {
+     "name": "Précise",
+     "text": "Precision sur une blessure critique"
+    }
+   ],
+   "scars": [
+    {
+     "id": "crippling",
+     "name": "Dégâts handicapants",
+     "text": "Ne peut pas Avancer, -1\" de Mouvement"
+    },
+    {
+     "id": "weary",
+     "name": "Lasse des combats",
+     "text": "-1 aux tests d'Ébranlement, de Commandement, de Fuite désespérée et de Mise hors de combat"
+    },
+    {
+     "id": "fatigued",
+     "name": "Épuisée",
+     "text": "-1 en Contrôle d'Objectif, jamais de bonus de Charge"
+    },
+    {
+     "id": "disgraced",
+     "name": "En disgrâce",
+     "text": "Aucun Stratagème sur elle, ne peut pas être Promise à la grandeur"
+    },
+    {
+     "id": "shame",
+     "name": "Marque de honte",
+     "text": "Ne peut pas former d'unité attachée, ignore les Auras alliées, ne peut pas être Promise à la grandeur"
+    },
+    {
+     "id": "deep",
+     "name": "Blessures profondes",
+     "text": "Une touche critique contre elle la blesse automatiquement"
+    }
+   ],
+   "help": [
+    "Chaque unité alignée gagne 1 XP, plus 1 XP toutes les 3 unités ennemies détruites. Une unité « Promise à la grandeur » gagne 3 XP de plus. Ajoutez l'XP des objectifs secondaires de croisade dans « XP en plus ».",
+    "Rangs à 6, 16, 31 et 51 XP. Chaque rang donne un Honneur de bataille. Hors Personnages, l'XP s'arrête à 30 et l'unité garde 3 honneurs au plus, sauf avec la réquisition Vétérans légendaires.",
+    "Une unité détruite lance un D6 : sur 1, elle perd un honneur ou gagne une cicatrice.",
+    "Chaque partie rapporte 1 point de réquisition, 10 au plus. Unité titanesque : comptez 1 point de croisade de plus par honneur."
+   ],
+   "sources": [
+    "https://wahapedia.ru/wh40k10ed/the-rules/crusade-rules",
+    "https://wahapedia.ru/wh40k11ed/the-rules/crusade-rules",
+    "https://goonhammer.com/10th-edition-crusade-for-veterans-the-quick-list-of-whats-changed"
+   ]
+  },
+  "crusade_v9": {
+   "family": "crusade",
+   "name": "Croisade",
+   "xp": {
+    "battle": 1,
+    "kills_per_xp": 3,
+    "marked": 3
+   },
+   "ranks": [
+    {
+     "xp": 0,
+     "name": "Prête au combat",
+     "en": "Battle-ready"
+    },
+    {
+     "xp": 6,
+     "name": "Éprouvée",
+     "en": "Blooded"
+    },
+    {
+     "xp": 16,
+     "name": "Endurcie",
+     "en": "Battle-hardened"
+    },
+    {
+     "xp": 31,
+     "name": "Héroïque",
+     "en": "Heroic"
+    },
+    {
+     "xp": 51,
+     "name": "Légendaire",
+     "en": "Legendary"
+    }
+   ],
+   "unit_xp_cap": null,
+   "unit_rank_cap": 4,
+   "honours_max": 6,
+   "honours_max_character": 6,
+   "scars_max": null,
+   "blow": "xp",
+   "rp_start": 5,
+   "rp_max": 5,
+   "supply_start": 50,
+   "supply_step": 5,
+   "supply_unit": "de puissance",
+   "honours": [
+    {
+     "id": "trait",
+     "name": "Trait de bataille"
+    },
+    {
+     "id": "weapon",
+     "name": "Arme améliorée"
+    },
+    {
+     "id": "psychic",
+     "name": "Force psychique"
+    },
+    {
+     "id": "relic",
+     "name": "Relique de croisade"
+    }
+   ],
+   "relics": [
+    {
+     "id": "artificer",
+     "name": "Relique d'artisan",
+     "rank": 0,
+     "cp": 1
+    },
+    {
+     "id": "antiquity",
+     "name": "Relique antique",
+     "rank": 3,
+     "cp": 2
+    },
+    {
+     "id": "legendary",
+     "name": "Relique légendaire",
+     "rank": 4,
+     "cp": 3
+    }
+   ],
+   "traits": [],
+   "weapon_mods": [],
+   "scars": [],
+   "help": [
+    "Chaque unité alignée gagne 1 XP, plus 1 XP toutes les 3 unités ennemies détruites. Une unité « Promise à la grandeur » gagne 3 XP de plus. Ajoutez l'XP des objectifs dans « XP en plus ».",
+    "Rangs à 6, 16, 31 et 51 XP. Chaque rang donne un Honneur de bataille, 6 au plus.",
+    "Une unité détruite lance un D6 : sur 1, elle perd D6 XP et l'XP de la partie, ou gagne une cicatrice.",
+    "Les tables de traits et de cicatrices de la V9 n'ont pas été retrouvées : écrivez le nom et l'effet vous-même."
+   ],
+   "sources": [
+    "https://goonhammer.com/the-narrative-forge-a-review-of-9th-editions-crusade-mode",
+    "https://2d4chan.org/wiki/Crusade_Rules"
+   ]
+  },
+  "glory_tow": {
+   "family": "glory",
+   "name": "Sentier de la gloire",
+   "unit_table": [
+    {
+     "max": 5,
+     "id": "none",
+     "name": "Rien appris",
+     "text": "Aucune capacité, l'XP est gardée"
+    },
+    {
+     "max": 8,
+     "id": "ld",
+     "name": "Vétérans aguerris",
+     "text": "+1 en Commandement (10 au plus)"
+    },
+    {
+     "max": 10,
+     "id": "reroll",
+     "name": "Guerriers expérimentés",
+     "text": "Une fois par partie, relance les 1 pour toucher"
+    },
+    {
+     "max": 12,
+     "id": "skill",
+     "name": "Maîtres d'armes",
+     "text": "+1 en CC ou en CT (10 au plus)"
+    },
+    {
+     "max": 14,
+     "id": "rank",
+     "name": "Formation de combat",
+     "text": "Bonus de rang maximum +1 (+4 au plus)"
+    },
+    {
+     "max": null,
+     "id": "ap",
+     "name": "Butin de guerre",
+     "text": "Pénétration d'armure d'une arme améliorée de 1 (-5 au plus)"
+    }
+   ],
+   "character_table": [
+    {
+     "max": 6,
+     "id": "none",
+     "name": "Fanfaron orgueilleux",
+     "text": "Aucune capacité, l'XP est gardée"
+    },
+    {
+     "max": 11,
+     "id": "ld",
+     "name": "Vétéran aguerri",
+     "text": "+1 en Commandement (10 au plus)"
+    },
+    {
+     "max": 14,
+     "id": "skill",
+     "name": "Maître d'armes",
+     "text": "+1 en CC ou en CT (10 au plus)"
+    },
+    {
+     "max": null,
+     "id": "ap",
+     "name": "Butin de guerre",
+     "text": "Pénétration d'armure d'une arme améliorée de 1 (-5 au plus)"
+    }
+   ],
+   "help": [
+    "Une unité d'infanterie ou de cavalerie gagne 1 XP si elle finit à la moitié de son effectif ou plus, et 1 XP par unité ennemie détruite ou trophée pris. En fuite, elle ne gagne rien.",
+    "Un personnage gagne 1 XP s'il survit sans fuir, 1 XP par personnage tué, unité détruite ou trophée, et le Général 1 XP en cas de victoire.",
+    "Après une partie, une unité peut lancer un D6 et ajouter son XP. Une capacité gagnée remet l'XP à 0.",
+    "Une unité vétéran détruite, en fuite ou réduite sous le quart lance un D6 : 1 à 3 tout est perdu, 4 une capacité, 5 rien, 6 gagne 1 XP. Un personnage vétéran tué ou en fuite : 1 à 3 tout est perdu, 4 et 5 une capacité, 6 rien.",
+    "Une unité vétéran renforcée de 5 figurines ou plus perd D3 XP à sa partie suivante."
+   ],
+   "sources": [
+    "https://tow.whfb.app/campaign-battles/veteran-abilities",
+    "https://tow.whfb.app/campaign-battles/battlefield-losses",
+    "https://tow.whfb.app/campaign-battles/seasoned-commanders",
+    "https://tow.whfb.app/campaign-battles/promotion-or-death",
+    "https://tow.whfb.app/campaign-battles/running-the-campaign"
+   ]
+  },
+  "feats_v5": {
+   "family": "feats",
+   "name": "Troupes d'élite et vétérans",
+   "elite_max": 3,
+   "feats_max": 5,
+   "elite_text": "Relance tous ses dés pour toucher (mêlée ou tir) une fois par partie, le second jet compte",
+   "feats": [
+    "Relance tous ses dés pour toucher, une fois par partie",
+    "+1 en Commandement pour un test par partie, et une 2e relance pour toucher",
+    "+1 Attaque une fois par partie, et une 3e relance pour toucher",
+    "+1 en Force une fois par partie",
+    "+1 en Endurance une fois par partie"
+   ],
+   "help": [
+    "Une unité qui finit la partie avec un étendard ennemi devient une troupe d'élite : une relance par partie et par étendard, 3 au plus.",
+    "Un personnage gagne un haut fait s'il est avec le régiment qui prend un étendard, tue au corps à corps le porteur de la grande bannière ennemie, ou tue en défi un personnage de rang égal ou supérieur. 5 au plus.",
+    "Une unité d'élite démoralisée au corps à corps ou détruite perd son statut. Elle ne peut pas être alignée au-delà de son effectif d'alors.",
+    "Un personnage vétéran tué quitte la campagne."
+   ],
+   "sources": [
+    "https://5th.whfb.app/elite-troops-and-veteran-characters/elite-troops",
+    "https://5th.whfb.app/elite-troops-and-veteran-characters/building-elite-status",
+    "https://5th.whfb.app/elite-troops-and-veteran-characters/veteran-characters"
+   ]
+  }
+ }
+}

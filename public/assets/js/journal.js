@@ -1,6 +1,6 @@
-import { escapeHtml as esc } from './unit_editor.js?v=9.4';
-import { openModal, showToast } from './modals.js?v=9.4';
-import { record, statsHtml } from './journal_stats.js?v=9.4';
+import { escapeHtml as esc } from './unit_editor.js?v=9.5';
+import { openModal, showToast } from './modals.js?v=9.5';
+import { record, statsHtml } from './journal_stats.js?v=9.5';
 
 // Journal des parties Battle et 40K : bilan, historique et saisie d'un résultat.
 
@@ -15,9 +15,10 @@ const frenchDate = iso => iso.split('-').reverse().join('/');
  * @param {object} ctx
  * @param {object} ctx.state état de la page (liste ouverte, listes enregistrées, éditions)
  * @param {{score_for?: number, score_against?: number, result?: string, losses?: object}|null} ctx.prefill ouvre directement la saisie
+ * @param {(start: {army: string, game: number}) => void} ctx.onCampaign porte la partie enregistrée dans la campagne de la liste
  * @param {() => void} ctx.onLogged appelé quand une partie arrivée avec ses pertes est enregistrée
  */
-export async function openJournalModal({ state, apiGet, apiPost, prefill = null, onLogged = () => {} }) {
+export async function openJournalModal({ state, apiGet, apiPost, prefill = null, onCampaign, onLogged = () => {} }) {
     openModal('📓 Journal de parties', '<div class="empty-state">Chargement du journal…</div>', { wide: true });
     let games = (await apiGet('action=journal_list')).games;
     let filter = 'all';
@@ -93,12 +94,25 @@ export async function openJournalModal({ state, apiGet, apiPost, prefill = null,
                 ${field('Scénario', input('scenario', 'type="text" maxlength="120"'))}
             </div>
             <datalist id="journalArmies">${armies.map(a => `<option value="${esc(a)}"></option>`).join('')}</datalist>
+            <div data-campaign></div>
             ${field('Notes (moments forts, leçons à retenir)', `<textarea name="notes" rows="4" maxlength="4000">${value('notes')}</textarea>`)}
             <div class="journal-bar"><button type="submit" class="btn btn-gold">Enregistrer la partie</button><button type="button" class="btn btn-ghost" data-journal="list">Annuler</button></div>
         </form>`;
         body.scrollTop = 0;
         const form = document.getElementById('journalForm');
+        let campaign = null;
+        /** Une liste engagée propose de porter la partie dans sa campagne. */
+        const findCampaign = async () => {
+            const id = form.roster_id.value;
+            const found = !editing && id ? (await apiGet(`action=war_roster&roster_id=${encodeURIComponent(id)}`).catch(() => null))?.progress : null;
+            if (form.roster_id.value !== id) return;
+            campaign = found || null;
+            form.querySelector('[data-campaign]').innerHTML = campaign
+                ? `<label class="inline-check"><input type="checkbox" name="to_campaign" checked> <span>Porter ensuite la partie dans la campagne « ${esc(campaign.campaign)} »</span></label>` : '';
+        };
+        findCampaign();
         form.roster_id.addEventListener('change', () => {
+            findCampaign();
             const roster = rosters.find(r => r.id === form.roster_id.value);
             if (!roster) return;
             form.army_name.value = roster.army_name;
@@ -112,7 +126,7 @@ export async function openJournalModal({ state, apiGet, apiPost, prefill = null,
             const button = form.querySelector('[type="submit"]');
             button.disabled = true;
             try {
-                games = (await apiPost('journal_save', {
+                const report = await apiPost('journal_save', {
                     ...data,
                     id: game.id || 0,
                     // Une correction ne renvoie pas les pertes : le serveur garde celles de la partie
@@ -120,10 +134,12 @@ export async function openJournalModal({ state, apiGet, apiPost, prefill = null,
                     // Le nom d'une liste supprimée depuis reste attaché à la partie.
                     roster_name: roster?.name || (editing && !game.roster_id ? game.roster_name : ''),
                     game_system: state.editions.find(e => e.id === data.edition_id)?.game_system || 'wfb'
-                })).games;
+                });
+                games = report.games;
                 if (!editing && game.losses) onLogged();
                 showToast('Partie enregistrée.');
-                showList();
+                if (campaign && data.to_campaign) onCampaign({ army: campaign.army, game: report.saved });
+                else showList();
             } catch (err) {
                 showToast(err.message, true);
                 button.disabled = false;

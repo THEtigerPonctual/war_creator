@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace WarCreator;
 
+require_once __DIR__ . '/CampaignTools.php';
+
 use PDOException;
 use RuntimeException;
 
@@ -18,9 +20,6 @@ class NecromundaLeague
     private const MAX_MATCHES = 600;
     private const FEED_SIZE = 25;
     private const MAX_TERRITORIES = 60;
-    /** Sans 0/O ni 1/I/L, pour un code facile à dicter. */
-    private const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-    private const CODE_LENGTH = 10;
 
     public function __construct(private Database $db, private NecromundaRepository $repo, private NecromundaStore $store, private NecromundaCampaign $campaigns)
     {
@@ -150,7 +149,7 @@ class NecromundaLeague
         $this->run('
             INSERT INTO necro_campaigns (id, owner_id, name, notes, join_code, status, created_at, updated_at)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        ', [$id, $userId, $name, '', $this->newCode(), 'open', $now, $now]);
+        ', [$id, $userId, $name, '', CampaignTools::newCode(), 'open', $now, $now]);
         return $id;
     }
 
@@ -162,7 +161,7 @@ class NecromundaLeague
             array_key_exists('name', $p) ? $this->requireName((string)$p['name']) : $campaign['name'],
             array_key_exists('notes', $p) ? NecromundaGang::text($p['notes'], 5000) : $campaign['notes'],
             $status === 'ended' ? 'ended' : 'open',
-            !empty($p['new_code']) ? $this->newCode() : $campaign['join_code'],
+            !empty($p['new_code']) ? CampaignTools::newCode() : $campaign['join_code'],
             gmdate('Y-m-d H:i:s'),
             $id,
         ]);
@@ -275,22 +274,7 @@ class NecromundaLeague
         if (count($names) < 2) {
             throw new RuntimeException("Tous les gangs disponibles ont déjà une rencontre au cycle {$cycle}.", 400);
         }
-        $pool = array_map('strval', array_keys($names));
-        shuffle($pool);
-        // Le gang au repos est celui qui a le plus joué, donc le dernier servi.
-        usort($pool, static fn(string $x, string $y): int => ($played[$x] ?? 0) <=> ($played[$y] ?? 0));
-        $rest = count($pool) % 2 === 1 ? array_pop($pool) : null;
-        $pairs = [];
-        while ($pool !== []) {
-            $one = array_shift($pool);
-            $best = 0;
-            foreach ($pool as $i => $other) {
-                if (($met[$one][$other] ?? 0) < ($met[$one][$pool[$best]] ?? 0)) {
-                    $best = $i;
-                }
-            }
-            $pairs[] = [$one, array_splice($pool, $best, 1)[0]];
-        }
+        [$pairs, $rest] = CampaignTools::pair(array_map('strval', array_keys($names)), $met, $played);
         $this->insertMatches($id, $cycle, $pairs, $names, '');
         return $rest === null ? null : $names[$rest];
     }
@@ -642,8 +626,7 @@ class NecromundaLeague
 
     private function byCode(string $code): array
     {
-        $clean = preg_replace('/[^A-Z0-9]/', '', strtoupper($code));
-        return $this->one('SELECT c.*, u.username AS arbiter FROM necro_campaigns c JOIN users u ON u.id = c.owner_id WHERE c.join_code = ?', [$clean])
+                return $this->one('SELECT c.*, u.username AS arbiter FROM necro_campaigns c JOIN users u ON u.id = c.owner_id WHERE c.join_code = ?', [CampaignTools::cleanCode($code)])
             ?? throw new RuntimeException('Aucune campagne ne correspond à ce code. Demandez le code actuel à l\'arbitre.', 404);
     }
 
@@ -666,15 +649,6 @@ class NecromundaLeague
     private function requireName(string $name): string
     {
         return NecromundaGang::text($name, 120) ?: throw new RuntimeException('Donnez un nom à la campagne.', 400);
-    }
-
-    private function newCode(): string
-    {
-        $code = '';
-        for ($i = 0; $i < self::CODE_LENGTH; $i++) {
-            $code .= self::CODE_ALPHABET[random_int(0, strlen(self::CODE_ALPHABET) - 1)];
-        }
-        return $code;
     }
 
     private function touch(string $id): void

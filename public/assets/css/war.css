@@ -1,0 +1,47 @@
+/* Campagnes Battle et 40K (fenêtre de index.php) : complète journal.css et play.css. */
+.war-title { margin: 0; font-size: 22px; color: var(--gold-bright); overflow-wrap: anywhere; }
+.war-section { margin: 20px 0 10px; font-size: 17px; }
+.war-tools, .war-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.war-actions { margin-bottom: 0; }
+.war-form { max-width: 760px; }
+.war-form h4 { margin: 0 0 12px; font-size: 17px; color: var(--gold-bright); }
+.war-check { display: flex; margin-bottom: 10px; min-height: 32px; font-size: 14px; }
+.war-report { min-width: 0; margin: 0 0 12px; padding: 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
+.war-report legend { padding: 0 6px; font-size: 16px; font-weight: 600; color: var(--gold-bright); }
+.war-report :is(input, select) { background: var(--bg-panel); }
+.war-report .journal-bar { margin-bottom: 0; }
+.war-invite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0; padding: 10px 12px; border: 1px solid var(--border-gold); border-radius: 8px; }
+.war-invite strong { margin-left: 6px; font-size: 18px; letter-spacing: .08em; color: var(--gold-bright); }
+.war-notes { padding: 10px 12px; background: var(--bg-card); border-radius: 8px; font-size: 14px; overflow-wrap: anywhere; }
+.war-notes p { margin: 4px 0 0; }
+.war-rank { display: inline-block; padding: 1px 8px; border: 1px solid var(--border-gold); border-radius: 4px; font-size: 12.5px; font-weight: 600; color: var(--gold-bright); vertical-align: 2px; }
+.war-waits { border-color: var(--gold); }
+.war-honours, .war-scars { margin: 0 0 8px; padding-left: 18px; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.war-honours strong { color: var(--gold-bright); }
+.war-scars strong, .war-warn { color: var(--amber); }
+.war-warn { margin: 0 0 8px; font-size: 13.5px; }
+.war-unit { font-size: 13px; }
+.war-log { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.war-log > li { padding: 8px 0; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+.war-log > li:first-child { border-top: 0; }
+.war-log small { font-size: 12.5px; color: var(--text-muted); }
+.war-log summary, .war-rules summary, .war-phase summary { padding: 8px 0; cursor: pointer; font-size: 14px; color: var(--gold); }
+.war-rules { margin-top: 20px; font-size: 14px; line-height: 1.5; }
+.war-title ~ .val-box { margin-bottom: 12px; }
+.war-table { margin-bottom: 12px; }
+.war-table :is(th, td) { text-align: left; }
+.war-standings { min-width: 640px; margin-bottom: 10px; }
+.war-standings td { white-space: nowrap; }
+.war-standings small { display: block; font-size: 12.5px; font-weight: 400; color: var(--text-muted); }
+.war-standings .war-mine { background: var(--bg-card); }
+.war-link { padding: 6px 0; font: inherit; font-weight: 600; text-align: left; color: var(--gold-bright); background: none; border: 0; cursor: pointer; text-decoration: underline; }
+.journal-actions select { min-height: 38px; max-width: 100%; padding: 6px 8px; font: inherit; font-size: 14px; color: var(--text); background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; }
+.play-veteran { margin: 0 0 10px; padding: 8px 10px; font-size: 13.5px; line-height: 1.45; border-left: 3px solid var(--gold); background: var(--bg-deep); }
+
+@media (max-width: 860px) {
+    .war-tools .btn, .war-actions .btn { min-height: 44px; }
+    .war-check { min-height: 40px; align-items: center; }
+    .journal-actions select { min-height: 44px; font-size: 16px; }
+    .war-link { min-height: 40px; }
+}
+@media (max-width: 480px) { .war-report .journal-form { grid-template-columns: 1fr 1fr; } }

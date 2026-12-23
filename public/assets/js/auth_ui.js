@@ -1,5 +1,5 @@
-import { escapeHtml } from './unit_editor.js?v=9.4';
-import { openModal, closeModal, showToast } from './modals.js?v=9.4';
+import { escapeHtml } from './unit_editor.js?v=9.5';
+import { openModal, closeModal, showToast } from './modals.js?v=9.5';
 
 export function openAuthModal({
     initialTab = 'login',
@@ -294,7 +294,7 @@ export function openAccountModal(user, { onUpdateProfile, onChangePassword, onDe
         <div class="account-section danger-zone">
             <h4>Zone de danger</h4>
             <p style="font-size:12px;color:var(--text-muted);margin:0 0 8px;">
-                La suppression de votre compte efface définitivement votre profil, vos listes, vos gangs et votre journal de parties. Une campagne que vous arbitrez passe à un autre participant ; s'il n'y en a pas, elle est effacée aussi.
+                La suppression de votre compte efface définitivement votre profil, vos listes, vos gangs, vos armées en campagne et votre journal de parties. Une campagne que vous arbitrez passe à un autre participant ; s'il n'y en a pas, elle est effacée aussi.
             </p>
             <form id="formDeleteAccount" class="auth-form" novalidate>
                 <div class="auth-field">

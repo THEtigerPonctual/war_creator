@@ -1,4 +1,4 @@
-import { escapeHtml as esc } from './unit_editor.js?v=9.4';
+import { escapeHtml as esc } from './unit_editor.js?v=9.5';
 
 // Statistiques du journal : bilans par armée, adversaire, mission, et tenue des unités notées en mode partie.
 

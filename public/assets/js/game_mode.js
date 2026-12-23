@@ -1,6 +1,6 @@
-import { escapeHtml as esc, slotLabelFr } from './unit_editor.js?v=9.4';
-import { openModal, showToast } from './modals.js?v=9.4';
-import { drawHtml, drawTitle, openDrawModal } from './missions.js?v=9.4';
+import { escapeHtml as esc, slotLabelFr } from './unit_editor.js?v=9.5';
+import { openModal, showToast } from './modals.js?v=9.5';
+import { drawHtml, drawTitle, openDrawModal } from './missions.js?v=9.5';
 
 // Mode partie : la liste ouverte en grand, avec les pertes à cocher. Tout reste dans le navigateur jusqu'au journal.
 
@@ -153,12 +153,14 @@ async function keepScreenOn() {
 /**
  * @param {object} ctx
  * @param {object} ctx.state état de la page
+ * @param {(query: string) => Promise<object>} ctx.apiGet lit la progression d'une liste engagée en campagne
  * @param {(gameSystem: string, mission: string) => void} ctx.onScore ouvre la feuille de score (40K) ou les points de victoire (Battle)
  * @param {(report: object) => void} ctx.onLog ouvre le journal prérempli
  * @param {() => void} ctx.onReset efface aussi la feuille de score
  */
-export function openGameMode({ state, onScore, onLog, onReset }) {
+export function openGameMode({ state, apiGet, onScore, onLog, onReset }) {
     let game = currentGame(state);
+    let campaign = null;
     const is40k = game.game_system === 'w40k';
     const save = () => store(game);
 
@@ -166,6 +168,14 @@ export function openGameMode({ state, onScore, onLog, onReset }) {
         <button type="button" class="btn btn-ghost" data-play="${act}-" data-unit="${i}" aria-label="${esc(what)} : retirer"${disabled[0] ? ' disabled' : ''}>−</button>
         <span><strong>${value}</strong><small>${label}</small></span>
         <button type="button" class="btn btn-ghost" data-play="${act}+" data-unit="${i}" aria-label="${esc(what)} : ajouter"${disabled[1] ? ' disabled' : ''}>+</button></div>`;
+
+    /** Rang, honneurs et cicatrices gagnés en campagne : ils comptent pendant la partie. */
+    function veteranHtml(uid) {
+        const v = campaign?.units[uid];
+        if (!v || !(v.title || v.effects.length || v.retired)) return '';
+        return `<div class="play-veteran">${v.retired ? '⚠️ Perdue dans la campagne. ' : ''}${v.title ? `<strong>🎖️ ${esc(v.title)}</strong>` : ''}
+            ${v.effects.map(e => `<div>${esc(e.name)}${e.text ? ` : ${esc(e.text)}` : ''}</div>`).join('')}</div>`;
+    }
 
     function unitHtml(unit, i) {
         const status = unitStatus(unit, game.game_system);
@@ -178,6 +188,7 @@ export function openGameMode({ state, onScore, onLog, onReset }) {
         return `<article class="play-unit play-${status}" data-card="${i}">
             <h4>${esc(unit.name)}${unit.general ? ' 👑' : ''}${unit.bsb ? ' 🚩' : ''} ${badge ? `<span class="play-badge">${badge}</span>` : ''}</h4>
             <p class="score-context">${esc(unit.slot)} · ${unit.points} pts</p>
+            ${veteranHtml(unit.uid)}
             <div class="play-counters">
                 ${unit.size > 1 ? counter(i, 'model', `${alive} / ${unit.size}`, 'figurines', `${unit.name}, figurines`, [unit.left === 0, alive === unit.size]) : ''}
                 ${unit.wounds > 1 ? counter(i, 'wound', `${current} / ${unit.wounds}`, unit.size > 1 ? 'PV de la figurine touchée' : 'points de vie', `${unit.name}, points de vie`, [unit.left === 0, full]) : ''}
@@ -214,7 +225,7 @@ export function openGameMode({ state, onScore, onLog, onReset }) {
                 </div>
                 <p data-summary role="status">${summary()}</p>
             </div>
-            <p class="score-context">${esc([game.name, game.army_name, game.edition_name].filter(Boolean).join(' · '))}</p>
+            <p class="score-context">${esc([game.name, game.army_name, game.edition_name, campaign && `campagne ${campaign.campaign}`].filter(Boolean).join(' · '))}</p>
             ${other ? '<div class="val-box warn">Cette partie a commencé avec une autre liste que celle ouverte. Terminez-la, ou choisissez « Nouvelle partie » pour jouer la liste ouverte.</div>' : ''}
             <section class="play-mission">${game.draw ? `<details open><summary>Mission et terrain</summary>${drawHtml(game.draw)}</details>` : ''}
                 <button type="button" class="btn btn-ghost" data-play="draw">🎲 ${game.draw ? 'Changer la mission ou le terrain' : 'Tirer la mission et le terrain'}</button></section>
@@ -272,7 +283,7 @@ export function openGameMode({ state, onScore, onLog, onReset }) {
             save();
         } else if (act === 'draw') {
             save();
-            drawForGame(state, () => openGameMode({ state, onScore, onLog, onReset }));
+            drawForGame(state, () => openGameMode({ state, apiGet, onScore, onLog, onReset }));
         } else if (act === 'score') {
             save();
             onScore(game.game_system, game.draw ? drawTitle(game.draw) : '');
@@ -287,11 +298,19 @@ export function openGameMode({ state, onScore, onLog, onReset }) {
         } else {
             clearGame();
             onReset();
-            openGameMode({ state, onScore, onLog, onReset });
+            openGameMode({ state, apiGet, onScore, onLog, onReset });
         }
     };
     render();
     keepScreenOn();
+    if (state.user && game.roster_id) {
+        // Sans réseau, la partie se joue quand même
+        apiGet(`action=war_roster&roster_id=${encodeURIComponent(game.roster_id)}`).then(({ progress }) => {
+            if (!progress || !document.querySelector('.play-head')) return;
+            campaign = progress;
+            render();
+        }).catch(() => {});
+    }
 }
 
 /** Part des points perdus par unité (0, 0.5 ou 1), pour préremplir les points de victoire de Battle. */
