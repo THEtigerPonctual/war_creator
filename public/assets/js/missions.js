@@ -1,5 +1,5 @@
-import { escapeHtml as esc } from './unit_editor.js?v=9.2';
-import { openModal } from './modals.js?v=9.2';
+import { escapeHtml as esc } from './unit_editor.js?v=9.3';
+import { openModal } from './modals.js?v=9.3';
 
 // Tirage au sort de la mission et du terrain, selon l'édition de la liste ouverte.
 

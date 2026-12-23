@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.2';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.3';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=9.2';
+} from './modals.js?v=9.3';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=9.2';
+} from './features.js?v=9.3';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,16 +22,16 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=9.2';
-import { openJournalModal } from './journal.js?v=9.2';
-import { openScore40kModal, score40kReport, clearScore40k } from './score40k.js?v=9.2';
-import { openGameMode, drawForGame, gameReport, lostShares, clearGame } from './game_mode.js?v=9.2';
+} from './battle_tools.js?v=9.3';
+import { openJournalModal } from './journal.js?v=9.3';
+import { openScore40kModal, score40kReport, clearScore40k } from './score40k.js?v=9.3';
+import { openGameMode, drawForGame, gameReport, lostShares, clearGame } from './game_mode.js?v=9.3';
 import {
     openAuthModal,
     openResetPasswordModal,
     openAccountModal
-} from './auth_ui.js?v=9.2';
-import { openRulesEditorModal } from './rules_ui.js?v=9.2';
+} from './auth_ui.js?v=9.3';
+import { openRulesEditorModal } from './rules_ui.js?v=9.3';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 
@@ -391,6 +391,7 @@ function renderAccountBar() {
         document.getElementById('accountUsernameLabel').textContent = state.user.username;
         document.getElementById('accountMenuName').textContent = state.user.username;
         document.getElementById('accountMenuEmail').textContent = state.user.email;
+        document.getElementById('linkSiteAdmin').classList.toggle('hidden', state.user.role !== 'admin');
         const countEl = document.getElementById('accountRosterCount');
         if (countEl) countEl.textContent = `(${state.savedRosters.length})`;
     } else {

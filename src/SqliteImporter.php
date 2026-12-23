@@ -15,7 +15,7 @@ class SqliteImporter
     private const META_KEY = 'sqlite_import';
 
     /** Recréées depuis data/ ou sans valeur durable. */
-    private const SKIPPED_TABLES = ['game_editions', 'armies', 'army_units', 'army_magic_items', 'app_meta', 'auth_attempts', 'password_resets'];
+    public const SKIPPED_TABLES = ['game_editions', 'armies', 'army_units', 'army_magic_items', 'app_meta', 'auth_attempts', 'password_resets'];
 
     public function __construct(private Database $db)
     {
