@@ -12,6 +12,11 @@ use RuntimeException;
  */
 class Necromunda2017Store
 {
+    private const MAX_GANGS_PER_USER = 200;
+    private const MAX_CAMPAIGNS_PER_USER = 20;
+    private const MAX_GANGS_PER_CAMPAIGN = 40;
+    private const MAX_BATTLES_PER_CAMPAIGN = 600;
+
     private Database $db;
     private Necromunda2017Rules $rules;
 
@@ -90,6 +95,8 @@ class Necromunda2017Store
         ];
         $pdo = $this->db->pdo();
         if ($existing === null) {
+            $this->requireRoom('necro17_gangs', 'user_id', $userId, self::MAX_GANGS_PER_USER,
+                'Vous avez atteint %d gangs. Supprimez-en un avant d\'enregistrer.');
             $id = $this->newId('gang');
             $pdo->prepare('
                 INSERT INTO necro17_gangs
@@ -153,6 +160,8 @@ class Necromunda2017Store
         if ($clean === '') {
             throw new RuntimeException('Donnez un nom à la campagne.', 400);
         }
+        $this->requireRoom('necro17_campaigns', 'owner_id', $userId, self::MAX_CAMPAIGNS_PER_USER,
+            'Vous arbitrez déjà %d campagnes. Supprimez-en une avant d\'en créer une autre.');
         $id = $this->newId('camp');
         $now = gmdate('Y-m-d H:i:s');
         $this->db->pdo()->prepare('
@@ -183,8 +192,14 @@ class Necromunda2017Store
         if ($campaign['status'] !== 'active') {
             throw new RuntimeException('Cette campagne est terminée.', 409);
         }
-        $this->db->pdo()->prepare('UPDATE necro17_gangs SET campaign_id = ? WHERE id = ?')
-            ->execute([$campaign['id'], $gangId]);
+        $this->requireRoom('necro17_gangs', 'campaign_id', $campaign['id'], self::MAX_GANGS_PER_CAMPAIGN,
+            'Cette campagne est complète (%d gangs).');
+        // La condition écarte un second envoi simultané vers une autre campagne.
+        $upd = $this->db->pdo()->prepare('UPDATE necro17_gangs SET campaign_id = ? WHERE id = ? AND campaign_id IS NULL');
+        $upd->execute([$campaign['id'], $gangId]);
+        if ($upd->rowCount() === 0) {
+            throw new RuntimeException('Ce gang participe déjà à une campagne.', 409);
+        }
         return $this->loadCampaign((string)$campaign['id'], $userId);
     }
 
@@ -200,6 +215,7 @@ class Necromunda2017Store
             throw new RuntimeException('Action réservée au joueur ou à l\'arbitre.', 403);
         }
         $this->transaction(function (PDO $pdo) use ($gangId, $campaign): void {
+            $campaign = $this->lockCampaign($pdo, (string)$campaign['id']);
             $pdo->prepare('UPDATE necro17_gangs SET campaign_id = NULL WHERE id = ?')->execute([$gangId]);
             $territories = $this->decode((string)$campaign['territories_json']);
             foreach ($territories as &$territory) {
@@ -311,7 +327,11 @@ class Necromunda2017Store
     public function recordBattle(int $userId, array $payload): array
     {
         $campaignId = $this->text($payload['campaign_id'] ?? '', 80);
-        $campaign = $this->requireArbitrator($campaignId, $userId);
+        if ($this->requireArbitrator($campaignId, $userId)['status'] !== 'active') {
+            throw new RuntimeException('Cette campagne est terminée. Remettez-la en cours pour enregistrer une bataille.', 409);
+        }
+        $this->requireRoom('necro17_battles', 'campaign_id', $campaignId, self::MAX_BATTLES_PER_CAMPAIGN,
+            'Cette campagne a atteint %d batailles. Créez-en une nouvelle pour continuer.');
         $result = in_array($payload['result'] ?? '', ['a', 'b', 'draw'], true) ? $payload['result'] : null;
         if ($result === null) {
             throw new RuntimeException('Indiquez le résultat de la bataille.', 400);
@@ -345,7 +365,8 @@ class Necromunda2017Store
             'territory' => null,
         ];
 
-        $this->transaction(function (PDO $pdo) use (&$battle, $campaign, $campaignId, $result, $territoryId, $scenario): void {
+        $this->transaction(function (PDO $pdo) use (&$battle, $campaignId, $result, $territoryId, $scenario): void {
+            $campaign = $this->lockCampaign($pdo, $campaignId);
             foreach (['a', 'b'] as $side) {
                 $outcome = $result === 'draw' ? 'égalité' : ($result === $side ? 'victoire' : 'défaite');
                 $opponent = $battle[$side === 'a' ? 'b' : 'a']['name'];
@@ -387,10 +408,11 @@ class Necromunda2017Store
             throw new RuntimeException('Bataille introuvable.', 404);
         }
         $campaignId = (string)$row['campaign_id'];
-        $campaign = $this->requireArbitrator($campaignId, $userId);
+        $this->requireArbitrator($campaignId, $userId);
         $battle = $this->decode((string)$row['data_json']);
 
-        $this->transaction(function (PDO $pdo) use ($battle, $battleId, $campaign, $campaignId): void {
+        $this->transaction(function (PDO $pdo) use ($battle, $battleId, $campaignId): void {
+            $campaign = $this->lockCampaign($pdo, $campaignId);
             $del = $pdo->prepare('DELETE FROM necro17_battles WHERE id = ?');
             $del->execute([$battleId]);
             if ($del->rowCount() === 0) {
@@ -455,6 +477,26 @@ class Necromunda2017Store
         } catch (\Throwable $e) {
             $pdo->rollBack();
             throw $e;
+        }
+    }
+
+    /**
+     * Relit la campagne après l'avoir réservée : deux écritures simultanées passent l'une après l'autre,
+     * et la seconde part des territoires laissés par la première. À appeler en tête de transaction.
+     */
+    private function lockCampaign(PDO $pdo, string $campaignId): array
+    {
+        $pdo->prepare('UPDATE necro17_campaigns SET updated_at = ? WHERE id = ?')->execute([gmdate('Y-m-d H:i:s'), $campaignId]);
+        return $this->campaignRow($campaignId);
+    }
+
+    /** Refuse un ajout au-delà du plafond. $table et $column sont écrits dans le code, jamais reçus du navigateur. */
+    private function requireRoom(string $table, string $column, int|string $value, int $max, string $message): void
+    {
+        $stmt = $this->db->pdo()->prepare("SELECT COUNT(*) FROM {$table} WHERE {$column} = ?");
+        $stmt->execute([$value]);
+        if ((int)$stmt->fetchColumn() >= $max) {
+            throw new RuntimeException(sprintf($message, $max), 409);
         }
     }
 

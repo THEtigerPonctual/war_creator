@@ -151,6 +151,10 @@ check(
     && $camp['territories'][0]['holder'] === $gB['id'] && $camp['battles'] === [],
     'annuler une bataille rétablit exactement l\'état précédent'
 );
+$fight = ['campaign_id' => $camp['id'], 'result' => 'a', 'a' => ['gang_id' => $gA['id']], 'b' => ['gang_id' => $gB['id']]];
+$necroStore->updateCampaign($arb, ['id' => $camp['id'], 'status' => 'finished']);
+check(throwsCode(fn() => $necroStore->recordBattle($arb, $fight), 409), 'une campagne terminée refuse les batailles');
+$necroStore->updateCampaign($arb, ['id' => $camp['id'], 'status' => 'active']);
 $necroStore->leaveCampaign($foe, $gB['id']);
 check($necroStore->loadCampaign($camp['id'], $arb)['territories'][0]['holder'] === '', 'quitter la campagne libère les territoires');
 $necroStore->deleteCampaign($arb, $camp['id']);
@@ -172,6 +176,17 @@ check(
     && $store26->listForUser($arb) === [],
     'gangs et campagnes de 2017 absents des listes 2026, et inversement'
 );
+
+$made = 0;
+try {
+    while ($made < 100) {
+        $necroStore->createCampaign($foe, 'Série');
+        $made++;
+    }
+} catch (RuntimeException $e) {
+    check($e->getCode() === 409, 'le plafond de campagnes répond 409');
+}
+check($made === 20, 'un compte arbitre au plus 20 campagnes');
 
 echo "\nRÉSULTAT : {$passed} PASS / {$failed} FAIL\n";
 exit($failed > 0 ? 1 : 0);
