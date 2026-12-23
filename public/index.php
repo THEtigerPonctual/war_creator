@@ -28,8 +28,9 @@ $editions = $repo->getEditions('wfb');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#161310">
+    <link rel="manifest" href="manifest.webmanifest">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <?= Seo::head(
         "Créateur de liste d'armée Warhammer Battle et 40K | War Creator",
         "Créez vos listes d'armée Warhammer Battle, The Old World et 40K, et vos gangs Necromunda : points calculés, règles vérifiées, fiche PDF. Gratuit, en français.",
@@ -47,11 +48,11 @@ $editions = $repo->getEditions('wfb');
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo-128.png">
     <link rel="apple-touch-icon" href="assets/img/logo-180.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=9.5">
-    <link rel="stylesheet" href="assets/css/journal.css?v=9.5">
-    <link rel="stylesheet" href="assets/css/play.css?v=9.5">
-    <link rel="stylesheet" href="assets/css/collection.css?v=9.5">
-    <link rel="stylesheet" href="assets/css/war.css?v=9.5">
+    <link rel="stylesheet" href="assets/css/style.css?v=9.6">
+    <link rel="stylesheet" href="assets/css/journal.css?v=9.6">
+    <link rel="stylesheet" href="assets/css/play.css?v=9.6">
+    <link rel="stylesheet" href="assets/css/collection.css?v=9.6">
+    <link rel="stylesheet" href="assets/css/war.css?v=9.6">
     <?php foreach (Http::modulePreloads('app.js') as $href): ?>
     <link rel="modulepreload" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
     <?php endforeach; ?>
@@ -102,6 +103,8 @@ $editions = $repo->getEditions('wfb');
                     <button type="button" class="dropdown-item" id="btnOpenCompare">🆚 Comparer deux listes</button>
                     <div class="dropdown-divider" data-only-game="wfb"></div>
                     <button type="button" class="dropdown-item" id="btnOpenAnalytics">📊 Analyse Tactique</button>
+                    <div class="dropdown-divider"></div>
+                    <button type="button" class="dropdown-item" id="btnOpenAppSettings">📲 Couleurs et application</button>
                 </div>
             </div>
 
@@ -401,6 +404,7 @@ $editions = $repo->getEditions('wfb');
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenUnitCards">🃏 Cartes</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnUndo">↩️ Annuler</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnRedo">↪️ Rétablir</button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenAppSettings">📲 Couleurs, appli</button>
                 </div>
             </div>
             <div class="mobile-drawer-section">
@@ -453,6 +457,6 @@ $editions = $repo->getEditions('wfb');
     <input type="hidden" name="payload" id="printPayloadInput">
 </form>
 
-<script type="module" src="assets/js/app.js?v=9.5"></script>
+<script type="module" src="assets/js/app.js?v=9.6"></script>
 </body>
 </html>

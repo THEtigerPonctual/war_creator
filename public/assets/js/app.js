@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.5';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.6';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=9.5';
+} from './modals.js?v=9.6';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=9.5';
+} from './features.js?v=9.6';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,21 +22,27 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=9.5';
-import { openCollectionModal } from './collection.js?v=9.5';
-import { openCompareModal } from './compare.js?v=9.5';
-import { openJournalModal } from './journal.js?v=9.5';
-import { openWarModal } from './war_campaign.js?v=9.5';
-import { openScore40kModal, score40kReport, clearScore40k } from './score40k.js?v=9.5';
-import { openGameMode, drawForGame, gameReport, lostShares, clearGame } from './game_mode.js?v=9.5';
+} from './battle_tools.js?v=9.6';
+import { openCollectionModal } from './collection.js?v=9.6';
+import { openCompareModal } from './compare.js?v=9.6';
+import { openJournalModal } from './journal.js?v=9.6';
+import { openWarModal } from './war_campaign.js?v=9.6';
+import { openScore40kModal, score40kReport, clearScore40k } from './score40k.js?v=9.6';
+import { openGameMode, drawForGame, gameReport, lostShares, clearGame } from './game_mode.js?v=9.6';
 import {
     openAuthModal,
     openResetPasswordModal,
     openAccountModal
-} from './auth_ui.js?v=9.5';
-import { openRulesEditorModal } from './rules_ui.js?v=9.5';
+} from './auth_ui.js?v=9.6';
+import { openRulesEditorModal } from './rules_ui.js?v=9.6';
+import { followArmy } from './theme.js?v=9.6';
+import { openAppSettings } from './app_settings.js?v=9.6';
+import { BOOT_PATIENCE, forgetPlayer, isOffline, keptBoot, request } from './offline.js?v=9.6';
+import { readRoster, readVeterans, recallEvaluation, rememberOpenRoster, syncRosters } from './offline_rosters.js?v=9.6';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
+/** Partie finie sans réseau, à noter dans le journal dès son retour. */
+const PENDING_LOG_KEY = 'war_creator_partie_a_noter_v1';
 
 const state = {
     user: null,
@@ -81,11 +87,13 @@ const state = {
     }
 };
 
+const EVALUATION_TIMEOUT = 15000;
 let evalTimer = null;
 let evalSeq = 0;
 let evalController = null;
 let lastCatalogKey = null;
 let lastRosterArmyId = null;
+let lastEvaluated = null; // dernière liste évaluée : on y revient quand un changement échoue sans réseau
 
 function isMobileViewport() {
     return window.innerWidth <= 860;
@@ -162,14 +170,14 @@ async function parseApiResponse(res) {
     return data;
 }
 
-async function apiGet(query) {
-    const res = await fetch(`api.php?${query}`, {
-        credentials: 'same-origin'
-    });
+async function apiGet(query, signal = undefined) {
+    const res = await request(`api.php?${query}`, { credentials: 'same-origin', signal });
     return parseApiResponse(res);
 }
 
 async function apiPost(action, body, signal = null) {
+    // Page ouverte sans réseau : la session se retrouve au premier envoi
+    if (!state.csrfToken) await reconnect();
     const headers = { 'Content-Type': 'application/json' };
     if (state.csrfToken) {
         headers['X-CSRF-Token'] = state.csrfToken;
@@ -181,7 +189,7 @@ async function apiPost(action, body, signal = null) {
         body: JSON.stringify(body ?? {})
     };
     if (signal) opts.signal = signal;
-    const res = await fetch(`api.php?action=${encodeURIComponent(action)}`, opts);
+    const res = await request(`api.php?action=${encodeURIComponent(action)}`, opts);
     return parseApiResponse(res);
 }
 
@@ -248,11 +256,67 @@ async function ensureBestiary() {
     return state.bestiaryCache[sys];
 }
 
+const loadBoot = () => keptBoot('index', signal => apiGet('action=bootstrap', signal));
+
+function applySession(boot) {
+    state.user = boot.user || null;
+    state.csrfToken = boot.csrf_token || null;
+    state.savedRosters = boot.rosters || [];
+    renderAccountBar();
+}
+
+/** Session retrouvée après une ouverture sans réseau. */
+async function reconnect() {
+    const boot = await apiGet('action=bootstrap', AbortSignal.timeout(BOOT_PATIENCE));
+    if ((boot.user?.id ?? null) !== (state.user?.id ?? null)) await forgetPlayer();
+    applySession(boot);
+}
+
+/** Copies hors réseau des listes du compte, sans retarder la page. */
+function keepRostersOffline() {
+    if (!state.user || isOffline()) return;
+    syncRosters(state.savedRosters, {
+        apiGet,
+        toRoster: saved => rosterFrom(saved, saved.id),
+        evaluate: async roster => {
+            const { evaluation } = await apiPost('evaluate', roster);
+            if (roster.army_id === 'forces_of_chaos' && evaluation.chaos_general_faction) roster.chaos_general_faction = evaluation.chaos_general_faction;
+            return evaluation;
+        }
+    });
+}
+
+async function onNetworkBack() {
+    // Page ouverte sans réseau ni copie : rien n'est chargé, on repart du début
+    if (!state.armiesIndex.length) {
+        window.location.reload();
+        return;
+    }
+    try {
+        if (!state.csrfToken) await reconnect();
+        if (!state.evaluation || !state.army) await loadArmy(state.roster.army_id, false);
+        await evaluateNow();
+        keepRostersOffline();
+        remindPendingLog();
+    } catch { /* le réseau est reparti */ }
+}
+
+/** Partie finie sans réseau : proposée au journal dès que le compte est joignable. */
+function remindPendingLog() {
+    if (!state.user || isOffline()) return;
+    let result = null;
+    try {
+        result = JSON.parse(localStorage.getItem(PENDING_LOG_KEY));
+    } catch { /* note illisible */ }
+    if (result) showToast('Une partie jouée sans réseau attend dans ce navigateur.', false, { label: 'La noter', onClick: () => openJournal(result) });
+}
+
 async function init() {
     bindStaticEvents();
     updateUndoRedoButtons();
+    window.addEventListener('war-creator:reseau', onNetworkBack);
     try {
-        const boot = await apiGet('action=bootstrap');
+        const boot = await loadBoot();
         state.user = boot.user || null;
         state.csrfToken = boot.csrf_token || null;
         state.allowRegistration = boot.allow_registration !== false;
@@ -314,6 +378,8 @@ async function init() {
         syncConfigInputs();
         await loadArmy(state.roster.army_id, false);
         await evaluateNow();
+        keepRostersOffline();
+        remindPendingLog();
 
         // Lien « Battle » ou « 40K » de la page Necromunda : index.php?jeu=wfb|w40k
         const wantedSystem = params.get('jeu');
@@ -332,6 +398,12 @@ async function init() {
         if (invitation) {
             window.history.replaceState(null, '', window.location.pathname);
             openWar({ code: invitation });
+        }
+        // Raccourcis de l'application installée : index.php?ouvrir=partie|listes
+        const shortcut = { partie: openGame, listes: openRostersManager }[params.get('ouvrir')];
+        if (shortcut) {
+            window.history.replaceState(null, '', window.location.pathname);
+            await shortcut();
         }
         openResetLink();
     } catch (err) {
@@ -369,10 +441,10 @@ function cleanEntries(entries) {
     }));
 }
 
-function applyLoadedRoster(r, forcedId) {
+function rosterFrom(r, forcedId) {
     const meta = state.armiesIndex.find(a => a.id === r.army_id);
     const sys = r.game_system || meta?.game_system || 'wfb';
-    state.roster = {
+    return {
         id: forcedId,
         game_system: sys,
         edition_id: r.edition_id || (sys === 'w40k' ? 'w40k_v10' : 'wfb_v6'),
@@ -386,7 +458,21 @@ function applyLoadedRoster(r, forcedId) {
         notes: r.notes || '',
         entries: cleanEntries(r.entries)
     };
+}
+
+function applyLoadedRoster(r, forcedId) {
+    state.roster = rosterFrom(r, forcedId);
     state.selectedUid = state.roster.entries[0]?.uid || null;
+}
+
+/** Après une connexion : les copies du compte précédent partent, celles du nouveau commencent. */
+async function rememberPlayer() {
+    renderAccountBar();
+    try {
+        applySession(await loadBoot());
+    } catch { /* déjà connecté : la copie se fera à la prochaine visite */ }
+    keepRostersOffline();
+    remindPendingLog();
 }
 
 function renderAccountBar() {
@@ -420,7 +506,7 @@ function openAuthFlow(initialTab = 'login', reasonMessage = '', afterAuthCallbac
             state.user = res.user;
             state.csrfToken = res.csrf_token || state.csrfToken;
             state.savedRosters = res.rosters || [];
-            renderAccountBar();
+            await rememberPlayer();
             showToast(`Bienvenue, ${state.user.username} !`);
             if (afterAuthCallback) await afterAuthCallback();
         },
@@ -429,7 +515,7 @@ function openAuthFlow(initialTab = 'login', reasonMessage = '', afterAuthCallbac
             state.user = res.user;
             state.csrfToken = res.csrf_token || state.csrfToken;
             state.savedRosters = res.rosters || [];
-            renderAccountBar();
+            await rememberPlayer();
             showToast(`Compte créé ! Bienvenue, ${state.user.username}.`);
             if (afterAuthCallback) await afterAuthCallback();
         },
@@ -460,6 +546,8 @@ async function logoutUser() {
         state.csrfToken = res.csrf_token || state.csrfToken;
         state.savedRosters = [];
         state.roster.id = null;
+        localStorage.removeItem(PENDING_LOG_KEY);
+        await forgetPlayer();
         renderAccountBar();
         showToast('Vous êtes déconnecté.');
     } catch (err) {
@@ -488,6 +576,8 @@ function openAccountSettingsFlow() {
             state.csrfToken = res.csrf_token || state.csrfToken;
             state.savedRosters = [];
             state.roster.id = null;
+            localStorage.removeItem(PENDING_LOG_KEY);
+            await forgetPlayer();
             renderAccountBar();
             showToast('Votre compte et son contenu ont été supprimés.');
         },
@@ -529,9 +619,14 @@ async function openJournal(prefill = null) {
         return;
     }
     try {
-        await openJournalModal({ state, apiGet, apiPost, prefill, onCampaign: openWar, onLogged: () => { clearGame(); clearScore40k(); } });
+        await openJournalModal({ state, apiGet, apiPost, prefill, onCampaign: openWar, onLogged: () => { clearGame(); clearScore40k(); localStorage.removeItem(PENDING_LOG_KEY); } });
     } catch (err) {
         closeModal();
+        if (err.offline && prefill) {
+            localStorage.setItem(PENDING_LOG_KEY, JSON.stringify(prefill));
+            showToast('Sans réseau, la partie est gardée dans ce navigateur. Le site vous proposera de la noter au retour du réseau.', true);
+            return;
+        }
         showToast(err.message, true);
     }
 }
@@ -562,7 +657,7 @@ const openVictoryPoints = (onBack = null) => openVictoryPointsModal(state, logGa
 function openGame() {
     openGameMode({
         state,
-        apiGet,
+        readVeterans: id => readVeterans(apiGet, id),
         onScore: (gameSystem, mission) => (gameSystem === 'w40k' ? openScore({ mission, onBack: openGame }) : openVictoryPoints(openGame)),
         onLog: report => logGame({ ...report, ...score40kReport(state, report.army_name, report.edition_id) }),
         onReset: clearScore40k
@@ -1102,6 +1197,7 @@ function bindStaticEvents() {
     document.getElementById('btnOpenCollection').addEventListener('click', () => openCollection());
     document.getElementById('btnCheckCollection').addEventListener('click', () => openCollection('roster'));
     document.getElementById('btnOpenCompare').addEventListener('click', openCompare);
+    document.getElementById('btnOpenAppSettings').addEventListener('click', () => openAppSettings(state));
     document.getElementById('btnOpenBestiary').addEventListener('click', () => openBestiaryModal({ state, ensureBestiary }));
     document.getElementById('btnOpenReference').addEventListener('click', () => openReferenceModal(state));
     document.getElementById('btnOpenGrimoire').addEventListener('click', () => openGrimoireModal(getActiveRules(), state.lores));
@@ -1152,7 +1248,15 @@ function updatePresetButtons(pts) {
 }
 
 async function loadArmy(armyId, resetFilter = true) {
-    const data = await apiGet(`action=army&id=${encodeURIComponent(armyId)}`);
+    let data;
+    try {
+        data = await apiGet(`action=army&id=${encodeURIComponent(armyId)}`);
+    } catch (err) {
+        if (!err.offline || !lastEvaluated) throw err;
+        showToast('Sans réseau, cette armée n\'est pas disponible : elle n\'a pas encore été ouverte sur cet appareil.', true);
+        await backToLastEvaluated();
+        return;
+    }
     state.army = data.army;
     state.mercenaries = data.mercenaries || [];
     state.magicItems = data.magic_items || [];
@@ -1171,6 +1275,7 @@ async function loadArmy(armyId, resetFilter = true) {
     if (resetFilter || (state.catalogSlotFilter === 'mercenary' && state.mercenaries.length === 0)) {
         state.catalogSlotFilter = 'all';
     }
+    followArmy(state.armiesIndex.find(a => a.id === state.army.id)?.accent);
     renderCatalogTabs();
     syncConfigInputs();
     renderCatalog();
@@ -1433,26 +1538,78 @@ async function evaluateNow() {
     if (evalController) {
         try { evalController.abort(); } catch { /* ignore */ }
     }
-    evalController = new AbortController();
+    const controller = new AbortController();
+    evalController = controller;
 
+    if (isOffline()) {
+        const known = await recallEvaluation(state.roster);
+        if (reqSeq !== evalSeq) return;
+        if (known) {
+            showEvaluation(known);
+            return;
+        }
+    }
+
+    // Sans réponse au bout de ce délai, le réseau est considéré comme absent
+    const timer = setTimeout(() => controller.abort(new DOMException('Délai dépassé', 'TimeoutError')), EVALUATION_TIMEOUT);
     try {
-        const res = await apiPost('evaluate', state.roster, evalController.signal);
+        const res = await apiPost('evaluate', state.roster, controller.signal);
         // Ignorer les réponses obsolètes si une nouvelle requête a été lancée entre-temps
         if (reqSeq !== evalSeq) return;
 
-        state.evaluation = res.evaluation;
-        if (state.roster.army_id === 'forces_of_chaos' && state.evaluation.chaos_general_faction) {
-            state.roster.chaos_general_faction = state.evaluation.chaos_general_faction;
-            document.getElementById('chaosFactionSelect').value = state.roster.chaos_general_faction;
-        }
-        renderCatalog();
-        renderRibbon();
-        renderRoster();
-        renderEditor();
+        showEvaluation(res.evaluation);
+        rememberOpenRoster(state.roster, state.evaluation);
     } catch (err) {
-        if (err.name === 'AbortError') return;
-        showToast(err.message, true);
+        if (err.name === 'AbortError' || reqSeq !== evalSeq) return;
+        if (!err.offline) {
+            showToast(err.message, true);
+            return;
+        }
+        const known = await recallEvaluation(state.roster);
+        if (reqSeq !== evalSeq) return;
+        if (known) {
+            showEvaluation(known);
+        } else if (lastEvaluated) {
+            await backToLastEvaluated();
+            showToast('Sans réseau, la liste ne peut pas être modifiée. Elle reste comme avant.', true);
+        } else {
+            showToast('Sans réseau, cette liste ne peut pas être affichée : elle n\'a pas encore été ouverte sur cet appareil.', true);
+        }
+    } finally {
+        clearTimeout(timer);
     }
+}
+
+function showEvaluation(evaluation) {
+    state.evaluation = evaluation;
+    if (state.roster.army_id === 'forces_of_chaos' && evaluation.chaos_general_faction) {
+        state.roster.chaos_general_faction = evaluation.chaos_general_faction;
+        document.getElementById('chaosFactionSelect').value = evaluation.chaos_general_faction;
+    }
+    lastEvaluated = JSON.stringify(state.roster);
+    renderCatalog();
+    renderRibbon();
+    renderRoster();
+    renderEditor();
+}
+
+/** Annule un changement que le serveur n'a pas pu évaluer ; le nom et les notes saisis restent. */
+async function backToLastEvaluated() {
+    const failed = state.roster;
+    state.roster = JSON.parse(lastEvaluated);
+    if (failed.id === state.roster.id && failed.army_id === state.roster.army_id) {
+        state.roster.name = failed.name;
+        state.roster.notes = failed.notes;
+    }
+    if (state.undoStack[state.undoStack.length - 1] === lastEvaluated) state.undoStack.pop();
+    if (!state.roster.entries.some(e => e.uid === state.selectedUid)) state.selectedUid = state.roster.entries[0]?.uid || null;
+    document.querySelectorAll('.toast-action').forEach(b => b.closest('.toast').remove());
+    updateUndoRedoButtons();
+    syncGameSystemUi();
+    syncConfigInputs();
+    saveDraft();
+    if (state.army?.id !== state.roster.army_id) await loadArmy(state.roster.army_id, false);
+    showEvaluation(state.evaluation);
 }
 
 function renderRibbon() {
@@ -1725,6 +1882,7 @@ async function saveRosterToServer() {
         if (res.user) state.user = res.user;
         renderAccountBar();
         saveDraft();
+        keepRostersOffline();
         showToast(`Liste « ${res.roster.name} » sauvegardée sur votre compte !`);
     } catch (err) {
         if (err.status === 401) {
@@ -1761,7 +1919,7 @@ async function copyRosterShareLink(id) {
 async function loadSavedRoster(id) {
     try {
         pushUndoSnapshot();
-        const res = await apiGet(`action=roster&id=${encodeURIComponent(id)}`);
+        const res = await readRoster(apiGet, id);
         applyLoadedRoster(res.roster, res.roster.id);
         syncGameSystemUi();
         await loadArmy(state.roster.army_id, true);
@@ -1824,6 +1982,10 @@ async function importRosterJson(imported) {
 }
 
 function openPrintSheet() {
+    if (isOffline()) {
+        showToast('Sans réseau, la fiche ne peut pas être préparée.', true);
+        return;
+    }
     document.getElementById('printPayloadInput').value = JSON.stringify(state.roster);
     document.getElementById('printForm').submit();
 }

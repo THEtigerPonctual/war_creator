@@ -2279,6 +2279,30 @@ assertTrue(
     "Référencement : les listes partagées restent hors des moteurs, pas les pages du site"
 );
 
+// Hors réseau, sw.js garde les fichiers par adresse : un « ?v= » oublié mélangerait deux versions du site
+$public = dirname(__DIR__) . '/public';
+$versions = [];
+$missing = [];
+foreach (glob("{$public}/assets/js/*.js") ?: [] as $script) {
+    preg_match_all('/from \'\.\/([\w.]+)\?v=([\d.]+)\'/', (string)file_get_contents($script), $imports, PREG_SET_ORDER);
+    foreach ($imports as [, $file, $version]) {
+        $versions[$version] = true;
+        if (!is_file("{$public}/assets/js/{$file}")) {
+            $missing[] = $file;
+        }
+    }
+}
+preg_match_all('/assets\/(?:js|css)\/[\w.]+\?v=([\d.]+)/', (string)file_get_contents("{$public}/index.php"), $pageVersions);
+assertTrue(
+    count($versions) === 1 && $missing === [] && array_unique($pageVersions[1]) === [(string)array_key_first($versions)],
+    'Scripts et styles : un seul numéro de version, aucun fichier manquant'
+);
+$manifest = json_decode((string)file_get_contents("{$public}/manifest.webmanifest"), true);
+assertTrue(
+    is_array($manifest) && array_filter($manifest['icons'], static fn(array $i): bool => !is_file("{$public}/{$i['src']}")) === [],
+    'Application installable : manifeste lisible, icônes présentes'
+);
+
 echo "\n====================================\n";
 echo "RÉSULTAT : {$passed} PASS / {$failed} FAIL\n";
 exit($failed > 0 ? 1 : 0);

@@ -1,5 +1,5 @@
-import { escapeHtml, slotLabelFr, catalogEditionId, unitCostLabel, unitForEdition, unitInEdition, usesV10Profiles } from './unit_editor.js?v=9.5';
-import { battleV6Notice, openModal, closeModal, showToast } from './modals.js?v=9.5';
+import { escapeHtml, slotLabelFr, catalogEditionId, unitCostLabel, unitForEdition, unitInEdition, usesV10Profiles } from './unit_editor.js?v=9.6';
+import { battleV6Notice, openModal, closeModal, showToast } from './modals.js?v=9.6';
 
 /**
  * 1. ANALYSE TACTIQUE & TABLEAU DE BORD V6

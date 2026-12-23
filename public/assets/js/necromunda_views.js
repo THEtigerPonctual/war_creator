@@ -1,4 +1,4 @@
-import { escapeHtml as esc } from './unit_editor.js?v=9.5';
+import { escapeHtml as esc } from './unit_editor.js?v=9.6';
 
 // Rendu HTML de la page Necromunda. Aucune fonction ici ne modifie l'état.
 

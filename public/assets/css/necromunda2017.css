@@ -1,5 +1,7 @@
 body[data-game="necromunda"] {
     --gold: #e0873a;
+    --gold-rgb: 224, 135, 58;
+    --gold-deep: #b8671f;
     --gold-bright: #ffc187;
     --border-gold: #7d4a22;
 }

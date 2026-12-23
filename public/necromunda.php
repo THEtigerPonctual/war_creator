@@ -10,7 +10,7 @@ use WarCreator\LegalInfo;
 use WarCreator\Seo;
 
 Http::sendPageHeaders();
-$version = '8.5';
+$version = '8.6';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -18,6 +18,7 @@ $version = '8.5';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#161310">
+    <link rel="manifest" href="manifest.webmanifest">
     <?= Seo::head(
         'Necromunda : créateur de gang et suivi de campagne | War Creator',
         'Recrutez votre gang Necromunda, suivez son expérience, ses blessures et ses batailles, et jouez une campagne à plusieurs. Gratuit et en français.',
@@ -26,7 +27,7 @@ $version = '8.5';
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo-128.png">
     <link rel="apple-touch-icon" href="assets/img/logo-180.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=9.5">
+    <link rel="stylesheet" href="assets/css/style.css?v=9.6">
     <link rel="stylesheet" href="assets/css/necromunda.css?v=<?= $version ?>">
     <?php foreach (Http::modulePreloads('necromunda.js') as $href): ?>
     <link rel="modulepreload" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
