@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.0';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.1';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=9.0';
+} from './modals.js?v=9.1';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=9.0';
+} from './features.js?v=9.1';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,15 +22,15 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=9.0';
-import { openJournalModal } from './journal.js?v=9.0';
-import { openScore40kModal } from './score40k.js?v=9.0';
+} from './battle_tools.js?v=9.1';
+import { openJournalModal } from './journal.js?v=9.1';
+import { openScore40kModal } from './score40k.js?v=9.1';
 import {
     openAuthModal,
     openResetPasswordModal,
     openAccountModal
-} from './auth_ui.js?v=9.0';
-import { openRulesEditorModal } from './rules_ui.js?v=9.0';
+} from './auth_ui.js?v=9.1';
+import { openRulesEditorModal } from './rules_ui.js?v=9.1';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 
@@ -697,7 +697,12 @@ function syncGameSystemUi() {
     // Army label & Era 2003 toggle
     const armyLabel = document.getElementById('armySelectLabel');
     if (armyLabel) armyLabel.textContent = is40k ? 'Faction / Codex 40K' : 'Armée officielle';
-    document.getElementById('era2003Wrapper')?.classList.toggle('hidden', is40k || ed.id !== 'wfb_v6');
+    const hideEra = is40k || ed.id !== 'wfb_v6';
+    document.getElementById('era2003Wrapper')?.classList.toggle('hidden', hideEra);
+    // Filtre masqué, ou liste chargée d'une armée qu'il exclut : on le retire, sinon le choix d'armée resterait faux
+    if (hideEra || !state.armiesIndex.find(a => a.id === state.roster.army_id)?.era_2003) {
+        document.getElementById('filterEra2003').checked = false;
+    }
     const spLbl = document.getElementById('specialCharsLabel');
     if (spLbl) spLbl.textContent = is40k ? 'Héros Épiques' : 'Perso. Spéciaux';
 
@@ -840,6 +845,10 @@ function bindStaticEvents() {
         const nextArmyId = e.target.value;
         if (state.roster.entries.length > 0 && nextArmyId !== state.roster.army_id) {
             if (!confirm("Changer d'armée va vider la liste en cours. Continuer ?")) {
+                if (![...e.target.options].some(o => o.value === state.roster.army_id)) {
+                    document.getElementById('filterEra2003').checked = false;
+                    populateArmySelect();
+                }
                 e.target.value = state.roster.army_id;
                 return;
             }
@@ -907,7 +916,9 @@ function bindStaticEvents() {
         pushUndoSnapshot();
         const v = Math.max(100, parseInt(e.target.value, 10) || 2000);
         state.roster.points_limit = v;
-        if (v > 500 && state.roster.mode === 'border_patrol') {
+        if ((v > 500 && state.roster.mode === 'border_patrol')
+            || (v > 1000 && state.roster.mode === 'patrol_40k')
+            || (v < 2000 && state.roster.mode === 'double_foc')) {
             state.roster.mode = 'standard';
             document.getElementById('modeSelect').value = 'standard';
         }
@@ -1728,8 +1739,15 @@ async function importRosterJson(imported) {
         showToast("Format JSON non reconnu (army_id manquant).", true);
         return;
     }
+    const meta = state.armiesIndex.find(a => a.id === imported.army_id);
+    if (!meta) {
+        showToast('Import impossible : cette armée n\'existe pas sur le site.', true);
+        return;
+    }
+    const system = meta.game_system || 'wfb';
+    const knownEdition = state.editions.some(e => e.id === imported.edition_id && e.game_system === system);
     pushUndoSnapshot();
-    applyLoadedRoster(imported, null);
+    applyLoadedRoster({ ...imported, game_system: system, edition_id: knownEdition ? imported.edition_id : '' }, null);
     syncGameSystemUi();
     await loadArmy(state.roster.army_id, true);
     await evaluateNow();
