@@ -6,5 +6,6 @@ storage/*.sqlite
 storage/*.sqlite-shm
 storage/*.sqlite-wal
 storage/sessions/
+storage/backups/
 .DS_Store
 Thumbs.db

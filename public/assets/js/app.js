@@ -390,6 +390,7 @@ function renderAccountBar() {
         document.getElementById('accountUsernameLabel').textContent = state.user.username;
         document.getElementById('accountMenuName').textContent = state.user.username;
         document.getElementById('accountMenuEmail').textContent = state.user.email;
+        document.getElementById('linkSiteAdmin').classList.toggle('hidden', state.user.role !== 'admin');
         const countEl = document.getElementById('accountRosterCount');
         if (countEl) countEl.textContent = `(${state.savedRosters.length})`;
     } else {

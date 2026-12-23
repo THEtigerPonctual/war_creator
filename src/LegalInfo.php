@@ -14,7 +14,7 @@ class LegalInfo
     public const MIN_AGE = 15;
 
     /** Date de la dernière modification du contenu des pages légales. */
-    public const UPDATED_ON = '22 décembre 2026';
+    public const UPDATED_ON = '23 décembre 2026';
 
     public static function contactLink(): string
     {
@@ -25,7 +25,7 @@ class LegalInfo
     public static function footer(): string
     {
         return '<footer class="legal-footer"><a href="armees.php">Toutes les armées</a><a href="mentions-legales.php">Mentions légales</a>'
-            . '<a href="confidentialite.php">Confidentialité</a></footer>';
+            . '<a href="confidentialite.php">Confidentialité</a><a href="signaler.php">Signaler une erreur</a></footer>';
     }
 
     /** En-tête commun aux pages de texte (légales, armées). $head : titre et balises, voir Seo::head(). */
@@ -41,7 +41,7 @@ class LegalInfo
                 <meta name="theme-color" content="#161310">
                 {$head}                <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
                 <link rel="stylesheet" href="assets/css/style.css?v=9.1">
-                <link rel="stylesheet" href="assets/css/legal.css?v=2">
+                <link rel="stylesheet" href="assets/css/legal.css?v=3">
             </head>
             <body class="legal">
             <header class="topbar">
@@ -56,8 +56,8 @@ class LegalInfo
             HTML;
     }
 
-    public static function pageEnd(): string
+    public static function pageEnd(bool $dated = true): string
     {
-        return '<p class="legal-date">Dernière mise à jour : ' . self::UPDATED_ON . '.</p></main>' . self::footer() . '</body></html>';
+        return ($dated ? '<p class="legal-date">Dernière mise à jour : ' . self::UPDATED_ON . '.</p>' : '') . '</main>' . self::footer() . '</body></html>';
     }
 }

@@ -420,6 +420,23 @@ class Database
                 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
             ");
 
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS error_reports (
+                    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                    user_id INT UNSIGNED NULL DEFAULT NULL,
+                    topic VARCHAR(16) NOT NULL DEFAULT 'autre',
+                    subject VARCHAR(120) NOT NULL DEFAULT '',
+                    message TEXT NOT NULL,
+                    page VARCHAR(190) NOT NULL DEFAULT '',
+                    browser VARCHAR(190) NOT NULL DEFAULT '',
+                    status VARCHAR(10) NOT NULL DEFAULT 'open',
+                    created_at DATETIME NOT NULL,
+                    PRIMARY KEY (id),
+                    KEY idx_error_reports_user (user_id),
+                    CONSTRAINT fk_error_reports_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+
             // Migrations non-destructives pour bases existantes
             $this->ensureColumnMysql($pdo, 'users', 'preferred_game', "VARCHAR(16) NOT NULL DEFAULT 'wfb'");
             $this->ensureColumnMysql($pdo, 'users', 'preferred_edition', "VARCHAR(32) NOT NULL DEFAULT 'wfb_v6'");
@@ -719,6 +736,21 @@ class Database
                     token_hash TEXT NOT NULL PRIMARY KEY,
                     user_id INTEGER NOT NULL,
                     expires_at INTEGER NOT NULL,
+                    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+                )
+            ");
+
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS error_reports (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NULL,
+                    topic TEXT NOT NULL DEFAULT 'autre',
+                    subject TEXT NOT NULL DEFAULT '',
+                    message TEXT NOT NULL,
+                    page TEXT NOT NULL DEFAULT '',
+                    browser TEXT NOT NULL DEFAULT '',
+                    status TEXT NOT NULL DEFAULT 'open',
+                    created_at TEXT NOT NULL,
                     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
                 )
             ");

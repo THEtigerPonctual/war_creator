@@ -3,6 +3,10 @@ declare(strict_types=1);
 
 namespace WarCreator;
 
+require_once __DIR__ . '/SqliteImporter.php';
+require_once __DIR__ . '/Backup.php';
+require_once __DIR__ . '/SiteAdmin.php';
+
 use Throwable;
 
 /** Droits des personnes sur leur compte : copie des données, suppression, fin des comptes inactifs. */
@@ -28,6 +32,7 @@ class AccountData
             'gangs_necromunda' => $this->rows('SELECT * FROM necro_gangs WHERE user_id = ?', $userId),
             'campagnes_arbitrees' => $this->rows('SELECT * FROM necro_campaigns WHERE owner_id = ?', $userId),
             'gangs_necromunda_2017' => $this->rows('SELECT * FROM necro17_gangs WHERE user_id = ?', $userId),
+            'signalements' => $this->rows('SELECT * FROM error_reports WHERE user_id = ?', $userId),
             'campagnes_arbitrees_2017' => $this->rows('SELECT * FROM necro17_campaigns WHERE owner_id = ?', $userId),
         ];
     }
@@ -66,6 +71,7 @@ class AccountData
             $pdo->rollBack();
             throw $e;
         }
+        (new Backup($this->db))->recordDeletion($userId);
     }
 
     /** Une fois par jour au plus, déclenché par une visite : aucun planificateur à configurer. */
@@ -79,6 +85,7 @@ class AccountData
         $this->db->setMeta(self::META_KEY, $today);
         $this->db->pdo()->prepare('DELETE FROM auth_attempts WHERE attempted_at < ?')->execute([$now - 3600]);
         $this->db->pdo()->prepare('DELETE FROM password_resets WHERE expires_at < ?')->execute([$now]);
+        (new SiteAdmin($this->db))->deleteOldReports($now);
         $this->removeInactive($sendMail, $now);
     }
 

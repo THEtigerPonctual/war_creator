@@ -130,6 +130,7 @@ $editions = $repo->getEditions('wfb');
                     </div>
                     <div class="dropdown-divider"></div>
                     <button type="button" class="dropdown-item" id="btnAccountSettings">⚙️ Mon compte &amp; sécurité</button>
+                    <a class="dropdown-item hidden" id="linkSiteAdmin" href="gestion.php" style="text-decoration:none">🛠️ Gérer le site</a>
                     <div class="dropdown-divider"></div>
                     <button type="button" class="dropdown-item dropdown-item-danger" id="btnAccountLogout">🚪 Déconnexion</button>
                 </div>
@@ -436,6 +437,6 @@ $editions = $repo->getEditions('wfb');
     <input type="hidden" name="payload" id="printPayloadInput">
 </form>
 
-<script type="module" src="assets/js/app.js?v=9.1"></script>
+<script type="module" src="assets/js/app.js?v=9.2"></script>
 </body>
 </html>

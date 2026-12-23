@@ -2122,6 +2122,100 @@ $complete = \WarCreator\SqliteImporter::missingRows($oldDb->pdo(), $pdoAcc);
 $oldUser(9999);
 assertTrue($complete === [] && \WarCreator\SqliteImporter::missingRows($oldDb->pdo(), $pdoAcc) === ['users' => 1], "Ancienne base SQLite : un compte absent de MySQL empêche son effacement");
 
+// =========================================================================
+// SAUVEGARDES ET GESTION DU SITE
+// =========================================================================
+$backupDir = sys_get_temp_dir() . '/wc_backup_' . bin2hex(random_bytes(4));
+$dbSave = new Database(new Config(null, ['DB_DRIVER' => 'sqlite', 'DB_SQLITE_PATH' => ':memory:', 'BACKUP_DIR' => $backupDir]));
+$pdoSave = $dbSave->pdo();
+$addPlayer = static function (int $id) use ($pdoSave): void {
+    $pdoSave->exec("INSERT INTO users (id, username, email, password_hash, created_at, updated_at) VALUES ({$id}, 'joueur{$id}', 'j{$id}@example.test', 'h', '2026-12-01 00:00:00', '2026-12-01 00:00:00')");
+    $pdoSave->exec("INSERT INTO rosters (id, user_id, name, army_id, army_name, notes, entries_json, created_at, updated_at) VALUES ('r{$id}', {$id}, 'Été ⚔️ \"l''ost\"\nligne 2', 'empire', 'Empire', '', '[]', '2026', '2026')");
+};
+$addPlayer(1);
+$addPlayer(2);
+$addPlayer(3);
+$backup = new \WarCreator\Backup($dbSave);
+$t0 = time() - 60;
+$first = $backup->create('manuelle', $t0);
+$content = (string)gzdecode((string)file_get_contents($backup->path($first)));
+assertTrue(
+    str_contains($content, '"rosters"') && !str_contains($content, '"t":"armies"') && (fileperms($backup->path($first)) & 0777) === 0600,
+    'Sauvegarde : contient les données des joueurs, pas le catalogue, et reste lisible par le site seul'
+);
+$dump = static fn(): array => [$pdoSave->query('SELECT * FROM users ORDER BY id')->fetchAll(), $pdoSave->query('SELECT * FROM rosters ORDER BY id')->fetchAll()];
+$before = $dump();
+$pdoSave->exec('DELETE FROM users WHERE id = 1');
+$pdoSave->exec("UPDATE rosters SET name = 'abîmée' WHERE id = 'r2'");
+$addPlayer(4);
+$restored = $backup->restore($first);
+assertTrue($dump() === $before && $pdoSave->query('PRAGMA foreign_keys')->fetchColumn() == 1, 'Restauration : chaque compte et chaque liste revient à l\'identique');
+$backup->restore($restored['safety']);
+assertTrue((int)$pdoSave->query('SELECT COUNT(*) FROM users WHERE id = 4')->fetchColumn() === 1, "Restauration : l'état précédent est gardé et peut être remis");
+$backup->restore($first);
+(new \WarCreator\AccountData($dbSave))->delete(3);
+$pdoSave->exec('DELETE FROM users');
+$restored = $backup->restore($first);
+assertTrue(
+    $pdoSave->query('SELECT id FROM users ORDER BY id')->fetchAll(PDO::FETCH_COLUMN) == [1, 2] && $restored['deleted_again'] === 1
+        && (int)$pdoSave->query("SELECT COUNT(*) FROM rosters WHERE id = 'r3'")->fetchColumn() === 0,
+    'Restauration : un compte supprimé par son propriétaire ne revient pas'
+);
+
+$before = $dump();
+$cut = "{$backupDir}/2026-12-20-101010-manuelle.jsonl.gz";
+$lines = explode("\n", trim($content));
+$failsWith = static function (callable $task): string {
+    try {
+        $task();
+    } catch (RuntimeException $e) {
+        return $e->getMessage();
+    }
+    return '';
+};
+file_put_contents($cut, gzencode(implode("\n", array_slice($lines, 0, -1))));
+$truncated = $failsWith(fn() => $backup->restore(basename($cut)));
+file_put_contents($cut, gzencode(str_replace('"army_name"', '"colonne_inconnue"', $content)));
+$badColumn = $failsWith(fn() => $backup->restore(basename($cut)));
+assertTrue(
+    str_contains($truncated, 'incomplète') && str_contains($badColumn, 'rien n\'a été modifié') && $dump() === $before,
+    'Restauration : un fichier coupé ou incompatible est refusé sans rien changer'
+);
+assertTrue($failsWith(fn() => $backup->path('../../.env')) !== '' && $failsWith(fn() => $backup->path("{$first}\n")) !== '', 'Sauvegarde : seul un fichier de sauvegarde peut être téléchargé');
+
+array_map('unlink', glob("{$backupDir}/*") ?: []);
+$start = strtotime('2026-10-01 08:00:00 UTC');
+for ($day = 0; $day < 60; $day++) {
+    $backup->daily($start + $day * 86400);
+    $repeat = $backup->daily($start + $day * 86400 + 3600);
+}
+$end = $start + 59 * 86400;
+$ages = array_map(static fn(array $f): int => intdiv($end - $f['time'], 86400), $backup->list());
+assertTrue($repeat === null && array_slice($ages, 0, 7) === range(0, 6) && count($ages) <= 12 && max($ages) >= 20 && max($ages) < 30, 'Sauvegarde : une par jour sur 7 jours, puis une par semaine, 30 jours au plus');
+
+$siteAdmin = new \WarCreator\SiteAdmin($dbSave);
+$report = ['topic' => 'w40k', 'subject' => 'Orks', 'message' => 'Le coût des Boyz est faux <b>', 'page' => 'index.php', 'status' => 'done', 'user_id' => 2];
+$siteAdmin->addReport(null, $report);
+$siteAdmin->addReport(1, ['topic' => 'pirate'] + $report);
+$reports = $siteAdmin->reports();
+assertTrue(count($reports) === 2 && $reports[0]['topic'] === 'autre' && $reports[1]['username'] === null && $reports[1]['status'] === 'open', 'Signalement : enregistré avec ou sans compte, champs imposés ignorés');
+assertTrue($failsWith(fn() => $siteAdmin->addReport(null, ['message' => 'court'])) !== '' && $failsWith(fn() => $siteAdmin->addReport(null, ['message' => ['x']])) !== '', 'Signalement : message vide ou invalide refusé');
+$siteAdmin->setReportStatus((int)$reports[0]['id'], true);
+assertTrue((int)$siteAdmin->reports()[0]['id'] === (int)$reports[1]['id'], 'Signalement : ceux à traiter passent devant');
+$alerts = [];
+$postAlert = static function (string $to) use (&$alerts): bool { $alerts[] = $to; return true; };
+$siteAdmin->alert('report', 's', 't', $postAlert);
+$siteAdmin->setAdmin('Joueur1', true);
+$siteAdmin->alert('report', 's', 't', $postAlert);
+$siteAdmin->alert('report', 's', 't', $postAlert);
+assertTrue($alerts === ['j1@example.test'] && $failsWith(fn() => $siteAdmin->setAdmin('inconnu', true)) !== '', "Gestion : seul l'éditeur est prévenu, une fois par jour");
+assertTrue($siteAdmin->stats()['Comptes'] === 2 && $siteAdmin->stats()['Listes Battle'] === 2, 'Gestion : totaux du site');
+(new \WarCreator\AccountData($dbSave))->delete(1);
+$siteAdmin->deleteOldReports(time() + 200 * 86400);
+assertTrue($siteAdmin->reports() === [], "Signalement : effacé avec le compte, ou après 6 mois");
+array_map('unlink', glob("{$backupDir}/*") ?: []);
+rmdir($backupDir);
+
 require_once dirname(__DIR__) . '/src/Seo.php';
 assertTrue(
     file_get_contents(dirname(__DIR__) . '/public/sitemap.xml') === \WarCreator\Seo::sitemap(new Repository()),
