@@ -107,7 +107,7 @@ export function openAuthModal({
         btn.textContent = 'Connexion...';
         try {
             await onLogin({ identifier, password });
-            closeModal();
+            if (e.target.isConnected) closeModal(); // sinon la suite a déjà ouvert sa propre fenêtre
         } catch (err) {
             showErr(err.message || 'Échec de la connexion.');
         } finally {
@@ -153,7 +153,7 @@ export function openAuthModal({
         btn.textContent = 'Création du compte...';
         try {
             await onRegister({ username, email, password, age_confirmed: true });
-            closeModal();
+            if (e.target.isConnected) closeModal(); // sinon la suite a déjà ouvert sa propre fenêtre
         } catch (err) {
             showErr(err.message || "Échec de l'inscription.");
         } finally {
