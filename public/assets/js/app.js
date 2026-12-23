@@ -1,4 +1,4 @@
-import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.3';
+import { renderUnitEditor, escapeHtml, slotLabelFr, formatSlotWeightsBadge, unitForEdition, catalogEditionId, unitInEdition, unitCostLabel, pointsSource, pointsSourceTag, magicItemsForEdition } from './unit_editor.js?v=9.4';
 import {
     closeModal,
     showToast,
@@ -6,14 +6,14 @@ import {
     openMagicLibraryModal,
     openSavedRostersModal,
     openExportModal
-} from './modals.js?v=9.3';
+} from './modals.js?v=9.4';
 import {
     openAnalyticsModal,
     openGeneratorModal,
     openSimulatorModal,
     openBestiaryModal,
     openReferenceModal
-} from './features.js?v=9.3';
+} from './features.js?v=9.4';
 import {
     openMagicAssistantModal,
     openVictoryPointsModal,
@@ -22,17 +22,18 @@ import {
     openUnitCardsModal,
     encodeShareCode,
     decodeShareCode
-} from './battle_tools.js?v=9.3';
-import { openCollectionModal } from './collection.js?v=9.3';
-import { openCompareModal } from './compare.js?v=9.3';
-import { openJournalModal } from './journal.js?v=9.3';
-import { openScore40kModal } from './score40k.js?v=9.3';
+} from './battle_tools.js?v=9.4';
+import { openCollectionModal } from './collection.js?v=9.4';
+import { openCompareModal } from './compare.js?v=9.4';
+import { openJournalModal } from './journal.js?v=9.4';
+import { openScore40kModal, score40kReport, clearScore40k } from './score40k.js?v=9.4';
+import { openGameMode, drawForGame, gameReport, lostShares, clearGame } from './game_mode.js?v=9.4';
 import {
     openAuthModal,
     openResetPasswordModal,
     openAccountModal
-} from './auth_ui.js?v=9.3';
-import { openRulesEditorModal } from './rules_ui.js?v=9.3';
+} from './auth_ui.js?v=9.4';
+import { openRulesEditorModal } from './rules_ui.js?v=9.4';
 
 const DRAFT_KEY = 'war_creator_draft_v8';
 
@@ -521,11 +522,29 @@ async function openJournal(prefill = null) {
         return;
     }
     try {
-        await openJournalModal({ state, apiGet, apiPost, prefill });
+        await openJournalModal({ state, apiGet, apiPost, prefill, onLogged: () => { clearGame(); clearScore40k(); } });
     } catch (err) {
         closeModal();
         showToast(err.message, true);
     }
+}
+
+/** Résultat venu d'un outil : le journal reçoit aussi la mission et les pertes de la partie en cours. */
+function logGame(result) {
+    const report = gameReport(state, result.army_name, result.edition_id);
+    openJournal({ ...report, ...result, scenario: result.scenario || report.scenario || '' });
+}
+
+const openScore = (link = {}) => openScore40kModal(state, logGame, link);
+const openVictoryPoints = (onBack = null) => openVictoryPointsModal(state, logGame, lostShares(state), onBack);
+
+function openGame() {
+    openGameMode({
+        state,
+        onScore: (gameSystem, mission) => (gameSystem === 'w40k' ? openScore({ mission, onBack: openGame }) : openVictoryPoints(openGame)),
+        onLog: report => logGame({ ...report, ...score40kReport(state, report.army_name, report.edition_id) }),
+        onReset: clearScore40k
+    });
 }
 
 /** Figurines du joueur ; tab « roster » ouvre directement ce qui manque pour la liste affichée. */
@@ -1052,8 +1071,10 @@ function bindStaticEvents() {
         });
     });
     document.getElementById('btnOpenUnitCards').addEventListener('click', () => openUnitCardsModal(state));
-    document.getElementById('btnOpenVictoryPts').addEventListener('click', () => openVictoryPointsModal(state, openJournal));
-    document.getElementById('btnOpenScore40k').addEventListener('click', () => openScore40kModal(state, openJournal));
+    document.getElementById('btnOpenVictoryPts').addEventListener('click', () => openVictoryPoints());
+    document.getElementById('btnOpenScore40k').addEventListener('click', () => openScore());
+    document.getElementById('btnOpenGameMode').addEventListener('click', openGame);
+    document.getElementById('btnOpenDraw').addEventListener('click', () => drawForGame(state, openGame));
     document.getElementById('btnOpenJournal').addEventListener('click', () => openJournal());
     document.getElementById('btnOpenCollection').addEventListener('click', () => openCollection());
     document.getElementById('btnCheckCollection').addEventListener('click', () => openCollection('roster'));

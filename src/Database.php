@@ -404,6 +404,7 @@ class Database
                     score_against INT NULL DEFAULT NULL,
                     scenario VARCHAR(120) NOT NULL DEFAULT '',
                     notes TEXT NOT NULL,
+                    losses_json LONGTEXT NULL DEFAULT NULL,
                     created_at DATETIME NOT NULL,
                     PRIMARY KEY (id),
                     KEY idx_game_logs_user (user_id, played_on),
@@ -461,6 +462,7 @@ class Database
             $this->ensureColumnMysql($pdo, 'necro_campaigns', 'territories_json', "TEXT NULL DEFAULT NULL");
             $this->ensureColumnMysql($pdo, 'necro_campaign_gangs', 'arbiter_writes', "TINYINT(1) NOT NULL DEFAULT 0");
             $this->ensureColumnMysql($pdo, 'necro_campaign_matches', 'applied_json', "TEXT NULL DEFAULT NULL");
+            $this->ensureColumnMysql($pdo, 'game_logs', 'losses_json', "LONGTEXT NULL DEFAULT NULL");
         } else {
             $pdo->exec("
                 CREATE TABLE IF NOT EXISTS users (
@@ -742,6 +744,7 @@ class Database
                     score_against INTEGER NULL DEFAULT NULL,
                     scenario TEXT NOT NULL DEFAULT '',
                     notes TEXT NOT NULL,
+                    losses_json TEXT NULL DEFAULT NULL,
                     created_at TEXT NOT NULL,
                     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
                     FOREIGN KEY (roster_id) REFERENCES rosters (id) ON DELETE SET NULL
@@ -793,6 +796,7 @@ class Database
             $this->ensureColumnSqlite($pdo, 'necro_campaigns', 'territories_json', "TEXT NULL");
             $this->ensureColumnSqlite($pdo, 'necro_campaign_gangs', 'arbiter_writes', "INTEGER NOT NULL DEFAULT 0");
             $this->ensureColumnSqlite($pdo, 'necro_campaign_matches', 'applied_json', "TEXT NULL");
+            $this->ensureColumnSqlite($pdo, 'game_logs', 'losses_json', "TEXT NULL");
         }
 
         $pdo->exec('CREATE TABLE IF NOT EXISTS app_meta (meta_key VARCHAR(64) NOT NULL PRIMARY KEY, meta_value VARCHAR(190) NOT NULL)');

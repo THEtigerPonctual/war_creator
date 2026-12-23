@@ -1,4 +1,4 @@
-import { escapeHtml } from './unit_editor.js?v=9.3';
+import { escapeHtml } from './unit_editor.js?v=9.4';
 
 let modalOpener = null;
 
@@ -8,7 +8,10 @@ export function openModal(title, htmlContent, opts = {}) {
     body.innerHTML = htmlContent;
     body.scrollTop = 0;
     const dlg = document.querySelector('#modalBackdrop .modal-dialog');
-    if (dlg) dlg.classList.toggle('modal-wide', !!opts.wide);
+    if (dlg) {
+        dlg.classList.toggle('modal-wide', !!opts.wide);
+        dlg.classList.toggle('modal-full', !!opts.full);
+    }
     const backdrop = document.getElementById('modalBackdrop');
     if (backdrop.classList.contains('hidden')) modalOpener = document.activeElement;
     backdrop.classList.remove('hidden');

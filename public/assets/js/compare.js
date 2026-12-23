@@ -1,6 +1,6 @@
-import { escapeHtml as esc, slotLabelFr } from './unit_editor.js?v=9.3';
-import { openModal } from './modals.js?v=9.3';
-import { checkSummary } from './collection.js?v=9.3';
+import { escapeHtml as esc, slotLabelFr } from './unit_editor.js?v=9.4';
+import { openModal } from './modals.js?v=9.4';
+import { checkSummary } from './collection.js?v=9.4';
 
 // Deux listes côte à côte : points, composition, unités, et laquelle est jouable avec la collection du joueur.
 
