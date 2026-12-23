@@ -89,6 +89,7 @@ $editions = $repo->getEditions('wfb');
                     <button type="button" class="dropdown-item" id="btnOpenMagicAssist" data-only-game="wfb">🔮 Assistant Magie</button>
                     <button type="button" class="dropdown-item" id="btnOpenDeployment" data-only-game="wfb">🗺️ Déploiement &amp; Socles</button>
                     <button type="button" class="dropdown-item" id="btnOpenVictoryPts" data-only-game="wfb">🏆 Points de Victoire</button>
+                    <button type="button" class="dropdown-item" id="btnOpenScore40k" data-only-game="w40k">🏆 Score de la partie</button>
                     <button type="button" class="dropdown-item" id="btnOpenJournal">📓 Journal de parties</button>
                     <div class="dropdown-divider" data-only-game="wfb"></div>
                     <button type="button" class="dropdown-item" id="btnOpenAnalytics">📊 Analyse Tactique</button>
@@ -399,6 +400,7 @@ $editions = $repo->getEditions('wfb');
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenMagicAssist" data-only-game="wfb">🔮 Magie</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenDeployment" data-only-game="wfb">🗺️ Déploiement</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenVictoryPts" data-only-game="wfb">🏆 Pts Victoire</button>
+                    <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenScore40k" data-only-game="w40k">🏆 Score</button>
                     <button type="button" class="btn btn-ghost" data-drawer-trigger="btnOpenJournal">📓 Journal</button>
                 </div>
             </div>

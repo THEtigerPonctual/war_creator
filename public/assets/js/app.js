@@ -24,6 +24,7 @@ import {
     decodeShareCode
 } from './battle_tools.js?v=9.0';
 import { openJournalModal } from './journal.js?v=9.0';
+import { openScore40kModal } from './score40k.js?v=9.0';
 import {
     openAuthModal,
     openResetPasswordModal,
@@ -1019,6 +1020,7 @@ function bindStaticEvents() {
     });
     document.getElementById('btnOpenUnitCards').addEventListener('click', () => openUnitCardsModal(state));
     document.getElementById('btnOpenVictoryPts').addEventListener('click', () => openVictoryPointsModal(state, openJournal));
+    document.getElementById('btnOpenScore40k').addEventListener('click', () => openScore40kModal(state, openJournal));
     document.getElementById('btnOpenJournal').addEventListener('click', () => openJournal());
     document.getElementById('btnOpenBestiary').addEventListener('click', () => openBestiaryModal({ state, ensureBestiary }));
     document.getElementById('btnOpenReference').addEventListener('click', () => openReferenceModal(state));

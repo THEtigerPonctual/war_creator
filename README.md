@@ -74,7 +74,8 @@ La page `public/necromunda2017.php` gère les gangs de l'édition 2017 : Cawdor,
   - Inscription, connexion (pseudo ou e-mail), gestion du profil, changement de mot de passe, protection CSRF, limitation anti-brute-force et sessions sécurisées (`HttpOnly`, `SameSite=Lax`, `Secure` automatique derrière HTTPS/alwaysdata).
   - Sauvegarde des listes d'armée en **base de données MySQL/MariaDB** (production **alwaysdata**) ou **SQLite** (automatique en local sans configuration).
   - **Partage de listes en ligne** : bascule Privée / Publique avec lien direct (`?roster=<id>`) et impression PDF (`print.php?id=<id>`).
-- **📓 Journal de parties** (`src/GameJournal.php`, table `game_logs`) : date, adversaire, score, scénario et notes de chaque partie Battle ou 40K, bilan par armée jouée et affrontée. Le calculateur de Points de Victoire y reporte directement le score.
+- **📓 Journal de parties** (`src/GameJournal.php`, table `game_logs`) : date, adversaire, score, scénario et notes de chaque partie Battle ou 40K, bilan par armée jouée et affrontée. Le calculateur de Points de Victoire (Battle) et la feuille de score (40K) y reportent directement le résultat.
+- **🏆 Score de la partie 40K** (`public/assets/js/score40k.js`) : primaire et secondaire tour par tour, armée peinte, points de commandement. Plafonds appliqués en V9, V10 et V11 ; saisie libre avant. La feuille reste dans le navigateur.
 - **Exportation** en Texte clair, BBCode (forum), JSON, Code Partage (`WCV6:...`) et **Fiche d'Armée imprimable / PDF** (`public/print.php`).
 
 ## Lancement rapide (Local)

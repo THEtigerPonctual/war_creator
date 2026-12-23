@@ -55,7 +55,7 @@ echo LegalInfo::pageStart('Confidentialité', Seo::head(
     <h2>Cookie et stockage dans votre navigateur</h2>
     <ul>
         <li><strong>war_creator_sid</strong> : cookie de connexion et de sécurité, valable 7 jours. Il est indispensable, c'est pourquoi le site ne vous demande pas de l'accepter.</li>
-        <li><strong>Brouillon</strong> : votre liste ou votre gang en cours reste dans votre navigateur pour ne pas être perdu. Il s'efface avec les données de navigation.</li>
+        <li><strong>Brouillon</strong> : votre liste, votre gang ou votre feuille de score en cours reste dans votre navigateur pour ne pas être perdu. Il s'efface avec les données de navigation.</li>
     </ul>
     <p>Aucun autre traceur n'est utilisé.</p>
 </section>
