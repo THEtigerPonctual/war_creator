@@ -34,12 +34,12 @@ class NecromundaLeague
             SELECT c.id, c.name, c.status, c.owner_id, c.updated_at, u.username AS arbiter,
                    (SELECT COUNT(*) FROM necro_campaign_gangs m WHERE m.campaign_id = c.id) AS gangs
             FROM necro_campaigns c JOIN users u ON u.id = c.owner_id
-            WHERE c.owner_id = ? OR EXISTS (
+            WHERE c.edition = ? AND (c.owner_id = ? OR EXISTS (
                 SELECT 1 FROM necro_campaign_gangs m JOIN necro_gangs g ON g.id = m.gang_id
                 WHERE m.campaign_id = c.id AND g.user_id = ?
-            )
+            ))
             ORDER BY c.status DESC, c.updated_at DESC
-        ', [$userId, $userId]);
+        ', [$this->repo->edition(), $userId, $userId]);
         return array_map(static fn(array $r): array => [
             'id' => (string)$r['id'],
             'name' => (string)$r['name'],
@@ -69,8 +69,8 @@ class NecromundaLeague
     {
         return $this->all('
             SELECT g.id, g.name FROM necro_gangs g LEFT JOIN necro_campaign_gangs m ON m.gang_id = g.id
-            WHERE g.user_id = ? AND m.gang_id IS NULL ORDER BY g.updated_at DESC
-        ', [$userId]);
+            WHERE g.user_id = ? AND g.edition = ? AND m.gang_id IS NULL ORDER BY g.updated_at DESC
+        ', [$userId, $this->repo->edition()]);
     }
 
     public function get(int $userId, string $id): array
@@ -141,15 +141,15 @@ class NecromundaLeague
     public function create(int $userId, string $name): string
     {
         $name = $this->requireName($name);
-        if ((int)$this->one('SELECT COUNT(*) AS n FROM necro_campaigns WHERE owner_id = ?', [$userId])['n'] >= self::MAX_OWNED) {
+        if ((int)$this->one('SELECT COUNT(*) AS n FROM necro_campaigns WHERE owner_id = ? AND edition = ?', [$userId, $this->repo->edition()])['n'] >= self::MAX_OWNED) {
             throw new RuntimeException('Vous arbitrez déjà ' . self::MAX_OWNED . ' campagnes. Supprimez-en une avant d\'en créer une autre.', 400);
         }
         $id = 'camp_' . gmdate('Ymd') . '_' . bin2hex(random_bytes(6));
         $now = gmdate('Y-m-d H:i:s');
         $this->run('
-            INSERT INTO necro_campaigns (id, owner_id, name, notes, join_code, status, created_at, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        ', [$id, $userId, $name, '', CampaignTools::newCode(), 'open', $now, $now]);
+            INSERT INTO necro_campaigns (id, owner_id, edition, name, notes, join_code, status, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ', [$id, $userId, $this->repo->edition(), $name, '', CampaignTools::newCode(), 'open', $now, $now]);
         return $id;
     }
 
@@ -171,6 +171,10 @@ class NecromundaLeague
     {
         $this->requireArbiter($userId, $id);
         $this->run('DELETE FROM necro_campaigns WHERE id = ?', [$id]);
+        if ($this->repo->edition() === '2017') {
+            // Copie d'avant la fusion des deux éditions (voir Necromunda2017Import).
+            $this->run('DELETE FROM necro17_campaigns WHERE id = ?', [$id]);
+        }
     }
 
     /** @return string identifiant de la campagne rejointe */
@@ -193,9 +197,9 @@ class NecromundaLeague
     {
         $id = (string)$campaign['id'];
         $this->requireOpen($campaign);
-        $gang = $this->one('SELECT user_id FROM necro_gangs WHERE id = ?', [$gangId]);
+        $gang = $this->one('SELECT user_id FROM necro_gangs WHERE id = ? AND edition = ?', [$gangId, $this->repo->edition()]);
         if ($gang === null || (int)$gang['user_id'] !== $userId) {
-            throw new RuntimeException('Choisissez un de vos gangs enregistrés.', 404);
+            throw new RuntimeException('Choisissez un de vos gangs sauvegardés.', 404);
         }
         if (count($this->members($id)) >= self::MAX_GANGS) {
             throw new RuntimeException('Cette campagne est complète (' . self::MAX_GANGS . ' gangs).', 400);
@@ -338,7 +342,7 @@ class NecromundaLeague
             $match = $this->match($id, $matchId);
             $sides = $this->writableSides($id, $match);
 
-            [$from, $stake] = explode(':', (string)($p['stake'] ?? '') . ':');
+            [$from, $stake] = array_pad(explode(':', (string)($p['stake'] ?? ''), 2), 2, '');
             $free = $this->freeTerritories($campaign);
             if ($stake !== '') {
                 $loser = ['a' => 'b', 'b' => 'a', 'draw' => ''][$result];
@@ -367,6 +371,7 @@ class NecromundaLeague
                         'scenario' => $match['scenario'],
                         'credits' => $p["credits_{$side}"] ?? '',
                         'ooa' => $p["ooa_{$side}"] ?? 0,
+                        'bonus_reputation' => $this->repo->manual() ? ($p["reputation_{$side}"] ?? 0) : 0,
                         'side_job' => !empty($p["side_job_{$side}"]),
                         'stake' => $stake,
                         'territory' => $stake === '' ? 'none' : ($won ? 'gain' : ($from === 'free' ? 'none' : 'lose')),
@@ -416,9 +421,12 @@ class NecromundaLeague
         return $notes;
     }
 
-    /** L'arbitre ajoute un territoire libre, à gagner lors d'une rencontre. */
-    public function addTerritory(int $userId, string $id, string $territoryId): void
+    /** L'arbitre ajoute un territoire libre, à gagner lors d'une rencontre. Avec un nom, il en crée un hors de la liste. */
+    public function addTerritory(int $userId, string $id, string $territoryId, string $name = '', string $income = ''): void
     {
+        if (trim($name) !== '') {
+            $territoryId = NecromundaRepository::freeTerritoryId($name, $income);
+        }
         $campaign = $this->requireArbiter($userId, $id);
         $this->requireOpen($campaign);
         $territory = $this->repo->territory($territoryId);
@@ -620,13 +628,13 @@ class NecromundaLeague
 
     private function campaign(string $id): array
     {
-        return $this->one('SELECT c.*, u.username AS arbiter FROM necro_campaigns c JOIN users u ON u.id = c.owner_id WHERE c.id = ?', [$id])
+        return $this->one('SELECT c.*, u.username AS arbiter FROM necro_campaigns c JOIN users u ON u.id = c.owner_id WHERE c.id = ? AND c.edition = ?', [$id, $this->repo->edition()])
             ?? throw new RuntimeException('Campagne introuvable.', 404);
     }
 
     private function byCode(string $code): array
     {
-                return $this->one('SELECT c.*, u.username AS arbiter FROM necro_campaigns c JOIN users u ON u.id = c.owner_id WHERE c.join_code = ?', [CampaignTools::cleanCode($code)])
+        return $this->one('SELECT c.*, u.username AS arbiter FROM necro_campaigns c JOIN users u ON u.id = c.owner_id WHERE c.join_code = ? AND c.edition = ?', [CampaignTools::cleanCode($code), $this->repo->edition()])
             ?? throw new RuntimeException('Aucune campagne ne correspond à ce code. Demandez le code actuel à l\'arbitre.', 404);
     }
 

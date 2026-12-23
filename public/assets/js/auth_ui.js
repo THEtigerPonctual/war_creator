@@ -1,5 +1,5 @@
-import { escapeHtml } from './unit_editor.js?v=9.7';
-import { openModal, closeModal, showToast } from './modals.js?v=9.7';
+import { escapeHtml } from './unit_editor.js?v=9.8';
+import { openModal, closeModal, showToast } from './modals.js?v=9.8';
 
 export function openAuthModal({
     initialTab = 'login',
@@ -224,7 +224,8 @@ export function openResetPasswordModal({ onReset }) {
     });
 }
 
-export function openAccountModal(user, { onUpdateProfile, onChangePassword, onDeleteAccount, onLogout }) {
+/** @param {[string, number]} actions.saved ce que le joueur garde en ligne sur cette page : libellé et nombre */
+export function openAccountModal(user, { saved, onUpdateProfile, onChangePassword, onDeleteAccount, onLogout }) {
     const memberSince = user.created_at
         ? new Date(user.created_at).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })
         : '—';
@@ -232,12 +233,12 @@ export function openAccountModal(user, { onUpdateProfile, onChangePassword, onDe
     openModal('⚙️ Mon Compte War Creator', `
         <div class="account-stats-bar">
             <div class="kpi-card">
-                <small>Général</small>
+                <small>Pseudo</small>
                 <strong style="font-size:16px;">${escapeHtml(user.username)}</strong>
             </div>
             <div class="kpi-card">
-                <small>Listes en ligne</small>
-                <strong>${user.roster_count ?? 0}</strong>
+                <small>${escapeHtml(saved[0])}</small>
+                <strong>${saved[1]}</strong>
             </div>
             <div class="kpi-card">
                 <small>Membre depuis</small>

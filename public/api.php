@@ -48,9 +48,7 @@ require_once dirname(__DIR__) . '/src/NecromundaCampaign.php';
 require_once dirname(__DIR__) . '/src/NecromundaStore.php';
 require_once dirname(__DIR__) . '/src/NecromundaLeague.php';
 require_once dirname(__DIR__) . '/src/NecromundaApi.php';
-require_once dirname(__DIR__) . '/src/Necromunda2017Rules.php';
-require_once dirname(__DIR__) . '/src/Necromunda2017Store.php';
-require_once dirname(__DIR__) . '/src/Necromunda2017Api.php';
+require_once dirname(__DIR__) . '/src/Necromunda2017Import.php';
 require_once dirname(__DIR__) . '/src/GameJournal.php';
 require_once dirname(__DIR__) . '/src/Collection.php';
 require_once dirname(__DIR__) . '/src/WarCampaign.php';
@@ -74,7 +72,6 @@ use WarCreator\Exporter;
 use WarCreator\Analytics;
 use WarCreator\ArmyGenerator;
 use WarCreator\CombatSimulator;
-use WarCreator\Necromunda2017Api;
 use WarCreator\NecromundaApi;
 use WarCreator\GameJournal;
 use WarCreator\Collection;
@@ -155,12 +152,12 @@ $respond = static function (array $data, int $status = 200): void {
 
 try {
     if (str_starts_with($action, 'necro_')) {
-        $necromunda = new NecromundaApi($db, $auth);
+        $necromunda = new NecromundaApi($db, $auth, is_string($_GET['edition'] ?? null) ? $_GET['edition'] : '2026');
         $respond(['ok' => true] + $necromunda->handle($action, $readBody, $requirePostAndCsrf));
     }
     if (str_starts_with($action, 'necro17_')) {
-        $necromunda2017 = new Necromunda2017Api($db, $auth);
-        $respond(['ok' => true] + $necromunda2017->handle($action, $readBody, $requirePostAndCsrf));
+        // Page ouverte avant que les deux éditions ne partagent le même code
+        throw new RuntimeException('Le site a été mis à jour. Rechargez la page pour continuer.', 409);
     }
     if (str_starts_with($action, 'journal_')) {
         $journal = new GameJournal($db, $auth);

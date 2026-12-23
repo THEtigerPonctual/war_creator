@@ -40,7 +40,7 @@ La page `public/necromunda.php` gère les gangs de **Necromunda Skirmish (éditi
 
 - **Création** : 19 gangs, contrôle du budget, de la composition, des emplacements d'armes et des listes d'équipement.
 - **Campagne** : rapport de bataille (XP, séquelles D66, captures, territoires), après-cycle (actions, revenus, Doc, rançons, Comptoir), avancées, succession du chef, phases Occupation, Trêve et Conquête. Les dés sont saisis par le joueur ou lancés par le serveur.
-- **Suivi** : historique, mémorial, totaux des Triomphes, annulation de la dernière étape, enregistrement sur le compte (table `necro_gangs`), lien public en lecture seule, impression.
+- **Suivi** : historique, mémorial, totaux des Triomphes, annulation de la dernière étape, sauvegarde sur le compte (table `necro_gangs`), lien public en lecture seule, impression.
 - **Campagnes entre joueurs** (`src/NecromundaLeague.php`, tables `necro_campaigns`, `necro_campaign_gangs`, `necro_campaign_matches`) : l'arbitre crée la campagne et transmet un code, chaque joueur engage son gang. Classement par Triomphes, tirage des rencontres, résultat reporté depuis le rapport de bataille, fil des dernières batailles. Les participants lisent les gangs engagés, sans les notes privées. Avec l'accord du joueur, l'arbitre saisit une rencontre une seule fois pour les deux gangs (crédits, réputation, totaux, territoire libre ou pris au perdant) et peut l'annuler ; le joueur note ensuite l'XP et les blessures.
 - **Campagne suivante** : une fois la campagne terminée, le gang en commence une autre avec son historique, son mémorial et le bilan des campagnes passées. Deux façons : la règle officielle (gang Enduring : un vétéran devient chef, les anciens se reprennent à leur valeur dans le budget de départ) ou la règle maison (tout le gang continue). Un Triomphe remporté donne son bonus ; le Suiveur gratuit de Powerbroker se saisit comme combattant personnalisé à 0 crédit. Un gang engagé dans une campagne partagée peut y rester pour le classement final et continuer avec une copie.
 - **Code** : `src/NecromundaGang.php` (composition et coûts), `src/NecromundaCampaign.php` (actions), `src/NecromundaStore.php` (SQL), `src/NecromundaApi.php` (actions `necro_*`), données dans `data/necromunda/`.
@@ -48,10 +48,12 @@ La page `public/necromunda.php` gère les gangs de **Necromunda Skirmish (éditi
 
 ### Édition 2017 (Gang War)
 
-La page `public/necromunda2017.php` gère les gangs de l'édition 2017 : Cawdor, Delaque, Escher, Goliath et Van Saar, plus un gang libre où le joueur saisit profils et coûts (Orlock, par exemple).
+La page `public/necromunda2017.php` est la même que celle de 2026, avec les règles de l'édition 2017 : Cawdor, Delaque, Escher, Goliath et Van Saar, plus un gang libre où le joueur saisit profils et coûts (Orlock, par exemple).
 
-- **Séparation** : tables `necro17_gangs`, `necro17_campaigns` et `necro17_battles`, actions `necro17_*`. Un gang ou un code de campagne d'une édition est inconnu de l'autre.
-- **Code** : `src/Necromunda2017Rules.php` (composition, coûts, profils), `src/Necromunda2017Store.php` (SQL et campagnes), `src/Necromunda2017Api.php`, données dans `data/necromunda2017.json`.
+- **Une page, un moteur** : `src/NecromundaPage.php` affiche les deux éditions, et les actions `necro_*` reçoivent `edition=2017`. Chaque édition a son dossier de données au même format (`data/necromunda/`, `data/necromunda2017/`). Une fonction ajoutée à l'une existe donc dans l'autre.
+- **Ce qui diffère** : `"manual": true` dans `data/necromunda2017/rules.json` signale une édition sans barème fiable. Le joueur saisit alors l'XP, les récompenses, la réputation, le prix du Doc et le coût des avancées ; le site ne les invente pas.
+- **Séparation** : colonne `edition` de `necro_gangs` et `necro_campaigns`. Un gang ou un code de campagne d'une édition est inconnu de l'autre.
+- **Anciennes données** : `src/Necromunda2017Import.php` recopie une seule fois les tables `necro17_*` d'avant la fusion, au déploiement (`scripts/migrate.php`). Ces tables restent en place comme copie de secours.
 - **Sources** : Cawdor, Delaque et Van Saar viennent du PDF officiel *Gangs of Legend* ; Escher et Goliath d'une transcription de Gang War, sans second recoupement.
 - **Limites** : le coût en XP des progressions, l'effet des territoires et les profils d'armes ne sont pas fournis, faute de source fiable ; le joueur les saisit.
 

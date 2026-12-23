@@ -1,6 +1,6 @@
-import { escapeHtml as esc } from './unit_editor.js?v=9.7';
-import { openModal, showToast } from './modals.js?v=9.7';
-import { record, statsHtml } from './journal_stats.js?v=9.7';
+import { escapeHtml as esc } from './unit_editor.js?v=9.8';
+import { openModal, showToast } from './modals.js?v=9.8';
+import { record, statsHtml } from './journal_stats.js?v=9.8';
 
 // Journal des parties Battle et 40K : bilan, historique et saisie d'un résultat.
 
@@ -13,7 +13,7 @@ const frenchDate = iso => iso.split('-').reverse().join('/');
 
 /**
  * @param {object} ctx
- * @param {object} ctx.state état de la page (liste ouverte, listes enregistrées, éditions)
+ * @param {object} ctx.state état de la page (liste ouverte, listes sauvegardées, éditions)
  * @param {{score_for?: number, score_against?: number, result?: string, losses?: object}|null} ctx.prefill ouvre directement la saisie
  * @param {(start: {army: string, game: number}) => void} ctx.onCampaign porte la partie enregistrée dans la campagne de la liste
  * @param {() => void} ctx.onLogged appelé quand une partie arrivée avec ses pertes est enregistrée
@@ -85,7 +85,7 @@ export async function openJournalModal({ state, apiGet, apiPost, prefill = null,
                 ${field('Résultat', `<select name="result" required><option value="" disabled${game.result ? '' : ' selected'}>À choisir</option>${Object.entries(RESULT).map(([v, l]) => `<option value="${v}"${v === game.result ? ' selected' : ''}>${l}</option>`).join('')}</select>`)}
                 ${field('Mon score', input('score_for', 'type="number" min="-99999" max="99999"'))}
                 ${field('Score adverse', input('score_against', 'type="number" min="-99999" max="99999"'))}
-                ${field('Liste jouée', `<select name="roster_id"><option value="">Aucune liste enregistrée</option>${rosters.map(r => `<option value="${esc(r.id)}"${r.id === game.roster_id ? ' selected' : ''}>${esc(r.name)}</option>`).join('')}</select>`)}
+                ${field('Liste jouée', `<select name="roster_id"><option value="">Aucune liste sauvegardée</option>${rosters.map(r => `<option value="${esc(r.id)}"${r.id === game.roster_id ? ' selected' : ''}>${esc(r.name)}</option>`).join('')}</select>`)}
                 ${field('Mon armée', input('army_name', 'type="text" maxlength="120" list="journalArmies" required'))}
                 ${field('Version', `<select name="edition_id">${editions}</select>`)}
                 ${field('Format (pts)', input('points', 'type="number" min="0" max="50000"'))}

@@ -5,7 +5,7 @@ namespace WarCreator;
 
 use RuntimeException;
 
-/** Actions « necro_* » de public/api.php. */
+/** Actions « necro_* » de public/api.php. Le paramètre « edition » de l'adresse (2026 par défaut) choisit les règles et les gangs. */
 class NecromundaApi
 {
     private const MAX_GANG_BYTES = 1500000;
@@ -15,11 +15,11 @@ class NecromundaApi
     private NecromundaStore $store;
     private NecromundaLeague $league;
 
-    public function __construct(Database $db, private Auth $auth)
+    public function __construct(private Database $db, private Auth $auth, string $edition = '2026')
     {
-        $this->repo = new NecromundaRepository();
+        $this->repo = new NecromundaRepository($edition);
         $this->gangs = new NecromundaGang($this->repo);
-        $this->store = new NecromundaStore($db, $this->gangs);
+        $this->store = new NecromundaStore($db, $this->gangs, $edition);
         $this->league = new NecromundaLeague($db, $this->repo, $this->store, new NecromundaCampaign($this->repo, $this->gangs));
     }
 
@@ -32,6 +32,14 @@ class NecromundaApi
         switch ($action) {
             case 'necro_bootstrap':
                 $user = $this->auth->currentUser();
+                if ($this->repo->edition() === '2017') {
+                    try {
+                        (new Necromunda2017Import($this->db))->run();
+                    } catch (\PDOException $e) {
+                        // La page reste utilisable ; la prochaine ouverture réessaie.
+                        error_log("Reprise Necromunda 2017 : {$e->getMessage()}");
+                    }
+                }
                 return [
                     'user' => $user,
                     'csrf_token' => $this->auth->getCsrfToken(),
@@ -150,7 +158,7 @@ class NecromundaApi
                 $this->league->setConsent($userId, $id, (string)($p['gang_id'] ?? ''), !empty($p['allowed']));
                 break;
             case 'add_territory':
-                $this->league->addTerritory($userId, $id, (string)($p['territory'] ?? ''));
+                $this->league->addTerritory($userId, $id, (string)($p['territory'] ?? ''), (string)($p['name'] ?? ''), (string)($p['income'] ?? ''));
                 break;
             case 'remove_territory':
                 $this->league->removeTerritory($userId, $id, (string)($p['territory'] ?? ''));

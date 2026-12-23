@@ -4,6 +4,7 @@ require_once dirname(__DIR__) . '/src/Config.php';
 require_once dirname(__DIR__) . '/src/Database.php';
 require_once dirname(__DIR__) . '/src/Http.php';
 require_once dirname(__DIR__) . '/src/LegalInfo.php';
+require_once dirname(__DIR__) . '/src/PageParts.php';
 require_once dirname(__DIR__) . '/src/Repository.php';
 require_once dirname(__DIR__) . '/src/Seo.php';
 
@@ -11,6 +12,7 @@ use WarCreator\Config;
 use WarCreator\Database;
 use WarCreator\Http;
 use WarCreator\LegalInfo;
+use WarCreator\PageParts;
 use WarCreator\Repository;
 use WarCreator\Seo;
 
@@ -48,11 +50,11 @@ $editions = $repo->getEditions('wfb');
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="assets/img/logo-128.png">
     <link rel="apple-touch-icon" href="assets/img/logo-180.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=9.7">
-    <link rel="stylesheet" href="assets/css/journal.css?v=9.7">
-    <link rel="stylesheet" href="assets/css/play.css?v=9.7">
-    <link rel="stylesheet" href="assets/css/collection.css?v=9.7">
-    <link rel="stylesheet" href="assets/css/war.css?v=9.7">
+    <link rel="stylesheet" href="assets/css/style.css?v=9.8">
+    <link rel="stylesheet" href="assets/css/journal.css?v=9.8">
+    <link rel="stylesheet" href="assets/css/play.css?v=9.8">
+    <link rel="stylesheet" href="assets/css/collection.css?v=9.8">
+    <link rel="stylesheet" href="assets/css/war.css?v=9.8">
     <?php foreach (Http::modulePreloads('app.js') as $href): ?>
     <link rel="modulepreload" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
     <?php endforeach; ?>
@@ -129,24 +131,7 @@ $editions = $repo->getEditions('wfb');
                 </div>
             </div>
 
-            <button type="button" class="btn btn-account" id="btnAuthTrigger" title="Se connecter ou créer un compte" aria-label="Connexion">👤 <span class="btn-label">Connexion</span></button>
-
-            <div class="nav-dropdown hidden" id="ddAccount">
-                <button type="button" class="btn btn-account nav-dropdown-toggle" aria-expanded="false" aria-label="Mon compte">
-                    👤 <span id="accountUsernameLabel">Compte</span> <span class="caret">▾</span>
-                </button>
-                <div class="nav-dropdown-menu nav-dropdown-right" role="menu">
-                    <div class="account-menu-header">
-                        <strong id="accountMenuName"></strong>
-                        <small id="accountMenuEmail"></small>
-                    </div>
-                    <div class="dropdown-divider"></div>
-                    <button type="button" class="dropdown-item" id="btnAccountSettings">⚙️ Mon compte &amp; sécurité</button>
-                    <a class="dropdown-item hidden" id="linkSiteAdmin" href="gestion.php" style="text-decoration:none">🛠️ Gérer le site</a>
-                    <div class="dropdown-divider"></div>
-                    <button type="button" class="dropdown-item dropdown-item-danger" id="btnAccountLogout">🚪 Déconnexion</button>
-                </div>
-            </div>
+            <?= PageParts::account() ?>
         </div>
     </header>
 
@@ -438,25 +423,13 @@ $editions = $repo->getEditions('wfb');
     </div>
 </div>
 
-<!-- MODAL BACKDROP -->
-<div class="modal-backdrop hidden" id="modalBackdrop">
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <div class="modal-header">
-            <h3 id="modalTitle">Titre</h3>
-            <button type="button" class="btn-icon modal-close" id="btnCloseModal" aria-label="Fermer">✕</button>
-        </div>
-        <div class="modal-body" id="modalBody" tabindex="0"></div>
-    </div>
-</div>
-
-<!-- TOAST NOTIFICATION -->
-<div class="toast-container" id="toastContainer" role="status"></div>
+<?= PageParts::dialogs() ?>
 
 <!-- HIDDEN FORM FOR PRINTABLE SHEET -->
 <form id="printForm" action="print.php" method="POST" target="_blank" class="hidden">
     <input type="hidden" name="payload" id="printPayloadInput">
 </form>
 
-<script type="module" src="assets/js/app.js?v=9.7"></script>
+<script type="module" src="assets/js/app.js?v=9.8"></script>
 </body>
 </html>

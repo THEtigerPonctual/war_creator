@@ -1,6 +1,6 @@
-import { closeModal, openModal, showToast } from './modals.js?v=9.7';
-import { escapeHtml as esc } from './unit_editor.js?v=9.7';
-import { button, check, field, gangMeta, num, option, phaseName, territory } from './necromunda_views.js?v=9.7';
+import { closeModal, openModal, showToast } from './modals.js?v=9.8';
+import { escapeHtml as esc } from './unit_editor.js?v=9.8';
+import { bothNames, button, check, field, gangMeta, num, option, phaseName, territory } from './necromunda_views.js?v=9.8';
 
 // Campagnes partagées : page de la campagne, invitation, classement et rencontres.
 
@@ -57,7 +57,7 @@ function standings(state) {
     const { triumphs } = state.rules;
     const canRemove = s => c.is_arbiter || s.is_mine;
     return `<div class="table-scroll" tabindex="0" role="region" aria-label="Classement de la campagne"><table class="league-table">
-        <thead><tr><th scope="col">Gang</th><th scope="col">Triomphes en tête</th><th scope="col" class="nowrap"><abbr title="Victoires, défaites, égalités">V / D / É</abbr></th>
+        <thead><tr><th scope="col">Gang</th><th scope="col">${state.rules.manual ? 'Classements' : 'Triomphes'} en tête</th><th scope="col" class="nowrap"><abbr title="Victoires, défaites, égalités">V / D / É</abbr></th>
             ${triumphs.map(t => `<th scope="col">${esc(t.fr)}</th>`).join('')}<th scope="col">Valeur</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
         <tbody>${c.standings.map((s, i) => `<tr${s.is_mine ? ' class="mine"' : ''}>
             <th scope="row"><div><span class="rank">${i + 1}</span><span>
@@ -69,7 +69,7 @@ function standings(state) {
             <td>${num(s.rating)}</td>
             <td>${canRemove(s) ? button('league-remove', s.is_mine ? 'Quitter' : 'Exclure', { cls: 'btn-danger-outline', data: { gang: s.id, confirm: 1 } }) : ''}</td>
         </tr>`).join('')}</tbody></table></div>
-        <p class="muted">★ : en tête de ce Triomphe. Classement selon le nombre de Triomphes en tête, puis les victoires, la réputation et la richesse. Les chiffres viennent des gangs enregistrés par les joueurs.</p>`;
+        <p class="muted">★ : en tête de cette colonne. Classement selon le nombre de colonnes en tête, puis les victoires, la réputation et la richesse. Les chiffres viennent des gangs sauvegardés par les joueurs.</p>`;
 }
 
 function matches(c) {
@@ -100,7 +100,7 @@ function matches(c) {
 function territories(state) {
     const c = state.league;
     const edit = c.is_arbiter && c.status === 'open';
-    const name = id => { const t = territory(state, id); return t.name === t.fr ? t.name : `${t.name} (${t.fr})`; };
+    const name = id => bothNames(territory(state, id));
     return `<ul class="rows">
         <li class="split"><span><strong>Libres</strong><small>${c.territories.length ? '' : 'Aucun territoire à conquérir pour l\'instant.'}</small></span>
             <span class="actions">${c.territories.map(id => `<span class="tag">${esc(name(id))}</span>${edit ? button('remove-territory', '✕', { cls: 'btn-danger-outline', data: { territory: id, confirm: 1 }, title: `Retirer ${name(id)}` }) : ''}`).join('')}
@@ -122,7 +122,7 @@ const gangSelect = (c, name, label) => field(label, `<select name="${name}" requ
 
 function joinForm({ code, name, arbiter, gangs, available }) {
     if (!available.length) {
-        return '<p>Tous vos gangs enregistrés suivent déjà une campagne, ou vous n\'en avez pas encore. Fondez un gang, enregistrez-le, puis revenez avec le code.</p>';
+        return '<p>Tous vos gangs sauvegardés suivent déjà une campagne, ou vous n\'en avez pas encore. Fondez un gang, sauvegardez-le, puis revenez avec le code.</p>';
     }
     return `<form data-form="league-join" data-code="${esc(code)}">
         ${name ? `<p><strong>${esc(name)}</strong>, arbitrée par ${esc(arbiter)}. ${gangs.length ? `Gangs engagés : ${esc(gangs.join(', '))}.` : 'Vous serez le premier gang engagé.'}</p>` : ''}
@@ -136,14 +136,16 @@ function joinForm({ code, name, arbiter, gangs, available }) {
 function battleEntry(state, m) {
     const c = state.league;
     const gangOf = side => c.standings.find(s => s.id === m[`gang_${side}`]);
-    const stakes = (from, ids) => ids.map(id => territory(state, id)).filter(t => !t.fixed).map(t => option(`${from}:${t.id}`, `${t.name} (${t.fr})`)).join('');
+    const stakes = (from, ids) => ids.map(id => territory(state, id)).filter(t => !t.fixed).map(t => option(`${from}:${t.id}`, bothNames(t))).join('');
     const side = s => {
         const gang = gangOf(s);
-        const reward = state.rules.campaign.rewards[gang.phase === 'takeover' ? 'takeover' : 'occupation'];
+        const reward = state.rules.campaign.rewards?.[gang.phase === 'takeover' ? 'takeover' : 'occupation'];
         return `<fieldset class="report"><legend><strong>${esc(gang.name)}</strong></legend>
             ${field('Ennemis mis Hors de Combat', `<input type="number" name="ooa_${s}" min="0" max="99" value="0">`)}
-            ${field('Récompense en crédits', `<input type="number" name="credits_${s}" min="10" max="120" step="10" placeholder="Lancer pour moi">`, `Victoire ${reward.win}, défaite ou égalité ${reward.loss}`)}
-            ${check(`name="side_job_${s}" value="1"`, `Mission secondaire réussie (${reward.side_job} crédits)`)}</fieldset>`;
+            ${reward ? field('Récompense en crédits', `<input type="number" name="credits_${s}" min="10" max="120" step="10" placeholder="Lancer pour moi">`, `Victoire ${reward.win}, défaite ou égalité ${reward.loss}`)
+                + check(`name="side_job_${s}" value="1"`, `Mission secondaire réussie (${reward.side_job} crédits)`)
+            : field('Crédits gagnés', `<input type="number" name="credits_${s}" min="0" max="10000" value="0">`)
+                + field('Réputation (+ ou -)', `<input type="number" name="reputation_${s}" min="-20" max="20" value="0">`)}</fieldset>`;
     };
     return `<form data-form="league-battle" data-match="${m.id}">
         ${field('Résultat', `<select name="result" required>${option('', 'À choisir', true, true)}${option('a', `Victoire de ${m.name_a}`)}${option('b', `Victoire de ${m.name_b}`)}${option('draw', 'Égalité')}</select>`)}
@@ -249,7 +251,8 @@ export function createLeague({ state, call, render, login, leaveGang, setUrl }) 
                 const { notes } = await run('cancel_battle', { match: d.match }, 'Bataille annulée dans les deux gangs.');
                 if (notes.length) openModal('Bataille annulée', `<p>À corriger par les joueurs dans leur gang :</p><ul class="plain">${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`);
             },
-            'territory-form': () => openModal('Ajouter un territoire libre', `<form data-form="league-territory">${field('Territoire', `<select name="territory" required>${state.rules.territories.filter(t => !t.fixed).map(t => option(t.id, `${t.name} (${t.fr})`)).join('')}</select>`)}${submit('Ajouter')}</form>`),
+            'territory-form': () => openModal('Ajouter un territoire libre', `<form data-form="league-territory">${field('Territoire', `<select name="territory" required>${state.rules.territories.filter(t => !t.fixed).map(t => option(t.id, bothNames(t))).join('')}</select>`)}
+                <div class="form-grid">${field('Ou un territoire hors liste', '<input type="text" name="name" maxlength="80" placeholder="Nom du territoire">')}${field('Son revenu', '<input type="text" name="income" maxlength="40" placeholder="15 ou D6x10">')}</div>${submit('Ajouter')}</form>`),
             'remove-territory': d => run('remove_territory', { territory: d.territory }, 'Territoire retiré.'),
             'delete-match': d => run('delete_match', { match: d.match }, 'Rencontre supprimée.')
         },
@@ -283,7 +286,7 @@ export function createLeague({ state, call, render, login, leaveGang, setUrl }) 
                 showToast(rest ? `Rencontres tirées. ${rest} est au repos.` : 'Rencontres tirées.');
             },
             'league-battle': form => run('enter_battle', { match: form.dataset.match, ...Object.fromEntries(new FormData(form)) }, 'Bataille portée dans les deux gangs.'),
-            'league-territory': form => run('add_territory', { territory: form.elements.territory.value }, 'Territoire ajouté.'),
+            'league-territory': form => run('add_territory', Object.fromEntries(new FormData(form)), 'Territoire ajouté.'),
             'league-match': form => run('add_match', Object.fromEntries(new FormData(form)), 'Rencontre ajoutée.')
         }
     };

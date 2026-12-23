@@ -2292,7 +2292,7 @@ foreach (glob("{$public}/assets/js/*.js") ?: [] as $script) {
         }
     }
 }
-preg_match_all('/assets\/(?:js|css)\/[\w.]+\?v=([\d.]+)/', (string)file_get_contents("{$public}/index.php"), $pageVersions);
+preg_match_all('/assets\/(?:js|css)\/[\w.]+\?v=([\d.]+)/', (string)file_get_contents("{$public}/index.php") . file_get_contents(dirname(__DIR__) . '/src/NecromundaPage.php'), $pageVersions);
 assertTrue(
     count($versions) === 1 && $missing === [] && array_unique($pageVersions[1]) === [(string)array_key_first($versions)],
     'Scripts et styles : un seul numéro de version, aucun fichier manquant'

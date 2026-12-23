@@ -1,0 +1,460 @@
+{
+  "id": "delaque",
+  "name": "Maison Delaque",
+  "name_en": "Maison Delaque",
+  "group": "Maisons de clan",
+  "emblem": "👁️",
+  "accent": "#7d6aa8",
+  "composition": "gang_war",
+  "source": "Gangs of Legend, PDF officiel (2017)",
+  "description": "Espions et assassins qui frappent depuis l'ombre.",
+  "fighters": [
+    {
+      "id": "leader",
+      "name": "Chef",
+      "type": "Fighter",
+      "subtypes": [
+        "Leader"
+      ],
+      "cost": 105,
+      "xp": 0,
+      "stats": {
+        "M": "5\"",
+        "WS": "3+",
+        "BS": "3+",
+        "S": "3",
+        "T": "3",
+        "W": "2",
+        "I": "3+",
+        "A": "2",
+        "Ld": "6+",
+        "Cl": "6+",
+        "Wil": "5+",
+        "Int": "6+"
+      },
+      "buy": "list",
+      "lists": [
+        "delaque"
+      ],
+      "skills": [],
+      "included": "Armure flak"
+    },
+    {
+      "id": "champion",
+      "name": "Champion",
+      "type": "Fighter",
+      "subtypes": [
+        "Champion"
+      ],
+      "cost": 95,
+      "xp": 0,
+      "stats": {
+        "M": "5\"",
+        "WS": "3+",
+        "BS": "3+",
+        "S": "3",
+        "T": "3",
+        "W": "2",
+        "I": "4+",
+        "A": "2",
+        "Ld": "7+",
+        "Cl": "6+",
+        "Wil": "6+",
+        "Int": "6+"
+      },
+      "buy": "list",
+      "lists": [
+        "delaque"
+      ],
+      "skills": [],
+      "included": "Armure composite"
+    },
+    {
+      "id": "ganger",
+      "name": "Ganger",
+      "type": "Fighter",
+      "subtypes": [
+        "Ganger"
+      ],
+      "cost": 55,
+      "xp": 0,
+      "stats": {
+        "M": "5\"",
+        "WS": "4+",
+        "BS": "4+",
+        "S": "3",
+        "T": "3",
+        "W": "1",
+        "I": "4+",
+        "A": "1",
+        "Ld": "7+",
+        "Cl": "7+",
+        "Wil": "6+",
+        "Int": "7+"
+      },
+      "buy": "list",
+      "lists": [
+        "delaque"
+      ],
+      "skills": [],
+      "included": "Armure composite",
+      "weapon_cats": [
+        "Armes de base",
+        "Corps à corps",
+        "Pistolets",
+        "Armes spéciales",
+        "Grenades",
+        "Équipement"
+      ]
+    },
+    {
+      "id": "juve",
+      "name": "Kid",
+      "type": "Fighter",
+      "subtypes": [
+        "Prospect"
+      ],
+      "cost": 20,
+      "xp": 0,
+      "stats": {
+        "M": "6\"",
+        "WS": "5+",
+        "BS": "5+",
+        "S": "3",
+        "T": "3",
+        "W": "1",
+        "I": "3+",
+        "A": "1",
+        "Ld": "9+",
+        "Cl": "8+",
+        "Wil": "8+",
+        "Int": "8+"
+      },
+      "buy": "list",
+      "lists": [
+        "delaque"
+      ],
+      "skills": [],
+      "weapon_cats": [
+        "Pistolets",
+        "Corps à corps",
+        "Équipement"
+      ],
+      "max_weapon_cost": 20
+    }
+  ],
+  "equipment": [
+    {
+      "id": "fusil_auto",
+      "name": "Fusil automatique",
+      "cost": 15,
+      "tp": 0,
+      "cat": "Armes de base",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "fusil_laser",
+      "name": "Fusil laser",
+      "cost": 15,
+      "tp": 0,
+      "cat": "Armes de base",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "fusil_pompe",
+      "name": "Fusil à pompe (balle / chevrotine)",
+      "cost": 30,
+      "tp": 0,
+      "cat": "Armes de base",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "bolter",
+      "name": "Bolter",
+      "cost": 55,
+      "tp": 0,
+      "cat": "Armes de base",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "gourdin",
+      "name": "Gourdin, masse ou marteau",
+      "cost": 5,
+      "tp": 0,
+      "cat": "Corps à corps",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "couteau",
+      "name": "Couteau de combat",
+      "cost": 15,
+      "tp": 0,
+      "cat": "Corps à corps",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "fleau",
+      "name": "Fléau",
+      "cost": 20,
+      "tp": 0,
+      "cat": "Corps à corps",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "arme_2m",
+      "name": "Arme à deux mains",
+      "cost": 20,
+      "tp": 0,
+      "cat": "Corps à corps",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 2,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "epee",
+      "name": "Épée",
+      "cost": 25,
+      "tp": 0,
+      "cat": "Corps à corps",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "arme_energetique",
+      "name": "Arme énergétique",
+      "cost": 50,
+      "tp": 0,
+      "cat": "Corps à corps",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "stub",
+      "name": "Pistolet stub",
+      "cost": 5,
+      "tp": 0,
+      "cat": "Pistolets",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "pistolet_auto",
+      "name": "Pistolet automatique",
+      "cost": 10,
+      "tp": 0,
+      "cat": "Pistolets",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "pistolet_laser",
+      "name": "Pistolet laser",
+      "cost": 10,
+      "tp": 0,
+      "cat": "Pistolets",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "pistolet_bolter",
+      "name": "Pistolet bolter",
+      "cost": 25,
+      "tp": 0,
+      "cat": "Pistolets",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "lance_flammes_poing",
+      "name": "Lance-flammes de poing",
+      "cost": 50,
+      "tp": 0,
+      "cat": "Pistolets",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "pistolet_plasma",
+      "name": "Pistolet à plasma",
+      "cost": 50,
+      "tp": 0,
+      "cat": "Pistolets",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "lance_grenades",
+      "name": "Lance-grenades (frag / krak)",
+      "cost": 55,
+      "tp": 0,
+      "cat": "Armes spéciales",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "fusil_plasma",
+      "name": "Fusil à plasma",
+      "cost": 100,
+      "tp": 0,
+      "cat": "Armes spéciales",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "lance_flammes",
+      "name": "Lance-flammes",
+      "cost": 100,
+      "tp": 0,
+      "cat": "Armes spéciales",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "fuseur",
+      "name": "Fuseur",
+      "cost": 135,
+      "tp": 0,
+      "cat": "Armes spéciales",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 1,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "mitrailleuse",
+      "name": "Mitrailleuse lourde",
+      "cost": 130,
+      "tp": 0,
+      "cat": "Armes lourdes",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 2,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "frag",
+      "name": "Grenades frag",
+      "cost": 30,
+      "tp": 0,
+      "cat": "Grenades",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 0,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "krak",
+      "name": "Grenades krak",
+      "cost": 45,
+      "tp": 0,
+      "cat": "Grenades",
+      "kind": "weapon",
+      "list": "delaque",
+      "slots": 0,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "respirateur",
+      "name": "Respirateur",
+      "cost": 15,
+      "tp": 0,
+      "cat": "Équipement",
+      "kind": "wargear",
+      "list": "delaque",
+      "slots": 0,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "medikit",
+      "name": "Medikit",
+      "cost": 30,
+      "tp": 0,
+      "cat": "Équipement",
+      "kind": "wargear",
+      "list": "delaque",
+      "slots": 0,
+      "upgrades": [],
+      "profiles": []
+    },
+    {
+      "id": "lunettes",
+      "name": "Photo-lunettes",
+      "cost": 35,
+      "tp": 0,
+      "cat": "Équipement",
+      "kind": "wargear",
+      "list": "delaque",
+      "slots": 0,
+      "upgrades": [],
+      "profiles": []
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { escapeHtml as esc } from './unit_editor.js?v=9.7';
+import { escapeHtml as esc } from './unit_editor.js?v=9.8';
 
 // Rendu HTML de la page Necromunda. Aucune fonction ici ne modifie l'état.
 
@@ -8,14 +8,25 @@ export const STATUS = {
     critical: 'État critique',
     captured: 'Capturé'
 };
+/** État de la sauvegarde, affiché dans la barre de réglages. */
+export const SYNC = { saved: '✓ Sauvegardé', dirty: 'Non sauvegardé', saving: 'Sauvegarde…', conflict: 'Modifié ailleurs' };
 const RESULT = { win: 'Victoire', loss: 'Défaite', draw: 'Égalité' };
 const TABS = [['fighters', 'Combattants'], ['campaign', 'Campagne'], ['history', 'Historique'], ['settings', 'Réglages']];
 
 export const num = n => Number(n).toLocaleString('fr-FR');
+const count = (n, word) => `${num(n)} ${word}${n > 1 ? 's' : ''}`;
 export const phaseName = (state, phase) =>
     phase === 'creation' ? 'Création' : phase === 'ended' ? 'Campagne terminée' : state.rules.campaign.phases[phase].name;
 export const gangMeta = (state, id) => state.index.gangs.find(g => g.id === id) || { name: id, emblem: '', accent: '' };
-export const territory = (state, id) => state.rules.territories.find(t => t.id === id);
+/** Territoire de la liste, ou territoire libre dont l'identifiant porte le nom et le revenu. */
+export function territory(state, id) {
+    const [kind, name, income] = id.split('~');
+    return kind === 'libre' ? { id, name, fr: name, income } : state.rules.territories.find(t => t.id === id);
+}
+/** Nom d'origine suivi du nom français, sans répéter un nom déjà français. */
+export const bothNames = item => item.fr && item.fr !== item.name ? `${item.name} (${item.fr})` : item.name;
+export const statLabel = (state, key) => state.rules.stat_labels[key];
+const incomeText = income => income === '' ? 'revenu à saisir' : `${/^\d+$/.test(income) ? num(income) : income} crédits par cycle`;
 
 const skillSets = state => state.rules.skill_sets;
 export function setName(state, id) {
@@ -35,23 +46,7 @@ export const option = (value, label, selected = false, disabled = false) =>
 export const button = (act, label, { cls = 'btn-ghost', data = {}, disabled = false, title = '' } = {}) =>
     `<button type="button" class="btn ${cls}" data-act="${act}"${Object.entries(data).map(([k, v]) => ` data-${k}="${esc(String(v))}"`).join('')}${disabled ? ' disabled' : ''}${title ? ` title="${esc(title)}"` : ''}>${label}</button>`;
 
-// ------------------------------------------------------------------ Barre du haut et accueil
-
-export function topbar(state) {
-    const account = state.user
-        ? `<span class="necro-user">👤 ${esc(state.user.username)}</span>`
-        : button('login', '👤 Connexion', { cls: 'btn-account' });
-    if (!state.gang) return state.league ? `${button('home', '📂 Mes gangs')}${account}` : account;
-    const status = { saved: 'Enregistré', dirty: 'Non enregistré', saving: 'Enregistrement…', conflict: 'Modifié ailleurs' }[state.sync];
-    return `
-        <span class="sync sync-${state.sync}">${state.owner ? status : 'Lecture seule'}</span>
-        ${button('home', '📂 Mes gangs')}
-        ${button('print', '🖨️ Imprimer')}
-        ${state.owner
-            ? button('save', '💾 Enregistrer', { cls: 'btn-primary' })
-            : button('copy-gang', '⧉ Copier dans mes gangs', { cls: 'btn-primary' })}
-        ${account}`;
-}
+// ------------------------------------------------------------------ Accueil
 
 /** @param {string} campaigns section des campagnes partagées, déjà rendue */
 export function home(state, campaigns) {
@@ -59,12 +54,12 @@ export function home(state, campaigns) {
     const draft = state.draft
         ? `<section class="next-step">
                 <div><h2>Gang en cours : ${esc(state.draft.gang.name)}</h2>
-                <p>Ce gang n'est gardé que dans ce navigateur. Reprenez-le puis enregistrez-le sur votre compte.</p></div>
+                <p>Ce gang n'est gardé que dans ce navigateur. Reprenez-le puis sauvegardez-le sur votre compte.</p></div>
                 <div class="actions">${button('resume-draft', 'Reprendre', { cls: 'btn-gold' })}${button('drop-draft', 'Supprimer', { cls: 'btn-danger-outline', data: { confirm: 1 } })}</div>
            </section>` : '';
     const mine = state.gangs.length
         ? `<div class="gang-list">${state.gangs.map(g => savedGang(state, g)).join('')}</div>`
-        : `<p class="empty">${state.user ? 'Aucun gang enregistré. Choisissez une faction ci-dessous pour fonder le premier.' : 'Connectez-vous pour retrouver vos gangs enregistrés. Vous pouvez aussi créer un gang sans compte.'}</p>`;
+        : `<p class="empty">${state.user ? 'Aucun gang sauvegardé. Choisissez une faction ci-dessous pour fonder le premier.' : 'Connectez-vous pour retrouver vos gangs sauvegardés. Vous pouvez aussi créer un gang sans compte.'}</p>`;
     return `${draft}
         <section><h2>Mes gangs</h2>${mine}</section>
         ${campaigns}
@@ -73,7 +68,7 @@ export function home(state, campaigns) {
             ${groups.map(group => `<h3>${esc(group)}</h3><div class="picker">${state.index.gangs.filter(g => g.group === group).map(g => `
                 <button type="button" class="pick" data-act="new-gang" data-id="${g.id}" style="--accent:${esc(g.accent)}">
                     <span class="pick-emblem" aria-hidden="true">${g.emblem}</span>
-                    <span><strong>${esc(g.name)}</strong><small>${g.fighters} profils</small></span>
+                    <span><strong>${esc(g.name)}</strong><small>${g.fighters ? `${g.fighters} profils` : 'Profils saisis par vous'}</small></span>
                 </button>`).join('')}</div>`).join('')}
         </section>`;
 }
@@ -155,7 +150,7 @@ function nextStep(state) {
             : box('Composez votre gang', 'Recrutez un chef et ses combattants, puis équipez-les.' + bonus, button('recruit', '➕ Recruter', { cls: 'btn-gold' }));
     }
     if (gang.phase === 'ended') {
-        return box('Campagne terminée', 'Comparez les totaux de l\'onglet Campagne avec ceux des autres joueurs pour attribuer les Triomphes. Le gang peut ensuite repartir dans une nouvelle campagne avec son histoire.',
+        return box('Campagne terminée', 'Comparez les totaux de l\'onglet Campagne avec ceux des autres joueurs. Le gang peut ensuite repartir dans une nouvelle campagne avec son histoire.',
             button('next-campaign-form', '⏭️ Nouvelle campagne', { cls: 'btn-gold' }));
     }
     const legacy = gang.carry?.xp ? button('legacy-form', `⭐ Répartir ${gang.carry.xp} XP de Triomphe`, { cls: 'btn-accent' }) : '';
@@ -166,7 +161,7 @@ function nextStep(state) {
         if (gang.market.trading) funds.push(`${gang.market.tp} TP au Comptoir`);
         const discounts = gang.market.discounts.map(d => `${d.kind === 'ganger' ? 'Ganger' : d.recruit} : -${d.value} crédits`);
         return box('Après-cycle ouvert',
-            `Recrutez, achetez, redistribuez l'équipement. Disponible : ${esc([...funds, ...discounts].join(', '))}.${waiting.length ? ` ${waiting.length} avancée${waiting.length > 1 ? 's' : ''} à résoudre.` : ''}`,
+            `Recrutez, achetez, redistribuez l'équipement. Disponible : ${esc([...funds, ...discounts].join(', '))}.${waiting.length ? ` ${waiting.length} avancée${waiting.length > 1 ? 's' : ''} à résoudre.` : ''}${state.rules.manual ? ' Dépensez l\'XP avec le bouton « Avancée » de chaque fiche.' : ''}`,
             waiting.map(f => button('advance-form', `⭐ ${esc(f.name)}`, { cls: 'btn-accent', data: { uid: f.uid } })).join('')
             + button('close-cycle', `Clôturer le cycle ${gang.cycle}`, { cls: waiting.length ? 'btn-ghost' : 'btn-gold', data: waiting.length ? { confirm: 1 } : {} }));
     }
@@ -223,36 +218,35 @@ function fighterCard(state, f) {
     const { gang, rules } = state;
     const row = state.ev.fighters[f.uid];
     const type = state.items[`type/${f.uid}`];
-    const roles = f.subtypes.map(s => rules.subtypes[s] || s);
+    const roles = f.subtypes.map(s => rules.subtypes[s] || s).filter(r => r !== row.type_name);
     const spec = rules.specializations.find(s => s.id === f.specialization);
     const badges = [
-        f.status !== 'active' ? `<span class="tag tag-${f.status}">${STATUS[f.status]}${f.status === 'captured' ? `, rançon ${f.ransom}` : ''}</span>` : '',
+        f.status !== 'active' ? `<span class="tag tag-${f.status}">${STATUS[f.status]}${f.status === 'captured' && f.ransom ? `, rançon ${f.ransom}` : ''}</span>` : '',
         f.veteran ? '<span class="tag">Vétéran</span>' : '',
         row.pending ? `<span class="tag tag-pending">${row.pending.count > 1 ? `${row.pending.count} avancées` : 'Avancée'} à résoudre</span>` : ''
     ].join('');
     const extras = [
         ...(type.options || []).filter(o => f.options.includes(o.id)).map(o => o.label),
-        ...f.mutations.map(id => state.catalog?.mutations?.find(m => m.id === id)?.name || id.replaceAll('_', ' ')),
-        ...(type.included ? [].concat(type.included) : [])
+        ...f.mutations.map(id => state.catalog?.mutations?.find(m => m.id === id)?.name || id.replaceAll('_', ' '))
     ];
     const line = (label, value) => value ? `<p class="line"><b>${label}</b> ${value}</p>` : '';
     const campaign = gang.phase !== 'creation';
     return `<article class="card card-${f.status}">
         <header><div><h3>${esc(f.name)}</h3>
-            <p class="muted">${esc(row.type_name)} · ${esc(roles.join(', '))}${spec ? ` · ${esc(spec.fr)}` : ''}</p></div>
+            <p class="muted">${esc([row.type_name, roles.join(', ')].filter(Boolean).join(' · '))}${spec ? ` · ${esc(spec.fr)}` : ''}</p></div>
             <strong class="cost">${num(row.cost)}<small> créd.</small></strong></header>
         ${badges ? `<div class="tags">${badges}</div>` : ''}
         ${statTable(state, row.stats, f.mods)}
         ${profilesTable(ownProfiles(state, f, type))}
-        ${line('Équipement', esc(gearNames(state, f).join(', ')))}
+        ${line('Équipement', esc([...gearNames(state, f), ...[].concat(type.included || [])].join(', ')))}
         ${line('Options', esc(extras.join(', ')))}
-        ${line('Compétences', esc(row.skills.map(s => skillLabel(state, s)).join(', ')))}
+        ${line('Compétences', esc([...row.skills.map(s => skillLabel(state, s)), f.skills_text].filter(Boolean).join(', ')))}
         ${line('Séquelles', esc(f.injuries.map(i => i.fr).join(', ')))}
         ${f.glitches ? line('Défaillances', f.glitches) : ''}
         ${line('Notes', esc(f.notes).replaceAll('\n', '<br>'))}
-        <p class="xp"><b>${f.xp} XP</b> ${esc(row.title)}${row.next_xp ? ` · prochain palier ${row.next_xp}` : ''}${campaign ? ` · ${f.battles} bataille${f.battles > 1 ? 's' : ''}, ${f.kills} mis Hors de Combat` : ''}${f.subtypes.includes('Spyrer') ? ` · compteur ${f.kill_count}` : ''}</p>
+        <p class="xp"><b>${f.xp} XP</b> ${rules.manual ? 'à dépenser' : esc(row.title)}${row.next_xp ? ` · prochain palier ${row.next_xp}` : ''}${campaign ? ` · ${f.battles} bataille${f.battles > 1 ? 's' : ''}, ${f.kills} mis Hors de Combat` : ''}${f.subtypes.includes('Spyrer') ? ` · compteur ${f.kill_count}` : ''}</p>
         ${state.owner ? `<footer>
-            ${row.pending && (gang.market || gang.settings.free_edit) ? button('advance-form', '⭐ Avancée', { cls: 'btn-accent', data: { uid: f.uid } }) : ''}
+            ${(rules.manual ? campaign && gang.phase !== 'ended' && f.status !== 'captured' : row.pending) && (gang.market || gang.settings.free_edit) ? button('advance-form', '⭐ Avancée', { cls: 'btn-accent', data: { uid: f.uid } }) : ''}
             ${button('equip', '🔧 Équiper', { data: { uid: f.uid } })}
             ${button('edit', '✏️ Modifier', { data: { uid: f.uid } })}
             ${campaign || f.veteran || f.subtypes.includes('Leader') || f.subtypes.includes('Pet') ? '' : button('clone', '⧉ Copier', { data: { uid: f.uid } })}
@@ -263,7 +257,7 @@ function fighterCard(state, f) {
 
 export function statTable(state, stats, mods = {}) {
     const keys = Object.keys(state.rules.stats);
-    return `<table class="stats"><thead><tr>${keys.map(k => `<th scope="col"><abbr title="${esc(state.rules.stat_names[k])}">${k}</abbr></th>`).join('')}</tr></thead>
+    return `<table class="stats"><thead><tr>${keys.map(k => `<th scope="col"><abbr title="${esc(state.rules.stat_names[k])}">${statLabel(state, k)}</abbr></th>`).join('')}</tr></thead>
         <tbody><tr>${keys.map(k => `<td${mods[k] ? ` class="${mods[k] > 0 ? 'up' : 'down'}"` : ''}>${esc(stats[k])}</td>`).join('')}</tr></tbody></table>`;
 }
 
@@ -305,21 +299,21 @@ const itemsTable = (state, items) => `<ul class="plain">${items.map(o => {
 
 function campaign(state) {
     const { gang, ev, rules } = state;
-    if (gang.phase === 'creation') return `<p class="empty">La campagne démarre une fois la liste validée. Territoires, tactiques et totaux apparaîtront ici.</p>${chapters(state)}`;
+    if (gang.phase === 'creation') return `<p class="empty">La campagne démarre une fois la liste validée. Territoires et totaux apparaîtront ici.</p>${chapters(state)}`;
     const totals = { dominator: gang.territories.length, slaughterer: gang.totals.ooa, creditor: num(ev.wealth), warmonger: gang.totals.battles, powerbroker: ev.reputation };
     return `<div class="columns">
-        <section><h3>Territoires</h3><ul class="rows">${gang.territories.map(t => {
+        <section><h3>Territoires</h3>${gang.territories.length ? `<ul class="rows">${gang.territories.map(t => {
             const info = territory(state, t.id);
-            const notes = [`${info.income} crédits par cycle`, info.reputation ? `+${info.reputation} réputation` : '', info.alt ? `ou : ${info.alt}` : '', info.special || ''].filter(Boolean);
-            return `<li><strong>${esc(info.name)}</strong> <span class="muted">${esc(info.fr)}</span><small>${esc(notes.join(' · '))}</small></li>`;
-        }).join('')}</ul></section>
-        <section><h3>Tactiques</h3>${gang.tactics.length ? `<ul class="rows">${gang.tactics.map(t => `<li class="split"><strong>${esc(t)}</strong>${state.owner ? button('use-tactic', 'Utilisée', { data: { name: t } }) : ''}</li>`).join('')}</ul>` : '<p class="empty">Aucune tactique. Un Chef ou un Champion peut en préparer une pendant l\'après-cycle.</p>'}</section>
-        <section><h3>Course aux Triomphes</h3><ul class="rows">${rules.triumphs.map(t => `<li class="split"><span><strong>${esc(t.name)}</strong><small>${esc(t.fr)}</small></span><b>${totals[t.id]}</b></li>`).join('')}</ul>
-            <p class="muted">${gang.totals.wins} victoires, ${gang.totals.losses} défaites, ${gang.totals.draws} égalités.</p></section>
+            const notes = [incomeText(info.income), info.reputation ? `+${info.reputation} réputation` : '', info.alt ? `ou : ${info.alt}` : '', info.special || ''].filter(Boolean);
+            return `<li><strong>${esc(info.name)}</strong>${info.fr === info.name ? '' : ` <span class="muted">${esc(info.fr)}</span>`}<small>${esc(notes.join(' · '))}</small></li>`;
+        }).join('')}</ul>` : '<p class="empty">Aucun territoire. Ajoutez-en un avec l\'ajustement manuel, ou gagnez-le en bataille.</p>'}</section>
+        ${rules.tactics.length || gang.tactics.length ? `<section><h3>Tactiques</h3>${gang.tactics.length ? `<ul class="rows">${gang.tactics.map(t => `<li class="split"><strong>${esc(t)}</strong>${state.owner ? button('use-tactic', 'Utilisée', { data: { name: t } }) : ''}</li>`).join('')}</ul>` : '<p class="empty">Aucune tactique. Un Chef ou un Champion peut en préparer une pendant l\'après-cycle.</p>'}</section>` : ''}
+        <section><h3>${rules.manual ? 'Totaux' : 'Course aux Triomphes'}</h3><ul class="rows">${rules.triumphs.map(t => `<li class="split"><span><strong>${esc(t.name)}</strong>${t.fr === t.name ? '' : `<small>${esc(t.fr)}</small>`}</span><b>${totals[t.id]}</b></li>`).join('')}</ul>
+            <p class="muted">${count(gang.totals.wins, 'victoire')}, ${count(gang.totals.losses, 'défaite')}, ${count(gang.totals.draws, 'égalité')}.</p></section>
         <section><h3>Mémorial</h3>${gang.memorial.length ? `<ul class="rows">${gang.memorial.map(m => `<li><strong>${esc(m.name)}</strong> <span class="muted">${esc(m.type)}</span><small>${m.campaign ? `${esc(m.campaign)}, cycle` : 'Cycle'} ${m.cycle} · ${esc(m.cause)} · ${m.xp} XP, ${m.kills} mis Hors de Combat</small></li>`).join('')}</ul>` : '<p class="empty">Personne n\'est tombé. Pour l\'instant.</p>'}</section>
     </div>
     ${chapters(state)}
-    ${state.owner ? `<div class="toolbar">${button('adjust-form', '🛠️ Ajustement manuel')}</div>` : ''}`;
+    ${state.owner ? `<div class="toolbar">${button('adjust-form', '🛠️ Ajustement manuel')}${gang.phase === 'ended' ? '' : button('end-campaign', '🏁 Terminer la campagne', { data: { confirm: 1 } })}</div>` : ''}`;
 }
 
 /** Bilan des campagnes déjà terminées par ce gang, la plus récente d'abord. */
@@ -336,9 +330,11 @@ function history(state) {
     const { log } = state.gang;
     if (!log.length) return '<p class="empty">Chaque bataille et chaque après-cycle sera consigné ici.</p>';
     return `<ol class="timeline">${log.map((entry, i) => {
-        const delta = i ? entry.rating - log[i - 1].rating : 0;
+        // Les notes reprises de l'ancienne page 2017 n'ont pas gardé la valeur du gang
+        const known = entry.type !== 'note';
+        const delta = known && i && log[i - 1].type !== 'note' ? entry.rating - log[i - 1].rating : 0;
         return `<li><div class="split"><strong>${esc(entry.title)}</strong>${entry.result ? `<span class="tag tag-${entry.result}">${RESULT[entry.result]}</span>` : ''}</div>
-            <small>Cycle ${entry.cycle} · ${new Date(entry.at).toLocaleDateString('fr-FR')} · valeur ${num(entry.rating)}${delta ? ` (${delta > 0 ? '+' : ''}${num(delta)})` : ''} · richesse ${num(entry.wealth)} · réputation ${entry.reputation}</small>
+            <small>Cycle ${entry.cycle} · ${new Date(entry.at).toLocaleDateString('fr-FR')}${known ? ` · valeur ${num(entry.rating)}${delta ? ` (${delta > 0 ? '+' : ''}${num(delta)})` : ''} · richesse ${num(entry.wealth)} · réputation ${entry.reputation}` : ''}</small>
             ${entry.lines.length ? `<details><summary>Détail</summary><ul class="plain">${entry.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}</li>`;
     }).reverse().join('')}</ol>`;
 }
@@ -347,6 +343,14 @@ function history(state) {
 
 export const field = (label, control, hint = '') => `<label class="field"><span>${label}</span>${control}${hint ? `<small>${hint}</small>` : ''}</label>`;
 export const check = (attrs, label, checked = false) => `<label class="check"><input type="checkbox" ${attrs}${checked ? ' checked' : ''}> <span>${label}</span></label>`;
+
+/** Durée de la campagne. @param {string} attr attribut qui porte le nom du réglage */
+export function cycleFields({ gang, rules }, attr) {
+    const input = key => `<input type="number" min="1" max="20" ${attr}="${key}" value="${gang.settings[key]}">`;
+    return rules.campaign.phases.takeover
+        ? field('Cycles d\'Occupation', input('occupation_cycles')) + field('Cycles de Conquête', input('takeover_cycles'))
+        : field('Nombre de cycles', input('occupation_cycles'));
+}
 
 function settings(state) {
     const { gang, rules } = state;
@@ -359,6 +363,7 @@ function settings(state) {
         ${field('Nom du gang', `<input type="text" maxlength="140" data-change="gang-field" data-key="name" value="${esc(gang.name)}">`)}
         ${field('Nom de la campagne', `<input type="text" maxlength="120" data-change="setting" data-key="campaign_name" value="${esc(s.campaign_name)}">`)}
         ${creation ? field('Budget de départ (crédits)', `<input type="number" min="100" max="10000" step="50" data-change="setting" data-key="budget" value="${s.budget}">`) : ''}
+        ${['creation', 'ended'].includes(gang.phase) ? '' : cycleFields(state, 'data-change="setting" data-key')}
         ${creation && gang.gang_id === 'house_cawdor' ? select('path', [['pious', 'Pieux (Pious)'], ['fanatic', 'Fanatique (Fanatic)']], 'Voie du gang') : ''}
         ${creation && gang.gang_id === 'outcast' ? select('affiliation', [['clanless', 'Sans clan'], ['clan_house', 'Maison de clan'], ['mutant', 'Mutants'], ['aranthian', 'Aranthian']], 'Affiliation') : ''}
         ${creation && gang.gang_id === 'outcast' && s.affiliation === 'clan_house' ? select('clan_house', houses, 'Maison affiliée') : ''}
@@ -368,5 +373,5 @@ function settings(state) {
     ${check('data-change="setting" data-key="free_edit"', 'Mode libre : achats, avancées et combats à tout moment (arbitre ou campagne maison)', s.free_edit)}
     ${check('data-change="public"', 'Gang public : toute personne ayant le lien peut le consulter', gang.is_public)}
     ${gang.is_public && gang.id ? `<div class="toolbar">${button('share', '🔗 Copier le lien')}</div>` : ''}
-    ${gang.is_public && !gang.id ? '<p class="muted">Enregistrez le gang pour obtenir son lien.</p>' : ''}`;
+    ${gang.is_public && !gang.id ? '<p class="muted">Sauvegardez le gang pour obtenir son lien.</p>' : ''}`;
 }

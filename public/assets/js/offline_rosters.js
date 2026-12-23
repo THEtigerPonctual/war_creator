@@ -1,4 +1,4 @@
-import { forget, keepCatalog, kept, keptKeys, recall, remember } from './offline.js?v=9.7';
+import { forget, keepCatalog, kept, keptKeys, recall, remember } from './offline.js?v=9.8';
 
 // Listes consultables sans réseau : chacune est gardée avec son évaluation, que seul le serveur sait calculer.
 

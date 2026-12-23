@@ -37,6 +37,9 @@ class NecromundaGang
     public function normalize(array $in, bool $withCheckpoint = true): array
     {
         $rules = $this->repo->rules();
+        if (isset($in['house_id']) && $this->repo->edition() === '2017') {
+            $in = Necromunda2017Import::gang($in, $this->repo);
+        }
         $catalog = $this->repo->gang((string)($in['gang_id'] ?? ''));
         $phases = ['creation', 'occupation', 'downtime', 'takeover', 'ended'];
         $settings = is_array($in['settings'] ?? null) ? $in['settings'] : [];
@@ -52,7 +55,7 @@ class NecromundaGang
             'phase' => in_array($in['phase'] ?? '', $phases, true) ? $in['phase'] : 'creation',
             'cycle' => self::int($in['cycle'] ?? 1, 1, 99),
             'credits' => self::int($in['credits'] ?? 0, 0, 1000000),
-            'reputation' => self::int($in['reputation'] ?? $rules['creation']['reputation'], 1, 999),
+            'reputation' => self::int($in['reputation'] ?? $rules['creation']['reputation'], $this->minReputation(), 999),
             'settings' => $this->normalizeSettings($settings, $catalog, $rules),
             'fighters' => [],
             'stash' => $this->normalizeItems($in['stash'] ?? []),
@@ -124,6 +127,11 @@ class NecromundaGang
         return $gang;
     }
 
+    public function minReputation(): int
+    {
+        return $this->repo->rules()['creation']['min_reputation'] ?? 1;
+    }
+
     /** Campagnes passées, bonus de Triomphe en cours et, pendant la refondation, vétérans à reprendre. */
     private function normalizePast(array &$gang, array $in, array $catalog, array $rules): void
     {
@@ -171,7 +179,7 @@ class NecromundaGang
             'budget' => self::int($in['budget'] ?? $rules['creation']['budget'], 100, 10000),
             'campaign_name' => self::text($in['campaign_name'] ?? '', 120),
             'free_edit' => !empty($in['free_edit']),
-            'occupation_cycles' => self::int($in['occupation_cycles'] ?? 3, 1, 20),
+            'occupation_cycles' => self::int($in['occupation_cycles'] ?? ($this->repo->manual() ? 7 : 3), 1, 20),
             'takeover_cycles' => self::int($in['takeover_cycles'] ?? 3, 1, 20),
             'path' => $pick('path', ['pious', 'fanatic']),
             'affiliation' => $pick('affiliation', ['clanless', 'clan_house', 'mutant', 'aranthian']),
@@ -235,6 +243,7 @@ class NecromundaGang
             'specialization' => in_array('Specialist', $subtypes, true) && in_array($in['specialization'] ?? null, $specs, true) ? $in['specialization'] : null,
             'start_skill' => in_array($in['start_skill'] ?? null, $allSkills, true) ? $in['start_skill'] : null,
             'skills' => array_values(array_unique(array_intersect(self::list($in['skills'] ?? [], false), $allSkills))),
+            'skills_text' => self::text($in['skills_text'] ?? '', 400),
             'options' => array_values(array_unique(array_intersect(self::list($in['options'] ?? [], false), $optionIds))),
             'mutations' => array_values(array_unique(array_intersect(self::list($in['mutations'] ?? [], false), $mutationIds))),
             'equipment' => $this->normalizeItems($in['equipment'] ?? []),
@@ -261,6 +270,10 @@ class NecromundaGang
         $allowed = ['Leader', 'Champion', 'Ganger', 'Prospect', 'Brute', 'Hanger-on', 'Pet', 'Beast', 'Wyrd', 'Loner', 'Support'];
         $stats = [];
         foreach ($rules['stats'] as $key => [$min, $max, $mode]) {
+            if ($this->repo->manual() && ($in['stats'][$key] ?? '') === '-') {
+                $stats[$key] = '-';
+                continue;
+            }
             $value = self::int(preg_replace('/\D/', '', (string)($in['stats'][$key] ?? '')) ?: 4, $mode === 'target' ? 2 : 0, 12);
             $stats[$key] = $value . ($key === 'M' ? '"' : ($mode === 'target' ? '+' : ''));
         }
@@ -272,6 +285,7 @@ class NecromundaGang
             'cost' => self::int($in['cost'] ?? 0, 0, 2000),
             'xp' => self::int($in['xp'] ?? 1, 0, 500),
             'stats' => $stats,
+            'included' => self::text($in['included'] ?? '', 120),
             'skills' => [],
             'buy' => 'list',
             'lists' => [],
@@ -477,7 +491,7 @@ class NecromundaGang
                 $skills[] = $spec['skill'];
             }
         }
-        if (self::is($fighter, 'Leader', 'Champion')) {
+        if (self::is($fighter, 'Leader', 'Champion') && $this->repo->rules()['skill_sets'] !== []) {
             $skills[] = 'Inspiring';
         }
         return array_values(array_unique($skills));
@@ -585,8 +599,12 @@ class NecromundaGang
             if ($melee && $profiles !== [] && array_filter($profiles, static fn(array $p): bool => $p['sr'] === 'E' || in_array('Melee', $p['t'], true)) === []) {
                 return 'Armes de corps à corps uniquement.';
             }
-            if (isset($type['weapon_cats']) && $item['list'] !== 'trading_post' && !in_array($item['cat'], $type['weapon_cats'], true)) {
+            $fromList = $item['list'] !== 'trading_post' && ($item['list'] !== NecromundaRepository::FREE_LIST || $this->repo->manual());
+            if (isset($type['weapon_cats']) && $fromList && !in_array($item['cat'], $type['weapon_cats'], true)) {
                 return 'Catégorie d\'arme non autorisée.';
+            }
+            if ($item['cost'] > ($type['max_weapon_cost'] ?? PHP_INT_MAX)) {
+                return "Armes de {$type['max_weapon_cost']} crédits au maximum.";
             }
         }
         return null;
@@ -724,6 +742,7 @@ class NecromundaGang
     public function actionsFor(array $gang, array $fighter): array
     {
         $actions = match (true) {
+            $this->repo->manual() => ['other'],
             self::is($fighter, 'Spyrer') => ['evolution', 'maintenance', 'terrorise', 'train'],
             self::is($fighter, 'Leader', 'Champion') => ['trading', 'medical', 'bionics', 'tactics', 'work', 'train', 'other'],
             self::is($fighter, 'Ganger', 'Prospect') => ['work', 'train', 'other'],
@@ -767,7 +786,9 @@ class NecromundaGang
             if ($tier === []) {
                 continue;
             }
-            $score = fn(array $f): array => [(int)$this->stat($gang, $f, 'Ld'), $f['xp']];
+            // Un Commandement donné comme un seuil (« 4+ ») est meilleur quand il est bas.
+            $sign = $this->repo->rules()['stats']['Ld'][2] === 'target' ? -1 : 1;
+            $score = fn(array $f): array => [$sign * (int)$this->stat($gang, $f, 'Ld'), $f['xp']];
             $best = max(array_map($score, $tier));
             return array_values(array_map(
                 static fn(array $f): string => $f['uid'],
@@ -860,6 +881,9 @@ class NecromundaGang
                 $errors[] = "Trop de Champions, Brutes et Suiveurs : {$elite} pour {$others} autres combattants (il en faut au moins autant).";
             }
         }
+        if ($catalog['composition'] === 'gang_war') {
+            $this->checkGangWar($gang, $counted, $errors);
+        }
         if ($gang['gang_id'] === 'outcast') {
             $champions = count(array_filter($counted, static fn(array $f): bool => $f['type_id'] === 'outcast_champion' && !self::is($f, 'Leader')));
             $scum = count(array_filter($counted, static fn(array $f): bool => $f['type_id'] === 'outcast_hive_scum'));
@@ -892,8 +916,45 @@ class NecromundaGang
             'leader_candidates' => $candidates,
             'veterans' => $this->veteranRows($gang),
             'fighters' => $rows,
-            'total_cycles' => $gang['settings']['occupation_cycles'] + 1 + $gang['settings']['takeover_cycles'],
+            'total_cycles' => $this->totalCycles($gang),
         ];
+    }
+
+    /** Une édition sans Trêve ni Conquête joue tous ses cycles dans une seule phase. */
+    public function totalCycles(array $gang): int
+    {
+        $single = !isset($this->repo->rules()['campaign']['phases']['takeover']);
+        return $gang['settings']['occupation_cycles'] + ($single ? 0 : 1 + $gang['settings']['takeover_cycles']);
+    }
+
+    /** Composition de Gang War (2017). */
+    private function checkGangWar(array $gang, array $counted, array &$errors): void
+    {
+        $count = static fn(string ...$s): int => count(array_filter($counted, static fn(array $f): bool => self::is($f, ...$s)));
+        $max = 2 + intdiv($gang['reputation'], 10);
+        if ($count('Champion') > $max) {
+            $errors[] = "Trop de Champions : {$count('Champion')} pour un maximum de {$max}.";
+        }
+        $others = $count('Leader', 'Champion', 'Prospect');
+        if ($count('Ganger') < $others) {
+            $errors[] = "Il faut au moins autant de Gangers ({$count('Ganger')}) que de Chefs, Champions et Kids réunis ({$others}).";
+        }
+        if ($gang['phase'] !== 'creation') {
+            return;
+        }
+        $special = 0;
+        foreach ($counted as $fighter) {
+            $items = array_map(fn(array $i): array => $this->repo->item($i['id'], $i['list']), $fighter['equipment']);
+            $special += self::is($fighter, 'Ganger') && in_array('Armes spéciales', array_column($items, 'cat'), true) ? 1 : 0;
+            foreach ($items as $item) {
+                if (($why = $this->equipProblem($gang, $fighter, $item)) !== null) {
+                    $errors[] = "{$fighter['name']}, {$item['name']} : {$why}";
+                }
+            }
+        }
+        if ($special > 1) {
+            $errors[] = 'À la fondation, un seul Ganger peut porter une arme spéciale.';
+        }
     }
 
     private function evaluateFighter(array $gang, array $fighter, array &$errors, array &$warnings): array

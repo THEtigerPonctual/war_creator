@@ -1,7 +1,7 @@
-import { escapeHtml as esc } from './unit_editor.js?v=9.7';
-import { openModal, closeModal, showToast } from './modals.js?v=9.7';
-import { chooseColors, colorChoice, FOLLOW, ORIGINAL } from './theme.js?v=9.7';
-import { askToPersist, keptKeys } from './offline.js?v=9.7';
+import { escapeHtml as esc } from './unit_editor.js?v=9.8';
+import { openModal, closeModal, showToast } from './modals.js?v=9.8';
+import { chooseColors, colorChoice, FOLLOW, ORIGINAL } from './theme.js?v=9.8';
+import { askToPersist, keptKeys } from './offline.js?v=9.8';
 
 // Fenêtre « Couleurs et application » : couleurs du site, installation, et ce qui reste disponible sans réseau.
 
@@ -39,10 +39,14 @@ function installHtml() {
 }
 
 /**
- * @param {object} state état de la page
+ * @param {object} ctx
+ * @param {[string, object[]][]} ctx.groups armées ou gangs dont on peut prendre la couleur, par jeu
+ * @param {object|null} ctx.user joueur connecté
  */
-export async function openAppSettings(state) {
-    const { choice } = colorChoice();
+export async function openAppSettings({ groups, user }) {
+    const { choice, accent } = colorChoice();
+    const all = groups.flatMap(([, armies]) => armies);
+    const elsewhere = ![FOLLOW, ORIGINAL].includes(choice) && !all.some(a => a.id === choice);
     const group = (label, armies) => `<optgroup label="${label}">${armies.map(a =>
         `<option value="${esc(a.id)}"${a.id === choice ? ' selected' : ''}>${esc(`${a.emblem} ${a.name}`)}</option>`).join('')}</optgroup>`;
 
@@ -50,23 +54,23 @@ export async function openAppSettings(state) {
         <section>
             <h4><label for="colorSelect">Couleurs du site</label></h4>
             <p><select id="colorSelect">
-                <option value="${FOLLOW}"${choice === FOLLOW ? ' selected' : ''}>Celles de l'armée ouverte</option>
+                <option value="${FOLLOW}"${choice === FOLLOW ? ' selected' : ''}>Celles de l'armée ou du gang ouvert</option>
                 <option value="${ORIGINAL}"${choice === ORIGINAL ? ' selected' : ''}>Couleurs d'origine</option>
-                ${group('Toujours celles de (Battle)', state.armiesBySystem.wfb)}
-                ${group('Toujours celles de (40K)', state.armiesBySystem.w40k)}
+                ${elsewhere ? `<option value="${esc(choice)}" selected>Choix fait sur la page d'un autre jeu</option>` : ''}
+                ${groups.map(([game, armies]) => group(`Toujours celles de (${esc(game)})`, armies)).join('')}
             </select></p>
-            <p class="app-note">Le choix vaut pour cet appareil, pages Necromunda comprises.</p>
+            <p class="app-note">Le choix vaut pour cet appareil, sur toutes les pages du site.</p>
         </section>
         <section><h4>Installer l'application</h4><div id="installBox">${installHtml()}</div></section>
         <section><h4>Sans réseau</h4>
-            <p>Restent disponibles : la liste ouverte, le mode partie, la feuille de score, le tirage de mission et les armées déjà consultées. <span id="offlineCount"></span></p>
-            <p class="app-note">Modifier une liste, sauvegarder et noter une partie demandent le réseau.</p>
+            <p>Restent disponibles : la liste ouverte, le mode partie, la feuille de score, le tirage de mission et les armées et gangs déjà consultés. <span id="offlineCount"></span></p>
+            <p class="app-note">Modifier une liste ou un gang, sauvegarder et noter une partie demandent le réseau.</p>
         </section>
     </div>`);
 
     document.getElementById('colorSelect').addEventListener('change', event => {
-        const army = state.armiesIndex.find(a => a.id === event.target.value);
-        chooseColors(event.target.value, army?.accent);
+        const { value } = event.target;
+        chooseColors(value, value === choice ? accent : all.find(a => a.id === value)?.accent);
     });
     document.getElementById('installBox').addEventListener('click', async event => {
         if (!event.target.closest('[data-install]') || !installPrompt) return;
@@ -82,10 +86,12 @@ export async function openAppSettings(state) {
         }
     });
 
-    const count = (await keptKeys('liste:')).length;
+    const lists = (await keptKeys('liste:')).length;
+    const gangs = (await keptKeys('gang:')).length + (await keptKeys('gang2017:')).length;
+    const kept = [lists ? `${lists} liste${lists > 1 ? 's' : ''}` : '', gangs ? `${gangs} gang${gangs > 1 ? 's' : ''}` : ''].filter(Boolean);
     const target = document.getElementById('offlineCount');
     if (target) {
-        target.textContent = !state.user ? 'Connectez-vous pour garder aussi vos listes sauvegardées.'
-            : count ? `${count} de vos listes sauvegardées ${count > 1 ? 'sont gardées' : 'est gardée'} sur cet appareil.` : '';
+        target.textContent = !user ? 'Connectez-vous pour garder aussi vos listes et vos gangs sauvegardés.'
+            : kept.length ? `Sauvegardes gardées sur cet appareil : ${kept.join(' et ')}.` : '';
     }
 }

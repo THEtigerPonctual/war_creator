@@ -48,8 +48,8 @@ class SiteAdmin
             'Listes Battle' => $count("rosters WHERE game_system = 'wfb'"),
             'Listes 40K' => $count("rosters WHERE game_system = 'w40k'"),
             'Listes modifiées, 30 jours' => $count('rosters WHERE updated_at >= ?', [$month]),
-            'Gangs Necromunda' => $count('necro_gangs') + $count('necro17_gangs'),
-            'Campagnes' => $count('necro_campaigns') + $count('necro17_campaigns'),
+            'Gangs Necromunda' => $count('necro_gangs'),
+            'Campagnes' => $count('necro_campaigns'),
             'Parties au journal' => $count('game_logs'),
         ];
     }

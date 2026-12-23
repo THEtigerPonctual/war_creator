@@ -44,7 +44,7 @@ echo LegalInfo::pageStart('Toutes les armées', Seo::head(
 <?php endforeach; ?>
 <section>
     <h2>Necromunda : gangs</h2>
-    <p>Recrutez votre gang, suivez ses blessures, son expérience et sa campagne dans <a href="necromunda.php">l'outil Necromunda</a>. L'<a href="necromunda2017.php">édition 2017</a> a sa propre page.</p>
+    <p>Recrutez votre gang, suivez ses blessures, son expérience et sa campagne dans <a href="necromunda.php">l'outil Necromunda</a>. L'<a href="necromunda2017.php">édition 2017</a> y a les mêmes fonctions.</p>
     <ul class="army-links">
         <?php foreach ($gangs as $g): ?>
         <li><?= $h($g['name']) ?></li>

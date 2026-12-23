@@ -1,0 +1,103 @@
+{
+    "necro17_campaigns": [
+        {
+            "id": "camp_c317bc01c014f84d88a76c80",
+            "owner_id": 1,
+            "name": "Guerre du Dôme 7",
+            "join_code": "548C6158CA",
+            "cycle": 3,
+            "status": "active",
+            "territories_json": "[{\"id\":\"t0de6319\",\"name\":\"Mine\",\"income\":\"D6x10\",\"holder\":\"gang_428958c22ae4c634ebf43903\"},{\"id\":\"t13729cc\",\"name\":\"Puits de Krag\",\"income\":\"25\",\"holder\":\"\"}]",
+            "notes": "Samedi",
+            "created_at": "2026-12-23 21:10:00",
+            "updated_at": "2026-12-23 21:10:00"
+        },
+        {
+            "id": "camp_e1607519577f037859423be7",
+            "owner_id": 2,
+            "name": "Vieille ruche",
+            "join_code": "C5A8440CD7",
+            "cycle": 1,
+            "status": "finished",
+            "territories_json": "[]",
+            "notes": "",
+            "created_at": "2026-12-23 21:10:00",
+            "updated_at": "2026-12-23 21:10:00"
+        }
+    ],
+    "necro17_gangs": [
+        {
+            "id": "gang_eb3630124ab673b865c69810",
+            "user_id": 1,
+            "campaign_id": null,
+            "name": "Brouillon",
+            "house_id": "goliath",
+            "founded": 0,
+            "credits": 330,
+            "reputation": 1,
+            "rating": 670,
+            "fighter_count": 6,
+            "version": 1,
+            "data_json": "{\"budget\":1000,\"notes\":\"Plan secret\",\"fighters\":[{\"uid\":\"l\",\"type\":\"leader\",\"category\":\"leader\",\"name\":\"Krag\",\"cost\":145,\"stats\":{\"M\":\"4\",\"WS\":\"3+\",\"BS\":\"3+\",\"S\":\"4\",\"T\":\"4\",\"W\":\"2\",\"I\":\"3+\",\"A\":\"3\",\"Ld\":\"5+\",\"Cl\":\"4+\",\"Wil\":\"8+\",\"Int\":\"7+\"},\"armour\":\"Plaques de fournaise\",\"equipment\":[{\"id\":\"krumper\",\"name\":\"Canon à rivets « Krumper »\",\"category\":\"heavy\",\"cost\":70,\"unwieldy\":true}],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"active\"},{\"uid\":\"c\",\"type\":\"champion\",\"category\":\"champion\",\"name\":\"Borg\",\"cost\":110,\"stats\":{\"M\":\"4\",\"WS\":\"3+\",\"BS\":\"4+\",\"S\":\"4\",\"T\":\"4\",\"W\":\"2\",\"I\":\"4+\",\"A\":\"2\",\"Ld\":\"6+\",\"Cl\":\"5+\",\"Wil\":\"8+\",\"Int\":\"8+\"},\"armour\":\"Plaques de fournaise\",\"equipment\":[{\"id\":\"fusil_pompe_combat\",\"name\":\"Fusil à pompe de combat\",\"category\":\"basic\",\"cost\":60,\"unwieldy\":false}],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"active\"},{\"uid\":\"g1\",\"type\":\"ganger\",\"category\":\"ganger\",\"name\":\"Ganger\",\"cost\":60,\"stats\":{\"M\":\"4\",\"WS\":\"4+\",\"BS\":\"4+\",\"S\":\"4\",\"T\":\"4\",\"W\":\"1\",\"I\":\"4+\",\"A\":\"1\",\"Ld\":\"8+\",\"Cl\":\"5+\",\"Wil\":\"9+\",\"Int\":\"8+\"},\"armour\":\"Plaques de fournaise\",\"equipment\":[{\"id\":\"lance_grenades\",\"name\":\"Lance-grenades (frag / krak)\",\"category\":\"special\",\"cost\":55,\"unwieldy\":false}],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"active\"},{\"uid\":\"g2\",\"type\":\"ganger\",\"category\":\"ganger\",\"name\":\"Ganger\",\"cost\":60,\"stats\":{\"M\":\"4\",\"WS\":\"4+\",\"BS\":\"4+\",\"S\":\"4\",\"T\":\"4\",\"W\":\"1\",\"I\":\"4+\",\"A\":\"1\",\"Ld\":\"8+\",\"Cl\":\"5+\",\"Wil\":\"9+\",\"Int\":\"8+\"},\"armour\":\"Plaques de fournaise\",\"equipment\":[{\"id\":\"stub_cannon\",\"name\":\"Canon stub\",\"category\":\"basic\",\"cost\":20,\"unwieldy\":false}],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"active\"},{\"uid\":\"g3\",\"type\":\"ganger\",\"category\":\"ganger\",\"name\":\"Ganger\",\"cost\":60,\"stats\":{\"M\":\"4\",\"WS\":\"4+\",\"BS\":\"4+\",\"S\":\"4\",\"T\":\"4\",\"W\":\"1\",\"I\":\"4+\",\"A\":\"1\",\"Ld\":\"8+\",\"Cl\":\"5+\",\"Wil\":\"9+\",\"Int\":\"8+\"},\"armour\":\"Plaques de fournaise\",\"equipment\":[],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"active\"},{\"uid\":\"j\",\"type\":\"juve\",\"category\":\"juve\",\"name\":\"Kid\",\"cost\":25,\"stats\":{\"M\":\"5\",\"WS\":\"4+\",\"BS\":\"5+\",\"S\":\"3\",\"T\":\"3\",\"W\":\"1\",\"I\":\"3+\",\"A\":\"1\",\"Ld\":\"9+\",\"Cl\":\"5+\",\"Wil\":\"10+\",\"Int\":\"9+\"},\"armour\":\"\",\"equipment\":[{\"id\":\"stub\",\"name\":\"Pistolet stub\",\"category\":\"pistol\",\"cost\":5,\"unwieldy\":false}],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"active\"}],\"stash\":[],\"log\":[]}",
+            "created_at": "2026-12-23 21:10:00",
+            "updated_at": "2026-12-23 21:10:00"
+        },
+        {
+            "id": "gang_428958c22ae4c634ebf43903",
+            "user_id": 1,
+            "campaign_id": "camp_c317bc01c014f84d88a76c80",
+            "name": "Les Enclumes",
+            "house_id": "goliath",
+            "founded": 1,
+            "credits": 380,
+            "reputation": 3,
+            "rating": 565,
+            "fighter_count": 4,
+            "version": 4,
+            "data_json": "{\"budget\":1000,\"notes\":\"Plan secret\",\"fighters\":[{\"uid\":\"l\",\"type\":\"leader\",\"category\":\"leader\",\"name\":\"Krag\",\"cost\":145,\"stats\":{\"M\":\"4\",\"WS\":\"3+\",\"BS\":\"3+\",\"S\":\"4\",\"T\":\"4\",\"W\":\"2\",\"I\":\"3+\",\"A\":\"3\",\"Ld\":\"5+\",\"Cl\":\"4+\",\"Wil\":\"8+\",\"Int\":\"7+\"},\"armour\":\"Plaques de fournaise\",\"equipment\":[{\"id\":\"krumper\",\"name\":\"Canon à rivets « Krumper »\",\"category\":\"heavy\",\"cost\":70,\"unwieldy\":true}],\"skills\":\"Nerfs d'acier\",\"advances\":[{\"label\":\"Progression CC\",\"stat\":\"WS\",\"xp\":6,\"credits\":20},{\"label\":\"Tueur né\",\"stat\":\"\",\"xp\":3,\"credits\":15}],\"injuries\":[{\"id\":\"oeil\",\"name\":\"Blessure à l'œil\"},{\"id\":\"humilie\",\"name\":\"Humilié\"}],\"xp\":9,\"status\":\"recovery\"},{\"uid\":\"c\",\"type\":\"champion\",\"category\":\"champion\",\"name\":\"Borg\",\"cost\":110,\"stats\":{\"M\":\"4\",\"WS\":\"3+\",\"BS\":\"4+\",\"S\":\"4\",\"T\":\"4\",\"W\":\"2\",\"I\":\"4+\",\"A\":\"2\",\"Ld\":\"6+\",\"Cl\":\"5+\",\"Wil\":\"8+\",\"Int\":\"8+\"},\"armour\":\"Plaques de fournaise\",\"equipment\":[{\"id\":\"fusil_pompe_combat\",\"name\":\"Fusil à pompe de combat\",\"category\":\"basic\",\"cost\":60,\"unwieldy\":false}],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"active\"},{\"uid\":\"g1\",\"type\":\"ganger\",\"category\":\"ganger\",\"name\":\"Ganger\",\"cost\":60,\"stats\":{\"M\":\"4\",\"WS\":\"4+\",\"BS\":\"4+\",\"S\":\"4\",\"T\":\"4\",\"W\":\"1\",\"I\":\"4+\",\"A\":\"1\",\"Ld\":\"8+\",\"Cl\":\"5+\",\"Wil\":\"9+\",\"Int\":\"8+\"},\"armour\":\"Plaques de fournaise\",\"equipment\":[{\"id\":\"lance_grenades\",\"name\":\"Lance-grenades (frag / krak)\",\"category\":\"special\",\"cost\":55,\"unwieldy\":false}],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"captured\"},{\"uid\":\"g2\",\"type\":\"ganger\",\"category\":\"ganger\",\"name\":\"Ganger\",\"cost\":60,\"stats\":{\"M\":\"4\",\"WS\":\"4+\",\"BS\":\"4+\",\"S\":\"4\",\"T\":\"4\",\"W\":\"1\",\"I\":\"4+\",\"A\":\"1\",\"Ld\":\"8+\",\"Cl\":\"5+\",\"Wil\":\"9+\",\"Int\":\"8+\"},\"armour\":\"Plaques de fournaise\",\"equipment\":[{\"id\":\"stub_cannon\",\"name\":\"Canon stub\",\"category\":\"basic\",\"cost\":20,\"unwieldy\":false}],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"retired\"},{\"uid\":\"g3\",\"type\":\"ganger\",\"category\":\"ganger\",\"name\":\"Ganger\",\"cost\":60,\"stats\":{\"M\":\"4\",\"WS\":\"4+\",\"BS\":\"4+\",\"S\":\"4\",\"T\":\"4\",\"W\":\"1\",\"I\":\"4+\",\"A\":\"1\",\"Ld\":\"8+\",\"Cl\":\"5+\",\"Wil\":\"9+\",\"Int\":\"8+\"},\"armour\":\"Plaques de fournaise\",\"equipment\":[],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"dead\"},{\"uid\":\"j\",\"type\":\"juve\",\"category\":\"juve\",\"name\":\"Kid\",\"cost\":25,\"stats\":{\"M\":\"5\",\"WS\":\"4+\",\"BS\":\"5+\",\"S\":\"3\",\"T\":\"3\",\"W\":\"1\",\"I\":\"3+\",\"A\":\"1\",\"Ld\":\"9+\",\"Cl\":\"5+\",\"Wil\":\"10+\",\"Int\":\"9+\"},\"armour\":\"\",\"equipment\":[{\"id\":\"stub\",\"name\":\"Pistolet stub\",\"category\":\"pistol\",\"cost\":5,\"unwieldy\":false}],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"active\"}],\"stash\":[{\"id\":\"\",\"name\":\"Porte-bonheur\",\"category\":\"wargear\",\"cost\":12,\"unwieldy\":false}],\"log\":[{\"at\":\"2026-12-23T21:10:00Z\",\"text\":\"Gang fondé, 330 crédits en réserve.\"},{\"at\":\"2026-12-23T21:10:00Z\",\"text\":\"Embuscade contre Les Rivaux : victoire (+50 crédits, +2 réputation)\"}]}",
+            "created_at": "2026-12-23 21:10:00",
+            "updated_at": "2026-12-23 21:10:00"
+        },
+        {
+            "id": "gang_179c356003485c0da8ad950e",
+            "user_id": 2,
+            "campaign_id": "camp_c317bc01c014f84d88a76c80",
+            "name": "Les Rivaux",
+            "house_id": "goliath",
+            "founded": 1,
+            "credits": 340,
+            "reputation": 0,
+            "rating": 670,
+            "fighter_count": 6,
+            "version": 2,
+            "data_json": "{\"budget\":1000,\"notes\":\"Plan secret\",\"fighters\":[{\"uid\":\"l\",\"type\":\"leader\",\"category\":\"leader\",\"name\":\"Krag\",\"cost\":145,\"stats\":{\"M\":\"4\",\"WS\":\"3+\",\"BS\":\"3+\",\"S\":\"4\",\"T\":\"4\",\"W\":\"2\",\"I\":\"3+\",\"A\":\"3\",\"Ld\":\"5+\",\"Cl\":\"4+\",\"Wil\":\"8+\",\"Int\":\"7+\"},\"armour\":\"Plaques de fournaise\",\"equipment\":[{\"id\":\"krumper\",\"name\":\"Canon à rivets « Krumper »\",\"category\":\"heavy\",\"cost\":70,\"unwieldy\":true}],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"active\"},{\"uid\":\"c\",\"type\":\"champion\",\"category\":\"champion\",\"name\":\"Borg\",\"cost\":110,\"stats\":{\"M\":\"4\",\"WS\":\"3+\",\"BS\":\"4+\",\"S\":\"4\",\"T\":\"4\",\"W\":\"2\",\"I\":\"4+\",\"A\":\"2\",\"Ld\":\"6+\",\"Cl\":\"5+\",\"Wil\":\"8+\",\"Int\":\"8+\"},\"armour\":\"Plaques de fournaise\",\"equipment\":[{\"id\":\"fusil_pompe_combat\",\"name\":\"Fusil à pompe de combat\",\"category\":\"basic\",\"cost\":60,\"unwieldy\":false}],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"active\"},{\"uid\":\"g1\",\"type\":\"ganger\",\"category\":\"ganger\",\"name\":\"Ganger\",\"cost\":60,\"stats\":{\"M\":\"4\",\"WS\":\"4+\",\"BS\":\"4+\",\"S\":\"4\",\"T\":\"4\",\"W\":\"1\",\"I\":\"4+\",\"A\":\"1\",\"Ld\":\"8+\",\"Cl\":\"5+\",\"Wil\":\"9+\",\"Int\":\"8+\"},\"armour\":\"Plaques de fournaise\",\"equipment\":[{\"id\":\"lance_grenades\",\"name\":\"Lance-grenades (frag \\/ krak)\",\"category\":\"special\",\"cost\":55,\"unwieldy\":false}],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"active\"},{\"uid\":\"g2\",\"type\":\"ganger\",\"category\":\"ganger\",\"name\":\"Ganger\",\"cost\":60,\"stats\":{\"M\":\"4\",\"WS\":\"4+\",\"BS\":\"4+\",\"S\":\"4\",\"T\":\"4\",\"W\":\"1\",\"I\":\"4+\",\"A\":\"1\",\"Ld\":\"8+\",\"Cl\":\"5+\",\"Wil\":\"9+\",\"Int\":\"8+\"},\"armour\":\"Plaques de fournaise\",\"equipment\":[{\"id\":\"stub_cannon\",\"name\":\"Canon stub\",\"category\":\"basic\",\"cost\":20,\"unwieldy\":false}],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"active\"},{\"uid\":\"g3\",\"type\":\"ganger\",\"category\":\"ganger\",\"name\":\"Ganger\",\"cost\":60,\"stats\":{\"M\":\"4\",\"WS\":\"4+\",\"BS\":\"4+\",\"S\":\"4\",\"T\":\"4\",\"W\":\"1\",\"I\":\"4+\",\"A\":\"1\",\"Ld\":\"8+\",\"Cl\":\"5+\",\"Wil\":\"9+\",\"Int\":\"8+\"},\"armour\":\"Plaques de fournaise\",\"equipment\":[],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"active\"},{\"uid\":\"j\",\"type\":\"juve\",\"category\":\"juve\",\"name\":\"Kid\",\"cost\":25,\"stats\":{\"M\":\"5\",\"WS\":\"4+\",\"BS\":\"5+\",\"S\":\"3\",\"T\":\"3\",\"W\":\"1\",\"I\":\"3+\",\"A\":\"1\",\"Ld\":\"9+\",\"Cl\":\"5+\",\"Wil\":\"10+\",\"Int\":\"9+\"},\"armour\":\"\",\"equipment\":[{\"id\":\"stub\",\"name\":\"Pistolet stub\",\"category\":\"pistol\",\"cost\":5,\"unwieldy\":false}],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"active\"}],\"stash\":[],\"log\":[{\"at\":\"2026-12-23T21:10:00Z\",\"text\":\"Gang fondé, 330 crédits en réserve.\"},{\"at\":\"2026-12-23T21:10:00Z\",\"text\":\"Embuscade contre Les Enclumes : défaite (+10 crédits, -1 réputation)\"}]}",
+            "created_at": "2026-12-23 21:10:00",
+            "updated_at": "2026-12-23 21:10:00"
+        },
+        {
+            "id": "gang_2a41d76a1abf8761cd2611ef",
+            "user_id": 2,
+            "campaign_id": null,
+            "name": "Orlock maison",
+            "house_id": "libre",
+            "founded": 0,
+            "credits": 770,
+            "reputation": 1,
+            "rating": 230,
+            "fighter_count": 1,
+            "version": 1,
+            "data_json": "{\"budget\":1000,\"notes\":\"\",\"fighters\":[{\"uid\":\"o\",\"type\":\"custom\",\"category\":\"leader\",\"name\":\"Slag\",\"cost\":120,\"stats\":{\"M\":\"5\",\"WS\":\"3+\",\"BS\":\"3+\",\"S\":\"3\",\"T\":\"3\",\"W\":\"2\",\"I\":\"4+\",\"A\":\"2\",\"Ld\":\"5+\",\"Cl\":\"5+\",\"Wil\":\"6+\",\"Int\":\"-\"},\"armour\":\"Mesh\",\"equipment\":[{\"id\":\"\",\"name\":\"Harpon\",\"category\":\"heavy\",\"cost\":110,\"unwieldy\":true}],\"skills\":\"\",\"advances\":[],\"injuries\":[],\"xp\":0,\"status\":\"active\"}],\"stash\":[],\"log\":[]}",
+            "created_at": "2026-12-23 21:10:00",
+            "updated_at": "2026-12-23 21:10:00"
+        }
+    ],
+    "necro17_battles": [
+        {
+            "id": "bat_a175e6a4346758a382e5b5a9",
+            "campaign_id": "camp_c317bc01c014f84d88a76c80",
+            "cycle": 3,
+            "data_json": "{\"scenario\":\"Embuscade\",\"result\":\"a\",\"a\":{\"gang_id\":\"gang_428958c22ae4c634ebf43903\",\"name\":\"Les Enclumes\",\"credits\":50,\"reputation\":2},\"b\":{\"gang_id\":\"gang_179c356003485c0da8ad950e\",\"name\":\"Les Rivaux\",\"credits\":10,\"reputation\":-1},\"notes\":\"\",\"territory\":{\"id\":\"t0de6319\",\"name\":\"Mine\",\"previous\":\"gang_179c356003485c0da8ad950e\"}}",
+            "created_at": "2026-12-23 21:10:00"
+        }
+    ]
+}
