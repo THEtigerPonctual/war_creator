@@ -48,7 +48,10 @@ async function refreshLists() {
     state.catalog = boot.catalog;
     state.gangs = boot.gangs;
     state.campaigns = boot.campaigns;
-    document.getElementById('btnNecroAccount').textContent = state.user ? `👤 ${state.user.username} (déconnexion)` : '👤 Connexion';
+    const account = document.getElementById('btnNecroAccount');
+    account.innerHTML = state.user
+        ? `👤 <span class="necro-account-name">${h(state.user.username)}</span> Déconnexion`
+        : '👤 Connexion';
 }
 
 /** Affiche toute erreur au lieu de la laisser se perdre dans la console. */

@@ -535,6 +535,11 @@ function formatSlotWeightTag(string $slot, array $weights): string
         body.compact-mode .unit-name { font-size: 13.5px; }
         body.compact-mode .unit-grid { font-size: 10.5px; }
 
+        @media screen and (max-width: 480px) {
+            table.stat-table th, table.stat-table td { padding: 4px 1px; }
+            .sheet { padding-inline: 10px !important; }
+            .no-print button { min-height: 40px; margin: 0 6px 6px 0; }
+        }
         @media (max-width: 720px) {
             .sheet { padding: 14px; }
             .sheet-header { flex-direction: column; }

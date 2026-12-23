@@ -173,7 +173,7 @@ html:has(body.necro), body.necro { height: auto; min-height: 100%; }
     .necro-user { display: none; }
     .necro .topbar-actions .btn { padding: 6px 10px; font-size: 13px; }
     .sync { width: 100%; }
-    .necro .toast-container { top: 8px; }
+    .necro .toast-container { top: auto; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
     .necro-main { padding: 16px 12px 48px; }
     .cards, .recruits, .columns, .gang-list { grid-template-columns: minmax(0, 1fr); }
     .tiles { grid-template-columns: repeat(3, 1fr); }
@@ -213,3 +213,8 @@ html:has(body.necro), body.necro { height: auto; min-height: 100%; }
 /* Choix de l'édition dans l'en-tête */
 .necro-editions { display: flex; gap: 4px; }
 .necro-editions a { text-decoration: none; }
+
+.sync, .necro-user { white-space: nowrap; }
+.necro-user { max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1600px) { .necro .edition-pill { display: none; } }
+@media (max-width: 1180px) and (min-width: 861px) { .necro .topbar { flex-wrap: wrap; } }

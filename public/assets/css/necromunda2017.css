@@ -90,3 +90,15 @@ a.necro-card:hover, button.necro-card:hover { border-color: var(--gold); backgro
 /* Choix de l'édition dans l'en-tête */
 .necro-editions { display: flex; gap: 4px; }
 .necro-editions a { text-decoration: none; }
+
+.necro-account-name { display: inline-block; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+@media (max-width: 860px) {
+    .necro-editions { margin-left: auto; }
+    /* Une seule ligne pour Mes gangs, Campagnes et le compte */
+    .topbar .topbar-actions { order: 4; width: 100%; margin: 0; flex-wrap: nowrap; }
+    .topbar .topbar-actions .btn { flex: 1 1 auto; white-space: nowrap; }
+    .necro-account-name { display: none; }
+    .necro-x { min-width: 40px; min-height: 40px; }
+    .necro-actions select { min-height: 40px; }
+    .necro-shop button { text-align: left; }
+}

@@ -644,7 +644,7 @@ function syncGameSystemUi() {
     document.querySelectorAll('[data-game-switch]').forEach(btn => {
         const active = btn.dataset.gameSwitch === sys;
         btn.classList.toggle('active', active);
-        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
     const pill = document.getElementById('headerEditionPill');
