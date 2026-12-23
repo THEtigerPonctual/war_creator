@@ -1,5 +1,5 @@
-import { escapeHtml as esc } from './unit_editor.js?v=9.6';
-import { openModal, showToast } from './modals.js?v=9.6';
+import { escapeHtml as esc } from './unit_editor.js?v=9.7';
+import { openModal, showToast } from './modals.js?v=9.7';
 
 // Collection de figurines du joueur, avancement de la peinture, et ce qui manque pour jouer la liste affichée.
 

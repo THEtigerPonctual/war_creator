@@ -1,8 +1,8 @@
-import { escapeHtml as h } from './unit_editor.js?v=9.6';
-import { openModal, closeModal, showToast } from './modals.js?v=9.6';
-import { openAuthModal } from './auth_ui.js?v=9.6';
-import { forgetPlayer, isOffline, kept, keptBoot, request } from './offline.js?v=9.6';
-import { followArmy } from './theme.js?v=9.6';
+import { escapeHtml as h } from './unit_editor.js?v=9.7';
+import { openModal, closeModal, showToast } from './modals.js?v=9.7';
+import { openAuthModal } from './auth_ui.js?v=9.7';
+import { forgetPlayer, isOffline, kept, keptBoot, request } from './offline.js?v=9.7';
+import { followArmy } from './theme.js?v=9.7';
 
 const DRAFT_KEY = 'war_creator_necro2017_draft_v1';
 const MAX_KEPT_GANGS = 20;

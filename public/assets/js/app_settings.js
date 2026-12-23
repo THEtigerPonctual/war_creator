@@ -1,7 +1,7 @@
-import { escapeHtml as esc } from './unit_editor.js?v=9.6';
-import { openModal, closeModal, showToast } from './modals.js?v=9.6';
-import { chooseColors, colorChoice, FOLLOW, ORIGINAL } from './theme.js?v=9.6';
-import { askToPersist, keptKeys } from './offline.js?v=9.6';
+import { escapeHtml as esc } from './unit_editor.js?v=9.7';
+import { openModal, closeModal, showToast } from './modals.js?v=9.7';
+import { chooseColors, colorChoice, FOLLOW, ORIGINAL } from './theme.js?v=9.7';
+import { askToPersist, keptKeys } from './offline.js?v=9.7';
 
 // Fenêtre « Couleurs et application » : couleurs du site, installation, et ce qui reste disponible sans réseau.
 
